@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="كويتي بوكس — كتب محلولة شاملة كل المنهج الكويتي من الصف الأول الابتدائي إلى الثاني عشر، بمعيار اعتماد واضح من ثلاثة مستويات، الفصل الأول والثاني. لا يُنشر أي حل للتحميل قبل اكتمال مراجعته على المصادر المعتمدة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2ecc0'/%3E%3Cpath d='M27 8 L29.5 38 H24.5 Z' fill='%231c7c43'/%3E%3Cpath d='M41 19 L43 38 H39 Z' fill='%231c7c43'/%3E%3Ccircle cx='27' cy='15' r='4.2' fill='%2357b96e'/%3E%3Ccircle cx='27' cy='26' r='5.8' fill='%232f9e5f'/%3E%3Ccircle cx='41' cy='27' r='4.6' fill='%2357b96e'/%3E%3Cpath d='M32 42 C26 37 18 36 12 38 V52 C18 50 26 51 32 55 C38 51 46 50 52 52 V38 C46 36 38 37 32 42 Z' fill='%23ffffff' stroke='%231c7c43' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>كويتي بوكس — كتب محلولة شاملة كل المنهج الكويتي | الصفوف 1-12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef7ec; --surface:#ffffff; --ink:#14301f; --muted:#4f6b58;
+  --line:#d2e6d0; --brand:#1c7c43; --brand2:#1a7a41; --accent:#8fd694;
+  --chip:#e0f2dc; --warn-bg:#fdf3e0; --warn:#8a5a12;
+  --ok-bg:#dcf2e0; --ok:#14663a; --shadow:0 10px 30px rgba(28,124,67,.14);
+  --hero1:#e6f7de; --hero2:#c2ecc0; --hero3:#a3dfae; --hero-ink:#0e3a20;
+  --hero-sub:#2c5a3c; --hero-hl:#0f6b38; --hero-chip:rgba(255,255,255,.55);
+  --hero-chip-line:rgba(20,90,50,.22); --hero-glow:rgba(255,255,255,.5);
+  --hero-ring:rgba(28,124,67,.16);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1a12;--surface:#16261b;--ink:#eef7ee;--muted:#a9c4ae;--line:#294233;
+  --brand:#1e7a46;--brand2:#1f8a4d;--accent:#7ed492;--chip:#1d3325;
+  --warn-bg:#33270f;--warn:#e5c078;--ok-bg:#173d28;--ok:#8fe3a8;--shadow:0 10px 30px rgba(0,0,0,.4);
+  --hero1:#173d28;--hero2:#1d5c38;--hero3:#257a47;--hero-ink:#f0faf1;--hero-sub:#cfe9d6;
+  --hero-hl:#9fe8b2;--hero-chip:rgba(255,255,255,.12);--hero-chip-line:rgba(255,255,255,.25);
+  --hero-glow:rgba(143,214,148,.18);--hero-ring:rgba(143,214,148,.18)}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;margin:0}
+button,input{font:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* hero + logo */
+.hero{background:radial-gradient(620px 320px at 88% -10%,var(--hero-glow),transparent 60%),
+  linear-gradient(150deg,var(--hero1),var(--hero2) 55%,var(--hero3));
+  color:var(--hero-ink);overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:300px;height:300px;border-radius:50%;
+  border:46px solid var(--hero-ring)}
+.hero .wrap{padding:36px 18px 40px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.logo-mark{width:68px;height:68px;border-radius:20px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,#ffffff,#e2f5de);box-shadow:0 8px 22px rgba(20,100,55,.18)}
+.logo-mark svg{width:56px;height:56px}
+.logo-mark.small{width:42px;height:42px;border-radius:13px}
+.logo-mark.small svg{width:34px;height:34px}
+.brand-name{font-family:"Noto Kufi Arabic",sans-serif;font-size:1.6rem;font-weight:800;line-height:1.3;color:var(--hero-ink)}
+.brand-name>span{display:block;font-family:"Noto Sans Arabic",sans-serif;font-size:.8rem;font-weight:700;
+  color:var(--hero-sub)}
+.brand-name .latin{letter-spacing:.14em}
+.hero h1{font-size:clamp(1.9rem,5.4vw,3.1rem);line-height:1.4;margin:0 0 10px;font-weight:800}
+.hero h1 .hl{color:var(--hero-hl);text-decoration:underline;text-decoration-color:var(--accent);
+  text-decoration-thickness:5px;text-underline-offset:8px}
+.hero p.lead{margin:0 0 24px;font-size:1.08rem;line-height:1.9;color:var(--hero-sub);max-width:640px}
+.search{display:flex;gap:10px;background:#fff;border-radius:16px;padding:8px;max-width:680px;box-shadow:var(--shadow)}
+.search input{flex:1;border:0;outline:0;background:transparent;color:#14301f;padding:8px 12px;font-size:1rem;min-width:0}
+.search button{background:var(--brand2);color:#fff;border:0;border-radius:11px;padding:0 26px;font-weight:700}
+.search button:hover{background:var(--brand)}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stat{background:var(--hero-chip);border:1px solid var(--hero-chip-line);border-radius:14px;padding:12px 18px;min-width:120px}
+.stat b{display:block;font-size:1.5rem;font-family:"Noto Kufi Arabic",sans-serif}
+.stat span{font-size:.86rem;color:var(--hero-sub)}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.controls .wrap{padding-top:14px;padding-bottom:14px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .lbl{font-weight:700;color:var(--muted);font-size:.92rem;margin-inline-end:2px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:8px 20px;font-weight:700;transition:.15s}
+.chip:hover{border-color:var(--brand2)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip.grade{font-family:"Noto Kufi Arabic",sans-serif;font-size:1.02rem;padding:10px 26px}
+.chip.stage{font-family:"Noto Kufi Arabic",sans-serif;font-size:1.05rem;padding:11px 30px}
+#gradeRow .chip.grade{flex:1 1 auto;text-align:center}
+.result-count{color:var(--muted);font-size:.94rem}
+
+/* cards */
+main .wrap{padding-top:28px;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;
+  display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 10px rgba(20,100,55,.07)}
+.card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.icon{width:52px;height:52px;border-radius:14px;background:var(--chip);display:grid;place-items:center;flex:none}
+.icon svg{width:27px;height:27px;stroke:var(--brand2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{font-size:.78rem;font-weight:700;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.badge.review{background:var(--warn-bg);color:var(--warn)}
+.badge.seed{background:var(--ok-bg);color:var(--ok)}
+.badge.soon{background:var(--chip);color:var(--muted)}
+.badge.official{background:var(--brand);color:#fff}
+.badge.verified{background:var(--ok-bg);color:var(--ok)}
+.level-line{font-size:.88rem;font-weight:700;color:var(--warn);background:var(--warn-bg);
+  border-radius:10px;padding:7px 12px;line-height:1.7}
+.level-line.official{color:#fff;background:var(--brand)}
+.level-line.verified{color:var(--ok);background:var(--ok-bg)}
+.card h3{font-size:1.14rem;line-height:1.6}
+.meta{color:var(--muted);font-size:.92rem;line-height:1.8}
+.card .spacer{flex:1}
+.card button.details{background:transparent;border:1.5px solid var(--brand2);color:var(--brand2);
+  border-radius:12px;font-weight:700;width:100%}
+.card button.details:hover{background:var(--brand2);color:#fff}
+.empty{text-align:center;padding:56px 20px;color:var(--muted);background:var(--surface);
+  border:1.5px dashed var(--line);border-radius:18px;line-height:2}
+.empty b{color:var(--ink);font-family:"Noto Kufi Arabic",sans-serif;font-size:1.15rem}
+
+/* sections */
+section.block{padding:34px 0 6px}
+section.block h2{font-size:1.55rem;margin-bottom:8px}
+section.block .sub{color:var(--muted);line-height:1.9;margin:0 0 20px;max-width:720px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step .num{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;
+  place-items:center;font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;margin-bottom:12px}
+.step h3{margin-bottom:6px}
+.step p{margin:0;color:var(--muted);line-height:1.9}
+.note{background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);
+  border-radius:18px;padding:22px;line-height:2}
+.note h3{color:var(--warn);margin-bottom:4px}
+.note p{margin:0}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.road .step{opacity:.92}
+.road .tag{display:inline-block;background:var(--chip);color:var(--muted);border-radius:999px;
+  padding:3px 12px;font-size:.82rem;font-weight:700;margin-bottom:10px}
+.road .tag.now{background:var(--ok-bg);color:var(--ok)}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.level{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.level.official{background:var(--brand);color:#fff;border-color:var(--brand)}
+.level .seal{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.25rem;margin-bottom:14px;
+  background:var(--chip);color:var(--brand2)}
+.level.official .seal{background:var(--accent);color:#0e3a20}
+.level.verified .seal{background:var(--ok-bg);color:var(--ok)}
+.level.review .seal{background:var(--warn-bg);color:var(--warn)}
+.level h3{font-size:1.18rem;line-height:1.6;margin-bottom:6px}
+.level>p{margin:0 0 12px;line-height:1.95;color:var(--muted)}
+.level.official>p{color:#dff3e2}
+.level ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;line-height:1.85;font-size:.96rem}
+.level li{padding-inline-start:26px;position:relative}
+.level li::before{content:"✓";position:absolute;inset-inline-start:0;font-weight:800;color:var(--brand2)}
+.level.official li::before{color:var(--accent)}
+.level.review li::before{content:"○";color:var(--warn)}
+.rule{margin-top:16px;background:var(--surface);border:1.5px solid var(--accent);border-radius:18px;
+  padding:20px 22px;line-height:2}
+.rule b{font-family:"Noto Kufi Arabic",sans-serif}
+.now-state{margin-top:16px;color:var(--muted);line-height:2}
+.now-state b{color:var(--ink)}
+.sheet .checks{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sheet .checks li{padding-inline-start:26px;position:relative}
+.sheet .checks li::before{content:"○";position:absolute;inset-inline-start:2px;color:var(--warn);font-weight:800}
+.sheet .checks li.done::before{content:"✓";color:var(--ok)}
+.foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.foot-brand b{font-family:"Noto Kufi Arabic",sans-serif;font-size:1.12rem;color:var(--ink)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);line-height:2;font-size:.94rem}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(4,20,16,.55);display:none;place-items:end center;z-index:20;padding:0}
+.overlay.open{display:grid}
+.sheet{background:var(--surface);color:var(--ink);width:min(560px,100%);border-radius:22px 22px 0 0;
+  padding:26px 24px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-height:88vh;overflow:auto}
+@media(min-width:640px){.overlay{place-items:center;padding:20px}.sheet{border-radius:22px}}
+.sheet h3{font-size:1.3rem;line-height:1.6;margin:10px 0 4px}
+.sheet .path{color:var(--muted);line-height:1.9}
+.sheet .box{background:var(--chip);border-radius:14px;padding:16px;line-height:2;margin:16px 0;font-size:.96rem}
+.sheet .box code{direction:ltr;display:inline-block;font-size:.9rem}
+.sheet .box a{color:var(--brand2);font-weight:700}
+.source{margin-top:22px;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:20px 22px;line-height:2;font-size:.96rem}
+.source h3{font-size:1.05rem;margin-bottom:2px}
+.source p{margin:0;color:var(--muted)}
+.source a{color:var(--brand2);font-weight:700}
+.sheet .actions{display:flex;gap:10px;flex-wrap:wrap}
+.sheet .actions button{flex:1;border-radius:12px;font-weight:700;padding:0 18px}
+.btn-primary{background:var(--brand2);color:#fff;border:0}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+@media(max-width:560px){
+  .hero .wrap{padding:26px 16px 32px}
+  .brand{gap:11px;margin-bottom:20px}
+  .logo-mark{width:56px;height:56px;border-radius:16px}
+  .logo-mark svg{width:46px;height:46px}
+  .brand-name{font-size:1.32rem}
+  .search{flex-direction:column}
+  .search button{padding:12px}
+  .stats{gap:9px}
+  .stat{flex:1 1 42%;min-width:0;padding:10px 14px}
+  .stat b{font-size:1.28rem}
+  .chip{padding:8px 15px}
+  .chip.grade{flex:1;padding:10px 8px}
+  .chip.stage{flex:1;padding:11px 6px}
+  .grid{grid-template-columns:1fr}
+  .card{padding:17px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo-mark" role="img" aria-label="شعار كويتي بوكس: أبراج الكويت تطلع من كتاب مفتوح"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M29 6 L32.5 42 H25.5 Z" fill="#1c7c43"/><path d="M45 20 L47.5 42 H42.5 Z" fill="#1c7c43"/><circle cx="29" cy="15" r="5" fill="#57b96e"/><circle cx="29" cy="27" r="7" fill="#2f9e5f"/><circle cx="45" cy="28" r="5.5" fill="#57b96e"/><circle cx="26.5" cy="24.5" r="1.8" fill="#e9f8e9"/><circle cx="43" cy="25.5" r="1.4" fill="#e9f8e9"/><path d="M36 46 C30 41 20 39.5 11 42 V59 C20 56.5 30 58 36 62 C42 58 52 56.5 61 59 V42 C52 39.5 42 41 36 46 Z" fill="#ffffff" stroke="#1c7c43" stroke-width="2.6" stroke-linejoin="round"/><path d="M36 46 V62" stroke="#1c7c43" stroke-width="2.2"/><path d="M17 47.5 C22 46 27 46.5 31.5 49" fill="none" stroke="#9fdcab" stroke-width="2.4" stroke-linecap="round"/><path d="M41 52 l3.2 3.2 L50 49" fill="none" stroke="#1c7c43" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="brand-name">كويتي بوكس<span><bdi class="latin">KUWAITI BOOKS</bdi> · كل المنهج <span dir="ltr">1 - 12</span></span></div>
+    </div>
+    <h1>كتبك المحلولة،<br>مرتبة واعتمادها <span class="hl">واضح</span></h1>
+    <p class="lead">كويتي بوكس شامل كل المنهج الكويتي: الابتدائي من الأول للخامس،
+      والمتوسط من السادس للتاسع، والثانوي من العاشر للثاني عشر علمي وأدبي —
+      الفصل الأول والثاني، وبمعيار اعتماد واضح من ثلاث مستويات، مكتوب على بطاقة كل كتاب.
+      ما نسمّي أي حل «معتمد» وبس، وما ننشر أي كتاب للتحميل قبل ما تكتمل مراجعته.
+      اختر مرحلتك وصفك وفصلك، وتلقى كتابك بثلاث نقرات.</p>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" autocomplete="off"
+        placeholder="ابحث: حل كتاب الرياضيات الصف الخامس…" aria-label="ابحث عن كتاب محلول">
+      <button type="submit">ابحث</button>
+    </form>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>صفاً — كل المنهج</span></div>
+      <div class="stat"><b>3</b><span>مراحل: ابتدائي، متوسط، ثانوي</span></div>
+      <div class="stat"><b>2</b><span>فصلان دراسيان</span></div>
+      <div class="stat"><b id="statBooks">—</b><span>كتاب بالفهرس</span></div>
+      <div class="stat"><b>علمي / أدبي</b><span>للحادي عشر والثاني عشر</span></div>
+      <div class="stat"><b>3</b><span>مستويات اعتماد واضحة</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls" id="catalog">
+  <div class="wrap">
+    <div class="row" role="group" aria-label="اختر المرحلة">
+      <span class="lbl">المرحلة:</span>
+      <button class="chip stage" data-stage="primary" aria-pressed="true">الابتدائي 1 – 5</button>
+      <button class="chip stage" data-stage="middle" aria-pressed="false">المتوسط 6 – 9</button>
+      <button class="chip stage" data-stage="secondary" aria-pressed="false">الثانوي 10 – 12</button>
+    </div>
+    <div class="row" id="gradeRow" role="group" aria-label="اختر الصف">
+      <span class="lbl">الصف:</span>
+    </div>
+    <div class="row" id="trackRow" role="group" aria-label="اختر القسم" hidden>
+      <span class="lbl">القسم:</span>
+      <button class="chip" data-track="all" aria-pressed="true">الكل</button>
+      <button class="chip" data-track="sci" aria-pressed="false">علمي</button>
+      <button class="chip" data-track="lit" aria-pressed="false">أدبي</button>
+      <button class="chip" data-track="common" aria-pressed="false">مشترك</button>
+    </div>
+    <div class="row" role="group" aria-label="اختر مستوى الاعتماد">
+      <span class="lbl">مستوى الاعتماد:</span>
+      <button class="chip" data-level="all" aria-pressed="true">الكل</button>
+      <button class="chip" data-level="official" aria-pressed="false">1 · معتمد رسمياً</button>
+      <button class="chip" data-level="verified" aria-pressed="false">2 · محلول ومراجَع</button>
+      <button class="chip" data-level="review" aria-pressed="false">3 · قيد المراجعة</button>
+    </div>
+    <div class="row" role="group" aria-label="اختر الفصل">
+      <span class="lbl">الفصل:</span>
+      <button class="chip" data-sem="all" aria-pressed="true">الفصلان</button>
+      <button class="chip" data-sem="1" aria-pressed="false">الفصل الأول</button>
+      <button class="chip" data-sem="2" aria-pressed="false">الفصل الثاني</button>
+      <span class="result-count" id="resultCount" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <b id="emptyTitle">ما لقينا كتاب بهالاسم</b><br>
+      <span id="emptyText">جرّب اسم المادة بس، مثل «كيمياء» أو «رياضيات»، أو غيّر الصف والفصل.</span>
+    </div>
+
+    <div class="source">
+      <h3>من وين جت قوائم المواد؟</h3>
+      <p>قوائم مواد الصفوف من الأول للتاسع مأخوذة من
+        <a href="https://elibrary.moe.edu.kw/StudentsLibrary" target="_blank" rel="noopener">مكتبة وزارة التربية الإلكترونية — مكتبة الطالب</a>،
+        وتحققنا منها صف صف بتاريخ 23 ديسمبر 2026: 11 مادة بكل صف ابتدائي
+        (وطني بالأول للثالث، والاجتماعيات تحل محلها بالرابع والخامس)،
+        و14 مادة بكل صف متوسط. وملاحظتين بصراحة: التربية البدنية مادة مدرجة رسمياً،
+        لكن بحث كتابها للصف الأول — الفصل الأول ما أظهر كتاب بالمكتبة،
+        فما ندّعي إن لها كتاب للحين. وبحوث كتب الفصل الثاني للصفوف من الأول للتاسع
+        بالمكتبة رجعت فارغة بالعينات اللي فحصناها، يعني للحين ما في قائمة كتب فصل ثاني
+        رسمية متاحة بالمكتبة — وهذا ما يعني إن كتب الفصل الثاني مو موجودة بمكان ثاني؛
+        أول ما تظهر القائمة الرسمية نحدّث الفهرس عليها.</p>
+    </div>
+
+    <section class="block" id="standard">
+      <h2>معيار الحلول المعتمدة</h2>
+      <p class="sub">كلمة «معتمد» عندنا وصف لمصدر ومراجعة موثّقة، مو شعار تسويقي.
+        كل كتاب بالفهرس مصنّف بواحد من ثلاث مستويات، ومستواه مكتوب على بطاقته،
+        وما ينتقل لمستوى أعلى إلا عقب ما يستوفي شروطه كاملة.</p>
+      <div class="levels">
+        <div class="level official">
+          <div class="seal">1</div>
+          <h3>معتمد رسمياً</h3>
+          <p>حلول صادرة من التوجيه الفني نفسه، مثل بنك الأسئلة ونموذج إجابته،
+            ونماذج إجابة الامتحانات النهائية المعتمدة.</p>
+          <ul>
+            <li>يُنسب دايماً لجهة إصداره الرسمية، وما ندّعي إنه شغلنا</li>
+            <li>ينذكر معاه العام الدراسي والفصل والقسم</li>
+            <li>ما نعدّل بمحتواه، نعرضه مثل ما صدر</li>
+          </ul>
+        </div>
+        <div class="level verified">
+          <div class="seal">2</div>
+          <h3>محلول ومراجَع على المصادر المعتمدة</h3>
+          <p>حلولنا إحنا لتمارين كتاب الطالب، بس مبنية ومراجَعة على المصادر الرسمية.</p>
+          <ul>
+            <li>الكتاب من طبعة الوزارة الرسمية بمكتبتها الإلكترونية، وتنذكر الطبعة والعام على البطاقة</li>
+            <li>الحل متقاطع مع بنك أسئلة التوجيه الفني ونماذج الإجابة الرسمية</li>
+            <li>مراجعة مزدوجة قبل النشر: حلّ، ثم تدقيق مستقل</li>
+          </ul>
+        </div>
+        <div class="level review">
+          <div class="seal">3</div>
+          <h3>قيد المراجعة</h3>
+          <p>الكتاب ظاهر بالفهرس عشان تعرف إنه ياي بالطريق، بس حله للحين ما اكتملت مراجعته.</p>
+          <ul>
+            <li>يظهر بالفهرس بس، وما ينشر للتحميل</li>
+            <li>للحين يمرّ بالتحقق من الطبعة والمقاطعة مع المصادر المعتمدة</li>
+            <li>ينتقل للمستوى الثاني وينشر أول ما تكتمل المراجعة المزدوجة</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rule">
+        <b>قاعدة ثابتة:</b> مذكرات الزبدة وعلا وغيرها من المذكرات التجارية ما تتسمّى
+        «معتمدة» أبداً، وما نلصق شعار الوزارة على حلولنا. إذا الحل مو صادر من التوجيه الفني،
+        نقول إنه حلّنا المراجَع على مصادره — وبكل صراحة.
+      </div>
+      <p class="now-state"><b>وين وصلنا الحين؟</b> كل كتب الفهرس الحين في
+        <b>المستوى الثالث: قيد المراجعة</b> — نتحقق من كل كتاب وطبعته من مكتبة الوزارة
+        الإلكترونية واحد واحد، وأول كتاب يستوفي شروط المستوى الثاني راح ينتقل وينشر هني
+        بمستواه الجديد. عشان چذي إذا فلترت بالمستوى الأول أو الثاني الحين، ما راح تلقى كتب بعد —
+        وهذا مقصود: ما راح نعلّق لافتة «معتمد» قبل ما نستحقها.</p>
+    </section>
+
+    <section class="block">
+      <h2>شلون توصل للحل؟</h2>
+      <p class="sub">ثلاث نقرات وبس، بدون تسجيل وبدون لفّ بصفحات مليانة إعلانات.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>اختر مرحلتك وصفك</h3>
+          <p>ابتدائي أو متوسط أو ثانوي، من الصف الأول للثاني عشر — وبالحادي عشر والثاني عشر اختر قسمك: علمي أو أدبي.</p></div>
+        <div class="step"><div class="num">2</div><h3>اختر الفصل</h3>
+          <p>الفصل الأول أو الثاني، ومواد الفصل كلها تطلع جدامك مرة وحدة.</p></div>
+        <div class="step"><div class="num">3</div><h3>افتح المادة</h3>
+          <p>كل مادة لها بطاقة واضحة بمستوى اعتماد الكتاب وحالته، وتفاصيل مراجعته إذا ضغطت عليها.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="note">
+        <h3>تنبيه عن المناهج الجديدة</h3>
+        <p>المناهج الجديدة مطبَّقة من رياض الأطفال لين الصف التاسع من العام الدراسي
+          <span dir="ltr">2025 - 2026</span>، ومنهج الصف العاشر الجديد يُطبَّق في
+          <span dir="ltr">2026 - 2027</span>. عشان چذي كل كتاب عندنا يتراجع على منهجه
+          وطبعته الحالية قبل نشر حله — ما ننشر حلول منهج قديم ونقول إنها جديدة.
+          الحادي عشر والثاني عشر للحين على النظام الحالي (علمي / أدبي)، وكتبهم تتجهّز وتنشر تباعاً.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>شامل كل المنهج</h2>
+      <p class="sub">الفهرس يغطي المراحل الثلاث كلها، من أول يوم بالمدرسة لين التخرّج من الثانوي.</p>
+      <div class="road">
+        <div class="step"><span class="tag now">بالفهرس الحين</span>
+          <h3>الابتدائي 1 – 5</h3><p>11 مادة بكل صف مثل ما هي بمكتبة الوزارة: عربي ورياضيات وعلوم وإنجليزي وإسلامية وقرآن ومستكشف رقمي وتربية بدنية وفنية وموسيقية، ووطني بالأول للثالث والاجتماعيات بالرابع والخامس — الفصلان الأول والثاني، بحلول مبسّطة تناسب الطالب وولي الأمر.</p></div>
+        <div class="step"><span class="tag now">بالفهرس الحين</span>
+          <h3>المتوسط 6 – 9</h3><p>14 مادة بكل صف على المنهج الجديد المطبَّق من <span dir="ltr">2025 - 2026</span>، منها الفرنسية والحاسوب والاقتصاد المنزلي والدراسات العملية، الفصلان الأول والثاني.</p></div>
+        <div class="step"><span class="tag now">بالفهرس الحين</span>
+          <h3>الثانوي 10 – 12</h3><p>علمي وأدبي للحادي عشر والثاني عشر، الفصلان الأول والثاني.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand"><div class="logo-mark small" aria-hidden="true"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M29 6 L32.5 42 H25.5 Z" fill="#1c7c43"/><path d="M45 20 L47.5 42 H42.5 Z" fill="#1c7c43"/><circle cx="29" cy="15" r="5" fill="#57b96e"/><circle cx="29" cy="27" r="7" fill="#2f9e5f"/><circle cx="45" cy="28" r="5.5" fill="#57b96e"/><circle cx="26.5" cy="24.5" r="1.8" fill="#e9f8e9"/><circle cx="43" cy="25.5" r="1.4" fill="#e9f8e9"/><path d="M36 46 C30 41 20 39.5 11 42 V59 C20 56.5 30 58 36 62 C42 58 52 56.5 61 59 V42 C52 39.5 42 41 36 46 Z" fill="#ffffff" stroke="#1c7c43" stroke-width="2.6" stroke-linejoin="round"/><path d="M36 46 V62" stroke="#1c7c43" stroke-width="2.2"/><path d="M17 47.5 C22 46 27 46.5 31.5 49" fill="none" stroke="#9fdcab" stroke-width="2.4" stroke-linecap="round"/><path d="M41 52 l3.2 3.2 L50 49" fill="none" stroke="#1c7c43" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>كويتي بوكس</b></div>
+    كويتي بوكس مشروع تعليمي مستقل، ومو تابع لوزارة التربية،
+    ولا نستخدم شعارها على حلولنا. الحلول الرسمية تُنسب لجهة إصدارها بالتوجيه الفني،
+    وحلولنا تتراجع على المصادر المعتمدة قبل النشر. إذا لقيت خطأ بأي حل بلّغنا عشان نصلّحه.
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <span class="badge" id="sheetBadge"></span>
+    <h3 id="sheetTitle"></h3>
+    <div class="path" id="sheetPath"></div>
+    <div class="box" id="sheetBox"></div>
+    <div class="actions">
+      <button class="btn-primary" id="copyBtn">انسخ اسم الكتاب</button>
+      <button class="btn-ghost" id="closeBtn">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var ICONS = {
+  lang:'<path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5.5 9.5M6 8.5c1.2 2.8 3.6 5.2 6.5 6.5M13 21l4.5-10L22 21M14.8 17h5.4"/>',
+  math:'<path d="M5 4h14M12 4v16M5 20h14M8 8l8 8M16 8l-8 8"/>',
+  sci:'<path d="M10 3h4M11 3v6l-5.5 9.5A2 2 0 0 0 7.2 21h9.6a2 2 0 0 0 1.7-2.5L13 9V3M8 15h8"/>',
+  phys:'<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/>',
+  bio:'<path d="M7 3c6 4 6 14 0 18M17 3c-6 4-6 14 0 18M7.6 7h8.8M7.6 17h8.8M8.6 12h6.8"/>',
+  geo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/>',
+  hist:'<path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6z"/>',
+  book:'<path d="M5 4a2 2 0 0 1 2-2h13v18H7a2 2 0 0 0-2 2zM5 20a2 2 0 0 1 2-2h13"/>',
+  pc:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+  mind:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/>',
+  scale:'<path d="M12 4v16M7 20h10M12 6H5m7 0h7M5 6l-2.5 6a3.5 3.5 0 0 0 5 0zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/>',
+  leaf:'<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15zM5 19c3-6 7-10 12-12"/>',
+  flag:'<path d="M5 21V4h11.5L14 8l2.5 4H5"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  activity:'<path d="M3 12h4l2.5-6 4 12L16 12h5"/>',
+  palette:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.3-1 .5-1.8 1.6-1.8H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="10.5" r="1.1"/><circle cx="12" cy="7.5" r="1.1"/><circle cx="16.5" cy="10.5" r="1.1"/>',
+  music:'<path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  home:'<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
+  tools:'<path d="M14.7 6.3a4.2 4.2 0 0 1 5.5-4L17.4 5l1.6 3.2 3.2-.6a4.2 4.2 0 0 1-5.6 4.9L8.2 21a2.1 2.1 0 0 1-3-3l8.5-8.4a4.2 4.2 0 0 1 1-3.3z"/>'
+};
+/* معيار الاعتماد: official=1 معتمد رسمياً (التوجيه الفني) | verified=2 محلول ومراجَع على المصادر المعتمدة | review=3 قيد المراجعة (فهرس فقط، لا تحميل)
+   كل الكتب الحالية في المستوى 3 لين تستوفي شروط المستوى 2. */
+var LEVELS = {
+  official:{num:1, cls:'official', name:'معتمد رسمياً'},
+  verified:{num:2, cls:'verified', name:'محلول ومراجَع على المصادر المعتمدة'},
+  review:{num:3, cls:'review', name:'قيد المراجعة'}
+};
+function levelOf(b){ return b.level || 'review'; }
+/* قوائم مواد الصفوف 1-9 من مكتبة وزارة التربية الإلكترونية (مكتبة الطالب)،
+   تحقق 2026-12-23، كل صف على حدة — لا تُعمَّم قائمة صف على غيره. */
+var PRIMARY_123 = [
+  ['التربية الإسلامية','book','عام'],['القرآن الكريم','book','عام'],
+  ['اللغة العربية','lang','عام'],['اللغة الإنجليزية','lang','عام'],
+  ['الرياضيات','math','عام'],['العلوم','sci','عام'],['وطني','flag','عام'],
+  ['المستكشف الرقمي','compass','عام'],['التربية البدنية','activity','عام'],
+  ['التربية الفنية','palette','عام'],['التربية الموسيقية','music','عام']
+];
+var PRIMARY_45 = [
+  ['التربية الإسلامية','book','عام'],['القرآن الكريم','book','عام'],
+  ['اللغة العربية','lang','عام'],['اللغة الإنجليزية','lang','عام'],
+  ['الرياضيات','math','عام'],['العلوم','sci','عام'],['الاجتماعيات','geo','عام'],
+  ['المستكشف الرقمي','compass','عام'],['التربية البدنية','activity','عام'],
+  ['التربية الفنية','palette','عام'],['التربية الموسيقية','music','عام']
+];
+var MIDDLE = [
+  ['التربية الإسلامية','book','عام'],['القرآن الكريم','book','عام'],
+  ['اللغة العربية','lang','عام'],['اللغة الإنجليزية','lang','عام'],
+  ['الرياضيات','math','عام'],['العلوم','sci','عام'],['الاجتماعيات','geo','عام'],
+  ['اللغة الفرنسية','lang','عام'],['الحاسوب','pc','عام'],
+  ['التربية البدنية','activity','عام'],['التربية الفنية','palette','عام'],
+  ['التربية الموسيقية','music','عام'],['الاقتصاد المنزلي','home','عام'],
+  ['الدراسات العملية','tools','عام']
+];
+var SUBJECTS = {
+  1: PRIMARY_123, 2: PRIMARY_123, 3: PRIMARY_123, 4: PRIMARY_45, 5: PRIMARY_45,
+  6: MIDDLE, 7: MIDDLE, 8: MIDDLE, 9: MIDDLE,
+  10: [
+    ['اللغة العربية','lang','عام'],['اللغة الإنجليزية','lang','عام'],
+    ['التربية الإسلامية','book','عام'],['القرآن الكريم','book','عام'],
+    ['الرياضيات','math','عام'],['الفيزياء','phys','عام'],
+    ['الكيمياء','sci','عام'],['الأحياء','bio','عام'],
+    ['تاريخ الكويت','hist','عام'],['الحاسوب','pc','عام']
+  ],
+  11: [
+    ['اللغة العربية','lang','common'],['اللغة الإنجليزية','lang','common'],
+    ['التربية الإسلامية','book','common'],['القرآن الكريم','book','common'],
+    ['الرياضيات','math','sci'],['الفيزياء','phys','sci'],
+    ['الكيمياء','sci','sci'],['الأحياء','bio','sci'],['الجيولوجيا','geo','sci'],
+    ['التاريخ الإسلامي','hist','lit'],['مبادئ علم الجغرافيا والاقتصاد','geo','lit'],
+    ['علم النفس وعلم الاجتماع','mind','lit'],['الإحصاء','math','lit'],
+    ['اللغة الفرنسية','lang','lit']
+  ],
+  12: [
+    ['اللغة العربية','lang','common'],['اللغة الإنجليزية','lang','common'],
+    ['التربية الإسلامية','book','common'],['القرآن الكريم','book','common'],
+    ['الدستور وحقوق الإنسان','scale','common'],
+    ['الرياضيات','math','sci'],['الفيزياء','phys','sci'],
+    ['الكيمياء','sci','sci'],['الأحياء','bio','sci'],['الجيولوجيا','geo','sci'],
+    ['تاريخ العالم الحديث والمعاصر','hist','lit'],
+    ['قضايا البيئة والتنمية المعاصرة','leaf','lit'],
+    ['الفلسفة','mind','lit'],['الإحصاء','math','lit'],['اللغة الفرنسية','lang','lit']
+  ]
+};
+/* كتب عندنا نسخ منها وتُراجَع قبل النشر (بذرة جاهزة من الشغل السابق) */
+var SEED = {'11-1-الرياضيات':1,'11-2-اللغة العربية':1,'11-2-اللغة الإنجليزية':1,
+  '11-2-التربية الإسلامية':1,'11-2-الجيولوجيا':1,'10-2-الكيمياء':1,'10-2-تاريخ الكويت':1};
+/* كتب رسمية تحققنا من وجودها بمكتبة الوزارة الإلكترونية (الكتاب نفسه، مو الحل):
+   رقم الكتاب بالمكتبة، والرابط https://elibrary.moe.edu.kw/api/File/preview/book/<الرقم> */
+var OFFICIAL_BOOK = {'1-1-القرآن الكريم':3602,'1-1-المستكشف الرقمي':3547,
+  '1-1-الرياضيات':3617,'2-1-الرياضيات':3618,'3-1-الرياضيات':3619,
+  '4-1-الرياضيات':3620,'5-1-الرياضيات':3622,'6-1-الرياضيات':3621,
+  '7-1-الرياضيات':3623,'8-1-الرياضيات':3624,'9-1-الرياضيات':5120};
+var GRADE_NAME = {1:'الصف الأول الابتدائي',2:'الصف الثاني الابتدائي',3:'الصف الثالث الابتدائي',
+  4:'الصف الرابع الابتدائي',5:'الصف الخامس الابتدائي',6:'الصف السادس المتوسط',
+  7:'الصف السابع المتوسط',8:'الصف الثامن المتوسط',9:'الصف التاسع المتوسط',
+  10:'الصف العاشر',11:'الصف الحادي عشر',12:'الصف الثاني عشر'};
+var GRADE_SHORT = {1:'الأول 1',2:'الثاني 2',3:'الثالث 3',4:'الرابع 4',5:'الخامس 5',
+  6:'السادس 6',7:'السابع 7',8:'الثامن 8',9:'التاسع 9',10:'العاشر 10',11:'الحادي عشر 11',12:'الثاني عشر 12'};
+var STAGES = {primary:[1,2,3,4,5], middle:[6,7,8,9], secondary:[10,11,12]};
+var TRACK_NAME = {sci:'علمي',lit:'أدبي',common:'مشترك','عام':'عام'};
+var BOOKS = [];
+[1,2,3,4,5,6,7,8,9,10,11,12].forEach(function(g){
+  [1,2].forEach(function(sem){
+    SUBJECTS[g].forEach(function(s){
+      BOOKS.push({grade:g,sem:sem,name:s[0],icon:s[1],track:s[2],level:'review',
+        seed:!!SEED[g+'-'+sem+'-'+s[0]]});
+    });
+  });
+});
+document.getElementById('statBooks').textContent = BOOKS.length;
+
+var state = {stage:'primary', grade:1, track:'all', sem:'all', level:'all', query:''};
+var grid = document.getElementById('grid'), emptyEl = document.getElementById('empty'),
+    countEl = document.getElementById('resultCount');
+
+function statusOf(b){
+  var lv = LEVELS[levelOf(b)];
+  if (levelOf(b) !== 'review') return {cls:lv.cls, label:'المستوى ' + lv.num + ' · ' + lv.name};
+  if (b.seed) return {cls:'seed', label:'عندنا نسخة — قيد المراجعة'};
+  if (b.grade <= 10) return {cls:'review', label:'قيد المراجعة على المنهج الجديد'};
+  return {cls:'soon', label:'قيد التجهيز والمراجعة'};
+}
+function levelLine(b){
+  var lv = LEVELS[levelOf(b)];
+  var tail = levelOf(b) === 'review' ? ' — للحين ما ينشر للتحميل' : '';
+  return '<div class="level-line ' + lv.cls + '">مستوى الاعتماد: ' + lv.num + ' · ' + lv.name + tail + '</div>';
+}
+function titleOf(b){ return 'حل كتاب ' + b.name; }
+function pathOf(b){
+  var t = b.grade < 11 ? '' : ' · ' + TRACK_NAME[b.track];
+  return GRADE_NAME[b.grade] + t + ' · الفصل ' + (b.sem === 1 ? 'الأول' : 'الثاني');
+}
+function norm(s){ return s.replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim(); }
+
+function render(){
+  var q = norm(state.query);
+  var list = BOOKS.filter(function(b){
+    if (state.level !== 'all' && levelOf(b) !== state.level) return false;
+    if (q) return norm(titleOf(b) + ' ' + GRADE_NAME[b.grade] + ' ' + b.grade + ' ' + TRACK_NAME[b.track] +
+      ' الفصل ' + (b.sem === 1 ? 'الأول' : 'الثاني')).indexOf(q) !== -1 ||
+      q.split(/\s+/).every(function(w){
+        return norm(titleOf(b) + ' ' + GRADE_NAME[b.grade] + ' ' + b.grade + ' ' + TRACK_NAME[b.track]).indexOf(w) !== -1;
+      });
+    if (b.grade !== state.grade) return false;
+    if (state.sem !== 'all' && b.sem !== +state.sem) return false;
+    if (state.grade >= 11 && state.track !== 'all' && b.track !== state.track) return false;
+    return true;
+  });
+  grid.innerHTML = list.map(function(b,i){
+    var st = statusOf(b);
+    return '<article class="card"><div class="top">' +
+      '<div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[b.icon] + '</svg></div>' +
+      '<span class="badge ' + st.cls + '">' + st.label + '</span></div>' +
+      '<h3>' + titleOf(b) + '</h3><div class="meta">' + pathOf(b) + '</div>' + levelLine(b) +
+      '<div class="spacer"></div>' +
+      '<button class="details" data-i="' + BOOKS.indexOf(b) + '">عرض التفاصيل</button></article>';
+  }).join('');
+  emptyEl.hidden = list.length > 0;
+  if (!list.length && state.level !== 'all' && state.level !== 'review' && !q) {
+    var lv = LEVELS[state.level];
+    document.getElementById('emptyTitle').textContent =
+      'للحين ما في كتاب وصل للمستوى ' + lv.num + ': ' + lv.name;
+    document.getElementById('emptyText').textContent =
+      'كل كتب الفهرس الحين بالمستوى 3 (قيد المراجعة). أول ما كتاب يستوفي شروط هالمستوى راح يظهر هني — ما راح نعلّق لافتة «معتمد» قبل ما نستحقها.';
+  } else {
+    document.getElementById('emptyTitle').textContent = 'ما لقينا كتاب بهالاسم';
+    document.getElementById('emptyText').textContent =
+      'جرّب اسم المادة بس، مثل «كيمياء» أو «رياضيات»، أو غيّر الصف والفصل ومستوى الاعتماد.';
+  }
+  countEl.textContent = q ? ('نتائج البحث: ' + list.length + ' كتاب')
+    : (list.length + ' كتاب — ' + GRADE_NAME[state.grade] +
+       (state.level !== 'all' ? ' · المستوى ' + LEVELS[state.level].num + ': ' + LEVELS[state.level].name : ''));
+  grid.querySelectorAll('.details').forEach(function(btn){
+    btn.addEventListener('click', function(){ openSheet(BOOKS[+btn.dataset.i]); });
+  });
+}
+
+function pressGroup(attr, value){
+  document.querySelectorAll('[data-' + attr + ']').forEach(function(el){
+    el.setAttribute('aria-pressed', String(el.dataset[attr] === String(value)));
+  });
+}
+function buildGrades(){
+  var row = document.getElementById('gradeRow');
+  row.innerHTML = '<span class="lbl">الصف:</span>' + STAGES[state.stage].map(function(g){
+    return '<button class="chip grade" data-grade="' + g + '" aria-pressed="' +
+      String(g === state.grade) + '">' + GRADE_SHORT[g] + '</button>';
+  }).join('');
+  row.querySelectorAll('[data-grade]').forEach(function(el){
+    el.addEventListener('click', function(){
+      state.grade = +el.dataset.grade; state.query = '';
+      document.getElementById('searchInput').value = '';
+      pressGroup('grade', state.grade);
+      document.getElementById('trackRow').hidden = state.grade < 11;
+      render();
+    });
+  });
+  document.getElementById('trackRow').hidden = state.grade < 11;
+}
+document.querySelectorAll('[data-stage]').forEach(function(el){
+  el.addEventListener('click', function(){
+    state.stage = el.dataset.stage;
+    state.grade = STAGES[state.stage][0];
+    state.query = '';
+    document.getElementById('searchInput').value = '';
+    pressGroup('stage', state.stage);
+    buildGrades();
+    render();
+  });
+});
+buildGrades();
+document.querySelectorAll('[data-track]').forEach(function(el){
+  el.addEventListener('click', function(){
+    state.track = el.dataset.track; pressGroup('track', state.track); render();
+  });
+});
+document.querySelectorAll('[data-level]').forEach(function(el){
+  el.addEventListener('click', function(){
+    state.level = el.dataset.level; pressGroup('level', state.level); render();
+  });
+});
+document.querySelectorAll('[data-sem]').forEach(function(el){
+  el.addEventListener('click', function(){
+    state.sem = el.dataset.sem; pressGroup('sem', state.sem); render();
+  });
+});
+var searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', function(){ state.query = searchInput.value; render(); });
+document.getElementById('searchForm').addEventListener('submit', function(e){
+  e.preventDefault(); state.query = searchInput.value; render();
+  document.getElementById('catalog').scrollIntoView({behavior:'smooth'});
+});
+
+/* sheet */
+var overlay = document.getElementById('overlay'), current = null;
+function openSheet(b){
+  current = b;
+  var st = statusOf(b);
+  var badge = document.getElementById('sheetBadge');
+  badge.className = 'badge ' + st.cls; badge.textContent = st.label;
+  document.getElementById('sheetTitle').textContent = titleOf(b);
+  document.getElementById('sheetPath').textContent = pathOf(b) + ' · المنهج الكويتي';
+  var lv = LEVELS[levelOf(b)];
+  var why = b.seed
+    ? 'عندنا نسخة محلولة من هالكتاب، وهي الحين بالمراجعة والتدقيق قبل نشرها هني بصيغتها النهائية.'
+    : (b.grade <= 9
+      ? 'هالصف على المنهج الجديد المطبَّق من العام الدراسي 2025 - 2026، فهالكتاب يتراجع على المنهج الجديد وطبعته الحالية قبل نشر حله.'
+      : (b.grade === 10
+        ? 'منهج الصف العاشر جديد بالعام الدراسي 2026 - 2027، فهالكتاب يتراجع على المنهج الجديد قبل نشر حله.'
+        : 'هالكتاب بقائمة التجهيز، وراح يظهر هني أول ما يكتمل حله ومراجعته.'));
+  var checks = levelOf(b) === 'review'
+    ? '<ul class="checks">' +
+      '<li>التحقق من الكتاب وطبعته الرسمية في مكتبة الوزارة الإلكترونية</li>' +
+      '<li>مقاطعة الحل مع بنك أسئلة التوجيه الفني ونماذج الإجابة الرسمية</li>' +
+      '<li>المراجعة المزدوجة: حلّ ثم تدقيق مستقل</li>' +
+      '<li>النشر للتحميل موقوف لين تكتمل هالشروط وينتقل الكتاب للمستوى 2</li></ul>'
+    : '';
+  var caveat = '';
+  if (b.grade === 1 && b.sem === 1 && b.name === 'التربية البدنية') {
+    caveat = '<br>ملاحظة بصراحة: التربية البدنية مادة مدرجة رسمياً بقائمة مواد الصف الأول ' +
+      'بمكتبة الوزارة، لكن بحث كتابها للفصل الأول ما أظهر كتاب بالمكتبة، ' +
+      'فما ندّعي إن لها كتاب للحين.';
+  } else if (b.grade <= 9 && b.sem === 2) {
+    caveat = '<br>ملاحظة بصراحة: بحوث كتب الفصل الثاني للصفوف من الأول للتاسع بمكتبة الوزارة ' +
+      'رجعت فارغة بالعينات اللي فحصناها، يعني للحين ما في قائمة كتب فصل ثاني رسمية متاحة ' +
+      'بالمكتبة — وهذا ما يعني إن كتب الفصل الثاني مو موجودة بمكان ثاني. ' +
+      'أول ما تظهر القائمة الرسمية نحدّث هالبطاقة عليها.';
+  }
+  var officialId = OFFICIAL_BOOK[b.grade + '-' + b.sem + '-' + b.name];
+  var official = officialId
+    ? '<br>الكتاب الرسمي نفسه (مو الحل) موجود بمكتبة الوزارة الإلكترونية وتحققنا منه: ' +
+      '<a href="https://elibrary.moe.edu.kw/api/File/preview/book/' + officialId +
+      '" target="_blank" rel="noopener">افتح الكتاب من مكتبة الوزارة</a>'
+    : '';
+  document.getElementById('sheetBox').innerHTML =
+    '<b>مستوى الاعتماد: ' + lv.num + ' · ' + lv.name + '</b><br>' + why + caveat + checks + official +
+    '<br>اسم الملف عند النشر: <code>kuwaiti-books-g' + b.grade + '-s' + b.sem + '-solved.pdf</code>';
+  document.getElementById('copyBtn').textContent = 'انسخ اسم الكتاب';
+  overlay.classList.add('open');
+  document.getElementById('closeBtn').focus();
+}
+function closeSheet(){ overlay.classList.remove('open'); }
+document.getElementById('closeBtn').addEventListener('click', closeSheet);
+overlay.addEventListener('click', function(e){ if (e.target === overlay) closeSheet(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
+document.getElementById('copyBtn').addEventListener('click', function(){
+  if (!current) return;
+  var lv = LEVELS[levelOf(current)];
+  var text = 'كويتي بوكس — ' + titleOf(current) + ' — ' + pathOf(current) + ' — المنهج الكويتي' +
+    ' — مستوى الاعتماد ' + lv.num + ': ' + lv.name;
+  var btn = this;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ btn.textContent = 'تم النسخ ✓'; });
+  } else { btn.textContent = text; }
+});
+render();
+</script>
+</body>
+</html>
