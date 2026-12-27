@@ -116,7 +116,8 @@ test("student flow and layout", async ({ page }) => {
   const download = page.waitForEvent("download", { timeout: 8000 });
   await page.locator("#book [data-file]").click();
   expect((await download).suggestedFilename()).toContain(id);
-  await page.goBack();
+  await page.locator("#back").click();
+  await expect(page).toHaveURL(/track=science/);
   await expect(page.locator("[name=grade]")).toHaveValue("12");
   await page.locator(".saved").click();
   await expect(page.locator("#results a")).toHaveCount(1);

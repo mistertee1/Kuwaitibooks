@@ -1,0 +1,49 @@
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { extname } from "node:path";
+import { createHash } from "node:crypto";
+import { gzipSync } from "node:zlib";
+mkdirSync(".private/stage", { recursive: true });
+let manifest = {},
+  filedata = {};
+for (const file of readdirSync("dist", {
+  recursive: true,
+  withFileTypes: true,
+})) {
+  if (!file.isFile()) continue;
+  let path = file.parentPath.slice(4) + "/" + file.name;
+  if (
+    path.startsWith("/console/") ||
+    path.startsWith("/cmaps/") ||
+    path.startsWith("/_astro/console.") ||
+    path.startsWith("/pdf-fonts/") ||
+    /manrope-(?!latin-wght)/.test(path)
+  )
+    continue;
+  const ext = extname(path).slice(1);
+  const mime = {
+    js: "text/javascript",
+    mjs: "text/javascript",
+    png: "image/png",
+    html: "text/html",
+    css: "text/css",
+    svg: "image/svg+xml",
+    webmanifest: "application/manifest+json",
+    woff2: "font/woff2",
+    txt: "text/plain",
+  }[ext];
+  if (!mime) throw Error(path);
+  const data = readFileSync("dist" + path);
+  const hash = createHash("sha256")
+    .update(data)
+    .update(ext)
+    .digest("hex")
+    .slice(0, 32);
+  manifest[path] = { hash, size: data.length };
+  filedata[hash] = [data.toString("base64"), mime];
+}
+writeFileSync(".private/stage/manifest.json", JSON.stringify(manifest));
+writeFileSync(
+  ".private/stage/files.gz",
+  gzipSync(JSON.stringify(filedata), { level: 9 }),
+);
+console.log(Object.keys(manifest).length);

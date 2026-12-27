@@ -1,0 +1,20 @@
+# عقد API v1
+المسارات أدناه تحت /api/v1. تستخدم الأخطاء error.code وerror.requestId وترويسة X-Request-ID. لا كاش مشترك. POST يتطلب نفس الأصل وapplication/json وطولاً معلناً حتى 4096 بايت. لا يوجد رفع ملفات. لا يُعاد مفتاح التخزين العام.
+
+| الطلب | العقد |
+|---|---|
+| GET /grades و/subjects | الصفوف أو مواد الإصدارات المنشورة |
+| GET /books أو /search | q حتى 80 محرفاً وgrade وsemester وtrack وsubject وstage وpage من 1، وids مفصولة بفاصلة. items حتى 24 وmore وpage |
+| GET /books/{id} | تفاصيل النسخة المنشورة فقط. الإصدارات غير المتاحة 404 |
+| GET أو HEAD /books/{id}/preview و/download | v رقم الإصدار الاختياري. PDF inline أو attachment، نطاق مفرد 206، نطاق غير مقبول 416، ETag، If-Range، no-store. تنزيل الطالب لا يتطلب نية صالحة |
+| POST /reports | id وversion وpage وreason من answer أو page أو edition أو rights أو other. نجاح 201 |
+| POST /intents | id وversion وintent وهو UUID v4 يُمرر أيضاً إلى download لمنع العد المتكرر |
+| POST /events | id وversion وevent من preview_started وpreview_error |
+| GET /admin/overview | الدور وقائمة العمليات المخولة |
+| GET /admin/analytics | from وto يومان YYYY-MM-DD بتوقيت الكويت حتى 93 يوماً مع grade وsemester وtrack وsubject. rows للحالية والسابقة وranking لأكثر 20 إصداراً فتحاً |
+| GET /admin/catalog أو /reports أو /audit أو /settings تحت admin | آخر 100 صف للفهرس والبلاغات والسجل، أو الإعدادات حسب الدور |
+| POST /admin/sync | dryRun افتراضياً true وcursor اختياري، scanned وignored وunknown وnext. أعد التشغيل عند الانقطاع، لا حذف تلقائي |
+| POST /admin/review و/approve و/publish و/withdraw | version مع evidence عند المراجعة. عند التعارض 409. فحص مخزن الملف عند النشر |
+| POST /admin/settings | enabled للبلاغات. الإعلانات غير مفعلة |
+
+أخطاء المدخلات 400، الدور أو الأصل 403، الطريقة 405، الحجم 413، النوع 415، الحد 429، غياب الربط المطلوب 503. لا تُعرض رسائل SQL الداخلية. عقود الجدول للنسخة الحالية، ولم يُولد مستند OpenAPI مستقل.

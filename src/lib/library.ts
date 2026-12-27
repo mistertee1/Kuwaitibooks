@@ -72,6 +72,18 @@ function show(item: Item, container: HTMLElement = results) {
     item.pages +
     " صفحة";
   go.textContent = "عرض الكتاب";
+  if (filters)
+    a.addEventListener("click", () => {
+      try {
+        sessionStorage.setItem(
+          "kb:return",
+          JSON.stringify({
+            id: item.id,
+            path: location.pathname + location.search,
+          }),
+        );
+      } catch {}
+    });
   a.append(title, meta, go);
   container.append(a);
 }

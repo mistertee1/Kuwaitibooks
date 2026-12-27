@@ -135,6 +135,7 @@ test("local workerd + D1 + R2 + signed role tokens", async (t) => {
     const metrics = await (
       await get(admin + "analytics?grade=12", role)
     ).json();
+    assert.equal(metrics.ranking[0].downloads, 1);
     assert.deepEqual(
       metrics.rows.map((d) => [d.event, d.current]),
       [
@@ -184,4 +185,32 @@ test("local workerd + D1 + R2 + signed role tokens", async (t) => {
       "conflict",
     );
   });
+});
+
+test("staging restricts management even for a signed owner and excludes indexing", async (t) => {
+  const { mf, origin, token, publish } = await local({ staging: true });
+  t.after(() => mf.dispose());
+  const access = {
+    headers: { "Cf-Access-Jwt-Assertion": await token("owner") },
+  };
+  for (const path of [
+    "/admin/",
+    "/console/",
+    "/api/v1/admin/overview",
+    "/api/v1/admin/publish",
+  ]) {
+    const response = await mf.dispatchFetch(origin + path, access);
+    assert.equal(response.status, 403);
+    assert.equal(response.headers.get("X-Robots-Tag"), "noindex");
+    assert.equal(response.headers.get("Cache-Control"), "no-store");
+  }
+  await publish();
+  const catalog = await mf.dispatchFetch(origin + "/api/v1/books");
+  assert.equal(catalog.status, 200);
+  assert.equal(catalog.headers.get("X-Robots-Tag"), "noindex");
+  assert.equal((await catalog.json()).items.length, 1);
+  const sitemap = await mf.dispatchFetch(origin + "/sitemap.xml");
+  assert.doesNotMatch(await sitemap.text(), /<loc>/);
+  const robots = await mf.dispatchFetch(origin + "/robots.txt");
+  assert.match(await robots.text(), /Disallow: \/$/);
 });

@@ -15,6 +15,8 @@ import Layout from '../layouts/Layout.astro'
 <div id="stats"></div>
 <div class="panel"><h2>المقارنة بالفترة السابقة</h2><p>بتوقيت الكويت. نجاح الاستجابة ما يثبت اكتمال حفظ الملف.</p>
 <table><thead><tr><th>الحدث</th><th>الفترة الحالية</th><th>الفترة السابقة</th></tr></thead><tbody id="events"></tbody></table></div>
+<div class="panel"><h2>الكتب الأكثر فتحًا</h2><p id="no-ranks" hidden>لا توجد أحداث مرتبطة بكتب في الفترة المحددة.</p>
+<table id="rank-table"><thead><tr><th>الكتاب</th><th>الصف</th><th>الإصدار</th><th>الفتح</th><th>القراءة</th><th>استجابات التنزيل</th></tr></thead><tbody id="ranking"></tbody></table></div>
 <h2>مصادر البيانات</h2>
 <dl>{['الجلسات والزوار النشطون','مصادر الزيارات والأجهزة','فهرسة Google','إيرادات الإعلانات','تكلفة البنية والتنبيهات'].map(name=><div><dt>{name}</dt><dd>غير متاح</dd></div>)}</dl></section>
 <section id="sync" class="panel" hidden><h2>مزامنة R2</h2><p>حصر فقط. الملفات الجديدة تدخل المراجعة ولا تُنشر تلقائياً.</p><div class="buttons"><button id="dry">معاينة الحصر</button><button id="run" disabled>مزامنة الفهرس</button></div><p role="status"></p></section>
