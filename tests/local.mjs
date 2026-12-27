@@ -56,8 +56,11 @@ export async function local({
   port = 0,
   assets = false,
   staging = false,
+  simulateIndexing = false,
   seed = true,
 } = {}) {
+  if (simulateIndexing && (port !== 0 || staging))
+    throw Error("Indexing fixture requires a private, ephemeral worker");
   const { privateKey, publicKey } = await generateKeyPair("RS256");
   const jwk = {
     ...(await exportJWK(publicKey)),
@@ -105,7 +108,14 @@ export async function local({
               }
             : {}),
           bindings: {
-            ENVIRONMENT: staging ? "staging" : "local",
+            ENVIRONMENT: staging
+              ? "staging"
+              : simulateIndexing
+                ? "production"
+                : "local",
+            ...(simulateIndexing
+              ? { PUBLIC_ORIGIN: "https://library.invalid" }
+              : {}),
             ADMIN_ORIGIN: origin,
             ACCESS_ISSUER: issuer,
             ACCESS_AUD: "local",
