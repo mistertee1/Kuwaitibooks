@@ -57,6 +57,7 @@ export async function local({
   assets = false,
   staging = false,
   simulateIndexing = false,
+  trialIndex = "",
   seed = true,
 } = {}) {
   if (simulateIndexing && (port !== 0 || staging))
@@ -116,6 +117,7 @@ export async function local({
             ...(simulateIndexing
               ? { PUBLIC_ORIGIN: "https://library.invalid" }
               : {}),
+            ...(trialIndex ? { REVIEW_INDEX: trialIndex } : {}),
             ADMIN_ORIGIN: origin,
             ACCESS_ISSUER: issuer,
             ACCESS_AUD: "local",
@@ -125,7 +127,7 @@ export async function local({
               ? Response.json({ keys: [jwk] })
               : new Response(null, { status: 403 }),
           d1Databases: ["DB"],
-          r2Buckets: ["BOOKS"],
+          r2Buckets: trialIndex ? ["BOOKS", "REVIEW_BOOKS"] : ["BOOKS"],
         },
       ],
     }),

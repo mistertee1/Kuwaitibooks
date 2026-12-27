@@ -346,3 +346,30 @@ test.describe("touch layout", () => {
     await expect(page.locator("#reader")).toBeHidden();
   });
 });
+test("anonymous navigation from stages to tracks, subject and reader", async ({
+  page,
+}) => {
+  await page.goto("/grades/");
+  await expect(page.locator("#sections a")).toHaveCount(3);
+  await check(page, "grade picker");
+  await page
+    .locator("#sections a")
+    .filter({ hasText: "المرحلة الثانوية" })
+    .click();
+  await page
+    .locator("#sections a")
+    .filter({ hasText: "الصف الثاني عشر" })
+    .click();
+  await expect(page.locator("#sections a")).toHaveCount(2);
+  await page
+    .locator("#sections a")
+    .filter({ hasText: "المسار العلمي" })
+    .click();
+  await expect(page.locator("#trail a")).toHaveCount(4);
+  await page.locator("#sections a").filter({ hasText: "الفيزياء" }).click();
+  await expect(page.locator("#open")).toBeEnabled();
+  await page.goBack();
+  await page.locator("#trail a").first().click();
+  await page.locator("#query").fill("فيزياء");
+  await expect(page.locator("#sections a")).toHaveCount(1);
+});

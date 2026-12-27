@@ -10,11 +10,16 @@ try {
   if (
     back?.id === id &&
     typeof back.path === "string" &&
-    back.path.startsWith("/library/")
+    (back.path.startsWith("/library/") || back.path.startsWith("/grades/"))
   ) {
     const url = new URL(back.path, location.origin);
-    if (url.origin === location.origin && url.pathname === "/library/")
+    if (
+      url.origin === location.origin &&
+      ["/library/", "/grades/"].includes(url.pathname)
+    ) {
       el<HTMLAnchorElement>("back").href = url.href;
+      if (url.pathname === "/grades/") el("back").textContent = "العودة للمواد";
+    }
   }
 } catch {}
 function label() {
@@ -93,6 +98,7 @@ fetch("/api/v1/books/" + id)
         b.grade +
         "&semester=" +
         b.semester +
+        (b.kind === "trial" ? "&scope=trial" : "") +
         (b.track === "common" ? "" : "&track=" + b.track),
     ),
   )

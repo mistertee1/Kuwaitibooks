@@ -1,3 +1,4 @@
+import { trialTable, trialCover, type Trial, enabled } from "./trial.ts";
 import { admin, authorize } from "./admin.ts";
 import {
   current,
@@ -35,6 +36,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
     const [, grade, track, semester, subject] = subjectPath;
     const query = new URLSearchParams({ grade, semester, subject });
     if (track) query.set("track", track);
+    if (enabled(env)) query.set("scope", "trial");
     const found = await catalogue(env, query);
     if (found.items.length === 1)
       return Response.redirect(
@@ -94,8 +96,19 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
           )
         )
           fail();
+        if (b.kind === "trial") {
+          await db
+            .prepare(
+              "CREATE TABLE IF NOT EXISTS trial_reports(version INTEGER NOT NULL,page INTEGER NOT NULL,reason TEXT NOT NULL,created TEXT DEFAULT CURRENT_TIMESTAMP)",
+            )
+            .run();
+        }
         await db
-          .prepare("INSERT INTO reports(version,page,reason) VALUES(?,?,?)")
+          .prepare(
+            "INSERT INTO " +
+              (b.kind === "trial" ? "trial_reports" : "reports") +
+              "(version,page,reason) VALUES(?,?,?)",
+          )
           .bind(b.version, data.page, data.reason)
           .run();
         return json({ ok: true }, 201);
@@ -108,6 +121,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
           )
         )
           fail();
+        if (b.kind === "trial") return json({ ok: true });
         await db.batch([
           db.prepare(
             "DELETE FROM intents WHERE created<datetime('now','-1 day')",
@@ -144,7 +158,11 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
       return json(
         (await db.prepare("SELECT * FROM grades ORDER BY id").all()).results,
       );
-    if (path === "/api/v1/subjects")
+    if (path === "/api/v1/subjects") {
+      const { table, args } =
+        enabled(env) && p.get("scope") === "trial"
+          ? await trialTable(env)
+          : visible(env);
       return json(
         (
           await db
@@ -157,13 +175,16 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
             .all()
         ).results,
       );
+    }
     const match =
-      /^\/api\/v1\/books\/([a-z0-9-]{3,120})(?:\/(preview|download))?$/.exec(
+      /^\/api\/v1\/books\/([a-z0-9-]{3,120})(?:\/(preview|download|cover))?$/.exec(
         path,
       );
     if (match) {
       const b = await current(env, match[1]);
       if (!b || (p.has("v") && String(b.version) !== p.get("v"))) fail(404);
+      if (match[2] === "cover")
+        return trialCover(env, b as Trial, req.method === "HEAD");
       if (match[2]) return file(req, env, b, match[2] === "download");
       return json(exposed(b));
     }
@@ -208,6 +229,21 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
         .on("title", {
           element(e) {
             e.setInnerContent(b.title + " | كويتي بوكس");
+          },
+        })
+        .on(".cover", {
+          element(e) {
+            if (b.kind === "trial") {
+              e.setAttribute("class", "cover printed");
+              e.setInnerContent(
+                '<img alt="غلاف الكتاب" src="/api/v1/books/' +
+                  b.id +
+                  "/cover?v=" +
+                  b.version +
+                  '" width="506" height="716">',
+                { html: true },
+              );
+            }
           },
         })
         .on("#book", {
@@ -271,11 +307,17 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
             : (b.bytes / 1e6).toFixed(2) + " MB",
         pages: b.pages + " صفحة",
         level:
-          b.kind === "demo"
-            ? "عينة تجريبية غير معتمدة"
-            : b.level === 1
-              ? "صادر عن الجهة الرسمية"
-              : "حل خضع لمراجعتين",
+          b.kind === "trial"
+            ? (b as Trial).review === "hold"
+              ? "للتجربة فقط · تداخل في بعض الإجابات"
+              : (b as Trial).review === "manual"
+                ? "للتجربة فقط · تحتاج تدقيقًا يدويًا"
+                : "نسخة تجريبية قيد المراجعة"
+            : b.kind === "demo"
+              ? "عينة تجريبية غير معتمدة"
+              : b.level === 1
+                ? "صادر عن الجهة الرسمية"
+                : "حل خضع لمراجعتين",
       };
       for (const [k, v] of Object.entries(fields))
         view.on('[data-value="' + k + '"]', {

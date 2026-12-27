@@ -1,8 +1,11 @@
+import { trialBooks, trialTable, type Trial } from "./trial.ts";
 import { searchable as normalize } from "../src/lib/search.ts";
 export { normalize };
 import samples from "./samples.json" with { type: "json" };
 export interface Env {
   DB: D1Database;
+  REVIEW_BOOKS?: R2Bucket;
+  REVIEW_INDEX?: string;
   BOOKS: R2Bucket;
   ASSETS: Fetcher;
   ENVIRONMENT: string;
@@ -33,7 +36,15 @@ export type Book = {
   etag: string;
 };
 export function exposed(b: Book) {
-  const { object_key, etag, ...data } = b;
+  const {
+    object_key,
+    etag,
+    cover_key,
+    cover_bytes,
+    cover_etag,
+    search_key,
+    ...data
+  } = b as Trial;
   return data;
 }
 export function fail(status = 400): never {
@@ -68,7 +79,9 @@ export function visible(env: Env) {
     args: [],
   };
 }
-export function current(env: Env, id: string) {
+export async function current(env: Env, id: string) {
+  if (env.ENVIRONMENT === "staging" && id.startsWith("kb-"))
+    return (await trialBooks(env)).find((b) => b.id === id) ?? null;
   const { table, args } = visible(env);
   return env.DB.prepare(
     "SELECT " + fields + ",object_key,etag FROM " + table + " WHERE id=?",
@@ -125,7 +138,8 @@ export function metric(db: D1Database, event: string, v = 0) {
 }
 export async function catalogue(env: Env, p: URLSearchParams) {
   const { clauses, values } = filters(p);
-  const { table, args } = visible(env);
+  const trial = p.get("scope") === "trial" && env.ENVIRONMENT === "staging";
+  const { table, args } = trial ? await trialTable(env) : visible(env);
   const q = normalize(p.get("q") || "");
   if (q.length > 80) fail();
   const aliases: Record<string, string> = {
@@ -214,6 +228,7 @@ export async function catalogue(env: Env, p: URLSearchParams) {
   const { results } = await env.DB.prepare(
     "SELECT " +
       fields +
+      (trial ? ",review" : "") +
       " FROM " +
       table +
       where +

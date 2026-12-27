@@ -1,5 +1,11 @@
 import { read, store, favorites, el } from "./local";
+const trial =
+  !!document.documentElement.dataset.trial &&
+  !new URLSearchParams(location.search).has("samples");
 type Item = {
+  kind: string;
+  version: number;
+  review?: string;
   id: string;
   title: string;
   grade: number;
@@ -86,6 +92,17 @@ function show(item: Item, container: HTMLElement = results) {
         );
       } catch {}
     });
+  if (item.kind === "trial") {
+    const img = document.createElement("img");
+    img.src = "/api/v1/books/" + item.id + "/cover?v=" + item.version;
+    img.loading = "lazy";
+    img.width = 100;
+    img.height = 142;
+    img.alt = "";
+    a.className = "illustrated";
+    a.append(img);
+    if (item.review === "hold") meta.textContent += " · تحتاج تصحيحًا";
+  }
   a.append(title, meta, go);
   container.append(a);
 }
@@ -126,6 +143,7 @@ async function load(push = false) {
   }
   message.textContent = "جارٍ البحث…";
   const p = new URLSearchParams(params);
+  if (trial) p.set("scope", "trial");
   if (p.has("saved")) {
     if (!favorites().size) {
       message.textContent =
@@ -192,7 +210,7 @@ if (filters) {
       update("page", String(Number(params.get("page") || 1) + delta));
       void load(true);
     };
-  fetch("/api/v1/subjects")
+  fetch("/api/v1/subjects" + (trial ? "?scope=trial" : ""))
     .then((r) => r.json())
     .then((items: { subject: string; subject_name: string }[]) => {
       for (const item of items)
@@ -233,7 +251,11 @@ window.addEventListener("pageshow", (e) => {
 
 if (quick) {
   const g = read("grade");
-  fetch("/api/v1/books" + (/^(?:[1-9]|1[0-2])$/.test(g) ? "?grade=" + g : ""))
+  fetch(
+    "/api/v1/books?" +
+      (trial ? "scope=trial&" : "") +
+      (/^(?:[1-9]|1[0-2])$/.test(g) ? "grade=" + g : ""),
+  )
     .then((r) => r.json())
     .then(({ items }: { items: Item[] }) => {
       if (!items.length) return;
