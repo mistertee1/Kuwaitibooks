@@ -1,0 +1,6 @@
+---
+import {readFileSync} from 'node:fs'
+const {name}=Astro.props
+const icon=readFileSync('node_modules/lucide-static/icons/'+name+'.svg','utf8')
+---
+<span class="icon" aria-hidden="true" set:html={icon}></span>

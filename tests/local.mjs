@@ -91,6 +91,7 @@ export async function local({ port = 0, assets = false } = {}) {
                   directory: "dist",
                   binding: "ASSETS",
                   run_worker_first: true,
+                  routerConfig: { has_user_worker: true },
                 },
               }
             : {}),

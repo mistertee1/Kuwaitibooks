@@ -25,6 +25,23 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
     path.startsWith("/console")
   )
     fail(404);
+  const subjectPath =
+    /^\/grade-([1-9]|1[012])\/(?:(literary|science)\/)?semester-([12])\/([a-z0-9-]+)\/$/.exec(
+      path,
+    );
+  if (subjectPath && read) {
+    const [, grade, track, semester, subject] = subjectPath;
+    const query = new URLSearchParams({ grade, semester, subject });
+    if (track) query.set("track", track);
+    const found = await catalogue(env, query);
+    if (found.items.length === 1)
+      return Response.redirect(
+        new URL("/books/" + found.items[0].id + "/", u).href,
+        302,
+      );
+    if (found.items.length > 1)
+      return Response.redirect(new URL("/library/?" + query, u).href, 302);
+  }
   if (path.startsWith("/admin") || path.startsWith("/api/v1/admin/")) {
     const action = path.startsWith("/admin") ? "overview" : path.slice(14);
     const identity = await authorize(req, env, action);
@@ -235,8 +252,11 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
           " · " +
           ({ common: "مشترك", science: "علمي", literary: "أدبي" }[b.track] ||
             ""),
-        edition: b.edition + " · " + b.year,
-        bytes: (b.bytes / 1e6).toFixed(2) + " MB",
+        edition: b.edition + " · \u2066" + b.year + "\u2069",
+        bytes:
+          b.bytes < 100000
+            ? Math.ceil(b.bytes / 1000) + " KB"
+            : (b.bytes / 1e6).toFixed(2) + " MB",
         pages: b.pages + " صفحة",
         level: b.level === 1 ? "صادر عن الجهة الرسمية" : "حل خضع لمراجعتين",
       };

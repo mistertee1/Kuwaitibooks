@@ -1,0 +1,169 @@
+import { test, expect } from "@playwright/test";
+import { local, id } from "./local.mjs";
+import axe from "axe-core";
+import { mkdirSync } from "node:fs";
+let x;
+test.beforeAll(async () => {
+  x = await local({ assets: true, port: 8796 });
+  await x.publish();
+});
+test.afterAll(async () => {
+  await x?.mf.dispose();
+});
+const errors = [];
+test.beforeEach(async ({ page }) => {
+  errors.length = 0;
+  page.on("pageerror", (e) => {
+    errors.push(e.message);
+    console.log(e.message);
+  });
+  page.on("console", (m) => {
+    if (m.type() === "error" || m.type() === "warning")
+      console.log(m.text().slice(0, 190));
+  });
+});
+test.afterEach(() => expect(errors).toEqual([]));
+async function check(page, name) {
+  await page.evaluate(() => document.fonts.ready);
+  if (name === "reader") await page.waitForTimeout(320);
+  await page.evaluate(axe.source);
+  const faults = await page.evaluate(async () => {
+    const axe = window.axe;
+    const out = await axe.run(document, {
+      runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+    });
+    return out.violations.map((v) => [
+      v.id,
+      v.nodes.slice(0, 3).map((n) => n.target),
+    ]);
+  });
+  expect.soft(faults, name).toEqual([]);
+}
+async function snap(page, name, width) {
+  await page.setViewportSize({ width, height: width > 700 ? 920 : 844 });
+  await page.evaluate(() => document.fonts.ready);
+  if (name === "reader") await page.waitForTimeout(320);
+  await expect(page.locator("body")).toBeVisible();
+  expect
+    .soft(await page.evaluate(() => document.documentElement.scrollWidth), name)
+    .toBeLessThanOrEqual(width);
+  if (process.env.CAPTURE && [390, 1440].includes(width)) {
+    mkdirSync("test-results/views", { recursive: true });
+    await page.screenshot({
+      path: "test-results/views/" + name + "-" + width + ".png",
+      fullPage: true,
+    });
+  }
+}
+test("student flow and layout", async ({ page }) => {
+  const home = await page.goto("/");
+  expect(home.status()).toBe(200);
+  expect(home.headers()["content-security-policy"]).toContain(
+    "object-src 'none'",
+  );
+  await expect(page.locator("#shelf a")).toHaveCount(1);
+  await check(page, "home");
+  for (const w of [320, 360, 390, 768, 1024, 1440]) await snap(page, "home", w);
+  await page.locator("#theme").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await check(page, "night");
+  await snap(page, "night", 390);
+  await page.locator("#theme").click();
+  await page.getByLabel("الصف 12", { exact: true }).click();
+  await expect(page.locator("#results a")).toHaveCount(1);
+  await page.locator("[name=semester]").selectOption("2");
+  await expect(page.locator("#message")).toContainText("الثاني");
+  await page.locator("[name=semester]").selectOption("1");
+  await page.locator("[name=track]").selectOption("science");
+  await page.locator("#query").fill("فِيزْياء");
+  await expect(page).toHaveURL(/q=/);
+  await expect(page.locator("#results a")).toHaveCount(1);
+  await check(page, "library");
+  for (const w of [320, 360, 390, 768, 1024, 1440])
+    await snap(page, "library", w);
+  await page.locator("#results a").click();
+  await expect(page.locator("#book h1")).toContainText("الفيزياء");
+  await check(page, "book");
+  for (const w of [320, 360, 390, 768, 1024, 1440]) await snap(page, "book", w);
+  await page.locator("#save").click();
+  await page.locator("#report summary").click();
+  await page.locator("#report input").fill("2");
+  await page.locator("#report button").click();
+  await expect(page.locator("#report p")).toContainText("وصل");
+  await page.locator("#report summary").click();
+  await page.locator("#open").click();
+  await expect(page.locator("#reader-status")).toContainText("من 3", {
+    timeout: 12000,
+  });
+  await page.locator("#after").click();
+  await expect(page.locator("#reader-status")).toContainText("صفحة 2");
+  await page.locator("#plus").click();
+  await page.locator("#thumbs").click();
+  await expect(page.locator("#strip button")).toHaveCount(3);
+  await page.locator("#strip button").first().click();
+  await page.locator("#find input").fill("Physics");
+  await page.locator("#find button").click();
+  await expect(page.locator("#reader-status")).toContainText("صفحة 2");
+  await page.locator("#minus").click();
+  await check(page, "reader");
+  for (const w of [320, 360, 390, 768, 1024, 1440])
+    await snap(page, "reader", w);
+  await page.locator("#close").click();
+  await page.reload();
+  await page.locator("#open").click();
+  await expect(page.locator("#reader-status")).toContainText("صفحة 2");
+  await page.locator("#close").click();
+  const download = page.waitForEvent("download", { timeout: 8000 });
+  await page.locator("#book [data-file]").click();
+  expect((await download).suggestedFilename()).toContain(id);
+  await page.goBack();
+  await expect(page.locator("[name=grade]")).toHaveValue("12");
+  await page.locator(".saved").click();
+  await expect(page.locator("#results a")).toHaveCount(1);
+  await page.goto("/#/secondary/12/sci/sem1");
+  await expect(page.locator("[name=track]")).toHaveValue("science");
+  await page.goto("/library/?q=%3Csvg%3E");
+  await expect(page.locator("#message")).toContainText("ما لقينا");
+  expect((await page.goto("/missing/")).status()).toBe(404);
+});
+test("analyst view and blocked routes", async ({ page }) => {
+  expect((await page.request.get("/console/")).status()).toBe(404);
+  expect((await page.request.get("/admin/")).status()).toBe(403);
+  await page.setExtraHTTPHeaders({
+    "Cf-Access-Jwt-Assertion": await x.token("analyst"),
+  });
+  await page.goto("/admin/");
+  await expect(page.locator("#role")).toContainText("محلل");
+  await expect(page.locator("#sync")).toBeHidden();
+  await expect(page.locator("input[type=file]")).toHaveCount(0);
+  await page.locator("button.primary").click();
+  await expect(page.locator("#stats div")).toHaveCount(4);
+  await check(page, "admin");
+  for (const w of [320, 360, 390, 768, 1024, 1440])
+    await snap(page, "admin", w);
+});
+test("keyboard, legacy routes and links at double text scale", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".skip")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  await snap(page, "zoom", 768);
+  for (const href of await page
+    .locator("header a,footer a,.stages a,.help a")
+    .evaluateAll((links) => links.map((a) => a.href))) {
+    expect((await page.request.get(href)).status()).toBe(200);
+  }
+  const result = await page.request.get(
+    "/grade-12/science/semester-1/physics/",
+  );
+  expect(result.url()).toContain("/books/" + id + "/");
+  expect((await page.request.get("/books/unknown/")).status()).toBe(404);
+  await page.goto(
+    "/library/?q=" +
+      encodeURIComponent("حل كتاب الفيزياء الصف الثاني عشر الفصل الأول"),
+  );
+  await expect(page.locator("#results a")).toHaveCount(1);
+});
