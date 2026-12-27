@@ -131,7 +131,7 @@ export async function local({
         : schema
     )
       .replace(/\n/g, " ")
-      .split(/; (?=CREATE|INSERT)/)
+      .split(/; (?=CREATE|INSERT|DROP)/)
       .map((s) => s.trim().replace(/;$/, ""))
       .filter(Boolean);
     await db.batch(

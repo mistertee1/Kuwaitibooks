@@ -127,6 +127,8 @@ test("student flow and layout", async ({ page }) => {
   await expect(page.locator("#results a")).toHaveCount(1);
   await page.goto("/#/secondary/12/sci/sem1");
   await expect(page.locator("[name=track]")).toHaveValue("science");
+  await page.goto("/#/book/" + id);
+  await expect(page.locator("#book h1")).toContainText("الفيزياء");
   await page.goto("/library/?q=%3Csvg%3E");
   await expect(page.locator("#message")).toContainText("ما لقينا");
   expect((await page.goto("/missing/")).status()).toBe(404);
@@ -188,6 +190,20 @@ test("staging reader handles Arabic, a network error, slow analytics and a withd
     await page.setViewportSize({ width: 360, height: 800 });
     const sample = samples.find((x) => x.subject === "physics");
     const url = stage.origin + "/books/" + sample.id + "/";
+    await page.goto(stage.origin + "/library/?grade=12&track=science");
+    await expect(page.locator("#results a")).toHaveCount(1);
+    await page.locator("[name=grade]").selectOption("9");
+    await expect(page.locator("#track")).toBeHidden();
+    await expect(page).not.toHaveURL(/track=/);
+    await page.locator("[name=grade]").selectOption("12");
+    await expect(page.locator("[name=track]")).toHaveValue("");
+    await expect(page.locator("#results a")).toHaveCount(2);
+    await page.goBack();
+    await expect(page.locator("[name=grade]")).toHaveValue("9");
+    await expect(page.locator("#results a")).toHaveCount(1);
+    await page.locator("#query").fill("science");
+    await page.locator("#query").press("Enter");
+    await expect(page.locator("#results a")).toContainText("العلوم");
     await page.goto(url);
     await expect(page.locator(".staging-note")).toContainText("للتجربة");
     await expect(page.locator("[data-value=level]")).toContainText(
@@ -206,6 +222,24 @@ test("staging reader handles Arabic, a network error, slow analytics and a withd
     });
     await page.locator("#transcript summary").click();
     await expect(page.locator("#transcript div")).toContainText(sample.topic);
+    await page.evaluate(() => {
+      const thumbs = document.getElementById("thumbs");
+      thumbs.click();
+      thumbs.click();
+      thumbs.click();
+    });
+    await expect(page.locator("#strip button")).toHaveCount(3);
+    await page.locator("#thumbs").click();
+    await expect(page.locator("#strip button")).toHaveCount(0);
+    await page.evaluate(() => {
+      const form = document.getElementById("find"),
+        input = form.querySelector("input");
+      input.value = "عبارة غير موجودة";
+      form.requestSubmit();
+      input.value = "";
+      form.requestSubmit();
+    });
+    await expect(page.locator("#reader-status")).toContainText("صفحة 1");
     await page.locator("#find input").fill("عَدّاء");
     await page.locator("#find input").press("Enter");
     await expect(page.locator("#reader-status")).toContainText("صفحة 2");

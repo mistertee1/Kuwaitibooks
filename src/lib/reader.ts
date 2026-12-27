@@ -71,10 +71,21 @@ export async function open(
   status.textContent = "جارٍ تحميل الكتاب…";
   retry.hidden = true;
   let num = Number(last) || 1;
+  let searchRequest = 0,
+    thumbRequest = 0;
+  let rendering:
+    | ReturnType<Awaited<ReturnType<PDFDocumentProxy["getPage"]>>["render"]>
+    | undefined;
+  let started = false;
   const event = (event: string) =>
     send("events", { id, version, event }).catch(() => {});
   function close() {
+    if (active !== session) return;
     session++;
+    searchRequest++;
+    thumbRequest++;
+    rendering?.cancel();
+    reader.onfullscreenchange = null;
     window.removeEventListener("resize", resize);
     clearTimeout(resizeTimer);
     sequence++;
@@ -108,8 +119,10 @@ export async function open(
     void event("preview_error");
   };
   async function draw(n: number) {
+    if (!doc || session !== active) return;
     const seq = ++sequence;
-    if (!doc) return;
+    searchRequest++;
+    rendering?.cancel();
     num = Math.min(doc.numPages, Math.max(1, Math.round(n) || 1));
     resetText();
     reader.setAttribute("aria-busy", "true");
@@ -132,12 +145,14 @@ export async function open(
       const buffer = document.createElement("canvas");
       buffer.width = Math.ceil(view.width * ratio);
       buffer.height = Math.ceil(view.height * ratio);
-      await page.render({
+      rendering = page.render({
         canvas: buffer,
         viewport: view,
         transform: [ratio, 0, 0, ratio, 0, 0],
-      }).promise;
+      });
+      await rendering.promise;
       if (seq !== sequence) return;
+      rendering = undefined;
       canvas.width = buffer.width;
       canvas.height = buffer.height;
       canvas.style.width = view.width + "px";
@@ -146,6 +161,10 @@ export async function open(
       canvas.getContext("2d")!.drawImage(buffer, 0, 0);
       canvas.setAttribute("aria-label", "صفحة " + num);
       canvas.parentElement!.scrollTo(0, 0);
+      if (!started) {
+        started = true;
+        void event("preview_started");
+      }
       store(key, String(num));
       el("report").querySelector("input")!.value = String(num);
       status.textContent = "صفحة " + num + " من " + doc.numPages;
@@ -191,7 +210,6 @@ export async function open(
       el<HTMLButtonElement>("after").disabled = num === opened.numPages;
     }
     if (session !== active) return;
-    if (retry.hidden) void event("preview_started");
   } catch {
     error();
     return;
@@ -214,18 +232,18 @@ export async function open(
       : reader.requestFullscreen();
   reader.onfullscreenchange = () => void draw(num);
   el("thumbs").onclick = async () => {
+    const request = ++thumbRequest;
+    const current = () =>
+      active === session && request === thumbRequest && !strip.hidden;
     strip.hidden = !strip.hidden;
     thumbs.setAttribute("aria-expanded", String(!strip.hidden));
-    if (strip.hidden || !doc) return;
     strip.replaceChildren();
+    if (strip.hidden || !doc) return;
+    const lastThumb = Math.min(doc.numPages, num + 4);
     try {
-      for (
-        let i = Math.max(1, num - 2);
-        i <= Math.min(doc.numPages, num + 4);
-        i++
-      ) {
+      for (let i = Math.max(1, num - 2); i <= lastThumb; i++) {
         const page = await doc.getPage(i);
-        if (strip.hidden || !doc) return;
+        if (!current()) return;
         const c = document.createElement("canvas"),
           button = document.createElement("button");
         const view = page.getViewport({
@@ -234,6 +252,7 @@ export async function open(
         c.width = view.width;
         c.height = view.height;
         await page.render({ canvas: c, viewport: view }).promise;
+        if (!current()) return;
         button.append(c, String(i));
         button.onclick = () => {
           strip.hidden = true;
@@ -244,20 +263,28 @@ export async function open(
         strip.append(button);
       }
     } catch {
-      error();
+      if (current())
+        status.textContent = "تعذّر عرض بعض المصغّرات. تقدر تتابع القراءة.";
     }
   };
   find.onsubmit = async (e) => {
     e.preventDefault();
     const q = searchable(find.querySelector("input")!.value);
-    if (!q || !doc) return;
-    const seq = sequence;
+    const request = ++searchRequest;
+    const current = () => active === session && request === searchRequest;
+    if (!doc) return;
+    if (!q) {
+      status.textContent = "صفحة " + num + " من " + doc.numPages;
+      return;
+    }
     status.textContent = "جارٍ البحث…";
     try {
       for (let step = 1; step <= doc.numPages; step++) {
         const i = ((num + step - 1) % doc.numPages) + 1;
-        const { native, extra } = await extracted(await doc.getPage(i));
-        if (seq !== sequence) return;
+        const page = await doc.getPage(i);
+        if (!current()) return;
+        const { native, extra } = await extracted(page);
+        if (!current()) return;
         if (searchable(native + " " + extra).includes(q)) {
           await draw(i);
           return;
@@ -265,7 +292,8 @@ export async function open(
       }
       status.textContent = "ما لقينا النص في الكتاب.";
     } catch {
-      error();
+      if (current())
+        status.textContent = "تعذّر البحث في النص. تقدر تتابع القراءة.";
     }
   };
 }

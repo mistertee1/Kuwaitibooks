@@ -20,6 +20,7 @@ export function parseName(key: string) {
     );
   if (
     !old ||
+    (old[3] && Number(old[2]) < 11) ||
     !"arabic english islamic quran science watani psychology physics philosophy nahw maths kuwait it home history geology geography french digital constitution chemistry biology balagha"
       .split(" ")
       .includes(old[1])
@@ -115,13 +116,58 @@ export function range(header: string | null, size: number) {
     return false;
   return { offset: start, length: end - start + 1 };
 }
+// Finalize one user intent only. Errors in analytics must not affect R2 responses.
+async function finishIntent(
+  db: D1Database,
+  version: number,
+  intent: string,
+  success: boolean,
+) {
+  const change = db
+    .prepare(
+      "UPDATE intents SET served=? WHERE version=? AND id=? AND served=0 AND created>=datetime('now','-15 minutes')",
+    )
+    .bind(success ? 1 : -1, version, intent);
+  // The existing count_success trigger handles transitions from 0 to 1.
+  if (success) {
+    await change.run();
+    return;
+  }
+  await db.batch([
+    change,
+    db
+      .prepare(
+        "INSERT INTO metrics SELECT strftime('%Y-%m-%dT%H','now'),?,'download_failed',1 WHERE changes()=1 ON CONFLICT DO UPDATE SET total=total+1",
+      )
+      .bind(version),
+  ]);
+}
 export async function file(
   req: Request,
   env: Env,
   book: Book,
   download: boolean,
 ) {
-  const { bytes, object_key, etag, version } = book;
+  const intent = new URL(req.url).searchParams.get("intent");
+  const tracked =
+    download &&
+    req.method === "GET" &&
+    intent &&
+    /^[a-f0-9-]{36}$/.test(intent);
+  let result: Response;
+  try {
+    result = await serve(req, env, book, download);
+  } catch (err) {
+    if (tracked && !req.headers.has("Range"))
+      await finishIntent(env.DB, book.version, intent!, false).catch(() => {});
+    throw err;
+  }
+  if (tracked && result.ok)
+    await finishIntent(env.DB, book.version, intent!, true).catch(() => {});
+  return result;
+}
+async function serve(req: Request, env: Env, book: Book, download: boolean) {
+  const { bytes, object_key, etag } = book;
   const actual = await env.BOOKS.head(object_key);
   if (!actual || actual.etag !== etag || actual.size !== bytes) fail(404);
   const headers = new Headers({
@@ -156,14 +202,5 @@ export async function file(
     range: r || undefined,
   });
   if (!obj || !("body" in obj) || obj.etag !== etag) fail(404);
-  const intent = new URL(req.url).searchParams.get("intent");
-  if (download && intent && /^[a-f0-9-]{36}$/.test(intent)) {
-    await env.DB.prepare(
-      "UPDATE intents SET served=1 WHERE version=? AND id=? AND served=0 AND created>=datetime('now','-15 minutes')",
-    )
-      .bind(version, intent)
-      .run()
-      .catch(() => {});
-  }
   return new Response(obj.body, spec);
 }

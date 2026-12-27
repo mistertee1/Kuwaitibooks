@@ -1,3 +1,5 @@
+import { searchable as normalize } from "../src/lib/search.ts";
+export { normalize };
 import samples from "./samples.json" with { type: "json" };
 export interface Env {
   DB: D1Database;
@@ -89,6 +91,14 @@ export async function input(req: Request) {
 export const fields =
   "id,title,edition,kind,year,grade,semester,track,subject,subject_name,source_name,source,version,CASE WHEN kind='demo' THEN NULL ELSE level END AS level,pages,bytes";
 export function filters(p: URLSearchParams, prefix = "") {
+  for (const key of [
+    "grade",
+    "semester",
+    "track",
+    "subject",
+    ...(prefix ? ["from", "to"] : ["q", "page", "ids", "stage"]),
+  ])
+    if (p.getAll(key).length > 1) fail();
   const clauses: string[] = [],
     values: (number | string)[] = [];
   for (const [k, re] of Object.entries({
@@ -113,17 +123,6 @@ export function metric(db: D1Database, event: string, v = 0) {
     .bind(v, event)
     .run();
 }
-export function normalize(s: string) {
-  return s
-    .normalize("NFKC")
-    .replace(/[\u064B-\u065F\u0670ـ]/g, "")
-    .replace(/[إآأٱ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/ة/g, "ه")
-    .replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 1632))
-    .toLowerCase()
-    .trim();
-}
 export async function catalogue(env: Env, p: URLSearchParams) {
   const { clauses, values } = filters(p);
   const { table, args } = visible(env);
@@ -137,11 +136,11 @@ export async function catalogue(env: Env, p: URLSearchParams) {
     رياضه: "رياضيات",
     ماث: "رياضيات",
     عربي: "عربي",
-    علمي: "science",
-    ادبي: "literary",
+    العلمي: "علمي",
+    الادبي: "ادبي",
     اول: "1",
     ثاني: "2",
-    اولى: "1",
+    اولي: "1",
     ثالث: "3",
     رابع: "4",
     خامس: "5",
@@ -151,19 +150,31 @@ export async function catalogue(env: Env, p: URLSearchParams) {
     تاسع: "9",
     عاشر: "10",
   };
-  const terms = q.replace(/(?:ال)?فصل\s+(?:ال)?(اول|ثاني|[12])/g, (_, term) => {
-    clauses.push("semester=?");
-    values.push(["اول", "1"].includes(term) ? 1 : 2);
-    return " ";
-  });
+  const terms = q.replace(
+    /(?:^| )(?:ال|لل)?فصل (?:ال)?(اول|ثاني|[12])(?= |$)/g,
+    (_, term) => {
+      clauses.push("semester=?");
+      values.push(["اول", "1"].includes(term) ? 1 : 2);
+      return " ";
+    },
+  );
   for (let word of terms
-    .replace(/(ال)?ثاني عشر/g, "12")
-    .replace(/(ال)?حادي عشر/g, "11")
-    .split(/\s+/)
-    .slice(0, 10)) {
+    .replace(/(?:^| )(?:(?:ال|لل)?صف )?(?:ال)?ثاني عشر(?= |$)/g, " 12")
+    .replace(/(?:^| )(?:(?:ال|لل)?صف )?(?:ال)?حادي عشر(?= |$)/g, " 11")
+    .split(/\s+/)) {
     if (
       !word ||
-      ["كتاب", "حل", "الصف", "صف", "الفصل", "فصل", "حلول"].includes(word)
+      [
+        "كتاب",
+        "حل",
+        "الصف",
+        "للصف",
+        "صف",
+        "الفصل",
+        "فصل",
+        "للفصل",
+        "حلول",
+      ].includes(word)
     )
       continue;
     if (word.startsWith("ال") && Object.hasOwn(aliases, word.slice(2)))
@@ -172,12 +183,14 @@ export async function catalogue(env: Env, p: URLSearchParams) {
     if (/^\d+$/.test(word)) {
       clauses.push("grade=?");
       values.push(Number(word));
-    } else if (["science", "literary"].includes(word)) {
+    } else if (["علمي", "ادبي", "scientific", "literary"].includes(word)) {
       clauses.push("track IN (?,'common')");
-      values.push(word);
+      values.push(
+        ["علمي", "scientific"].includes(word) ? "science" : "literary",
+      );
     } else {
-      clauses.push("instr(search_key,?)>0");
-      values.push(word);
+      clauses.push("(subject=? OR instr(search_key,?)>0)");
+      values.push(word, word);
     }
   }
   if (p.get("stage")) {
@@ -191,11 +204,12 @@ export async function catalogue(env: Env, p: URLSearchParams) {
     const a = ids.split(",");
     if (a.length > 100 || a.some((id) => !/^[a-z0-9-]{3,120}$/.test(id)))
       fail();
-    clauses.push("id IN (" + a.map(() => "?").join(",") + ")");
-    values.push(...a);
+    clauses.push("id IN (SELECT value FROM json_each(?))");
+    values.push(JSON.stringify(a));
   }
-  const page = Number(p.get("page") || 1);
-  if (!Number.isInteger(page) || page < 1 || page > 1000) fail();
+  const pageText = p.get("page") ?? "1";
+  if (!/^(?:[1-9]\d{0,2}|1000)$/.test(pageText)) fail();
+  const page = Number(pageText);
   const where = clauses.length ? " WHERE " + clauses.join(" AND ") : "";
   const { results } = await env.DB.prepare(
     "SELECT " +

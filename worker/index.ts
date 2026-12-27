@@ -45,9 +45,16 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
       return Response.redirect(new URL("/library/?" + query, u).href, 302);
   }
   if (path.startsWith("/admin") || path.startsWith("/api/v1/admin/")) {
-    const action = path.startsWith("/admin") ? "overview" : path.slice(14);
+    const consolePage = path === "/admin" || path === "/admin/";
+    if (path.startsWith("/admin") && !consolePage) fail(404);
+    const action = consolePage ? "overview" : path.slice(14);
     const identity = await authorize(req, env, action);
-    if (path === "/admin/" && req.method === "GET") return asset("/console/");
+    if (consolePage) {
+      if (!read) fail(405);
+      if (path === "/admin")
+        return Response.redirect(new URL("/admin/", u).href, 308);
+      return asset("/console/");
+    }
     return admin(req, env, action, identity);
   }
   const record = (name: string, v = 0) =>

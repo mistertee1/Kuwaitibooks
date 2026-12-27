@@ -30,6 +30,8 @@ function legacy() {
     return;
   }
   const [slug, g, third, fourth] = parts;
+  if (slug === "book" && parts.length === 2 && /^[a-z0-9-]{3,120}$/.test(g))
+    return location.replace("/books/" + g + "/");
   if (["about", "privacy", "contact", "method"].includes(slug))
     return location.replace("/" + slug + "/");
   const p = new URLSearchParams();
@@ -101,7 +103,10 @@ async function load(push = false) {
       stage = params.get("stage") || "";
     el("track").hidden =
       (g > 0 && g < 11) || ["primary", "middle"].includes(stage);
-    if (el("track").hidden) params.delete("track");
+    if (el("track").hidden) {
+      selects[2].value = "";
+      params.delete("track");
+    }
     if (g) store("grade", String(g));
     const stages: Record<string, string> = {
       primary: "الابتدائي",
@@ -174,6 +179,8 @@ if (quick && /^(?:[1-9]|1[0-2])$/.test(read("grade"))) {
 if (filters) {
   for (const s of selects)
     s.onchange = () => {
+      clearTimeout(timer);
+      update("q", query.value.trim());
       update(s.name, s.value);
       void load(true);
     };
@@ -196,11 +203,17 @@ if (filters) {
       selects[3].disabled = true;
     });
   restore();
-  window.onpopstate = () => location.reload();
+  window.onpopstate = () => {
+    clearTimeout(timer);
+    for (const key of Array.from(params.keys())) params.delete(key);
+    new URLSearchParams(location.search).forEach((v, k) => params.set(k, v));
+    restore();
+  };
 }
 let timer = 0;
 query.oninput = () => {
   clearTimeout(timer);
+  pending?.abort();
   timer = window.setTimeout(() => {
     update("q", query.value.trim());
     if (filters) history.replaceState(null, "", "/library/?" + params);

@@ -111,7 +111,13 @@ export async function admin(
     if (!Object.hasOwn(query, action)) fail(405);
     return json((await env.DB.prepare(query[action]).all()).results);
   }
-  if (req.method !== "POST") fail(405);
+  if (
+    req.method !== "POST" ||
+    !["settings", "sync", "review", "approve", "publish", "withdraw"].includes(
+      action,
+    )
+  )
+    fail(405);
   const data = await input(req);
   if (action === "sync") return sync(env, actor, data);
   if (action === "settings") {
@@ -126,8 +132,8 @@ export async function admin(
     ]);
     return json({ ok: true });
   }
-  const v = Number(data.version);
-  if (!Number.isSafeInteger(v) || v < 1) fail();
+  const v = data.version;
+  if (typeof v !== "number" || !Number.isSafeInteger(v) || v < 1) fail();
   let change: D1PreparedStatement;
   if (action === "review") {
     if (

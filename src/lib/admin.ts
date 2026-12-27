@@ -12,6 +12,7 @@ const names: Record<string, string> = {
   book_open: "فتح كتاب",
   preview_started: "بدء القراءة",
   preview_error: "تعذّر القراءة",
+  download_failed: "تعذّر إرسال ملف التنزيل",
   download_requested: "طلبات التنزيل",
   download_response_success: "استجابات التنزيل",
   search_zero_results: "بحث بلا نتائج",
@@ -41,7 +42,9 @@ function text(parent: HTMLElement, tag: string, value: string) {
   parent.append(node);
   return node;
 }
+let latestStats = 0;
 async function stats() {
+  const request = ++latestStats;
   const form = el<HTMLFormElement>("period"),
     p = new URLSearchParams();
   new FormData(form).forEach((v, k) => {
@@ -52,7 +55,14 @@ async function stats() {
   out.replaceChildren();
   cards.replaceChildren();
   el("ranking").replaceChildren();
-  const { rows, from, to, ranking } = await api("analytics?" + p);
+  el("rank-table").hidden = true;
+  el("no-ranks").hidden = true;
+  notice.textContent = "جارٍ تحديث الإحصاءات…";
+  const result = await api("analytics?" + p).catch(() => {
+    if (request === latestStats) failed();
+  });
+  if (request !== latestStats || !result) return;
+  const { rows, from, to, ranking } = result;
   el("no-ranks").hidden = !!ranking.length;
   el("rank-table").hidden = !ranking.length;
   for (const r of ranking) {
@@ -102,8 +112,15 @@ async function start() {
     el("insights").hidden = false;
     const subjects =
       el("period").querySelector<HTMLSelectElement>("[name=subject]")!;
-    for (const s of await (await fetch("/api/v1/subjects")).json())
-      subjects.add(new Option(s.subject_name, s.subject));
+    try {
+      const response = await fetch("/api/v1/subjects");
+      if (!response.ok) throw Error();
+      for (const s of await response.json())
+        subjects.add(new Option(s.subject_name, s.subject));
+    } catch {
+      subjects.disabled = true;
+      subjects.options[0].text = "تعذّر تحميل المواد";
+    }
     el("period").onsubmit = (e) => {
       e.preventDefault();
       stats().catch(failed);
