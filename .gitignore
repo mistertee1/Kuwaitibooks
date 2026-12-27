@@ -1,0 +1,16 @@
+node_modules/
+.agents/
+.astro/
+.wrangler/
+dist/
+.env*
+.dev.vars*
+*.pdf
+*.sqlite*
+*.pem
+*.key
+*.log
+.private/
+playwright-report/
+test-results/
+coverage/
