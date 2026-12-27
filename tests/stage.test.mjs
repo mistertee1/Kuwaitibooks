@@ -33,6 +33,40 @@ test("only verified staging samples survive restore, withdrawal and catalogue dr
   );
   assert.equal((await rows("search?grade=12&track=literary")).length, 1);
   assert.equal((await rows("books?semester=2")).length, 0);
+  for (const [q, expected] of [
+    ["science", [2]],
+    ["الصف الحادي عشر", []],
+    ["عُلوم للصف التاسع", [2]],
+    ["الفيزياء للصف ١٢ الفصل الأول", [3]],
+    ["رياضيات الصف الثاني   عشر الأدبي", [4]],
+    ["رياضيات للصف الخامس للفصل الأوّل", [1]],
+    ["رياضيات الصف ۱۲ أدبي", [4]],
+    ["العلوم الفصل الثاني", []],
+    ["العلوم الصف التاسع الفصل 12", []],
+  ]) {
+    const found = await rows("search?q=" + encodeURIComponent(q));
+    assert.deepEqual(
+      found.map((x) => x.version),
+      expected,
+      q,
+    );
+  }
+  const ids = [
+    ...Array.from({ length: 99 }, (_, i) => "fake-" + i),
+    samples[1].id,
+  ];
+  assert.equal(
+    (await rows("books?grade=9&stage=middle&ids=" + ids.join(","))).length,
+    1,
+  );
+  for (const query of [
+    "page=1.0",
+    "page=1e2",
+    "page=1&page=2",
+    "grade=9&grade=12",
+    "ids=" + ids.join(",") + ",extra",
+  ])
+    assert.equal((await get("books?" + query)).status, 400, query);
   for (const r of samples) {
     const url = "books/" + r.id;
     const meta = await (await get(url)).json();

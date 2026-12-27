@@ -39,6 +39,20 @@ assert.doesNotMatch(
   JSON.stringify(data),
   /object_key|sha256|etag|search_key|published\//,
 );
+for (const [q, version] of [
+  ["science", 2],
+  ["علوم للصف التاسع", 2],
+  ["رياضيات الصف الثاني   عشر الأدبي", 4],
+]) {
+  const result = await (
+    await read(base + "?q=" + encodeURIComponent(q))
+  ).json();
+  assert.deepEqual(
+    result.items.map((row) => row.version),
+    [version],
+    q,
+  );
+}
 const stage = await local({ seed: false, staging: true });
 try {
   await restoreSamples(stage, async (row) => {
