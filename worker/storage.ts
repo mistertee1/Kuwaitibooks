@@ -150,6 +150,7 @@ export async function file(
 ) {
   const intent = new URL(req.url).searchParams.get("intent");
   const tracked =
+    book.kind !== "trial" &&
     download &&
     req.method === "GET" &&
     intent &&
@@ -168,7 +169,14 @@ export async function file(
 }
 async function serve(req: Request, env: Env, book: Book, download: boolean) {
   const { bytes, object_key, etag } = book;
-  const actual = await env.BOOKS.head(object_key);
+  const bucket =
+    book.kind === "trial"
+      ? env.ENVIRONMENT === "staging"
+        ? env.REVIEW_BOOKS
+        : null
+      : env.BOOKS;
+  if (!bucket) fail(404);
+  const actual = await bucket.head(object_key);
   if (!actual || actual.etag !== etag || actual.size !== bytes) fail(404);
   const headers = new Headers({
     "Content-Type": "application/pdf",
@@ -197,7 +205,7 @@ async function serve(req: Request, env: Env, book: Book, download: boolean) {
   headers.set("Content-Length", String(r ? r.length : bytes));
   const spec = { headers, status: r ? 206 : 200 };
   if (req.method === "HEAD") return new Response(null, spec);
-  const obj = await env.BOOKS.get(object_key, {
+  const obj = await bucket.get(object_key, {
     onlyIf: { etagMatches: etag },
     range: r || undefined,
   });

@@ -8,17 +8,17 @@ const stages=[{label:'الابتدائي',key:'primary',range:[1,2,3,4,5]},{labe
 <Layout title="كتب المنهج الكويتي" active="/">
 <section class="intro">
 <Coast/>
-<div class="intro-copy"><h1>كل كتبك، بمكان واحد.</h1><p>اختَر صفّك أو ابحث باسم المادة.</p>
+<div class="intro-copy"><div class="hero-tag">المعرفة أقرب إليك</div><h1>كل كتبك، بمكان واحد.</h1><p>تصفّح المنهج الكويتي واقرأ كتبك بدون تسجيل.</p>
 <Search/></div></section>
 <div id="quick" hidden><p role="status" id="message"></p><div id="results"></div></div>
-<div class="bar"><h2>اختَر صفّك</h2><a hidden id="last"></a></div>
+<div class="bar"><h2>اختَر صفّك</h2><a class="browse" href="/grades/">استكشف المواد <Icon name="arrow-left"/></a><a hidden id="last"></a></div>
 <section class="stages" aria-label="المراحل الدراسية">
 {stages.map(s=><div class={'stage '+s.key}>
-<a href={'/library/?stage='+s.key}><img class="stage-art" src={`/art/${s.key}.webp`} width="80" height="80" alt="" /><h3>{s.label}</h3><Icon name="chevron-left"/></a>
+<a href={'/grades/?stage='+s.key}><img class="stage-art" src={`/art/${s.key}.webp`} width="80" height="80" alt="" /><h3>{s.label}</h3><Icon name="chevron-left"/></a>
 <div>{s.range.map(g=><a href={'/library/?grade='+g+'&semester=1'} aria-label={'الصف '+g}>{g}</a>)}</div>
 </div>)}
 </section>
-<section id="available" hidden><h2>كتب متاحة للقراءة</h2><div id="shelf"></div></section>
+<section id="available" hidden><div class="bar"><h2>كتب متاحة للقراءة</h2><a class="trial-gallery" href="/covers/">جميع الأغلفة <Icon name="arrow-left"/></a></div><div id="shelf"></div></section>
 <section class="help"><Icon name="book-open"/><div><h2>شلون نراجع الكتب؟</h2><p>نطابق الطبعة ونتحقق من المصدر ونراجع الحلول قبل إتاحة التنزيل.</p></div><a href="/method/">طريقة المراجعة <Icon name="arrow-left"/></a></section>
 <script src="../lib/library.ts"></script>
 </Layout>

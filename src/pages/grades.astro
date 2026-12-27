@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Search from '../components/Search.astro'
+---
+<Layout title="الصفوف الدراسية" active="/grades/">
+<section class="directory">
+<Search/>
+<nav id="trail" aria-label="مسار التنقل"></nav>
+<div class="bar"><h1 id="directory-heading">الصفوف الدراسية</h1><span id="count" role="status"></span></div>
+<div id="sections" aria-labelledby="directory-heading"></div>
+<noscript>انتقل إلى <a href="/">قائمة الصفوف</a> لاختيار صفّك.</noscript>
+</section>
+<script src="../lib/grades.ts"></script>
+</Layout>

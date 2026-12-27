@@ -1,3 +1,4 @@
+import { enabled } from "./trial.ts";
 import samples from "./samples.json" with { type: "json" };
 // Separate entry point. Never expose management on the preview hostname.
 import app from "./index.ts";
@@ -31,10 +32,17 @@ export default {
     )
       return response;
     return new HTMLRewriter()
+      .on("html", {
+        element(e) {
+          if (enabled(env)) e.setAttribute("data-trial", "true");
+        },
+      })
       .on("body", {
         element(e) {
           e.prepend(
-            '<div class="staging-note">نسخة للتجربة فقط · الكتب المعروضة عيّنات توضيحية</div>',
+            enabled(env)
+              ? '<div class="staging-note">للتجربة فقط · الكتب والحلول قيد المراجعة</div>'
+              : '<div class="staging-note">نسخة للتجربة فقط · الكتب المعروضة عيّنات توضيحية</div>',
             { html: true },
           );
         },

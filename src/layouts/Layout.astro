@@ -20,10 +20,10 @@ const {title,active=''}=Astro.props
 <a class="skip" href="#main">انتقل للمحتوى</a>
 <header><div class="wrap top">
 <a class="logo" href="/"><img class="light" src="/brand/horizontal.svg" alt="كويتي بوكس" width="164" height="54"/><img class="night" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس" width="164" height="54"/></a>
-<nav aria-label="القائمة الرئيسية">{[['/','الرئيسية'],['/library/','المكتبة'],['/method/','طريقة المراجعة']].map(([href,text])=><a href={href} aria-current={active===href?'page':undefined}>{text}</a>)}</nav>
+<nav aria-label="القائمة الرئيسية">{[['/','الرئيسية'],['/grades/','الصفوف'],['/library/','المكتبة']].map(([href,text])=><a href={href} aria-current={active===href?'page':undefined}>{text}</a>)}</nav>
 <div class="actions"><a href="/library/?saved=1" class="saved" aria-label="المفضلة"><Icon name="bookmark"/><span>المفضلة</span></a>
 <button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><span class="light"><Icon name="moon"/></span><span class="night"><Icon name="sun"/></span></button></div>
 </div></header>
 <main class="wrap" id="main"><slot/></main>
-<footer><div class="wrap"><div><strong>كويتي بوكس</strong><p>منصة مستقلة عن وزارة التربية الكويتية</p></div><nav aria-label="روابط إضافية">{[['about','عن المنصة'],['privacy','الخصوصية'],['rights','حقوق النشر'],['contact','تواصل معنا']].map(([href,t])=><a href={'/'+href+'/'}>{t}</a>)}</nav></div></footer>
+<footer><div class="wrap"><div><strong>كويتي بوكس</strong><p>منصة مستقلة عن وزارة التربية الكويتية</p></div><nav aria-label="روابط إضافية">{[['method','طريقة المراجعة'],['about','عن المنصة'],['privacy','الخصوصية'],['rights','حقوق النشر'],['contact','تواصل معنا']].map(([href,t])=><a href={'/'+href+'/'}>{t}</a>)}</nav></div></footer>
 </body></html>
