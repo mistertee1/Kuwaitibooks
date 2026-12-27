@@ -40,3 +40,25 @@ test("local outlined logos, correct raster sizes", async () => {
     assert.equal(m.height, size);
   }
 });
+
+test("transparent local artwork fits the phone and desktop transfer budgets", async () => {
+  const bytes = {};
+  for (const [file, width, height] of [
+    ["primary", 176, 176],
+    ["middle", 176, 176],
+    ["secondary", 176, 176],
+    ["kuwait-book-480", 480, 316],
+    ["kuwait-book-880", 880, 579],
+  ]) {
+    const data = readFileSync("public/art/" + file + ".webp");
+    const meta = await sharp(data).metadata();
+    assert.deepEqual(
+      [meta.width, meta.height, meta.hasAlpha, meta.format],
+      [width, height, true, "webp"],
+    );
+    bytes[file] = data.length;
+  }
+  const icons = bytes.primary + bytes.middle + bytes.secondary;
+  assert.ok(icons + bytes["kuwait-book-480"] < 80 * 1024);
+  assert.ok(icons + bytes["kuwait-book-880"] < 150 * 1024);
+});

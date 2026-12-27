@@ -36,6 +36,12 @@ jobs:
         env:
           CAPTURE: "1"
       - run: npm sbom --sbom-format=cyclonedx > sbom.json
+      - name: Verify alert delivery with a simulated HTTP 503
+        if: github.event_name == 'push' && github.repository == 'mistertee1/Kuwaitibooks'
+        run: node scripts/monitor-staging.mjs --drill
+      - name: Check isolated student staging (read only)
+        if: github.event_name == 'push' && github.repository == 'mistertee1/Kuwaitibooks'
+        run: node scripts/monitor-staging.mjs --live
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:

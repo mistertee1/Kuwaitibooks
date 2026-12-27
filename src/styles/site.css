@@ -198,21 +198,50 @@ main {
   isolation: isolate;
   overflow: hidden;
   border-radius: 26px;
-  background: var(--brand-primary);
+  background:
+    radial-gradient(ellipse at 22% 49%, #259383 0%, transparent 43%),
+    linear-gradient(115deg, #07574f, var(--brand-primary) 55%, #07594f);
   color: white;
   padding: clamp(28px, 4vw, 56px);
-  min-height: 312px;
+  min-height: 328px;
   display: flex;
   align-items: center;
 }
 .coast {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 47%;
+  left: 3%;
+  inset-block: 5%;
+  width: 41%;
   z-index: -1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
 }
-.intro > div {
+.coast::before {
+  content: "";
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 47% 30%,
+    #c3fff23b,
+    #87e2bf16 63%,
+    transparent 72%
+  );
+  border: 1px solid #d3fff025;
+  box-shadow:
+    0 0 0 28px #afffdf08,
+    0 0 0 58px #afffdf06;
+}
+.coast img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 10px #03352d58);
+}
+.intro-copy {
   width: 54%;
 }
 .intro h1 {
@@ -288,32 +317,20 @@ main > .bar:first-child {
 }
 .stage > a {
   width: 100%;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
   gap: 14px;
 }
-.stage > a > .icon:first-child {
-  display: grid;
-  place-items: center;
-  background: var(--surface-mint);
-  width: 58px;
-  height: 58px;
-  color: var(--brand-primary);
-  border-radius: 18px;
+.stage-art {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 4px rgba(9, 57, 45, 0.14));
 }
-.stage.primary {
+[data-theme="dark"] .stage-art {
+  filter: drop-shadow(0 0 10px #d5fafa30);
+}
+.stage h3 {
   color: var(--ink);
-}
-.stage.primary > a > .icon:first-child {
-  background: #fff1ce;
-  color: #795100;
-}
-.stage.secondary > a > .icon:first-child {
-  background: var(--brand-primary);
-  color: var(--brand-energy);
-}
-.stage > a > .icon:first-child svg {
-  width: 32px;
-  height: 32px;
 }
 .stage > a > .icon:last-child {
   margin-inline-start: auto;
@@ -426,14 +443,28 @@ details,
   justify-items: center;
   align-content: center;
   gap: 1rem;
-  background: var(--brand-primary);
+  background: linear-gradient(
+    90deg,
+    #196d61,
+    #309080 2%,
+    #09584c 5%,
+    #147665 9%,
+    #096459 64%,
+    #06534a
+  );
   border-radius: 8px 20px 20px 8px;
   aspect-ratio: 3/4;
   padding: 1rem;
   text-align: center;
   box-shadow:
-    inset -8px 0 0 #084f46,
-    0 10px 16px #142d351a;
+    inset 0 2px 1px #dcfff049,
+    inset -4px -2px 3px #06413e8a,
+    -1px 3px 0 #fbf4dd,
+    -1px 4px 0 #dbcda8,
+    -2px 6px 0 #fbf4dd,
+    -2px 7px 0 #cfbf9e,
+    -3px 10px 0 #074d43,
+    -3px 17px 22px #052c263b;
 }
 .cover strong {
   font-size: 1.6rem;
@@ -584,11 +615,15 @@ button:active:not(:disabled),
   .intro {
     min-height: 260px;
   }
-  .intro > div {
+  .intro-copy {
     width: 61%;
   }
   .coast {
-    width: 41%;
+    width: 36%;
+  }
+  .stage-art {
+    width: 62px;
+    height: 62px;
   }
   .stage {
     padding: 16px;
@@ -620,14 +655,9 @@ button:active:not(:disabled),
   .stage > a {
     margin-bottom: 12px;
   }
-  .stage > a > .icon:first-child {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-  }
-  .stage > a > .icon:first-child svg {
-    width: 26px;
-    height: 26px;
+  .stage-art {
+    width: 56px;
+    height: 56px;
   }
   .stage h3 {
     font-size: 1.18rem;
@@ -641,14 +671,14 @@ button:active:not(:disabled),
   .stage > div {
     gap: 9px;
   }
-  .intro > div {
+  .intro-copy {
     width: 70%;
   }
   .intro p {
     font-size: 1rem;
   }
   .coast {
-    width: 33%;
+    width: 29%;
   }
   #book {
     grid-template-columns: 1fr;
@@ -690,15 +720,27 @@ button:active:not(:disabled),
     height: 46px;
   }
   .intro {
-    padding: 26px 18px;
+    padding: 16px 18px 20px;
+    flex-direction: column;
+    gap: 10px;
+    background:
+      radial-gradient(ellipse at 50% 18%, #258f7f, transparent 55%),
+      var(--brand-primary);
+    text-align: center;
     min-height: 0;
     border-radius: 18px;
   }
-  .intro > div {
+  .intro-copy {
     width: 100%;
   }
   .coast {
-    display: none;
+    position: relative;
+    inset: auto;
+    width: clamp(166px, 49vw, 206px);
+    aspect-ratio: 880/579;
+  }
+  .coast::before {
+    width: 90%;
   }
   .intro h1 {
     font-size: clamp(1.6rem, 7vw, 2.1rem);

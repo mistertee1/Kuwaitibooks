@@ -24,6 +24,7 @@ for (const file of readdirSync("dist", {
     js: "text/javascript",
     mjs: "text/javascript",
     png: "image/png",
+    webp: "image/webp",
     html: "text/html",
     css: "text/css",
     svg: "image/svg+xml",
