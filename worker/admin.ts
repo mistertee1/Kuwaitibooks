@@ -1,0 +1,162 @@
+import { createRemoteJWKSet, jwtVerify } from "jose";
+import { fail, input, json, filters, type Env } from "./common.ts";
+import { sync } from "./storage.ts";
+const policy: Record<string, string[]> = {
+  overview: ["owner", "analyst", "publisher", "reviewer", "catalog", "support"],
+  analytics: ["owner", "analyst"],
+  catalog: ["catalog", "owner", "reviewer", "publisher"],
+  sync: ["owner", "catalog"],
+  review: ["reviewer"],
+  approve: ["reviewer"],
+  publish: ["publisher"],
+  withdraw: ["publisher", "owner"],
+  reports: ["support", "owner"],
+  settings: ["owner"],
+  audit: ["owner"],
+};
+export function allowed(action: string, role: string) {
+  return Object.hasOwn(policy, action) && policy[action].includes(role);
+}
+let jwks: ReturnType<typeof createRemoteJWKSet> | undefined;
+export async function authorize(req: Request, env: Env, action: string) {
+  const issuer = env.ACCESS_ISSUER,
+    token = req.headers.get("Cf-Access-Jwt-Assertion");
+  if (
+    !issuer ||
+    !/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer) ||
+    !env.ACCESS_AUD ||
+    !token ||
+    env.ADMIN_ORIGIN !== new URL(req.url).origin
+  )
+    fail(403);
+  jwks ??= createRemoteJWKSet(new URL("/cdn-cgi/access/certs", issuer));
+  const { payload } = await jwtVerify(token, jwks, {
+    algorithms: ["RS256"],
+    issuer,
+    audience: env.ACCESS_AUD,
+    requiredClaims: ["sub", "exp", "iat"],
+  }).catch(() => fail(403));
+  if (!payload.sub) fail(403);
+  const row = await env.DB.prepare(
+    "SELECT role FROM admins WHERE subject=? AND active=1",
+  )
+    .bind(payload.sub)
+    .first<{ role: string }>();
+  if (!row || !allowed(action, row.role)) fail(403);
+  return { actor: payload.sub, role: row.role };
+}
+export async function analytics(env: Env, p: URLSearchParams) {
+  const { clauses, values } = filters(p, "c.");
+  const day = 86400000;
+  const to =
+    p.get("to") || new Date(Date.now() + 10800000).toISOString().slice(0, 10);
+  const from =
+    p.get("from") ||
+    new Date(Date.parse(to) - 6 * day || 0).toISOString().slice(0, 10);
+  for (const d of [from, to])
+    if (
+      !/^\d{4}-\d\d-\d\d$/.test(d) ||
+      !Number.isFinite(Date.parse(d)) ||
+      new Date(d).toISOString().slice(0, 10) !== d
+    )
+      fail();
+  const a = Date.parse(from) - 10800000,
+    b = Date.parse(to) + day - 10800000;
+  if (b <= a || b - a > 93 * day) fail();
+  const hour = (t: number) => new Date(t).toISOString().slice(0, 13);
+  const { results } = await env.DB.prepare(
+    `SELECT event,COALESCE(sum(CASE WHEN hour>=? THEN total ELSE 0 END),0) AS current,
+ sum(CASE WHEN hour<? THEN total ELSE 0 END) AS previous FROM metrics m
+ LEFT JOIN versions v ON m.version=v.id LEFT JOIN books b ON b.id=v.book LEFT JOIN curriculum c ON c.id=b.course
+ WHERE hour>=? AND hour<? ${clauses.length ? "AND " + clauses.join(" AND ") : ""} GROUP BY event ORDER BY event`,
+  )
+    .bind(hour(a), hour(a), hour(2 * a - b), hour(b), ...values)
+    .all();
+  return json({ from, to, rows: results });
+}
+export async function admin(
+  req: Request,
+  env: Env,
+  action: string,
+  identity: { actor: string; role: string },
+) {
+  const { actor, role } = identity;
+  if (!allowed(action, role)) fail(403);
+  if (req.method === "GET") {
+    if (action === "overview")
+      return json({
+        role,
+        actions: Object.keys(policy).filter((a) => allowed(a, role)),
+      });
+    if (action === "analytics")
+      return analytics(env, new URL(req.url).searchParams);
+    const query: Record<string, string> = {
+      catalog:
+        "SELECT b.title,v.id,v.state,i.state AS inspection,(SELECT count(*) FROM reviews WHERE version=v.id) AS reviews FROM versions v JOIN inventory i ON v.asset=i.id JOIN books b ON b.id=v.book ORDER BY v.id DESC LIMIT 100",
+      reports: "SELECT * FROM reports ORDER BY id DESC LIMIT 100",
+      audit: "SELECT * FROM audit ORDER BY id DESC LIMIT 100",
+      settings: "SELECT key,value FROM settings",
+    };
+    if (!Object.hasOwn(query, action)) fail(405);
+    return json((await env.DB.prepare(query[action]).all()).results);
+  }
+  if (req.method !== "POST") fail(405);
+  const data = await input(req);
+  if (action === "sync") return sync(env, actor, data);
+  if (action === "settings") {
+    if (typeof data.enabled !== "boolean") fail();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO settings VALUES('reports',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+      ).bind(String(data.enabled)),
+      env.DB.prepare(
+        "INSERT INTO audit(actor,action,target,result) VALUES(?,'settings','reports',?)",
+      ).bind(actor, String(data.enabled)),
+    ]);
+    return json({ ok: true });
+  }
+  const v = Number(data.version);
+  if (!Number.isSafeInteger(v) || v < 1) fail();
+  let change: D1PreparedStatement;
+  if (action === "review") {
+    if (
+      typeof data.evidence !== "string" ||
+      !data.evidence.trim() ||
+      data.evidence.length > 200
+    )
+      fail();
+    change = env.DB.prepare(
+      "INSERT INTO reviews(version,reviewer,evidence) VALUES(?,?,?)",
+    ).bind(v, actor, data.evidence);
+  } else {
+    const states: Record<string, string> = {
+      approve: "approved",
+      publish: "published",
+      withdraw: "withdrawn",
+    };
+    if (!Object.hasOwn(states, action)) fail(405);
+    if (action === "publish") {
+      const eligible = await env.DB.prepare(
+        "SELECT object_key,etag,bytes FROM eligible WHERE version=? AND state='approved' AND NOT EXISTS(SELECT 1 FROM reviews WHERE version=? AND reviewer=?)",
+      )
+        .bind(v, v, actor)
+        .first<{ object_key: string; etag: string; bytes: number }>();
+      if (!eligible) fail(409);
+      const head = await env.BOOKS.head(eligible.object_key);
+      if (head?.etag !== eligible.etag || head.size !== eligible.bytes)
+        fail(409);
+    }
+    change = env.DB.prepare("UPDATE versions SET state=? WHERE id=?").bind(
+      states[action],
+      v,
+    );
+  }
+  const res = await env.DB.batch([
+    change,
+    env.DB.prepare(
+      "INSERT INTO audit(actor,action,target,result) SELECT ?,?,?,'ok' WHERE changes()=1",
+    ).bind(actor, action, String(v)),
+  ]).catch(() => fail(409));
+  if (!res[0].meta.changes) fail(404);
+  return json({ ok: true });
+}
