@@ -281,3 +281,68 @@ test("staging reader handles Arabic, a network error, slow analytics and a withd
     await stage.mf.dispose();
   }
 });
+
+test.describe("touch layout", () => {
+  test.use({
+    hasTouch: true,
+    viewport: { width: 360, height: 800 },
+    deviceScaleFactor: 2,
+  });
+  test("3D artwork, reduced motion and reading with storage turned off", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "localStorage", {
+        get() {
+          throw new DOMException("Disabled", "SecurityError");
+        },
+      });
+      Object.defineProperty(window, "sessionStorage", {
+        get() {
+          throw new DOMException("Disabled", "SecurityError");
+        },
+      });
+    });
+    await page.goto("/");
+    const art = page.locator(".coast img,.stage-art");
+    await expect(art).toHaveCount(4);
+    await art.evaluateAll(async (imgs) =>
+      Promise.all(imgs.map((x) => x.decode())),
+    );
+    await expect(page.locator(".coast img")).toBeVisible();
+    expect(
+      await art.evaluateAll((images) =>
+        images.every(
+          (img) =>
+            img.alt === "" &&
+            img.naturalWidth > 0 &&
+            img.currentSrc.startsWith(location.origin + "/art/"),
+        ),
+      ),
+    ).toBeTruthy();
+    await expect(page.locator(".stage.primary > a")).toHaveAccessibleName(
+      "الابتدائي",
+    );
+    await expect(page.locator(".stage > div a").first()).toHaveCSS(
+      "transition-duration",
+      "0s",
+    );
+    await page.locator("#theme").tap();
+    await expect(page.locator("#theme")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await page.getByLabel("الصف 12", { exact: true }).tap();
+    await page.locator("#results a").first().tap();
+    await page.locator("#save").tap();
+    await expect(page.locator("#note")).toContainText("تعذّر الحفظ");
+    await page.locator("#open").tap();
+    await expect(page.locator("#reader-status")).toContainText("صفحة 1", {
+      timeout: 12000,
+    });
+    await page.locator("#after").tap();
+    await expect(page.locator("#reader-status")).toContainText("صفحة 2");
+    await page.locator("#close").tap();
+    await expect(page.locator("#reader")).toBeHidden();
+  });
+});
