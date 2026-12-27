@@ -56,6 +56,7 @@ export async function local({
   port = 0,
   assets = false,
   staging = false,
+  seed = true,
 } = {}) {
   const { privateKey, publicKey } = await generateKeyPair("RS256");
   const jwk = {
@@ -124,7 +125,11 @@ export async function local({
     const db = await mf.getD1Database("DB"),
       bucket = await mf.getR2Bucket("BOOKS");
     // D1 exec separates statements by line. Keep trigger bodies intact.
-    const statements = schema
+    const statements = (
+      staging
+        ? schema.replace("CHECK(url LIKE", "CHECK(url='/about/' OR url LIKE")
+        : schema
+    )
       .replace(/\n/g, " ")
       .split(/; (?=CREATE|INSERT)/)
       .map((s) => s.trim().replace(/;$/, ""))
@@ -134,6 +139,7 @@ export async function local({
         .filter((s) => !s.startsWith("PRAGMA"))
         .map((s) => db.prepare(s)),
     );
+    if (!seed) return { mf, db, bucket, origin, token };
     const data = await pdf();
     const obj = await bucket.put(key, data);
     await db

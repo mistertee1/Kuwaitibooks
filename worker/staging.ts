@@ -1,3 +1,4 @@
+import samples from "./samples.json" with { type: "json" };
 // Separate entry point. Never expose management on the preview hostname.
 import app from "./index.ts";
 import type { Env } from "./common.ts";
@@ -12,7 +13,16 @@ export default {
     )
       return new Response(null, {
         status: 403,
-        headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+        headers: {
+          "Cache-Control": "no-store",
+          "X-Robots-Tag": "noindex",
+          "X-Request-ID": crypto.randomUUID(),
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Content-Security-Policy":
+            "default-src 'none'; frame-ancestors 'none'",
+          "Referrer-Policy": "no-referrer",
+        },
       });
     const response = await app.fetch(req, env, ctx);
     if (
@@ -29,9 +39,36 @@ export default {
           );
         },
       })
-      .on('[data-value="level"]', {
+      .on("#book", {
         element(e) {
-          e.setInnerContent("عينة تجريبية غير معتمدة");
+          const sample = samples.find(
+            (row) =>
+              row.id === e.getAttribute("data-id") &&
+              String(row.version) === e.getAttribute("data-version"),
+          );
+          if (!sample) return;
+          // The Arabic sample text is drawn as outlines in the PDF.
+          const lines = [
+            [
+              sample.subject_name,
+              sample.topic,
+              "عينة لاختبار قارئ الكتب",
+              "انتقل للصفحة التالية لقراءة السؤال",
+            ],
+            [
+              "جرّب بنفسك",
+              sample.topic,
+              sample.question,
+              "تجد الإجابة في الصفحة التالية",
+            ],
+            ["راجع الإجابة", sample.topic, sample.solution, sample.reason],
+          ];
+          e.setAttribute(
+            "data-transcript",
+            encodeURIComponent(
+              JSON.stringify(lines.map((parts) => parts.join("\n"))),
+            ),
+          );
         },
       })
       .on("title", {

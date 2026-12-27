@@ -1,3 +1,7 @@
+import { restoreSamples, digest } from "./stage-fixture.mjs";
+import samples from "../worker/samples.json" with { type: "json" };
+import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { test, expect } from "@playwright/test";
 import { local, id } from "./local.mjs";
 import axe from "axe-core";
@@ -167,4 +171,79 @@ test("keyboard, legacy routes and links at double text scale", async ({
       encodeURIComponent("حل كتاب الفيزياء الصف الثاني عشر الفصل الأول"),
   );
   await expect(page.locator("#results a")).toHaveCount(1);
+});
+
+test("staging reader handles Arabic, a network error, slow analytics and a withdrawal", async ({
+  page,
+}) => {
+  const stage = await local({
+    port: 8797,
+    staging: true,
+    seed: false,
+    assets: true,
+  });
+  try {
+    execFileSync(process.execPath, ["scripts/staging-samples.mjs"]);
+    await restoreSamples(stage);
+    await page.setViewportSize({ width: 360, height: 800 });
+    const sample = samples.find((x) => x.subject === "physics");
+    const url = stage.origin + "/books/" + sample.id + "/";
+    await page.goto(url);
+    await expect(page.locator(".staging-note")).toContainText("للتجربة");
+    await expect(page.locator("[data-value=level]")).toContainText(
+      "غير معتمدة",
+    );
+    await page.route(
+      "**/preview?*",
+      (route) => route.fulfill({ status: 503, body: "unavailable" }),
+      { times: 1 },
+    );
+    await page.locator("#open").click();
+    await expect(page.locator("#retry")).toBeVisible({ timeout: 12000 });
+    await page.locator("#retry").click();
+    await expect(page.locator("#reader-status")).toContainText("صفحة 1", {
+      timeout: 12000,
+    });
+    await page.locator("#transcript summary").click();
+    await expect(page.locator("#transcript div")).toContainText(sample.topic);
+    await page.locator("#find input").fill("عَدّاء");
+    await page.locator("#find input").press("Enter");
+    await expect(page.locator("#reader-status")).toContainText("صفحة 2");
+    await expect(page.locator("#transcript div")).toContainText(
+      sample.question,
+    );
+    await snap(page, "staging-text", 390);
+    await check(page, "staging-text");
+    await page.locator("#close").click();
+    await expect(page.locator("#open")).toBeFocused();
+    await page.locator("#open").click();
+    await expect(page.locator("#reader-status")).toContainText("صفحة 2");
+    await page.locator("#close").click();
+    // A permanently stalled analytics endpoint must never stop a download.
+    await page.route("**/api/v1/intents", () => {});
+    const download = page.waitForEvent("download", { timeout: 7500 });
+    await page.locator("#book [data-file]").click();
+    const file = await download;
+    expect(digest(readFileSync(await file.path()))).toBe(sample.sha256);
+    await stage.db
+      .prepare("UPDATE versions SET state='withdrawn' WHERE id=?")
+      .bind(sample.version)
+      .run();
+    const gone = await page.reload();
+    expect(gone.status()).toBe(404);
+    await expect(page.locator("#book")).toHaveCount(0);
+    expect(
+      (
+        await page.request.get(
+          stage.origin +
+            "/api/v1/books/" +
+            sample.id +
+            "/preview?v=" +
+            sample.version,
+        )
+      ).status(),
+    ).toBe(404);
+  } finally {
+    await stage.mf.dispose();
+  }
 });

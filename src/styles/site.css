@@ -822,3 +822,27 @@ body:has(#reader:not([hidden])) #book {
   font-size: 0.9rem;
   font-weight: 700;
 }
+
+#transcript {
+  max-width: 48rem;
+  margin: 0 auto 0.75rem;
+  padding-inline: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#transcript div {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+  line-height: 1.9;
+  padding-block: 0.25rem 1rem;
+}
+#transcript summary {
+  display: list-item;
+  padding-block: 0.5rem;
+  min-block-size: 44px;
+}
+#reader[aria-busy="true"] .paper {
+  min-block-size: 4rem;
+}

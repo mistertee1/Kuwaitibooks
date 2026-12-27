@@ -10,66 +10,22 @@ const green = rgb(0.03, 0.4, 0.35),
   ink = rgb(0.08, 0.18, 0.21),
   mint = rgb(0.89, 0.96, 0.93),
   white = rgb(1, 1, 1);
-const samples = [
-  [
-    5,
-    "common",
-    "math",
-    "الرياضيات",
-    "Math",
-    "محيط المربع",
-    "ما محيط مربع طول ضلعه خمسة سنتيمترات؟",
-    "4 x 5 = 20 cm",
-    "نجمع أطوال الأضلاع الأربعة المتساوية",
-  ],
-  [
-    9,
-    "common",
-    "science",
-    "العلوم",
-    "Science",
-    "حالات الماء",
-    "ماذا يحدث للجليد عندما ينصهر؟",
-    "Ice   >   Water",
-    "يتحول الماء من الحالة الصلبة إلى الحالة السائلة",
-  ],
-  [
-    12,
-    "science",
-    "physics",
-    "الفيزياء",
-    "Physics",
-    "السرعة المتوسطة",
-    "قطع عداء مئة متر في عشرين ثانية، ما سرعته المتوسطة؟",
-    "100 m / 20 s = 5 m/s",
-    "نقسم المسافة الكلية على الزمن الكلي",
-  ],
-  [
-    12,
-    "literary",
-    "math",
-    "الرياضيات",
-    "Mathematics",
-    "المتوسط الحسابي",
-    "ما متوسط الأعداد اثنين وأربعة وستة؟",
-    "(2 + 4 + 6) / 3 = 4",
-    "نجمع الأعداد ثم نقسم المجموع على عددها",
-  ],
-];
+import samples from "../worker/samples.json" with { type: "json" };
 const out = ".private/stage/";
 mkdirSync(out, { recursive: true });
 const list = [];
-for (const [
-  grade,
-  track,
-  subject,
-  title,
-  en,
-  concept,
-  q,
-  solution,
-  reason,
-] of samples) {
+for (const sample of samples) {
+  const {
+    grade,
+    track,
+    subject,
+    subject_name: title,
+    en,
+    topic: concept,
+    question: q,
+    solution,
+    reason,
+  } = sample;
   const doc = await PDFDocument.create();
   const english = await doc.embedFont(StandardFonts.HelveticaBold);
   const id = "demo-g" + grade + "-s1-" + track + "-" + subject + "-sample-e1";
@@ -143,6 +99,12 @@ for (const [
     });
   }
   const data = await doc.save();
+  if (
+    sample.id !== id ||
+    sample.bytes !== data.length ||
+    createHash("sha256").update(data).digest("hex") !== sample.sha256
+  )
+    throw Error("Sample mismatch: " + id);
   writeFileSync(out + id + ".pdf", data);
   list.push({
     grade,
