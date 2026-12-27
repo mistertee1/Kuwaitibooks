@@ -385,12 +385,13 @@ test("legal policies are reachable without an account", async ({ page }) => {
     ["/about/", "عن كويتي بوكس"],
     ["/method/", "طريقة مراجعة الكتب"],
   ];
+  await page.goto("/");
+  const origin = new URL(page.url()).origin;
   const external = [];
   page.on("request", (request) => {
-    if (new URL(request.url()).origin !== new URL(page.url()).origin)
+    if (new URL(request.url()).origin !== origin)
       external.push(request.url());
   });
-  await page.goto("/");
   for (const [path, title] of routes) {
     await page.locator('footer a[href="' + path + '"]').click();
     await expect(page.locator("main h1")).toHaveText(title);
