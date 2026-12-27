@@ -208,7 +208,17 @@ test("staging restricts management even for a signed owner and excludes indexing
   const catalog = await mf.dispatchFetch(origin + "/api/v1/books");
   assert.equal(catalog.status, 200);
   assert.equal(catalog.headers.get("X-Robots-Tag"), "noindex");
-  assert.equal((await catalog.json()).items.length, 1);
+  // This published, local fixture is not one of the four approved staging samples.
+  assert.equal((await catalog.json()).items.length, 0);
+  for (const suffix of ["", "/preview", "/download"])
+    assert.equal(
+      (await mf.dispatchFetch(origin + "/api/v1/books/" + id + suffix)).status,
+      404,
+    );
+  assert.deepEqual(
+    await (await mf.dispatchFetch(origin + "/api/v1/subjects")).json(),
+    [],
+  );
   const sitemap = await mf.dispatchFetch(origin + "/sitemap.xml");
   assert.doesNotMatch(await sitemap.text(), /<loc>/);
   const robots = await mf.dispatchFetch(origin + "/robots.txt");

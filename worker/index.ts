@@ -2,6 +2,7 @@ import { admin, authorize } from "./admin.ts";
 import {
   current,
   exposed,
+  visible,
   catalogue,
   fail,
   input,
@@ -16,6 +17,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
     path = u.pathname,
     p = u.searchParams,
     db = env.DB;
+  const { table, args } = visible(env);
   const read = req.method === "GET" || req.method === "HEAD";
   const asset = (path: string) => env.ASSETS.fetch(new URL(path, u.origin));
   if (
@@ -65,7 +67,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
         fail(429);
       const data = await input(req);
       if (typeof data.id !== "string" || data.id.length > 120) fail();
-      const b = await current(db, data.id);
+      const b = await current(env, data.id);
       if (!b || data.version !== b.version) fail(404);
       if (path === "/api/v1/reports") {
         if (
@@ -140,8 +142,11 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
         (
           await db
             .prepare(
-              "SELECT DISTINCT subject,subject_name FROM live ORDER BY subject",
+              "SELECT DISTINCT subject,subject_name FROM " +
+                table +
+                " ORDER BY subject",
             )
+            .bind(...args)
             .all()
         ).results,
       );
@@ -150,7 +155,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
         path,
       );
     if (match) {
-      const b = await current(db, match[1]);
+      const b = await current(env, match[1]);
       if (!b || (p.has("v") && String(b.version) !== p.get("v"))) fail(404);
       if (match[2]) return file(req, env, b, match[2] === "download");
       return json(exposed(b));
@@ -173,7 +178,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
   if (path === "/sitemap.xml") {
     const { results } = publicSite
       ? await db
-          .prepare("SELECT id FROM live ORDER BY id LIMIT 5000")
+          .prepare("SELECT id FROM " + table + " ORDER BY id LIMIT 5000")
           .all<{ id: string }>()
       : { results: [] };
     return new Response(
@@ -189,7 +194,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
   }
   const detail = /^\/books\/([a-z0-9-]{3,120})\/$/.exec(path);
   if (detail) {
-    const b = await current(db, detail[1]);
+    const b = await current(env, detail[1]);
     if (b) {
       if (req.method === "GET") record("book_open", b.version);
       const view = new HTMLRewriter()
@@ -258,7 +263,12 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
             ? Math.ceil(b.bytes / 1000) + " KB"
             : (b.bytes / 1e6).toFixed(2) + " MB",
         pages: b.pages + " صفحة",
-        level: b.level === 1 ? "صادر عن الجهة الرسمية" : "حل خضع لمراجعتين",
+        level:
+          b.kind === "demo"
+            ? "عينة تجريبية غير معتمدة"
+            : b.level === 1
+              ? "صادر عن الجهة الرسمية"
+              : "حل خضع لمراجعتين",
       };
       for (const [k, v] of Object.entries(fields))
         view.on('[data-value="' + k + '"]', {
@@ -276,7 +286,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
     publicSite &&
     !u.search &&
     response.ok &&
-    (await db.prepare("SELECT 1 FROM live LIMIT 1").first())
+    (await db.prepare("SELECT 1 FROM " + table + " LIMIT 1").first())
   ) {
     const view = new HTMLRewriter()
       .on("head", {

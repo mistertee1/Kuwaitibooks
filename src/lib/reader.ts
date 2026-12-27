@@ -4,7 +4,7 @@ import {
   type PDFDocumentProxy,
 } from "pdfjs-dist";
 import workerURL from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-import { el, send, store } from "./local";
+import { el, send, store, searchable } from "./local";
 GlobalWorkerOptions.workerSrc = workerURL;
 const reader = el("reader"),
   status = el("reader-status"),
@@ -17,10 +17,46 @@ let doc: PDFDocumentProxy | undefined,
   zoom = 1,
   sequence = 0,
   session = 0;
-export async function open(id: string, version: number, last: string) {
+export async function open(
+  id: string,
+  version: number,
+  last: string,
+  transcript: string[] = [],
+) {
   if (!reader.hidden) return;
   const key = id + ":" + version,
     active = ++session;
+  const alternative = el<HTMLDetailsElement>("transcript");
+  const pageText = alternative.querySelector("div")!;
+  const thumbs = el("thumbs");
+  const extracted = async (
+    page: Awaited<ReturnType<PDFDocumentProxy["getPage"]>>,
+  ) => {
+    const content = await page.getTextContent();
+    const native = content.items
+      .map((v) => ("str" in v ? v.str + (v.hasEOL ? "\n" : " ") : ""))
+      .join("")
+      .trim();
+    return { native, extra: transcript[page.pageNumber - 1] || "" };
+  };
+  const resetText = () => {
+    alternative.hidden = true;
+    pageText.textContent = "";
+  };
+  const ready = (ok: boolean) => {
+    for (const selector of [
+      "minus",
+      "plus",
+      "after",
+      "prior",
+      "thumbs",
+      "full",
+      "page",
+    ])
+      el<HTMLButtonElement>(selector).disabled = !ok;
+  };
+  ready(false);
+  let pending: ReturnType<typeof getDocument> | undefined;
   let resizeTimer = 0;
   const resize = () => {
     clearTimeout(resizeTimer);
@@ -29,6 +65,7 @@ export async function open(id: string, version: number, last: string) {
     }, 150);
   };
   reader.hidden = false;
+  reader.setAttribute("aria-busy", "true");
   el("close").focus();
   reader.scrollIntoView();
   status.textContent = "جارٍ تحميل الكتاب…";
@@ -43,10 +80,14 @@ export async function open(id: string, version: number, last: string) {
     sequence++;
     if (document.fullscreenElement) void document.exitFullscreen();
     reader.hidden = true;
+    reader.removeAttribute("aria-busy");
     strip.hidden = true;
     find.hidden = true;
     strip.replaceChildren();
-    void doc?.loadingTask.destroy();
+    thumbs.setAttribute("aria-expanded", "false");
+    alternative.open = false;
+    resetText();
+    void pending?.destroy().catch(() => {});
     doc = undefined;
     canvas.width = 0;
     zoom = 1;
@@ -61,12 +102,17 @@ export async function open(id: string, version: number, last: string) {
     if (reader.hidden || session !== active) return;
     status.textContent = "تعذّر عرض الصفحة. جرّب مرة ثانية أو نزّل الكتاب.";
     retry.hidden = false;
+    reader.removeAttribute("aria-busy");
+    resetText();
+    canvas.width = 0;
     void event("preview_error");
   };
   async function draw(n: number) {
     const seq = ++sequence;
     if (!doc) return;
     num = Math.min(doc.numPages, Math.max(1, Math.round(n) || 1));
+    resetText();
+    reader.setAttribute("aria-busy", "true");
     field.value = String(num);
     el<HTMLButtonElement>("prior").disabled = num === 1;
     el<HTMLButtonElement>("after").disabled = num === doc.numPages;
@@ -103,18 +149,22 @@ export async function open(id: string, version: number, last: string) {
       store(key, String(num));
       el("report").querySelector("input")!.value = String(num);
       status.textContent = "صفحة " + num + " من " + doc.numPages;
-      const txt = await page.getTextContent();
-      if (
-        seq === sequence &&
-        txt.items.some((item) => "str" in item && item.str.trim())
-      )
+      reader.removeAttribute("aria-busy");
+      retry.hidden = true;
+      const txt = await extracted(page).catch(() => null);
+      if (seq !== sequence || !txt) return;
+      const text = txt.extra || txt.native;
+      if (text) {
         find.hidden = false;
+        pageText.textContent = text;
+        alternative.hidden = false;
+      }
     } catch {
       if (seq === sequence) error();
     }
   }
   try {
-    const opened = await getDocument({
+    pending = getDocument({
       url: "/api/v1/books/" + id + "/preview?v=" + version,
       useWasm: false,
       enableXfa: false,
@@ -124,7 +174,8 @@ export async function open(id: string, version: number, last: string) {
       standardFontDataUrl: "/pdf-fonts/",
       cMapUrl: "/cmaps/",
       cMapPacked: true,
-    }).promise;
+    });
+    const opened = await pending.promise;
     if (reader.hidden || active !== session) {
       await opened.loadingTask.destroy();
       return;
@@ -134,6 +185,11 @@ export async function open(id: string, version: number, last: string) {
     field.max = String(doc.numPages);
     el("total").textContent = "من " + doc.numPages;
     await draw(num);
+    if (session === active) {
+      ready(true);
+      el<HTMLButtonElement>("prior").disabled = num === 1;
+      el<HTMLButtonElement>("after").disabled = num === opened.numPages;
+    }
     if (session !== active) return;
     if (retry.hidden) void event("preview_started");
   } catch {
@@ -159,6 +215,7 @@ export async function open(id: string, version: number, last: string) {
   reader.onfullscreenchange = () => void draw(num);
   el("thumbs").onclick = async () => {
     strip.hidden = !strip.hidden;
+    thumbs.setAttribute("aria-expanded", String(!strip.hidden));
     if (strip.hidden || !doc) return;
     strip.replaceChildren();
     try {
@@ -180,6 +237,8 @@ export async function open(id: string, version: number, last: string) {
         button.append(c, String(i));
         button.onclick = () => {
           strip.hidden = true;
+          thumbs.setAttribute("aria-expanded", "false");
+          thumbs.focus();
           void draw(i);
         };
         strip.append(button);
@@ -190,22 +249,16 @@ export async function open(id: string, version: number, last: string) {
   };
   find.onsubmit = async (e) => {
     e.preventDefault();
-    const q = find.querySelector("input")!.value.trim().toLowerCase();
+    const q = searchable(find.querySelector("input")!.value);
     if (!q || !doc) return;
     const seq = sequence;
     status.textContent = "جارٍ البحث…";
     try {
       for (let step = 1; step <= doc.numPages; step++) {
         const i = ((num + step - 1) % doc.numPages) + 1;
-        const text = await (await doc.getPage(i)).getTextContent();
+        const { native, extra } = await extracted(await doc.getPage(i));
         if (seq !== sequence) return;
-        if (
-          text.items
-            .map((v) => ("str" in v ? v.str : ""))
-            .join(" ")
-            .toLowerCase()
-            .includes(q)
-        ) {
+        if (searchable(native + " " + extra).includes(q)) {
           await draw(i);
           return;
         }

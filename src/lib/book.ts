@@ -38,13 +38,27 @@ save.onclick = () => {
     : "تعذّر الحفظ على هذا الجهاز.";
   label();
 };
+let downloading = false;
 for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-file]"))
   a.onclick = async (e) => {
     e.preventDefault();
-    const intent = crypto.randomUUID();
-    await send("intents", { id, version, intent }).catch(() => {});
+    if (downloading) return;
+    downloading = true;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 1200);
+    let url = a.href;
+    try {
+      const intent = crypto.randomUUID();
+      await send("intents", { id, version, intent }, controller.signal);
+      url += "&intent=" + intent;
+    } catch {
+      // A delayed metric must not block saving the actual PDF.
+    } finally {
+      clearTimeout(timer);
+      downloading = false;
+    }
     const link = document.createElement("a");
-    link.href = a.href + "&intent=" + intent;
+    link.href = url;
     link.download = id + ".pdf";
     link.click();
   };
@@ -95,11 +109,23 @@ fetch("/api/v1/books/" + id)
     }
   })
   .catch(() => {});
-el("open").onclick = async () => {
+const opener = el<HTMLButtonElement>("open");
+el<HTMLButtonElement>("save").disabled = false;
+opener.disabled = false;
+opener.onclick = async () => {
+  opener.disabled = true;
+  note.textContent = "جارٍ تجهيز القارئ…";
   try {
     const { open } = await import("./reader");
-    await open(id, version, read(id + ":" + version));
+    note.textContent = "";
+    const text = book.dataset.transcript;
+    const transcript: string[] = text
+      ? JSON.parse(decodeURIComponent(text))
+      : [];
+    opener.disabled = false;
+    await open(id, version, read(id + ":" + version), transcript);
   } catch {
+    opener.disabled = false;
     note.textContent = "تعذّر فتح القارئ. أعد المحاولة أو نزّل الملف.";
   }
 };

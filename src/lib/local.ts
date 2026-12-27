@@ -21,12 +21,25 @@ export const favorites = () =>
   );
 export const el = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
-export async function send(path: string, body: object) {
+export async function send(path: string, body: object, signal?: AbortSignal) {
   const res = await fetch("/api/v1/" + path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
     keepalive: true,
+    signal,
   });
   if (!res.ok) throw Error();
 }
+
+export const searchable = (s: string) =>
+  s
+    .normalize("NFKC")
+    .replace(/[\u064B-\u065F\u0670ـ]/g, "")
+    .replace(/[إآأٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 1632))
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();

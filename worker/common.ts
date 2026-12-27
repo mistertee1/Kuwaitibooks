@@ -1,3 +1,4 @@
+import samples from "./samples.json" with { type: "json" };
 export interface Env {
   DB: D1Database;
   BOOKS: R2Bucket;
@@ -21,7 +22,8 @@ export type Book = {
   edition: string;
   source: string;
   source_name: string;
-  level: number;
+  kind: string;
+  level: number | null;
   pages: number;
   version: number;
   bytes: number;
@@ -35,8 +37,43 @@ export function exposed(b: Book) {
 export function fail(status = 400): never {
   throw new Response(null, { status });
 }
-export const current = (db: D1Database, id: string) =>
-  db.prepare("SELECT * FROM live WHERE id=?").bind(id).first<Book>();
+// Restrict staging at the query boundary, before filtering, ordering or pagination.
+const pinned = JSON.stringify(
+  samples.map(({ id, version, bytes, etag, sha256 }) => ({
+    id,
+    version,
+    bytes,
+    etag,
+    sha256,
+  })),
+);
+export function visible(env: Env) {
+  if (env.ENVIRONMENT === "staging")
+    return {
+      table: `(SELECT l.* FROM live l
+    JOIN versions v ON v.id=l.version
+    JOIN inventory i ON i.id=v.asset
+    JOIN json_each(?) pin ON l.id=json_extract(pin.value,'$.id')
+    WHERE l.kind='demo' AND l.source='/about/' AND l.pages=3
+    AND l.version=json_extract(pin.value,'$.version')
+    AND l.bytes=json_extract(pin.value,'$.bytes')
+    AND l.etag=json_extract(pin.value,'$.etag')
+    AND i.sha256=json_extract(pin.value,'$.sha256'))`,
+      args: [pinned],
+    };
+  return {
+    table: "(SELECT * FROM live WHERE kind<>'demo' AND id NOT LIKE 'demo-%')",
+    args: [],
+  };
+}
+export function current(env: Env, id: string) {
+  const { table, args } = visible(env);
+  return env.DB.prepare(
+    "SELECT " + fields + ",object_key,etag FROM " + table + " WHERE id=?",
+  )
+    .bind(...args, id)
+    .first<Book>();
+}
 export const json = (data: unknown, status = 200) =>
   Response.json(data, { status });
 export async function input(req: Request) {
@@ -50,7 +87,7 @@ export async function input(req: Request) {
   return value as Record<string, unknown>;
 }
 export const fields =
-  "id,title,edition,kind,year,grade,semester,track,subject,subject_name,source_name,source,version,level,pages,bytes";
+  "id,title,edition,kind,year,grade,semester,track,subject,subject_name,source_name,source,version,CASE WHEN kind='demo' THEN NULL ELSE level END AS level,pages,bytes";
 export function filters(p: URLSearchParams, prefix = "") {
   const clauses: string[] = [],
     values: (number | string)[] = [];
@@ -89,6 +126,7 @@ export function normalize(s: string) {
 }
 export async function catalogue(env: Env, p: URLSearchParams) {
   const { clauses, values } = filters(p);
+  const { table, args } = visible(env);
   const q = normalize(p.get("q") || "");
   if (q.length > 80) fail();
   const aliases: Record<string, string> = {
@@ -162,11 +200,12 @@ export async function catalogue(env: Env, p: URLSearchParams) {
   const { results } = await env.DB.prepare(
     "SELECT " +
       fields +
-      " FROM live" +
+      " FROM " +
+      table +
       where +
       " ORDER BY grade DESC,id LIMIT 25 OFFSET ?",
   )
-    .bind(...values, (page - 1) * 24)
+    .bind(...args, ...values, (page - 1) * 24)
     .all();
   return { items: results.slice(0, 24), more: results.length > 24, page };
 }
