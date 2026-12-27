@@ -389,23 +389,21 @@ test("legal policies are reachable without an account", async ({ page }) => {
   const origin = new URL(page.url()).origin;
   const external = [];
   page.on("request", (request) => {
-    if (new URL(request.url()).origin !== origin)
-      external.push(request.url());
+    if (new URL(request.url()).origin !== origin) external.push(request.url());
   });
   for (const [path, title] of routes) {
-    await page.locator('footer a[href="' + path + '"]').click();
+    const link = page.locator('footer a[href="' + path + '"]');
+    await link.click();
     await expect(page.locator("main h1")).toHaveText(title);
-    await expect(page.locator("main time")).toHaveAttribute(
-      "datetime",
-      "2026-12-28",
-    );
-    await expect(
-      page.locator('footer a[href="' + path + '"]'),
-    ).toHaveAttribute("aria-current", "page");
+    const date = page.locator("main time");
+    await expect(date).toHaveAttribute("datetime", "2026-12-28");
+    await expect(link).toHaveAttribute("aria-current", "page");
     await expect(page.locator("main h2").first()).toBeVisible();
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBeLessThanOrEqual(320);
+    const width = await page.evaluate(() => document.body.scrollWidth);
+    expect(width).toBeLessThanOrEqual(320);
+    const html = page.locator("html");
+    const rootWidth = await html.evaluate((el) => el.scrollWidth);
+    expect(rootWidth).toBeLessThanOrEqual(320);
   }
   await page.goto("/cookies/");
   await expect(page.locator("main")).toContainText("الإعلانات معطلة حاليًا");
