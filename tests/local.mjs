@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { build } from "esbuild";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
@@ -8,7 +8,11 @@ import { createHash } from "node:crypto";
 export const id = "g12-s1-science-physics-student-e1";
 export const key =
   "published/2026-2027/sem-1/grade-12/science/physics/e1/v1.pdf";
-export const schema = readFileSync("migrations/0001_catalog.sql", "utf8");
+export const schema = readdirSync("migrations")
+  .filter((f) => f.endsWith(".sql"))
+  .sort()
+  .map((name) => readFileSync("migrations/" + name, "utf8").trim())
+  .join("\n");
 export async function pdf() {
   const doc = await PDFDocument.create(),
     font = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -48,7 +52,11 @@ export async function pdf() {
   }
   return doc.save();
 }
-export async function local({ port = 0, assets = false } = {}) {
+export async function local({
+  port = 0,
+  assets = false,
+  staging = false,
+} = {}) {
   const { privateKey, publicKey } = await generateKeyPair("RS256");
   const jwk = {
     ...(await exportJWK(publicKey)),
@@ -67,7 +75,7 @@ export async function local({ port = 0, assets = false } = {}) {
       .setExpirationTime(opts.exp || "10m")
       .sign(privateKey);
   const bundle = await build({
-    entryPoints: ["worker/index.ts"],
+    entryPoints: [staging ? "worker/staging.ts" : "worker/index.ts"],
     bundle: true,
     format: "esm",
     target: "es2022",
@@ -96,7 +104,7 @@ export async function local({ port = 0, assets = false } = {}) {
               }
             : {}),
           bindings: {
-            ENVIRONMENT: "local",
+            ENVIRONMENT: staging ? "staging" : "local",
             ADMIN_ORIGIN: origin,
             ACCESS_ISSUER: issuer,
             ACCESS_AUD: "local",

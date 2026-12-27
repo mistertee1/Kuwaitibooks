@@ -51,7 +51,22 @@ async function stats() {
     cards = el("stats");
   out.replaceChildren();
   cards.replaceChildren();
-  const { rows, from, to } = await api("analytics?" + p);
+  el("ranking").replaceChildren();
+  const { rows, from, to, ranking } = await api("analytics?" + p);
+  el("no-ranks").hidden = !!ranking.length;
+  el("rank-table").hidden = !ranking.length;
+  for (const r of ranking) {
+    const tr = text(el("ranking"), "tr", "");
+    for (const v of [
+      r.title,
+      r.grade,
+      r.version,
+      r.opens,
+      r.reads,
+      r.downloads,
+    ])
+      text(tr, "td", String(v));
+  }
   form.querySelector<HTMLInputElement>("[name=from]")!.value = from;
   form.querySelector<HTMLInputElement>("[name=to]")!.value = to;
   for (const ev of [

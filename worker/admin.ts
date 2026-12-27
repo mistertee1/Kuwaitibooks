@@ -72,7 +72,18 @@ export async function analytics(env: Env, p: URLSearchParams) {
   )
     .bind(hour(a), hour(a), hour(2 * a - b), hour(b), ...values)
     .all();
-  return json({ from, to, rows: results });
+  const ranking = await env.DB.prepare(
+    `SELECT b.title,c.grade,c.subject,v.id AS version,
+   SUM(CASE WHEN event='book_open' THEN total ELSE 0 END) AS opens,
+   SUM(CASE WHEN event='preview_started' THEN total ELSE 0 END) AS reads,
+   SUM(CASE WHEN event='download_response_success' THEN total ELSE 0 END) AS downloads
+   FROM metrics m JOIN versions v ON m.version=v.id JOIN books b ON b.id=v.book JOIN curriculum c ON c.id=b.course
+   WHERE hour>=? AND hour<? AND event IN ('book_open','preview_started','download_response_success') ${clauses.length ? " AND " + clauses.join(" AND ") : ""}
+   GROUP BY v.id ORDER BY opens DESC, reads DESC, downloads DESC, v.id LIMIT 20`,
+  )
+    .bind(hour(a), hour(b), ...values)
+    .all();
+  return json({ from, to, rows: results, ranking: ranking.results });
 }
 export async function admin(
   req: Request,

@@ -814,3 +814,11 @@ body:has(#reader:not([hidden])) #book {
     font-size: clamp(1.4rem, 7vw, 2.1rem);
   }
 }
+.staging-note {
+  background: var(--brand-gold);
+  color: var(--brand-ink);
+  padding: 5px 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+}

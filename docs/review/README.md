@@ -17,3 +17,9 @@
 ![رمز الكتاب](../../public/brand/mark.svg)
 
 [الأفقي](../../public/brand/horizontal.svg) · [الرأسي](../../public/brand/vertical.svg) · [الأحادي](../../public/brand/vertical-mono.svg) · [المعكوس](../../public/brand/horizontal-reverse.svg) · [دليل الاستخدام](../../DESIGN.md)
+
+## معاينة Cloudflare في 27 ديسمبر 2026
+
+لقطتان من بيئة الاختبار المستقلة في Chromium بعرض 390 بكسل. تظهر لافتة التجربة في أعلى الصفحة. المحتوى مولّد للتجربة ولا يتضمن أي نسخة من ملفات المنهج.
+
+[الرئيسية](staging-home.png) · [قارئ عينة الفيزياء](staging-reader.png)

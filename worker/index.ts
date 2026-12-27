@@ -269,8 +269,28 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
       return view.transform(await asset("/detail/"));
     }
   }
-  if (path === "/") record("page_view");
+  if (path === "/" && req.method === "GET") record("page_view");
   const response = await env.ASSETS.fetch(req);
+  if (
+    path === "/" &&
+    publicSite &&
+    !u.search &&
+    response.ok &&
+    (await db.prepare("SELECT 1 FROM live LIMIT 1").first())
+  ) {
+    const view = new HTMLRewriter()
+      .on("head", {
+        element(e) {
+          e.append('<link rel="canonical" href="' + u.origin + '/">', {
+            html: true,
+          });
+        },
+      })
+      .transform(response);
+    const headers = new Headers(view.headers);
+    headers.set("X-KB-Indexable", "home");
+    return new Response(view.body, { headers });
+  }
   if (response.status !== 404) return response;
   const missing = await asset("/404.html");
   return new Response(missing.body, { status: 404, headers: missing.headers });
@@ -299,12 +319,15 @@ export default {
     h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     h.set("X-Frame-Options", "DENY");
     h.set("Cache-Control", "private, no-store");
+    const home = url.pathname === "/" && h.get("X-KB-Indexable") === "home";
+    h.delete("X-KB-Indexable");
     if (
       env.ENVIRONMENT !== "production" ||
+      url.protocol !== "https:" ||
       env.PUBLIC_ORIGIN !== url.origin ||
       url.search ||
       res.status !== 200 ||
-      !/^\/books\/[a-z0-9-]+\/$/.test(url.pathname)
+      (!home && !/^\/books\/[a-z0-9-]+\/$/.test(url.pathname))
     )
       h.set("X-Robots-Tag", "noindex");
     if (res.status >= 400)

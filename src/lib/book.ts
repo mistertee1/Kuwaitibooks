@@ -5,8 +5,18 @@ const book = el("book"),
   pages = Number(book.dataset.pages);
 const note = el("note"),
   save = el("save");
-if (document.referrer.startsWith(location.origin + "/library/"))
-  el<HTMLAnchorElement>("back").href = document.referrer;
+try {
+  const back = JSON.parse(sessionStorage.getItem("kb:return") || "null");
+  if (
+    back?.id === id &&
+    typeof back.path === "string" &&
+    back.path.startsWith("/library/")
+  ) {
+    const url = new URL(back.path, location.origin);
+    if (url.origin === location.origin && url.pathname === "/library/")
+      el<HTMLAnchorElement>("back").href = url.href;
+  }
+} catch {}
 function label() {
   const on = favorites().has(id);
   save.setAttribute("aria-pressed", String(on));
