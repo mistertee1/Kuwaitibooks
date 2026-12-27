@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+<Layout title="إدارة كويتي بوكس">
+<div class="bar"><h1>إدارة المكتبة</h1><strong id="role"></strong></div>
+<p id="notice" role="status">جارٍ التحقق من الصلاحيات…</p>
+<section id="insights" hidden><h2>نشاط المكتبة</h2>
+<form class="filters" id="period">
+<label>من<input type="date" name="from"/></label><label>إلى<input type="date" name="to"/></label>
+<label>الصف<select name="grade"><option value="">الكل</option>{Array.from({length:12},(_,i)=><option>{i+1}</option>)}</select></label>
+<label>الفصل<select name="semester"><option value="">الكل</option><option value="1">الأول</option><option value="2">الثاني</option></select></label>
+<label>المسار<select name="track"><option value="">الكل</option><option value="science">علمي</option><option value="literary">أدبي</option></select></label>
+<label>المادة<select name="subject"><option value="">الكل</option></select></label>
+<button class="primary">تطبيق</button></form>
+<div id="stats"></div>
+<div class="panel"><h2>المقارنة بالفترة السابقة</h2><p>بتوقيت الكويت. نجاح الاستجابة ما يثبت اكتمال حفظ الملف.</p>
+<table><thead><tr><th>الحدث</th><th>الفترة الحالية</th><th>الفترة السابقة</th></tr></thead><tbody id="events"></tbody></table></div>
+<h2>مصادر البيانات</h2>
+<dl>{['الجلسات والزوار النشطون','مصادر الزيارات والأجهزة','فهرسة Google','إيرادات الإعلانات','تكلفة البنية والتنبيهات'].map(name=><div><dt>{name}</dt><dd>غير متاح</dd></div>)}</dl></section>
+<section id="sync" class="panel" hidden><h2>مزامنة R2</h2><p>حصر فقط. الملفات الجديدة تدخل المراجعة ولا تُنشر تلقائياً.</p><div class="buttons"><button id="dry">معاينة الحصر</button><button id="run" disabled>مزامنة الفهرس</button></div><p role="status"></p></section>
+<section id="catalog" class="panel" hidden><h2>مراجعة الإصدارات</h2><div id="versions"></div></section>
+<section class="panel" hidden id="reports"><h2>بلاغات الطلاب</h2></section>
+<section class="panel" hidden id="audit"><h2>سجل الإدارة</h2></section>
+<section class="panel" hidden id="settings"><h2>إعدادات البلاغات</h2><button id="switch"></button></section>
+<script src="../lib/admin.ts"></script>
+</Layout>

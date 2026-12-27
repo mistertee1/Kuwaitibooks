@@ -1,0 +1,218 @@
+import {
+  getDocument,
+  GlobalWorkerOptions,
+  type PDFDocumentProxy,
+} from "pdfjs-dist";
+import workerURL from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import { el, send, store } from "./local";
+GlobalWorkerOptions.workerSrc = workerURL;
+const reader = el("reader"),
+  status = el("reader-status"),
+  canvas = el<HTMLCanvasElement>("canvas"),
+  field = el<HTMLInputElement>("page");
+const find = el<HTMLFormElement>("find"),
+  strip = el("strip"),
+  retry = el("retry");
+let doc: PDFDocumentProxy | undefined,
+  zoom = 1,
+  sequence = 0,
+  session = 0;
+export async function open(id: string, version: number, last: string) {
+  if (!reader.hidden) return;
+  const key = id + ":" + version,
+    active = ++session;
+  let resizeTimer = 0;
+  const resize = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (active === session) void draw(num);
+    }, 150);
+  };
+  reader.hidden = false;
+  el("close").focus();
+  reader.scrollIntoView();
+  status.textContent = "جارٍ تحميل الكتاب…";
+  retry.hidden = true;
+  let num = Number(last) || 1;
+  const event = (event: string) =>
+    send("events", { id, version, event }).catch(() => {});
+  function close() {
+    session++;
+    window.removeEventListener("resize", resize);
+    clearTimeout(resizeTimer);
+    sequence++;
+    if (document.fullscreenElement) void document.exitFullscreen();
+    reader.hidden = true;
+    strip.hidden = true;
+    find.hidden = true;
+    strip.replaceChildren();
+    void doc?.loadingTask.destroy();
+    doc = undefined;
+    canvas.width = 0;
+    zoom = 1;
+    el("open").focus();
+  }
+  el("close").onclick = close;
+  retry.onclick = () => {
+    close();
+    el("open").click();
+  };
+  const error = () => {
+    if (reader.hidden || session !== active) return;
+    status.textContent = "تعذّر عرض الصفحة. جرّب مرة ثانية أو نزّل الكتاب.";
+    retry.hidden = false;
+    void event("preview_error");
+  };
+  async function draw(n: number) {
+    const seq = ++sequence;
+    if (!doc) return;
+    num = Math.min(doc.numPages, Math.max(1, Math.round(n) || 1));
+    field.value = String(num);
+    el<HTMLButtonElement>("prior").disabled = num === 1;
+    el<HTMLButtonElement>("after").disabled = num === doc.numPages;
+    try {
+      const page = await doc.getPage(num);
+      if (sequence !== seq) return;
+      const width =
+        Math.min(920, canvas.parentElement!.clientWidth - 12) * zoom;
+      const view = page.getViewport({
+        scale: width / page.getViewport({ scale: 1 }).width,
+      });
+      const ratio = Math.min(
+        2,
+        devicePixelRatio,
+        Math.sqrt(8000000 / (view.width * view.height)),
+      );
+      const buffer = document.createElement("canvas");
+      buffer.width = Math.ceil(view.width * ratio);
+      buffer.height = Math.ceil(view.height * ratio);
+      await page.render({
+        canvas: buffer,
+        viewport: view,
+        transform: [ratio, 0, 0, ratio, 0, 0],
+      }).promise;
+      if (seq !== sequence) return;
+      canvas.width = buffer.width;
+      canvas.height = buffer.height;
+      canvas.style.width = view.width + "px";
+      canvas.style.maxWidth = zoom * 100 + "%";
+      canvas.style.height = "auto";
+      canvas.getContext("2d")!.drawImage(buffer, 0, 0);
+      canvas.setAttribute("aria-label", "صفحة " + num);
+      canvas.parentElement!.scrollTo(0, 0);
+      store(key, String(num));
+      el("report").querySelector("input")!.value = String(num);
+      status.textContent = "صفحة " + num + " من " + doc.numPages;
+      const txt = await page.getTextContent();
+      if (
+        seq === sequence &&
+        txt.items.some((item) => "str" in item && item.str.trim())
+      )
+        find.hidden = false;
+    } catch {
+      if (seq === sequence) error();
+    }
+  }
+  try {
+    const opened = await getDocument({
+      url: "/api/v1/books/" + id + "/preview?v=" + version,
+      useWasm: false,
+      enableXfa: false,
+      disableAutoFetch: true,
+      disableStream: true,
+      rangeChunkSize: 262144,
+      standardFontDataUrl: "/pdf-fonts/",
+      cMapUrl: "/cmaps/",
+      cMapPacked: true,
+    }).promise;
+    if (reader.hidden || active !== session) {
+      await opened.loadingTask.destroy();
+      return;
+    }
+    doc = opened;
+    window.addEventListener("resize", resize);
+    field.max = String(doc.numPages);
+    el("total").textContent = "من " + doc.numPages;
+    await draw(num);
+    if (session !== active) return;
+    if (retry.hidden) void event("preview_started");
+  } catch {
+    error();
+    return;
+  }
+  field.onchange = () => draw(Number(field.value));
+  el("prior").onclick = () => draw(num - 1);
+  el("after").onclick = () => draw(num + 1);
+  el("plus").onclick = () => {
+    zoom = Math.min(3, zoom + 0.25);
+    void draw(num);
+  };
+  el("minus").onclick = () => {
+    zoom = Math.max(0.5, zoom - 0.25);
+    void draw(num);
+  };
+  el("full").hidden = !document.fullscreenEnabled;
+  el("full").onclick = () =>
+    document.fullscreenElement
+      ? document.exitFullscreen()
+      : reader.requestFullscreen();
+  reader.onfullscreenchange = () => void draw(num);
+  el("thumbs").onclick = async () => {
+    strip.hidden = !strip.hidden;
+    if (strip.hidden || !doc) return;
+    strip.replaceChildren();
+    try {
+      for (
+        let i = Math.max(1, num - 2);
+        i <= Math.min(doc.numPages, num + 4);
+        i++
+      ) {
+        const page = await doc.getPage(i);
+        if (strip.hidden || !doc) return;
+        const c = document.createElement("canvas"),
+          button = document.createElement("button");
+        const view = page.getViewport({
+          scale: 85 / page.getViewport({ scale: 1 }).width,
+        });
+        c.width = view.width;
+        c.height = view.height;
+        await page.render({ canvas: c, viewport: view }).promise;
+        button.append(c, String(i));
+        button.onclick = () => {
+          strip.hidden = true;
+          void draw(i);
+        };
+        strip.append(button);
+      }
+    } catch {
+      error();
+    }
+  };
+  find.onsubmit = async (e) => {
+    e.preventDefault();
+    const q = find.querySelector("input")!.value.trim().toLowerCase();
+    if (!q || !doc) return;
+    const seq = sequence;
+    status.textContent = "جارٍ البحث…";
+    try {
+      for (let step = 1; step <= doc.numPages; step++) {
+        const i = ((num + step - 1) % doc.numPages) + 1;
+        const text = await (await doc.getPage(i)).getTextContent();
+        if (seq !== sequence) return;
+        if (
+          text.items
+            .map((v) => ("str" in v ? v.str : ""))
+            .join(" ")
+            .toLowerCase()
+            .includes(q)
+        ) {
+          await draw(i);
+          return;
+        }
+      }
+      status.textContent = "ما لقينا النص في الكتاب.";
+    } catch {
+      error();
+    }
+  };
+}

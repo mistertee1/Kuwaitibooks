@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Search from '../components/Search.astro'
+---
+<Layout title="المكتبة" active="/library/">
+<div class="bar"><h1 id="heading">مكتبة الكتب</h1><a id="clear" href="/library/">مسح الفلاتر</a></div>
+<Search/>
+<div class="filters" id="filters">
+<label>الصف<select name="grade"><option value="">كل الصفوف</option>{Array.from({length:12},(_,i)=><option value={i+1}>الصف {i+1}</option>)}</select></label>
+<label>الفصل<select name="semester"><option value="">الفصلان</option><option value="1">الأول</option><option value="2">الثاني</option></select></label>
+<label id="track">المسار<select name="track"><option value="">كل المسارات</option><option value="science">علمي</option><option value="literary">أدبي</option></select></label>
+<label>المادة<select name="subject"><option value="">كل المواد</option></select></label>
+</div>
+<p role="status" id="message">جارٍ فتح المكتبة…</p>
+<div id="results"></div><div class="bar"><button id="prev" hidden>السابق</button><button id="next" hidden>التالي</button></div>
+<noscript>فعّل جافاسكربت لعرض نتائج البحث.</noscript>
+<script src="../lib/library.ts"></script>
+</Layout>

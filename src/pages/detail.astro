@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Icon from '../components/Icon.astro'
+---
+<Layout title="تفاصيل الكتاب">
+<a class="back" href="/library/" id="back">العودة للمكتبة</a>
+<article id="book">
+<div class="cover"><img src="/brand/mark-reverse.svg" alt="" width="84" height="84"/><strong data-value="title"></strong><span data-value="grade"></span></div>
+<div class="info"><h1 data-value="title"></h1><p data-value="grade"></p>
+<dl>{[['edition','الطبعة'],['pages','عدد الصفحات'],['bytes','حجم الملف'],['level','المراجعة']].map(([field,label])=><div><dt>{label}</dt><dd data-value={field}></dd></div>)}
+<div><dt>المصدر</dt><dd><a id="source" rel="noreferrer"></a></dd></div></dl>
+<div class="buttons"><button class="primary" id="open"><Icon name="book-open"/>اقرأ الكتاب</button><a data-file download><Icon name="download"/>تنزيل</a><button id="save" aria-pressed="false"><Icon name="bookmark"/><span>أضف للمفضلة</span></button></div></div>
+</article>
+<p role="status" id="note"></p>
+<section id="reader" aria-label="قارئ الكتاب" hidden>
+<div class="buttons">
+<button id="close">إغلاق</button><button id="minus" aria-label="تصغير">−</button><button id="plus" aria-label="تكبير">+</button><button id="full" aria-label="ملء الشاشة"><Icon name="expand"/></button>
+<button id="prior">السابقة</button><label>صفحة <input id="page" type="number" min="1" value="1"/></label><span id="total"></span><button id="after">التالية</button>
+<button id="thumbs">المصغرات</button><a data-file download>تنزيل</a>
+</div>
+<form id="find" hidden><input aria-label="بحث داخل الكتاب" type="search" maxlength="80"/><button>بحث في النص</button></form>
+<p id="reader-status" role="status"></p><button id="retry" hidden>إعادة المحاولة</button>
+<div id="strip" hidden></div><div class="paper" tabindex="0" role="region" aria-label="صفحة الكتاب"><canvas id="canvas"></canvas></div>
+</section>
+<details id="report"><summary>بلّغ عن مشكلة في الكتاب</summary>
+<form class="filters"><label>رقم الصفحة<input type="number" name="page" min="1" value="1" required/></label>
+<label>المشكلة<select name="reason"><option value="answer">خطأ في الحل</option><option value="page">صفحة غير واضحة</option><option value="edition">طبعة مختلفة</option><option value="rights">حقوق النشر</option><option value="other">أخرى</option></select></label>
+<button class="primary">إرسال البلاغ</button></form><p role="status"></p></details>
+<section id="related" hidden><h2>من نفس الصف</h2></section>
+<script src="../lib/book.ts"></script>
+</Layout>

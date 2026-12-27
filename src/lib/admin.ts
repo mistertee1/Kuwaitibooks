@@ -1,0 +1,205 @@
+import { el } from "./local";
+const roleNames: Record<string, string> = {
+  owner: "المالك",
+  analyst: "محلل • قراءة فقط",
+  catalog: "إدارة الفهرس",
+  publisher: "ناشر",
+  reviewer: "مراجع",
+  support: "الدعم",
+};
+const names: Record<string, string> = {
+  page_view: "مشاهدات الرئيسية",
+  book_open: "فتح كتاب",
+  preview_started: "بدء القراءة",
+  preview_error: "تعذّر القراءة",
+  download_requested: "طلبات التنزيل",
+  download_response_success: "استجابات التنزيل",
+  search_zero_results: "بحث بلا نتائج",
+};
+const notice = el("notice");
+async function api(path: string, body?: object) {
+  const r = await fetch(
+    "/api/v1/admin/" + path,
+    body
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        }
+      : {},
+  );
+  if (!r.ok) throw Error();
+  return r.json();
+}
+const failed = () => {
+  notice.textContent =
+    "تعذّر إتمام العملية. تحقق من الصلاحيات والبيانات وأعد المحاولة.";
+};
+function text(parent: HTMLElement, tag: string, value: string) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  parent.append(node);
+  return node;
+}
+async function stats() {
+  const form = el<HTMLFormElement>("period"),
+    p = new URLSearchParams();
+  new FormData(form).forEach((v, k) => {
+    if (v) p.set(k, String(v));
+  });
+  const out = el("events"),
+    cards = el("stats");
+  out.replaceChildren();
+  cards.replaceChildren();
+  const { rows, from, to } = await api("analytics?" + p);
+  form.querySelector<HTMLInputElement>("[name=from]")!.value = from;
+  form.querySelector<HTMLInputElement>("[name=to]")!.value = to;
+  for (const ev of [
+    "book_open",
+    "preview_started",
+    "download_requested",
+    "download_response_success",
+  ]) {
+    const card = text(cards, "div", names[ev]);
+    text(
+      card,
+      "strong",
+      String(
+        rows.find((r: { event: string }) => r.event === ev)?.current ?? "—",
+      ),
+    );
+  }
+  for (const r of rows) {
+    const tr = text(out, "tr", "");
+    for (const val of [names[r.event] || r.event, r.current, r.previous])
+      text(tr, "td", String(val));
+  }
+  notice.textContent = rows.length
+    ? "عدادات مجمعة حسب الساعة، بدون معرف للطالب."
+    : "ما في بيانات مسجلة لهالفترة.";
+}
+async function start() {
+  const { role, actions }: { role: string; actions: string[] } =
+    await api("overview");
+  el("role").textContent = roleNames[role];
+  notice.textContent = "";
+  if (actions.includes("analytics")) {
+    el("insights").hidden = false;
+    const subjects =
+      el("period").querySelector<HTMLSelectElement>("[name=subject]")!;
+    for (const s of await (await fetch("/api/v1/subjects")).json())
+      subjects.add(new Option(s.subject_name, s.subject));
+    el("period").onsubmit = (e) => {
+      e.preventDefault();
+      stats().catch(failed);
+    };
+    await stats();
+  }
+  if (actions.includes("sync")) {
+    const dry = el<HTMLButtonElement>("dry"),
+      run = el<HTMLButtonElement>("run");
+    el("sync").hidden = false;
+    async function sync(dryRun: boolean) {
+      dry.disabled = run.disabled = true;
+      let cursor = null,
+        count = 0,
+        ignored = 0,
+        unknown = 0;
+      const msg = el("sync").querySelector("p[role]")!;
+      try {
+        do {
+          const result = await api("sync", { dryRun, cursor });
+          cursor = result.next;
+          count += result.scanned;
+          ignored += result.ignored;
+          unknown += result.unknown;
+          msg.textContent = `الحصر ${count}، المستبعد ${ignored}، غير الواضح ${unknown}`;
+        } while (cursor);
+        run.disabled = !dryRun;
+      } catch {
+        msg.textContent = "توقفت المزامنة. أعد المعاينة للاستئناف بأمان.";
+      } finally {
+        dry.disabled = false;
+      }
+    }
+    dry.onclick = () => sync(true);
+    run.onclick = () => sync(false);
+  }
+  if (actions.includes("catalog")) {
+    el("catalog").hidden = false;
+    const versions = await api("catalog");
+    if (!versions.length) text(el("versions"), "p", "لا توجد إصدارات مسجّلة.");
+    const labels: Record<string, string> = {
+      review: "تسجيل مراجعة",
+      approve: "اعتماد",
+      publish: "نشر",
+      withdraw: "سحب",
+    };
+    for (const row of versions) {
+      const line = text(
+        el("versions"),
+        "div",
+        row.title +
+          " · " +
+          row.id +
+          " · " +
+          row.state +
+          " · " +
+          row.reviews +
+          " مراجعة",
+      );
+      line.className = "buttons";
+      for (const a of row.state === "reviewing"
+        ? ["review", "approve"]
+        : row.state === "approved"
+          ? ["publish"]
+          : row.state === "published"
+            ? ["withdraw"]
+            : []) {
+        if (!actions.includes(a)) continue;
+        text(line, "button", labels[a]).onclick = async () => {
+          const evidence = a === "review" ? prompt("مرجع المراجعة") : undefined;
+          if (
+            (a === "review" && !evidence) ||
+            !confirm(labels[a] + " — " + row.title + "؟")
+          )
+            return;
+          try {
+            await api(a, { version: row.id, evidence });
+            location.reload();
+          } catch {
+            failed();
+          }
+        };
+      }
+    }
+  }
+  for (const a of ["reports", "audit"])
+    if (actions.includes(a)) {
+      el(a).hidden = false;
+      const lines = await api(a);
+      if (!lines.length) text(el(a), "p", "لا توجد سجلات.");
+      for (const row of lines)
+        text(
+          el(a),
+          "p",
+          a === "reports"
+            ? `نسخة ${row.version} · صفحة ${row.page} · ${row.reason}`
+            : `${row.created} UTC · ${row.action} · ${row.target} · ${row.result}`,
+        );
+    }
+  if (actions.includes("settings")) {
+    el("settings").hidden = false;
+    const enabled = !(await api("settings")).some(
+      (r: { key: string; value: string }) =>
+        r.key === "reports" && r.value === "false",
+    );
+    const button = el("switch");
+    button.textContent = enabled ? "إيقاف البلاغات" : "تشغيل البلاغات";
+    button.onclick = () =>
+      api("settings", { enabled: !enabled })
+        .then(() => location.reload())
+        .catch(failed);
+  }
+}
+start().catch(failed);

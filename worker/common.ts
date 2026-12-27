@@ -103,9 +103,22 @@ export async function catalogue(env: Env, p: URLSearchParams) {
     ادبي: "literary",
     اول: "1",
     ثاني: "2",
-    "الثاني عشر": "12",
+    اولى: "1",
+    ثالث: "3",
+    رابع: "4",
+    خامس: "5",
+    سادس: "6",
+    سابع: "7",
+    ثامن: "8",
+    تاسع: "9",
+    عاشر: "10",
   };
-  for (let word of q
+  const terms = q.replace(/(?:ال)?فصل\s+(?:ال)?(اول|ثاني|[12])/g, (_, term) => {
+    clauses.push("semester=?");
+    values.push(["اول", "1"].includes(term) ? 1 : 2);
+    return " ";
+  });
+  for (let word of terms
     .replace(/(ال)?ثاني عشر/g, "12")
     .replace(/(ال)?حادي عشر/g, "11")
     .split(/\s+/)
@@ -115,6 +128,8 @@ export async function catalogue(env: Env, p: URLSearchParams) {
       ["كتاب", "حل", "الصف", "صف", "الفصل", "فصل", "حلول"].includes(word)
     )
       continue;
+    if (word.startsWith("ال") && Object.hasOwn(aliases, word.slice(2)))
+      word = word.slice(2);
     word = Object.hasOwn(aliases, word) ? aliases[word] : word;
     if (/^\d+$/.test(word)) {
       clauses.push("grade=?");

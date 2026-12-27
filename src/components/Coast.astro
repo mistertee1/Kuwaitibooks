@@ -1,0 +1,26 @@
+<svg class="coast" viewBox="0 0 540 312" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#4AB098"/><stop offset="1" stop-color="#08584F"/></linearGradient>
+ <linearGradient id="sphere"><stop stop-color="#EAFFF1"/><stop offset=".45" stop-color="#77CEAD"/><stop offset="1" stop-color="#127765"/></linearGradient>
+ <pattern id="tiles" width="8" height="8" patternUnits="userSpaceOnUse"><path d="m0 0 4 4L8 0M0 8l4-4 4 4" stroke="#08665A" opacity=".44"/></pattern>
+</defs>
+<circle cx="208" cy="165" r="118" fill="#F4C76B"/>
+<circle cx="208" cy="165" r="136" stroke="#F4C76B" stroke-dasharray="2 7"/>
+<path d="M4 163H198M47 180H209M204 106H348M276 118H397M98 135H190" stroke="#FFDEA0" stroke-width="3" stroke-linecap="round"/>
+<path d="M0 226V153h22v-34l18-15v122h6v-94h21v94h9v-60h23v60h15v-32h33v32h65v-41h42v41h93v-60h14v60h8v-32h25v32h7v-18h32v18Z" fill="#35917F"/>
+<path d="M0 236v-53h25v53h8v-78h12v-10h4v10h9v78h5v-38h37v38h9v-60l17-13v73h11v-35h12v35h43v-26h52v26h71v-50h19v50h7v-35h55v35Z" fill="#124A47"/>
+<g stroke="#F3D489" stroke-width="2" stroke-dasharray="4 6"><path d="M42 167v59M49 167v59M116 184v37M322 194v30"/></g>
+<path d="M155 235 168 83l8 152M240 235 254 17l14 218M300 235l6-137 7 137" fill="#FBF7DC"/>
+<path d="M168 83v152h8ZM254 17v218h14ZM306 98v137h7Z" fill="#8EC5AA"/>
+{[[168,154,22],[254,89,16],[254,154,35]].map(([x,y,r])=><g>
+<circle cx={x} cy={y} r={r} fill="url(#sphere)" stroke="#135951" stroke-width="1.5"/>
+<circle cx={x} cy={y} r={r} fill="url(#tiles)"/>
+<path d={'M'+(x-r)+' '+y+'q'+r+' '+(r*.36)+' '+r*2+' 0'} stroke="#0E5E53" stroke-width={r/4}/>
+<path d={'M'+(x-r)+' '+(y-2)+'q'+r+' '+(r*.36)+' '+r*2+' 0'} stroke="#E7F4DF" stroke-width="1.7"/>
+</g>)}
+<path d="M0 225Q230 222 355 241Q460 251 540 290V312H0Z" fill="url(#sea)"/>
+<path d="M0 228Q233 225 356 244M22 254h122m21-1h42M5 273h82m46-5h107M11 291h38m54-5h56m40 10h109m11-16h129" stroke="#A7E6BD" opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M215 231h70m-51 9h38m-26 8h28m-45 7h29m-8 9h20m-103-31h16m-11 9h15" stroke="#F4C76B" stroke-width="2" stroke-linecap="round"/>
+<path d="M317 258q51 13 102-4l-14 16h-72Z" fill="#142D35"/><path d="M334 252q33-21 48-86l-6 85ZM385 181l21 67h-25Z" fill="#FBF9E6"/><path d="m379 163-3 94" stroke="#142D35" stroke-width="2"/>
+<path d="M57 70q12-2 18 7 1-11 14-15M104 56q7 0 11 6 4-9 12-10M345 69q10 0 17 7 4-10 17-11" stroke="#E4F5EC" stroke-width="3" stroke-linecap="round"/>
+</svg>
