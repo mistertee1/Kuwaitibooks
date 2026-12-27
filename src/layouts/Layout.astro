@@ -25,5 +25,5 @@ const {title,active=''}=Astro.props
 <button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><span class="light"><Icon name="moon"/></span><span class="night"><Icon name="sun"/></span></button></div>
 </div></header>
 <main class="wrap" id="main"><slot/></main>
-<footer><div class="wrap"><div><strong>كويتي بوكس</strong><p>منصة مستقلة عن وزارة التربية الكويتية</p></div><nav aria-label="روابط إضافية">{[['method','طريقة المراجعة'],['about','عن المنصة'],['privacy','الخصوصية'],['rights','حقوق النشر'],['contact','تواصل معنا']].map(([href,t])=><a href={'/'+href+'/'}>{t}</a>)}</nav></div></footer>
+<footer><div class="wrap"><div><strong>كويتي بوكس</strong><p>منصة مستقلة عن وزارة التربية الكويتية</p></div><nav aria-label="روابط إضافية">{[['method','طريقة المراجعة'],['about','عن المنصة'],['privacy','سياسة الخصوصية'],['terms','شروط الاستخدام'],['cookies','التخزين والإعلانات'],['rights','حقوق النشر'],['contact','تواصل معنا']].map(([href,t])=><a href={'/'+href+'/'} aria-current={active==='/'+href+'/'?'page':undefined}>{t}</a>)}</nav></div></footer>
 </body></html>

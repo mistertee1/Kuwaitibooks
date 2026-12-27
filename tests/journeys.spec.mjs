@@ -373,3 +373,43 @@ test("anonymous navigation from stages to tracks, subject and reader", async ({
   await page.locator("#query").fill("فيزياء");
   await expect(page.locator("#sections a")).toHaveCount(1);
 });
+
+test("legal policies are reachable without an account", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  const routes = [
+    ["/privacy/", "سياسة الخصوصية"],
+    ["/terms/", "شروط الاستخدام"],
+    ["/cookies/", "سياسة التخزين والإعلانات"],
+    ["/rights/", "حقوق النشر والإبلاغ"],
+    ["/contact/", "تواصل معنا"],
+    ["/about/", "عن كويتي بوكس"],
+    ["/method/", "طريقة مراجعة الكتب"],
+  ];
+  await page.goto("/");
+  const origin = new URL(page.url()).origin;
+  const external = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).origin !== origin)
+      external.push(request.url());
+  });
+  for (const [path, title] of routes) {
+    await page.locator('footer a[href="' + path + '"]').click();
+    await expect(page.locator("main h1")).toHaveText(title);
+    await expect(page.locator("main time")).toHaveAttribute(
+      "datetime",
+      "2026-12-28",
+    );
+    await expect(
+      page.locator('footer a[href="' + path + '"]'),
+    ).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("main h2").first()).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+  }
+  await page.goto("/cookies/");
+  await expect(page.locator("main")).toContainText("الإعلانات معطلة حاليًا");
+  await page.locator("#theme").click();
+  await check(page, "legal-dark");
+  expect(external).toEqual([]);
+});
