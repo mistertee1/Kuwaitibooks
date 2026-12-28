@@ -10,15 +10,17 @@ try {
   if (
     back?.id === id &&
     typeof back.path === "string" &&
-    (back.path.startsWith("/library/") || back.path.startsWith("/grades/"))
+    back.path.startsWith("/")
   ) {
     const url = new URL(back.path, location.origin);
     if (
       url.origin === location.origin &&
-      ["/library/", "/grades/"].includes(url.pathname)
+      ["/library/", "/grades/", "/covers/"].includes(url.pathname)
     ) {
       el<HTMLAnchorElement>("back").href = url.href;
       if (url.pathname === "/grades/") el("back").textContent = "العودة للمواد";
+      if (url.pathname === "/covers/")
+        el("back").textContent = "العودة للأغلفة";
     }
   }
 } catch {}

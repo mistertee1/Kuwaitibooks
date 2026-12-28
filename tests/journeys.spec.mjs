@@ -411,3 +411,84 @@ test("legal policies are reachable without an account", async ({ page }) => {
   await check(page, "legal-dark");
   expect(external).toEqual([]);
 });
+
+test("review gallery labels exceptions and restores filters after a book", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    const activate = () => {
+      if (!document.documentElement) return;
+      document.documentElement.dataset.trial = "1";
+      observer.disconnect();
+    };
+    const observer = new MutationObserver(activate);
+    observer.observe(document, { childList: true });
+    activate();
+  });
+  await page.route("**/api/v1/books?scope=trial&page=1", (route) =>
+    route.fulfill({
+      json: {
+        more: false,
+        items: [
+          {
+            id,
+            version: 1,
+            title: "الأحياء",
+            kind: "trial",
+            grade: 12,
+            track: "science",
+            review: "hold",
+          },
+          {
+            id: "fixture-manual",
+            version: 2,
+            title: "الفيزياء",
+            kind: "trial",
+            grade: 12,
+            track: "science",
+            review: "manual",
+          },
+          {
+            id: "fixture-regular",
+            version: 3,
+            title: "الرياضيات",
+            kind: "trial",
+            grade: 9,
+            track: "common",
+            review: "trial",
+          },
+        ],
+      },
+    }),
+  );
+  await page.route("**/api/v1/books/*/cover?*", (route) =>
+    route.fulfill({ path: "public/brand/mark.png", contentType: "image/png" }),
+  );
+  await page.goto("/covers/");
+  const buttons = page.locator("#gallery button");
+  await expect(buttons).toHaveCount(3);
+  await page.locator("#review-filter").selectOption("manual");
+  await expect(buttons).toHaveCount(1);
+  await expect(buttons).toContainText("تحتاج تدقيقًا يدويًا");
+  await page.locator("#review-filter").selectOption("hold");
+  await page.locator("#grade-filter").selectOption("12");
+  await page.locator("#subject-filter").fill("احياء");
+  await expect(buttons).toHaveCount(1);
+  await expect(buttons).toContainText("موقوفة عن النشر");
+  await buttons.click();
+  await expect(page.locator("#cover-notice")).toContainText("تداخل");
+  await page.locator("#open-book").click();
+  await expect(page.locator("#back")).toHaveText("العودة للأغلفة");
+  await page.locator("#back").click();
+  await expect(page.locator("#review-filter")).toHaveValue("hold");
+  await expect(page.locator("#grade-filter")).toHaveValue("12");
+  await expect(page.locator("#subject-filter")).toHaveValue("احياء");
+  await expect(buttons).toHaveCount(1);
+  await check(page, "review gallery");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});

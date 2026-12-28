@@ -33,3 +33,9 @@ export async function send(path: string, body: object, signal?: AbortSignal) {
 }
 
 export { searchable } from "./search";
+
+export function reviewNotice(status?: string) {
+  if (status === "hold") return "موقوفة عن النشر · تداخل في الإجابات";
+  if (status === "manual") return "تحتاج تدقيقًا يدويًا";
+  return "";
+}

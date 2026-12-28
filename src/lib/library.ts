@@ -1,4 +1,4 @@
-import { read, store, favorites, el } from "./local";
+import { read, store, favorites, el, reviewNotice } from "./local";
 const trial =
   !!document.documentElement.dataset.trial &&
   !new URLSearchParams(location.search).has("samples");
@@ -101,7 +101,8 @@ function show(item: Item, container: HTMLElement = results) {
     img.alt = "";
     a.className = "illustrated";
     a.append(img);
-    if (item.review === "hold") meta.textContent += " · تحتاج تصحيحًا";
+    const notice = reviewNotice(item.review);
+    if (notice) meta.textContent += " · " + notice;
   }
   a.append(title, meta, go);
   container.append(a);

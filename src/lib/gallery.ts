@@ -1,7 +1,8 @@
-import { el, searchable } from "./local";
+import { el, searchable, reviewNotice } from "./local";
 const count = el("cover-count"),
   gallery = el("gallery"),
   grade = el<HTMLSelectElement>("grade-filter"),
+  review = el<HTMLSelectElement>("review-filter"),
   q = el<HTMLInputElement>("subject-filter"),
   zoom = el<HTMLDialogElement>("zoom-cover");
 type Row = {
@@ -11,12 +12,14 @@ type Row = {
   track: string;
   id: string;
   kind: string;
+  review: string;
 };
 const rows: Row[] = [];
 function draw() {
   const selected = rows.filter(
     (x) =>
       (!grade.value || x.grade === Number(grade.value)) &&
+      (!review.value || x.review === review.value) &&
       searchable(x.title).includes(searchable(q.value)),
   );
   count.textContent =
@@ -35,10 +38,32 @@ function draw() {
     im.loading = "lazy";
     im.width = 253;
     im.height = 358;
+    const notice = reviewNotice(x.review);
     b.append(im, title);
+    if (notice) {
+      const marker = document.createElement("strong");
+      marker.textContent = notice;
+      b.append(marker);
+    }
     b.onclick = () => {
       el<HTMLImageElement>("cover-full").src = im.src;
-      el<HTMLAnchorElement>("open-book").href = "/books/" + x.id + "/";
+      const open = el<HTMLAnchorElement>("open-book");
+      open.href = "/books/" + x.id + "/";
+      open.onclick = () => {
+        try {
+          sessionStorage.setItem(
+            "kb:return",
+            JSON.stringify({
+              id: x.id,
+              path: "/covers/#return",
+              grade: grade.value,
+              review: review.value,
+              subject: q.value,
+            }),
+          );
+        } catch {}
+      };
+      el("cover-notice").textContent = notice;
       zoom.setAttribute("aria-label", title);
       zoom.showModal();
     };
@@ -57,7 +82,17 @@ async function start() {
     rows.push(...items.filter((i: Row) => i.kind === "trial"));
     if (!more) break;
   }
-  grade.onchange = q.oninput = draw;
+  if (location.hash === "#return") {
+    try {
+      const back = JSON.parse(sessionStorage.getItem("kb:return") || "null");
+      if (back?.path === "/covers/#return") {
+        grade.value = back.grade;
+        review.value = back.review;
+        q.value = String(back.subject || "").slice(0, 80);
+      }
+    } catch {}
+  }
+  grade.onchange = review.onchange = q.oninput = draw;
   draw();
 }
 start().catch(() => {
