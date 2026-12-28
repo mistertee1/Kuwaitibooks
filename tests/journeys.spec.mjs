@@ -551,3 +551,93 @@ test("study sections respect actual inventory, tracks, versions and return path"
   await page.locator("#study-info button").click();
   await expect(cards).toHaveCount(1);
 });
+
+test("senior study finder filters locally, counts matches and keeps a return path", async ({
+  page,
+}) => {
+  await page.goto("/grades/?grade=12");
+  await expect(page.locator("#directory-heading")).toHaveText("اختر المسار");
+  await page.locator("#grade-study").click();
+  const q = page.locator("#study-query"),
+    rows = page.locator(".study-row:visible");
+  await page.locator("#study-list a").first().waitFor();
+  const requests = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/api/v1/books?")) requests.push(r.url());
+  });
+  const phrase = "بنك اسئلة الفِيزياء";
+  await q.fill(phrase);
+  await expect(rows).toHaveCount(1);
+  await expect(page.locator("#study-count")).toContainText("٢");
+  await expect(rows).toContainText("بنوك الأسئلة");
+  await q.press("Enter");
+  await expect(page.locator("#study-title")).toBeFocused();
+  expect(requests).toHaveLength(0);
+  expect(new URL(page.url()).searchParams.has("q")).toBeFalsy();
+  await page.locator("#study-list article:visible a").click();
+  await page.locator("#back").click();
+  await expect(q).toHaveValue(phrase);
+  await expect(rows).toHaveCount(1);
+  await q.fill("فيزياء النموذج الثاني");
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText("النموذج الثاني");
+  await q.fill("لا نتيجة مطابقة");
+  await expect(page.locator("#study-list article:visible")).toHaveCount(0);
+  await page.locator("#study-info button").click();
+  await expect(q).toHaveValue("");
+  await page.locator("#study-grade").selectOption("11");
+  await q.fill("جيولوجيا");
+  await expect(page.locator(".study-head:visible h3")).toContainText(
+    "علم الأرض",
+  );
+  await page.locator("#study-track").selectOption("literary");
+  await expect(page.locator(".study-group:visible")).toHaveCount(0);
+  await page.locator("#study-reset").click();
+  await expect(page.locator("#study-grade")).toHaveValue("11");
+  await expect(page.locator("#study-count")).toContainText("٢٥٣");
+  await q.fill("وظائف انجليزي");
+  await expect(rows).toHaveCount(1);
+  await check(page, "local study search");
+  for (const width of [320, 390, 768, 1366]) await snap(page, "finder", width);
+  await page.goto("/grades/");
+  await page.locator("#query").fill("فيزياء");
+  await page
+    .locator("#sections a")
+    .filter({ hasText: "الفيزياء" })
+    .first()
+    .click();
+  await page.locator("#back").click();
+  await expect(page.locator("#query")).toHaveValue("فيزياء");
+  await expect(page.locator("#sections a")).toHaveCount(1);
+});
+
+test("typing before the page module loads survives search initialization", async ({
+  page,
+}) => {
+  for (const [path, field, result] of [
+    ["grades", "#query", "#sections a"],
+    ["study", "#study-query", ".study-group:visible"],
+  ]) {
+    let resume;
+    const ready = new Promise((resolve) => {
+      resume = resolve;
+    });
+    const pattern = "**/_astro/" + path + ".*.js";
+    await page.route(pattern, async (route) => {
+      await ready;
+      await route.continue();
+    });
+    try {
+      await page.goto("/" + path + "/", { waitUntil: "commit" });
+      await page.locator(field).fill("فيزياء");
+    } finally {
+      resume();
+    }
+    await page.waitForLoadState("domcontentloaded");
+    await expect(page.locator(field)).toHaveValue("فيزياء");
+    await expect(page.locator(result)).toHaveCount(1);
+    await expect(page.locator(result)).toContainText("الفيزياء");
+    await expect(page).toHaveURL(/#q=/);
+    await page.unroute(pattern);
+  }
+});

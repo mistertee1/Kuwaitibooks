@@ -1,4 +1,4 @@
-import { el, searchable, reviewNotice } from "./local";
+import { el, searchable, reviewNotice, saveSearch } from "./local";
 import { studyLink } from "./study-sections";
 const sections = el("sections"),
   trail = el("trail"),
@@ -61,7 +61,7 @@ function card(
           "kb:return",
           JSON.stringify({
             id: path.split("/")[2],
-            path: location.pathname + location.search,
+            path: location.pathname + location.search + location.hash,
           }),
         );
       } catch {}
@@ -208,7 +208,15 @@ async function books(term: string, token: number) {
 }
 let timer = 0;
 query.placeholder = "ابحث بالصف أو باسم المادة";
+function restoreQuery() {
+  query.value = (
+    new URLSearchParams(location.hash.slice(1)).get("q") || ""
+  ).slice(0, query.maxLength);
+  clearTimeout(timer);
+  paint();
+}
 query.oninput = () => {
+  saveSearch(query.value);
   serial++;
   clearTimeout(timer);
   timer = window.setTimeout(paint, 220);
@@ -218,4 +226,6 @@ el("search").onsubmit = (e) => {
   clearTimeout(timer);
   paint();
 };
-paint();
+if (query.value) saveSearch(query.value);
+window.addEventListener("hashchange", restoreQuery);
+restoreQuery();

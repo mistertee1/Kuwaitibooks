@@ -39,3 +39,10 @@ export function reviewNotice(status?: string) {
   if (status === "manual") return "تحتاج تدقيقًا يدويًا";
   return "";
 }
+
+// A slow module can arrive after the first keystrokes in the HTML search field.
+export function saveSearch(value: string) {
+  const url = new URL(location.href);
+  url.hash = value ? new URLSearchParams({ q: value }).toString() : "";
+  history.replaceState(null, "", url);
+}
