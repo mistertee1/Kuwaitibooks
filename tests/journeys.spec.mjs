@@ -492,3 +492,59 @@ test("review gallery labels exceptions and restores filters after a book", async
     ),
   ).toBe(true);
 });
+
+test("study sections respect actual inventory, tracks, versions and return path", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".study-links a")).toHaveCount(9);
+  await page.locator('[data-section="model-exam"]').click();
+  const cards = page.locator(".study-group");
+  const section = (name) => page.locator('[data-section="' + name + '"]');
+  await expect(cards).toHaveCount(15);
+  await expect(page.locator("#study-count")).toContainText("٦٠");
+  await page.locator("#study-track").selectOption("science");
+  await expect(page.locator("#study-list")).toContainText("اللغة العربية");
+  await expect(page.locator("#study-list")).not.toContainText("اللغة الفرنسية");
+  await page.locator("#study-subject").selectOption("physics");
+  await expect(section("language-functions")).toBeHidden();
+  await expect(cards).toHaveCount(1);
+  await page.locator("#study-version").selectOption("unsolved");
+  await expect(page.locator(".study-row")).toHaveCount(2);
+  await expect(page.locator("#study-count")).toContainText("٢");
+  await expect(page.locator(".study-files a")).toHaveCount(0);
+  await check(page, "study results");
+  await cards.locator("a").click();
+  await expect(page.locator("#open")).toBeEnabled();
+  await expect(page.locator("#back")).toHaveText("العودة لأقسام المذاكرة");
+  await page.locator("#back").click();
+  await expect(page.locator("#study-subject")).toHaveValue("physics");
+  await expect(page.locator("#study-version")).toHaveValue("unsolved");
+  await expect(section("model-exam")).toHaveAttribute("aria-current", "true");
+  await page.locator("#study-subject").selectOption("english");
+  await section("language-functions").click();
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText("اللغة الإنجليزية");
+  await page.locator("#study-grade").selectOption("1");
+  await expect(page.locator("#study-track")).toBeHidden();
+  await expect(cards).toHaveCount(1);
+  await page.locator("#study-term").selectOption("2");
+  await expect(cards).toHaveCount(0);
+  await expect(page.locator("#study-info")).toContainText("الفصل الثاني");
+  await page.locator("#study-info button").click();
+  await expect(cards).toHaveCount(1);
+  await page.locator("#theme").click();
+  await check(page, "study night");
+  for (const width of [320, 390, 768, 1440]) await snap(page, "study", width);
+  await page.goto("/grades/?grade=12&track=literary");
+  await page.locator("#grade-study").click();
+  await expect(page.locator("#study-track")).toHaveValue("literary");
+  await expect(page.locator("#study-list")).not.toContainText("الفيزياء");
+  await page.locator("#study-subject").selectOption("constitution");
+  await section("past-exams").click();
+  await expect(page.locator("#study-count")).toHaveText("");
+  await expect(cards).toHaveCount(0);
+  await page.locator("#study-info button").click();
+  await expect(cards).toHaveCount(1);
+});

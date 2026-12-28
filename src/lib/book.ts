@@ -1,4 +1,5 @@
 import { el, favorites, read, store, send } from "./local";
+import { studyLink } from "./study-sections";
 const book = el("book"),
   id = book.dataset.id!,
   version = Number(book.dataset.version),
@@ -15,10 +16,12 @@ try {
     const url = new URL(back.path, location.origin);
     if (
       url.origin === location.origin &&
-      ["/library/", "/grades/", "/covers/"].includes(url.pathname)
+      ["/library/", "/grades/", "/covers/", "/study/"].includes(url.pathname)
     ) {
       el<HTMLAnchorElement>("back").href = url.href;
       if (url.pathname === "/grades/") el("back").textContent = "العودة للمواد";
+      if (url.pathname === "/study/")
+        el("back").textContent = "العودة لأقسام المذاكرة";
       if (url.pathname === "/covers/")
         el("back").textContent = "العودة للأغلفة";
     }
@@ -94,16 +97,23 @@ form.onsubmit = async (e) => {
 const related = el("related");
 fetch("/api/v1/books/" + id)
   .then((r) => r.json())
-  .then((b) =>
-    fetch(
+  .then((b) => {
+    if (b.grade && b.subject) {
+      const study = el<HTMLAnchorElement>("book-study");
+      study.href =
+        studyLink(b.grade, b.track, b.subject) +
+        (b.semester === 2 ? "&semester=2" : "");
+      study.hidden = false;
+    }
+    return fetch(
       "/api/v1/books?grade=" +
         b.grade +
         "&semester=" +
         b.semester +
         (b.kind === "trial" ? "&scope=trial" : "") +
         (b.track === "common" ? "" : "&track=" + b.track),
-    ),
-  )
+    );
+  })
   .then((r) => r.json())
   .then(({ items }) => {
     for (const i of items

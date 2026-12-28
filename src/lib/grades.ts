@@ -1,4 +1,5 @@
 import { el, searchable, reviewNotice } from "./local";
+import { studyLink } from "./study-sections";
 const sections = el("sections"),
   trail = el("trail"),
   count = el("count"),
@@ -91,6 +92,9 @@ function paint() {
   if (!term && track) crumb(track.name, gradeURL + "&track=" + track.id);
   trail.lastElementChild?.setAttribute("aria-current", "page");
   const hasBooks = !!term || !!(selected && (g < 11 || track));
+  const study = el<HTMLAnchorElement>("grade-study");
+  study.hidden = !selected || !!term;
+  if (selected) study.href = studyLink(g, track?.id || "");
   heading.textContent = term
     ? "نتائج البحث"
     : !stage

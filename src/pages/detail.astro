@@ -12,6 +12,7 @@ import Icon from '../components/Icon.astro'
 <div class="buttons"><button class="primary" id="open" disabled><Icon name="book-open"/>اقرأ الكتاب</button><a data-file download><Icon name="download"/>تنزيل</a><button id="save" disabled aria-pressed="false"><Icon name="bookmark"/><span>أضف للمفضلة</span></button></div></div>
 </article>
 <p role="status" id="note"></p>
+<a href="/study/" id="book-study" hidden>ملفات المذاكرة لهذه المادة <Icon name="arrow-left"/></a>
 <section id="reader" aria-label="قارئ الكتاب" hidden>
 <div class="buttons">
 <button id="close">إغلاق</button><button id="minus" aria-label="تصغير">−</button><button id="plus" aria-label="تكبير">+</button><button id="full" aria-label="ملء الشاشة"><Icon name="expand"/></button>
