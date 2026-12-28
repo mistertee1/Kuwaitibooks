@@ -1,0 +1,72 @@
+name: Build current release for staging
+on:
+  push:
+    branches: [dev/current-release-bundle]
+    paths: [.github/workflows/staging-current-release.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-fund
+      - run: npm run check && npm test && npm run build
+      - name: Bundle the staging worker and static assets
+        run: |
+          mkdir -p .private/stage
+          npx --no-install esbuild worker/staging.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=.private/stage/worker.mjs
+          node scripts/staging-assets.mjs
+          node --input-type=module <<'JS'
+          import fs from "node:fs";
+          import {gunzipSync} from "node:zlib";
+          const manifest=JSON.parse(fs.readFileSync(".private/stage/manifest.json","utf8"));
+          const assets=JSON.parse(gunzipSync(fs.readFileSync(".private/stage/files.gz")));
+          const groups=Array.from({length:8},()=>[]);
+          let weights=Array(8).fill(0);
+          for(const [hash,[data,mime]] of Object.entries(assets).sort((a,b)=>b[1][0].length-a[1][0].length)){
+            const group=weights.indexOf(Math.min(...weights));
+            groups[group].push({hash,mime,data});
+            weights[group]+=data.length;
+          }
+          for(let i=0;i<groups.length;i++)fs.writeFileSync(".private/stage/group-"+i+".json",JSON.stringify(groups[i]));
+          const manifestText=JSON.stringify(manifest);
+          for(let i=0;i<manifestText.length;i+=12000)console.log("KB_MANIFEST_PART:"+Math.floor(i/12000)+":"+manifestText.slice(i,i+12000));
+          console.log("KB_MANIFEST_LENGTH:"+manifestText.length);
+          const worker=fs.readFileSync(".private/stage/worker.mjs").toString("base64");
+          for(let i=0;i<worker.length;i+=12000)console.log("KB_WORKER:"+Math.floor(i/12000)+":"+worker.slice(i,i+12000));
+          console.log("KB_WORKER_LENGTH:"+worker.length);
+          console.log("KB_ASSET_COUNT:"+Object.keys(assets).length);
+          JS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: staging-release-bundle
+          path: .private/stage/
+          include-hidden-files: true
+          retention-days: 1
+  export-assets:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        group: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: staging-release-bundle
+          path: release
+      - name: Export public build assets for authenticated staging upload
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          node --input-type=module <<'JS'
+          import fs from "node:fs";
+          for(const {hash,mime,data} of JSON.parse(fs.readFileSync("release/group-"+process.env.GROUP+".json","utf8"))){
+            console.log("KB_ASSET:"+hash+":"+mime+":"+data.length);
+            for(let i=0;i<data.length;i+=12000)console.log("KB_DATA:"+hash+":"+Math.floor(i/12000)+":"+data.slice(i,i+12000));
+          }
+          JS
