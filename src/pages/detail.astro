@@ -28,6 +28,7 @@ import Icon from '../components/Icon.astro'
   <button id="after" aria-label="الصفحة التالية" aria-keyshortcuts="ArrowLeft"><span>التالية</span><Icon name="chevron-left"/></button>
 </div>
 <progress id="reading-progress" aria-label="موضع القراءة" hidden></progress>
+<p id="reader-help">مرّر داخل القارئ لمشاهدة جميع الصفحات، أو انتقل مباشرة إلى رقم الصفحة المطلوب.</p>
 <form id="find" hidden><input aria-label="بحث داخل الكتاب" placeholder="ابحث داخل الكتاب" type="search" maxlength="80"/><button>بحث في النص</button><button type="button" id="stop-search" hidden>إيقاف البحث</button></form>
 <p id="reader-status" role="status"></p><button id="retry" hidden>إعادة المحاولة</button>
 <details id="transcript" hidden><summary>نص الصفحة</summary><div dir="auto"></div></details>

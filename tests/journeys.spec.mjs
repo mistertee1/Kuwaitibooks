@@ -836,3 +836,29 @@ test("a second tab follows verified reading progress even with delayed metadata"
     await home.close();
   }
 });
+
+test("PDF preview scrolls beyond the first page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/books/" + id + "/");
+  await page.locator("#open").click();
+  const paper = page.locator(".paper");
+  const slots = paper.locator(".pdf-page-slot");
+  const status = page.locator("#reader-status");
+  await expect(status).toContainText("صفحة 1 من 3");
+  await expect(slots).toHaveCount(3);
+  await expect(slots.first().locator("canvas")).toBeVisible();
+  await expect(slots.nth(1).locator("canvas")).toBeVisible();
+  await paper.evaluate((node) => {
+    node.scrollTop = node.scrollHeight;
+  });
+  await expect(status).toContainText("صفحة 3 من 3");
+  await expect(slots.last().locator("canvas")).toBeVisible();
+  await expect(page.locator("#after")).toBeDisabled();
+  await page.locator("#prior").click();
+  await expect(status).toContainText("صفحة 2 من 3");
+  await expect(page.locator("#reading-progress")).toHaveJSProperty("value", 2);
+  await page.locator("#close").click();
+  await expect(slots).toHaveCount(0);
+  await page.locator("#open").click();
+  await expect(status).toContainText("صفحة 2 من 3");
+});
