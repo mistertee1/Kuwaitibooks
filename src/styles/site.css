@@ -1644,8 +1644,7 @@ progress::-moz-progress-bar {
       animation: kb-enter 180ms var(--ease-out);
     }
   }
-  :is(#sections, #results, #shelf, #study-list, #gallery)
-    > :nth-child(-n + 8) {
+  :is(#sections, #results, #shelf, #study-list, #gallery) > :nth-child(-n + 8) {
     animation: kb-enter 160ms var(--ease-out);
   }
   :is(.folder, .illustrated, .study-links a, #gallery button, .stage > a) {
