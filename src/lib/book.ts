@@ -156,6 +156,11 @@ fetch("/api/v1/books/" + id)
 const opener = el<HTMLButtonElement>("open");
 el<HTMLButtonElement>("save").disabled = false;
 opener.disabled = false;
+const prepareReader = () => {
+  void import("./reader").catch(() => {});
+};
+opener.addEventListener("pointerenter", prepareReader, { once: true });
+opener.addEventListener("focus", prepareReader, { once: true });
 opener.onclick = async () => {
   opener.disabled = true;
   note.textContent = "جارٍ تجهيز القارئ…";

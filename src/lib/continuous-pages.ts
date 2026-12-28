@@ -14,6 +14,7 @@ export class ContinuousPages {
   private generation = 0;
   private disposed = false;
   private warming = false;
+  private rendered = new Set<number>();
   private requested = false;
   private task?: ReturnType<PDFPageProxy["render"]>;
   private paper: HTMLElement;
@@ -47,6 +48,7 @@ export class ContinuousPages {
     this.aspect ||= base.height / base.width;
     this.height = Math.max(1, Math.round(width * this.aspect));
     this.invalidate();
+    this.rendered.clear();
     if (!this.slots.length) {
       const fragment = document.createDocumentFragment();
       for (let n = 1; n <= this.doc.numPages; n++) {
@@ -59,6 +61,8 @@ export class ContinuousPages {
       this.paper.append(fragment);
     }
     this.slots.forEach((slot, i) => {
+      const raster = slot.querySelector("canvas");
+      if (raster) raster.width = raster.height = 0;
       slot.style.width = this.width + "px";
       slot.style.height = this.height + "px";
       this.placeholder(slot, i + 1);
@@ -101,7 +105,7 @@ export class ContinuousPages {
       if (top > 0 && bottom >= this.paper.scrollHeight - 2)
         lo = this.slots.length - 1;
       if (lo + 1 !== this.current) this.onPage(lo + 1);
-    }, 90);
+    }, 35);
   };
 
   private invalidate() {
@@ -113,15 +117,18 @@ export class ContinuousPages {
   select(page: number) {
     this.current = page;
     this.invalidate();
-    this.slots.forEach((slot, i) => {
-      if (Math.abs(i + 1 - page) <= 2) return;
+    for (const n of this.rendered) {
+      if (Math.abs(n - page) <= 2) continue;
+      const slot = this.slots[n - 1];
       const raster = slot.querySelector("canvas");
-      if (raster) {
-        raster.width = 0;
-        raster.height = 0;
-        this.placeholder(slot, i + 1);
-      }
-    });
+      if (raster) raster.width = raster.height = 0;
+      this.placeholder(slot, n);
+      this.rendered.delete(n);
+    }
+  }
+
+  hasPage(page: number) {
+    return this.rendered.has(page);
   }
 
   paint(
@@ -138,6 +145,7 @@ export class ContinuousPages {
     buffer.setAttribute("role", "img");
     buffer.setAttribute("aria-label", "صفحة " + page);
     slot.replaceChildren(buffer);
+    this.rendered.add(page);
   }
 
   warm() {
@@ -155,15 +163,15 @@ export class ContinuousPages {
         for (const n of [active + 1, active - 1, active + 2, active - 2]) {
           if (this.disposed || generation !== this.generation) break;
           const slot = this.slots[n - 1];
-          if (!slot || slot.querySelector("canvas")) continue;
+          if (!slot || this.hasPage(n)) continue;
           try {
             const page = await this.doc.getPage(n);
             if (this.disposed || generation !== this.generation) break;
             const view = this.viewport(page);
             const ratio = Math.min(
-              1.5,
+              2,
               devicePixelRatio,
-              Math.sqrt(3000000 / (view.width * view.height)),
+              Math.sqrt(4000000 / (view.width * view.height)),
             );
             const buffer = document.createElement("canvas");
             buffer.width = Math.ceil(view.width * ratio);
@@ -199,6 +207,7 @@ export class ContinuousPages {
       slot.remove();
     }
     this.slots = [];
+    this.rendered.clear();
     this.original.hidden = false;
     this.paper.classList.remove("reader-flow");
     this.paper.setAttribute("aria-label", "صفحة الكتاب");

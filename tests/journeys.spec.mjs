@@ -848,6 +848,14 @@ test("PDF preview scrolls beyond the first page", async ({ page }) => {
   await expect(slots).toHaveCount(3);
   await expect(slots.first().locator("canvas")).toBeVisible();
   await expect(slots.nth(1).locator("canvas")).toBeVisible();
+  // A prefetched canvas should be reused, not rasterized on every visit.
+  const reused = slots.nth(1).locator("canvas");
+  await reused.evaluate((node) => {
+    node.dataset.reuseProbe = "yes";
+  });
+  await page.locator("#after").click();
+  await expect(status).toContainText("صفحة 2 من 3");
+  await expect(reused).toHaveAttribute("data-reuse-probe", "yes");
   await paper.evaluate((node) => {
     node.scrollTop = node.scrollHeight;
   });
