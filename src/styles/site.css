@@ -1615,3 +1615,70 @@ progress::-moz-progress-bar {
     flex: 1 1 auto;
   }
 }
+
+/* Short, non-blocking feedback for navigation and newly loaded sections. */
+@keyframes kb-enter {
+  from {
+    opacity: 0.92;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation-duration: 120ms;
+  }
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+  @supports not (view-transition-name: none) {
+    #main > h1,
+    #main > .intro,
+    #main > .prose {
+      animation: kb-enter 180ms var(--ease-out);
+    }
+  }
+  :is(#sections, #results, #shelf, #study-list, #gallery) > :nth-child(-n + 8) {
+    animation: kb-enter 160ms var(--ease-out);
+  }
+  :is(.folder, .illustrated, .study-links a, #gallery button, .stage > a) {
+    transition:
+      translate 150ms var(--ease-out),
+      background-color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out);
+  }
+  .top nav a {
+    transition: color 150ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.folder, .illustrated, .study-links a, #gallery button, .stage > a):hover {
+      translate: 0 -2px;
+    }
+    .top nav a:hover {
+      color: var(--accent);
+    }
+  }
+  :is(.folder, .illustrated, .study-links a, #gallery button, .stage > a):active {
+    translate: 0 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  :is(.folder, .illustrated, .study-links a, #gallery button, .stage > a),
+  .top nav a {
+    transition: none;
+    translate: none;
+  }
+}
