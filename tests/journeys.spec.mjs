@@ -836,3 +836,31 @@ test("a second tab follows verified reading progress even with delayed metadata"
     await home.close();
   }
 });
+
+test("section motion respects reduced motion and keeps links usable", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/grades/");
+  const cards = page.locator("#sections a");
+  await expect(cards).toHaveCount(3);
+  const first = cards.first();
+  await expect(first).toHaveCSS("animation-name", "kb-enter");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(first).toHaveCSS("animation-name", "none");
+  await expect(first).toHaveCSS("transition-duration", "0s");
+  await expect(first).toHaveCSS("translate", "none");
+  await cards.filter({ hasText: "المرحلة الثانوية" }).click();
+  await expect(page.locator("#sections a")).toHaveCount(3);
+  await expect(page.locator("#sections a").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await snap(page, "reduced-motion-sections", 320);
+  await page
+    .locator("#sections a")
+    .filter({ hasText: "الصف الثاني عشر" })
+    .click();
+  await expect(page.locator("#sections a")).toHaveCount(2);
+});
