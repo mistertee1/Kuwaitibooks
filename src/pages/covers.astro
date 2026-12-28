@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro'
 ---
 <Layout title="معرض أغلفة الكتب">
 <div class="bar"><h1>أغلفة الكتب</h1><a href="/grades/">تصفّح الصفوف</a></div>
-<div class="filters"><label>الصف<select id="grade-filter"><option value="">كل الصفوف</option>{Array.from({length:12},(_,i)=><option value={i+1}>الصف {(i+1).toLocaleString('ar-EG')}</option>)}</select></label><label>المادة<input id="subject-filter" type="search" maxlength="80" placeholder="اسم المادة"/></label><p id="cover-count" role="status">جارٍ التحميل…</p></div>
-<div id="gallery"></div><dialog id="zoom-cover" aria-label="معاينة الغلاف"><form method="dialog"><button>إغلاق</button><a id="open-book" href="/library/">عرض الكتاب</a></form><img alt="غلاف الكتاب المحدد" id="cover-full"/></dialog>
+<div class="filters"><label>الصف<select id="grade-filter"><option value="">كل الصفوف</option>{Array.from({length:12},(_,i)=><option value={i+1}>الصف {(i+1).toLocaleString('ar-EG')}</option>)}</select></label><label>المادة<input id="subject-filter" type="search" maxlength="80" placeholder="اسم المادة"/></label><label>حالة المراجعة<select id="review-filter"><option value="">كل الحالات</option><option value="trial">قيد المراجعة</option><option value="hold">موقوفة عن النشر</option><option value="manual">تدقيق يدوي</option></select></label><p id="cover-count" role="status">جارٍ التحميل…</p></div>
+<div id="gallery"></div><dialog id="zoom-cover" aria-describedby="cover-notice" aria-label="معاينة الغلاف"><form method="dialog"><button>إغلاق</button><a id="open-book" href="/library/">عرض الكتاب</a></form><strong id="cover-notice"></strong><img alt="غلاف الكتاب المحدد" id="cover-full"/></dialog>
 <script src="../lib/gallery.ts"></script>
 </Layout>

@@ -36,4 +36,4 @@ npm run e2e
 
 ## المعاينة
 
-تقتصر معاينة Cloudflare على أربع عينات تعليمية مولّدة. جرّب الصف 12 ثم العلمي ثم الفيزياء واقرأ الصفحات الثلاث. يمكن تنزيل العينة وإضافة الكتاب إلى المفضلة. لا حساب للطالب والإدارة محجوبة في هذه البيئة. راجع [حدود التجربة](docs/DEPLOYMENT.md) و[لقطة القارئ](docs/review/staging-reader.png).
+تتيح [الصفوف](https://kuwaiti-books-staging.eleensd.workers.dev/grades/) و[معرض الأغلفة](https://kuwaiti-books-staging.eleensd.workers.dev/covers/) تجربة ١١٩ كتابًا دون تسجيل. اختر الثانوية ثم الثاني عشر ثم العلمي ثم الأحياء، وافتح القارئ. أربع نسخ موقوفة عن النشر ونسختان تحتاجان تدقيقًا يدويًا. تبقى [عينات الاختبار الأربع](https://kuwaiti-books-staging.eleensd.workers.dev/library/?samples=1) مستقلة. الإدارة محجوبة. راجع [حدود التجربة](docs/DEPLOYMENT.md).

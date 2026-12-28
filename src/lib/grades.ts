@@ -1,4 +1,4 @@
-import { el, searchable } from "./local";
+import { el, searchable, reviewNotice } from "./local";
 const sections = el("sections"),
   trail = el("trail"),
   count = el("count"),
@@ -181,7 +181,7 @@ async function books(term: string, token: number) {
             : b.track === "science"
               ? " · علمي"
               : " · أدبي"),
-        b.review === "hold" ? "نسخة تحتاج تصحيحًا" : "عرض الكتاب",
+        reviewNotice(b.review) || "عرض الكتاب",
         b.kind === "trial"
           ? "/api/v1/books/" + b.id + "/cover?v=" + b.version
           : "/brand/mark.svg",
