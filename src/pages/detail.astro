@@ -9,17 +9,26 @@ import Icon from '../components/Icon.astro'
 <div class="info"><h1 data-value="title"></h1><p data-value="grade"></p>
 <dl>{[['edition','الطبعة'],['pages','عدد الصفحات'],['bytes','حجم الملف'],['level','المراجعة']].map(([field,label])=><div><dt>{label}</dt><dd data-value={field}></dd></div>)}
 <div><dt>المصدر</dt><dd><a id="source" rel="noreferrer"></a></dd></div></dl>
-<div class="buttons"><button class="primary" id="open" disabled><Icon name="book-open"/>اقرأ الكتاب</button><a data-file download><Icon name="download"/>تنزيل</a><button id="save" disabled aria-pressed="false"><Icon name="bookmark"/><span>أضف للمفضلة</span></button></div></div>
+<div class="buttons"><button class="primary" id="open" disabled><Icon name="book-open"/><span id="open-label">اقرأ الكتاب</span></button><a data-file download><Icon name="download"/>تنزيل</a><button id="save" disabled aria-pressed="false"><Icon name="bookmark"/><span>أضف للمفضلة</span></button></div></div>
 </article>
 <p role="status" id="note"></p>
 <a href="/study/" id="book-study" hidden>ملفات المذاكرة لهذه المادة <Icon name="arrow-left"/></a>
 <section id="reader" aria-label="قارئ الكتاب" hidden>
 <div class="buttons">
 <button id="close">إغلاق</button><button id="minus" aria-label="تصغير">−</button><button id="plus" aria-label="تكبير">+</button><button id="full" aria-label="ملء الشاشة"><Icon name="expand"/></button>
-<button id="prior">السابقة</button><label>صفحة <input id="page" type="number" min="1" value="1"/></label><span id="total"></span><button id="after">التالية</button>
+
 <button id="thumbs" aria-expanded="false" aria-controls="strip">المصغرات</button><a data-file download>تنزيل</a>
 </div>
-<form id="find" hidden><input aria-label="بحث داخل الكتاب" placeholder="ابحث داخل الكتاب" type="search" maxlength="80"/><button>بحث في النص</button></form>
+<div class="pagination">
+  <button id="prior" aria-label="الصفحة السابقة" aria-keyshortcuts="ArrowRight"><Icon name="chevron-right"/><span>السابقة</span></button>
+  <form id="jump" aria-label="الانتقال إلى صفحة">
+    <input id="page" type="text" dir="ltr" inputmode="numeric" enterkeyhint="go" autocomplete="off" maxlength="8" aria-label="رقم الصفحة" aria-describedby="total" value="1"/>
+    <span id="total"></span><button id="go">اذهب</button>
+  </form>
+  <button id="after" aria-label="الصفحة التالية" aria-keyshortcuts="ArrowLeft"><span>التالية</span><Icon name="chevron-left"/></button>
+</div>
+<progress id="reading-progress" aria-label="موضع القراءة" hidden></progress>
+<form id="find" hidden><input aria-label="بحث داخل الكتاب" placeholder="ابحث داخل الكتاب" type="search" maxlength="80"/><button>بحث في النص</button><button type="button" id="stop-search" hidden>إيقاف البحث</button></form>
 <p id="reader-status" role="status"></p><button id="retry" hidden>إعادة المحاولة</button>
 <details id="transcript" hidden><summary>نص الصفحة</summary><div dir="auto"></div></details>
 <div id="strip" hidden></div><div class="paper" tabindex="0" role="region" aria-label="صفحة الكتاب"><canvas id="canvas" role="img" aria-label="صفحة الكتاب" width="0" height="0"></canvas></div>

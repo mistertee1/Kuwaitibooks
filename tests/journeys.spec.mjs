@@ -41,6 +41,7 @@ async function check(page, name) {
       v.nodes.slice(0, 3).map((n) => n.target),
     ]);
   });
+  await expect(page.locator("#module-retry")).toHaveCount(0);
   expect.soft(faults, name).toEqual([]);
 }
 async function snap(page, name, width) {
@@ -106,7 +107,10 @@ test("student flow and layout", async ({ page }) => {
   await expect(page.locator("#strip button")).toHaveCount(3);
   await page.locator("#strip button").first().click();
   await page.locator("#find input").fill("Physics");
-  await page.locator("#find button").click();
+  await page
+    .locator("#find")
+    .getByRole("button", { name: "بحث في النص" })
+    .click();
   await expect(page.locator("#reader-status")).toContainText("صفحة 2");
   await page.locator("#minus").click();
   await check(page, "reader");
@@ -344,6 +348,9 @@ test.describe("touch layout", () => {
     await expect(page.locator("#reader-status")).toContainText("صفحة 2");
     await page.locator("#close").tap();
     await expect(page.locator("#reader")).toBeHidden();
+    await page.goto("/");
+    await expect(page.locator("#shelf a")).toHaveCount(1);
+    await expect(page.locator("#resume")).toBeHidden();
   });
 });
 test("anonymous navigation from stages to tracks, subject and reader", async ({
@@ -639,5 +646,193 @@ test("typing before the page module loads survives search initialization", async
     await expect(page.locator(result)).toContainText("الفيزياء");
     await expect(page).toHaveURL(/#q=/);
     await page.unroute(pattern);
+  }
+});
+
+test("reader accepts Arabic page numbers, keyboard and version-specific resume", async ({
+  page,
+}) => {
+  await page.goto("/books/" + id + "/");
+  await expect(page.locator("#book-study")).toBeVisible();
+  await page.locator("#open").click();
+  const field = page.locator("#page"),
+    status = page.locator("#reader-status");
+  await expect(status).toContainText("صفحة 1", { timeout: 12000 });
+  await page.locator("#find input").fill("Physics");
+  const couldCancel = await page.evaluate(() => {
+    document.querySelector("#find").requestSubmit();
+    const cancel = document.getElementById("stop-search");
+    const visible = !cancel.hidden;
+    cancel.click();
+    return visible;
+  });
+  expect(couldCancel).toBeTruthy();
+  await expect(page.locator("#stop-search")).toBeHidden();
+  await expect(page.locator("#find input")).toBeFocused();
+  await expect(status).toContainText("صفحة 1");
+  await field.fill("٤");
+  await field.press("Enter");
+  await expect(field).toHaveAttribute("aria-invalid", "true");
+  await expect(status).toContainText("من ١ إلى ٣");
+  await expect(page.locator("#reading-progress")).toHaveJSProperty("value", 1);
+  await field.fill("٢");
+  await page.locator("#go").click();
+  await expect(status).toContainText("صفحة 2");
+  await expect(page.locator("#reading-progress")).toHaveJSProperty("value", 2);
+  await expect(page.locator(".paper")).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(status).toContainText("صفحة 3");
+  await expect(page.locator("#after")).toBeDisabled();
+  await page.keyboard.press("ArrowRight");
+  await expect(status).toContainText("صفحة 2");
+  await field.fill("۱");
+  await field.press("Enter");
+  await expect(status).toContainText("صفحة 1");
+  await field.fill("2");
+  await field.press("Enter");
+  await expect(status).toContainText("صفحة 2");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#open")).toBeFocused();
+  await expect(page.locator("#open")).toContainText("صفحة ٢");
+  await page.goto("/");
+  const card = page.locator("#resume");
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("الفيزياء");
+  await expect(card).toContainText("الصف ١٢ · الصفحة ٢ من ٣");
+  await check(page, "resume");
+  for (const width of [320, 390, 768, 1440]) await snap(page, "resume", width);
+  await page.locator("#theme").click();
+  await check(page, "resume night");
+  await page.locator("#resume-link").click();
+  await expect(status).toContainText("صفحة 2", { timeout: 12000 });
+  await page.locator("#close").click();
+  await page.locator("#back").click();
+  await expect(page).toHaveURL(/\/$/);
+  await page.locator("#resume-hide").click();
+  await expect(card).toBeHidden();
+  await page.reload();
+  await expect(page.locator("#shelf a")).toHaveCount(1);
+  await expect(card).toBeHidden();
+  await page.goto("/books/" + id + "/");
+  await expect(page.locator("#open")).toContainText("صفحة ٢");
+});
+test("last book is revalidated and no unavailable edition is offered", async ({
+  page,
+}) => {
+  await page.goto("/books/" + id + "/");
+  const version = Number(
+    await page.locator("#book").getAttribute("data-version"),
+  );
+  await page.evaluate(
+    ({ id, version }) => {
+      const key = id + ":" + version;
+      localStorage.setItem("kb:recent", key);
+      localStorage.setItem("kb:" + key, "2");
+    },
+    { id, version },
+  );
+  const pattern = "**/api/v1/books/" + id + "?v=*";
+  await page.route(
+    pattern,
+    (route) => route.fulfill({ status: 404, body: "gone" }),
+    { times: 1 },
+  );
+  const gone = page.waitForResponse((r) =>
+    r.url().includes("/books/" + id + "?v="),
+  );
+  await page.goto("/");
+  expect((await gone).status()).toBe(404);
+  await expect(page.locator("#shelf a")).toHaveCount(1);
+  await expect(page.locator("#resume")).toBeHidden();
+  await page.route(pattern, (route) =>
+    route.fulfill({
+      json: {
+        id,
+        version,
+        grade: 11,
+        title: "كتاب للمراجعة",
+        pages: 3,
+        review: "hold",
+      },
+    }),
+  );
+  await page.reload();
+  await expect(page.locator("#resume-warning")).toContainText("موقوفة");
+  await expect(page.locator("#resume-link")).not.toHaveAttribute(
+    "href",
+    /#resume/,
+  );
+  await page.locator("#resume-link").click();
+  await expect(page.locator("#open")).toBeEnabled();
+  await expect(page.locator("#reader")).toBeHidden();
+});
+test("failed module gives an explicit retry without automatic reloads", async ({
+  page,
+}) => {
+  // Keep the module unavailable for the whole navigation. A prefetch or
+  // a second request by the browser must not silently end the outage.
+  const outage = /\/_astro\/study\.[^/]+\.js(?:\?.*)?$/;
+  let failures = 0;
+  let navigations = 0;
+  page.on("request", (request) => {
+    if (request.isNavigationRequest()) navigations++;
+  });
+  await page.route(outage, async (route) => {
+    failures++;
+    await route.fulfill({
+      status: 404,
+      contentType: "text/plain",
+      body: "missing",
+    });
+  });
+  await page.goto("/study/?grade=11&subject=english");
+  expect(failures).toBeGreaterThan(0);
+  await expect(page.locator("#study-list article")).toHaveCount(0);
+  await expect(page.locator("#module-retry")).toContainText("تعذّر");
+  expect(navigations).toBe(1);
+  await page.unroute(outage);
+  await expect(page.locator("#module-retry button")).toBeVisible();
+  await page.locator("#module-retry button").click();
+  await expect(page.locator("#study-list article")).toHaveCount(1);
+  await expect(page.locator("#study-grade")).toHaveValue("11");
+  await expect(page.locator("#module-retry")).toHaveCount(0);
+});
+
+test("a second tab follows verified reading progress even with delayed metadata", async ({
+  page,
+  context,
+}) => {
+  const home = await context.newPage();
+  let release;
+  const waitForMetadata = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/api/v1/books/" + id, async (route) => {
+    await waitForMetadata;
+    await route.continue();
+  });
+  try {
+    await home.goto("/");
+    await expect(home.locator("#shelf a")).toHaveCount(1);
+    await page.goto("/books/" + id + "/");
+    await page.locator("#open").click();
+    await expect(page.locator("#reader-status")).toContainText("صفحة 1", {
+      timeout: 12000,
+    });
+    await page.locator("#after").click();
+    await expect(page.locator("#reader-status")).toContainText("صفحة 2");
+    await expect(home.locator("#resume")).toBeHidden();
+    release();
+    const progress = home.locator("#resume-location");
+    await expect(progress).toContainText("الصفحة ٢ من ٣");
+    await page.locator("#after").click();
+    await expect(progress).toContainText("الصفحة ٣ من ٣");
+    await home.locator("#resume-hide").click();
+    await expect(home.locator("#resume")).toBeHidden();
+    await page.locator("#close").click();
+    await expect(page.locator("#open")).toContainText("صفحة ٣");
+  } finally {
+    release();
+    await home.close();
   }
 });

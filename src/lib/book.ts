@@ -95,10 +95,36 @@ form.onsubmit = async (e) => {
   }
 };
 const related = el("related");
+const position = id + ":" + version;
+let senior = false;
+let displayed = false;
+function remember() {
+  if (senior && displayed && read(position)) store("recent", position);
+}
+function updateOpenLabel() {
+  const n = Number(read(position));
+  el("open-label").textContent =
+    Number.isInteger(n) && n > 1 && n <= pages
+      ? "تابع القراءة · صفحة " + n.toLocaleString("ar-EG")
+      : "اقرأ الكتاب";
+}
+el("reader").addEventListener("pagevisible", () => {
+  displayed = true;
+  remember();
+  updateOpenLabel();
+});
+updateOpenLabel();
 fetch("/api/v1/books/" + id)
   .then((r) => r.json())
   .then((b) => {
-    if ([11, 12].includes(b.grade) && b.subject) {
+    if (
+      b.id === id &&
+      b.version === version &&
+      [11, 12].includes(b.grade) &&
+      b.subject
+    ) {
+      senior = true;
+      remember();
       const study = el<HTMLAnchorElement>("book-study");
       study.href =
         studyLink(b.grade, b.track, b.subject) +
@@ -147,6 +173,19 @@ opener.onclick = async () => {
     note.textContent = "تعذّر فتح القارئ. أعد المحاولة أو نزّل الملف.";
   }
 };
+if (
+  location.hash === "#resume" &&
+  read("recent") === position &&
+  read(position)
+) {
+  history.replaceState(null, "", location.pathname + location.search);
+  const back = el<HTMLAnchorElement>("back");
+  back.href = "/";
+  back.textContent = "العودة للرئيسية";
+  opener.click();
+}
 window.addEventListener("pageshow", (e) => {
   if (e.persisted) location.reload();
 });
+
+document.documentElement.dataset.pageReady = "true";

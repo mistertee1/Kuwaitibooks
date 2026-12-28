@@ -29,6 +29,17 @@ export async function open(
   const alternative = el<HTMLDetailsElement>("transcript");
   const pageText = alternative.querySelector("div")!;
   const thumbs = el("thumbs");
+  const jump = el<HTMLFormElement>("jump");
+  const progress = el<HTMLProgressElement>("reading-progress");
+  const stop = el("stop-search");
+  const ar = (page: number) =>
+    page.toLocaleString("ar-EG", { useGrouping: false });
+  progress.hidden = true;
+  stop.hidden = true;
+  find.querySelector("input")!.value = "";
+  field.removeAttribute("aria-invalid");
+  field.value = "";
+  el("total").textContent = "";
   const extracted = async (
     page: Awaited<ReturnType<PDFDocumentProxy["getPage"]>>,
   ) => {
@@ -52,6 +63,7 @@ export async function open(
       "thumbs",
       "full",
       "page",
+      "go",
     ])
       el<HTMLButtonElement>(selector).disabled = !ok;
   };
@@ -86,6 +98,9 @@ export async function open(
     thumbRequest++;
     rendering?.cancel();
     reader.onfullscreenchange = null;
+    reader.onkeydown = null;
+    jump.onsubmit = null;
+    find.onsubmit = null;
     window.removeEventListener("resize", resize);
     clearTimeout(resizeTimer);
     sequence++;
@@ -122,11 +137,13 @@ export async function open(
     if (!doc || session !== active) return;
     const seq = ++sequence;
     searchRequest++;
+    stop.hidden = true;
     rendering?.cancel();
     num = Math.min(doc.numPages, Math.max(1, Math.round(n) || 1));
     resetText();
     reader.setAttribute("aria-busy", "true");
-    field.value = String(num);
+    field.removeAttribute("aria-invalid");
+    field.value = ar(num);
     el<HTMLButtonElement>("prior").disabled = num === 1;
     el<HTMLButtonElement>("after").disabled = num === doc.numPages;
     try {
@@ -165,7 +182,14 @@ export async function open(
         started = true;
         void event("preview_started");
       }
-      store(key, String(num));
+      progress.value = num;
+      progress.hidden = false;
+      progress.setAttribute(
+        "aria-valuetext",
+        ar(num) + " من " + ar(doc.numPages),
+      );
+      if (store(key, String(num)))
+        reader.dispatchEvent(new Event("pagevisible"));
       el("report").querySelector("input")!.value = String(num);
       status.textContent = "صفحة " + num + " من " + doc.numPages;
       reader.removeAttribute("aria-busy");
@@ -201,8 +225,8 @@ export async function open(
     }
     doc = opened;
     window.addEventListener("resize", resize);
-    field.max = String(doc.numPages);
-    el("total").textContent = "من " + doc.numPages;
+    progress.max = doc.numPages;
+    el("total").textContent = "من " + ar(doc.numPages);
     await draw(num);
     if (session === active) {
       ready(true);
@@ -214,7 +238,54 @@ export async function open(
     error();
     return;
   }
-  field.onchange = () => draw(Number(field.value));
+  field.onfocus = () => field.select();
+  field.oninput = () => field.removeAttribute("aria-invalid");
+  jump.onsubmit = (event) => {
+    event.preventDefault();
+    if (!doc) return;
+    const value = searchable(field.value);
+    const n = Number(value);
+    if (!/^[0-9]+$/.test(value) || n < 1 || n > doc.numPages) {
+      status.textContent = "أدخل رقم صفحة من ١ إلى " + ar(doc.numPages) + ".";
+      field.setAttribute("aria-invalid", "true");
+      field.focus();
+      field.select();
+      return;
+    }
+    void draw(n);
+    canvas.parentElement!.focus({ preventScroll: true });
+  };
+  reader.onkeydown = (event) => {
+    if (
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.defaultPrevented ||
+      event.isComposing ||
+      !doc
+    )
+      return;
+    if (event.target instanceof HTMLInputElement) return;
+    if (event.key === "Escape" && !document.fullscreenElement) {
+      event.preventDefault();
+      close();
+      return;
+    }
+    // Leave horizontal panning available in an enlarged page or thumbnail strip.
+    const target = event.target;
+    if (
+      !(target instanceof HTMLElement) ||
+      target.closest("#strip,#transcript") ||
+      (target === canvas.parentElement &&
+        target.scrollWidth > target.clientWidth)
+    )
+      return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const next = num + (event.key === "ArrowLeft" ? 1 : -1);
+    if (next >= 1 && next <= doc.numPages) void draw(next);
+  };
   el("prior").onclick = () => draw(num - 1);
   el("after").onclick = () => draw(num + 1);
   el("plus").onclick = () => {
@@ -267,6 +338,17 @@ export async function open(
         status.textContent = "تعذّر عرض بعض المصغّرات. تقدر تتابع القراءة.";
     }
   };
+  const cancelSearch = () => {
+    if (stop.hidden || !doc) return;
+    searchRequest++;
+    stop.hidden = true;
+    status.textContent = "صفحة " + num + " من " + doc.numPages;
+  };
+  stop.onclick = () => {
+    cancelSearch();
+    find.querySelector("input")!.focus();
+  };
+  find.oninput = cancelSearch;
   find.onsubmit = async (e) => {
     e.preventDefault();
     const q = searchable(find.querySelector("input")!.value);
@@ -274,9 +356,11 @@ export async function open(
     const current = () => active === session && request === searchRequest;
     if (!doc) return;
     if (!q) {
+      stop.hidden = true;
       status.textContent = "صفحة " + num + " من " + doc.numPages;
       return;
     }
+    stop.hidden = false;
     status.textContent = "جارٍ البحث…";
     try {
       for (let step = 1; step <= doc.numPages; step++) {
@@ -294,6 +378,8 @@ export async function open(
     } catch {
       if (current())
         status.textContent = "تعذّر البحث في النص. تقدر تتابع القراءة.";
+    } finally {
+      if (current()) stop.hidden = true;
     }
   };
 }

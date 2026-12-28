@@ -344,3 +344,5 @@ for (const link of [...links, all])
 if (query.value) saveSearch(query.value);
 window.addEventListener("popstate", restore);
 restore();
+
+document.documentElement.dataset.pageReady = "true";
