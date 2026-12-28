@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro'
+import StudyLinks from '../components/StudyLinks.astro'
+import Icon from '../components/Icon.astro'
+---
+<Layout title="أقسام المذاكرة" active="/study/">
+<div class="study-intro">
+  <img src="/art/middle.webp" width="106" height="106" alt=""/>
+  <div><h1>أقسام المذاكرة</h1><p>اختر صفّك ومادتك، ثم اختر نوع الملف.</p></div>
+  <a id="study-back" href="/grades/">العودة للصفوف <Icon name="arrow-left"/></a>
+</div>
+<section aria-label="اختيار ملفات الدراسة">
+<div class="filters study-filters">
+  <label>الصف<select id="study-grade">{Array.from({length:12},(_,i)=><option value={i+1} selected={i===11}>الصف {(i+1).toLocaleString("ar-EG")}</option>)}</select></label>
+  <label>الفصل الدراسي<select id="study-term"><option value="1">الأول</option><option value="2">الثاني</option></select></label>
+  <label id="study-track-label">المسار<select id="study-track"><option value="">كل المسارات</option><option value="science">علمي</option><option value="literary">أدبي</option></select></label>
+  <label>المادة<select id="study-subject"><option value="">كل المواد</option></select></label>
+  <label>النسخة<select id="study-version"><option value="">كل النسخ</option><option value="solved">محلولة</option><option value="unsolved">غير محلولة</option></select></label>
+</div>
+<div class="bar"><h2>نوع الملف</h2><a id="all-sections" href="/study/">كل الأقسام</a></div>
+<StudyLinks filters/>
+</section>
+<div class="bar study-results" id="study-results"><h2 id="study-title" tabindex="-1">ملفات المواد</h2><span id="study-count" role="status"></span></div>
+<p id="study-info">الملفات قيد المراجعة تظهر للتعريف بمحتواها فقط.</p>
+<div id="study-list"></div>
+<noscript>فعّل جافاسكربت لعرض ملفات الصف حسب المادة.</noscript>
+<script src="../lib/study.ts"></script>
+</Layout>

@@ -1,0 +1,13 @@
+---
+import { sections } from "../lib/study-sections"
+import Icon from "./Icon.astro"
+const { filters = false } = Astro.props
+---
+<div class:list={["study-links", { "study-choices": filters }]}>
+  {sections.map(([key, name, icon, info]) => (
+    <a href={"/study/?section="+key} data-section={key}>
+      <span class="study-icon"><Icon name={icon}/></span>
+      <span><strong>{name}</strong>{!filters && <small>{info}</small>}</span>
+    </a>
+  ))}
+</div>

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro'
 import Coast from '../components/Coast.astro'
 import Icon from '../components/Icon.astro'
 import Search from '../components/Search.astro'
+import StudyLinks from '../components/StudyLinks.astro'
 const stages=[{label:'الابتدائي',key:'primary',range:[1,2,3,4,5]},{label:'المتوسط',key:'middle',range:[6,7,8,9]},{label:'الثانوي',key:'secondary',range:[10,11,12]}]
 ---
 <Layout title="كتب المنهج الكويتي" active="/">
@@ -17,6 +18,10 @@ const stages=[{label:'الابتدائي',key:'primary',range:[1,2,3,4,5]},{labe
 <a href={'/grades/?stage='+s.key}><img class="stage-art" src={`/art/${s.key}.webp`} width="80" height="80" alt="" /><h3>{s.label}</h3><Icon name="chevron-left"/></a>
 <div>{s.range.map(g=><a href={'/library/?grade='+g+'&semester=1'} aria-label={'الصف '+g}>{g}</a>)}</div>
 </div>)}
+</section>
+<section aria-labelledby="study-heading">
+<div class="bar"><h2 id="study-heading">أقسام المذاكرة</h2><a href="/study/">كل الأقسام <Icon name="arrow-left"/></a></div>
+<StudyLinks/>
 </section>
 <section id="available" hidden><div class="bar"><h2>كتب متاحة للقراءة</h2><a class="trial-gallery" href="/covers/">جميع الأغلفة <Icon name="arrow-left"/></a></div><div id="shelf"></div></section>
 <section class="help"><Icon name="book-open"/><div><h2>شلون نراجع الكتب؟</h2><p>نطابق الطبعة ونتحقق من المصدر ونراجع الحلول قبل إتاحة التنزيل.</p></div><a href="/method/">طريقة المراجعة <Icon name="arrow-left"/></a></section>
