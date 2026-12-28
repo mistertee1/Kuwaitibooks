@@ -769,13 +769,29 @@ test("last book is revalidated and no unavailable edition is offered", async ({
 test("failed module gives an explicit retry without automatic reloads", async ({
   page,
 }) => {
-  await page.route(
-    "**/_astro/study.*.js",
-    (route) => route.fulfill({ status: 404, body: "missing" }),
-    { times: 1 },
-  );
+  // Keep the module unavailable for the whole navigation. A prefetch or
+  // a second request by the browser must not silently end the outage.
+  const outage = /\/_astro\/study\.[^/]+\.js(?:\?.*)?$/;
+  let failures = 0;
+  let navigations = 0;
+  page.on("request", (request) => {
+    if (request.isNavigationRequest()) navigations++;
+  });
+  await page.route(outage, async (route) => {
+    failures++;
+    await route.fulfill({
+      status: 404,
+      contentType: "text/plain",
+      body: "missing",
+    });
+  });
   await page.goto("/study/?grade=11&subject=english");
+  expect(failures).toBeGreaterThan(0);
+  await expect(page.locator("#study-list article")).toHaveCount(0);
   await expect(page.locator("#module-retry")).toContainText("تعذّر");
+  expect(navigations).toBe(1);
+  await page.unroute(outage);
+  await expect(page.locator("#module-retry button")).toBeVisible();
   await page.locator("#module-retry button").click();
   await expect(page.locator("#study-list article")).toHaveCount(1);
   await expect(page.locator("#study-grade")).toHaveValue("11");
