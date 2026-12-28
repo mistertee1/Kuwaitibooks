@@ -339,3 +339,5 @@ if (quick) {
     })
     .catch(() => {});
 }
+
+document.documentElement.dataset.pageReady = "true";

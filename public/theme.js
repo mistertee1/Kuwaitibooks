@@ -18,34 +18,23 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 });
 
-// The entry module itself cannot display a retry action if the network drops.
-window.addEventListener(
-  "error",
-  (event) => {
-    const script = event.target;
-    if (
-      !(script instanceof HTMLScriptElement) ||
-      script.type !== "module" ||
-      !script.src.startsWith(location.origin + "/_astro/")
-    )
-      return;
-    const warn = () => {
-      const main = document.getElementById("main");
-      if (!main || document.getElementById("module-retry")) return;
-      const banner = document.createElement("div");
-      banner.id = "module-retry";
-      banner.setAttribute("role", "alert");
-      banner.textContent =
-        "تعذّر تحميل أدوات الصفحة. تأكد من الاتصال وحاول مرة أخرى.";
-      const button = document.createElement("button");
-      button.textContent = "إعادة التحميل";
-      button.onclick = () => location.reload();
-      banner.append(button);
-      main.prepend(banner);
-    };
-    if (document.readyState === "loading")
-      document.addEventListener("DOMContentLoaded", warn, { once: true });
-    else warn();
-  },
-  true,
-);
+// Student entry modules run before DOMContentLoaded. A failed module graph
+// does not consistently raise a window error in every browser.
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (
+    document.documentElement.dataset.pageReady ||
+    !main?.querySelector("#query, #study-query, #book, #gallery")
+  )
+    return;
+  const banner = document.createElement("div");
+  banner.id = "module-retry";
+  banner.setAttribute("role", "alert");
+  banner.textContent =
+    "تعذّر تحميل أدوات الصفحة. تأكد من الاتصال وحاول مرة أخرى.";
+  const button = document.createElement("button");
+  button.textContent = "إعادة التحميل";
+  button.onclick = () => location.reload();
+  banner.append(button);
+  main.prepend(banner);
+});

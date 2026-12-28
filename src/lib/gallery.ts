@@ -98,3 +98,5 @@ async function start() {
 start().catch(() => {
   count.textContent = "تعذّر تحميل الأغلفة. حدّث الصفحة لإعادة المحاولة.";
 });
+
+document.documentElement.dataset.pageReady = "true";

@@ -187,3 +187,5 @@ if (
 window.addEventListener("pageshow", (e) => {
   if (e.persisted) location.reload();
 });
+
+document.documentElement.dataset.pageReady = "true";

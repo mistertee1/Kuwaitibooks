@@ -41,6 +41,7 @@ async function check(page, name) {
       v.nodes.slice(0, 3).map((n) => n.target),
     ]);
   });
+  await expect(page.locator("#module-retry")).toHaveCount(0);
   expect.soft(faults, name).toEqual([]);
 }
 async function snap(page, name, width) {

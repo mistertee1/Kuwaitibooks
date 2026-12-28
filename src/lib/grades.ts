@@ -229,3 +229,5 @@ el("search").onsubmit = (e) => {
 if (query.value) saveSearch(query.value);
 window.addEventListener("hashchange", restoreQuery);
 restoreQuery();
+
+document.documentElement.dataset.pageReady = "true";
