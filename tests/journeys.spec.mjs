@@ -610,3 +610,34 @@ test("senior study finder filters locally, counts matches and keeps a return pat
   await expect(page.locator("#query")).toHaveValue("فيزياء");
   await expect(page.locator("#sections a")).toHaveCount(1);
 });
+
+test("typing before the page module loads survives search initialization", async ({
+  page,
+}) => {
+  for (const [path, field, result] of [
+    ["grades", "#query", "#sections a"],
+    ["study", "#study-query", ".study-group:visible"],
+  ]) {
+    let resume;
+    const ready = new Promise((resolve) => {
+      resume = resolve;
+    });
+    const pattern = "**/_astro/" + path + ".*.js";
+    await page.route(pattern, async (route) => {
+      await ready;
+      await route.continue();
+    });
+    try {
+      await page.goto("/" + path + "/", { waitUntil: "commit" });
+      await page.locator(field).fill("فيزياء");
+    } finally {
+      resume();
+    }
+    await page.waitForLoadState("domcontentloaded");
+    await expect(page.locator(field)).toHaveValue("فيزياء");
+    await expect(page.locator(result)).toHaveCount(1);
+    await expect(page.locator(result)).toContainText("الفيزياء");
+    await expect(page).toHaveURL(/#q=/);
+    await page.unroute(pattern);
+  }
+});

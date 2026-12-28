@@ -1,4 +1,4 @@
-import { el, searchable, reviewNotice } from "./local";
+import { el, searchable, reviewNotice, saveSearch } from "./local";
 import { studyLink } from "./study-sections";
 const sections = el("sections"),
   trail = el("trail"),
@@ -216,13 +216,7 @@ function restoreQuery() {
   paint();
 }
 query.oninput = () => {
-  history.replaceState(
-    null,
-    "",
-    location.pathname +
-      location.search +
-      (query.value ? "#" + new URLSearchParams({ q: query.value }) : ""),
-  );
+  saveSearch(query.value);
   serial++;
   clearTimeout(timer);
   timer = window.setTimeout(paint, 220);
@@ -232,5 +226,6 @@ el("search").onsubmit = (e) => {
   clearTimeout(timer);
   paint();
 };
-window.addEventListener("popstate", restoreQuery);
+if (query.value) saveSearch(query.value);
+window.addEventListener("hashchange", restoreQuery);
 restoreQuery();

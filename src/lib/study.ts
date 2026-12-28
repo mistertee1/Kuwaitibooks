@@ -1,4 +1,4 @@
-import { el, reviewNotice, searchable } from "./local";
+import { el, reviewNotice, searchable, saveSearch } from "./local";
 import catalogue from "./study-index.json";
 import { sections, subjects } from "./study-sections";
 
@@ -341,5 +341,6 @@ for (const link of [...links, all])
     el("study-title").focus({ preventScroll: true });
     el("study-results").scrollIntoView({ block: "start" });
   };
+if (query.value) saveSearch(query.value);
 window.addEventListener("popstate", restore);
 restore();
