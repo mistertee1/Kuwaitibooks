@@ -98,7 +98,7 @@ const related = el("related");
 fetch("/api/v1/books/" + id)
   .then((r) => r.json())
   .then((b) => {
-    if (b.grade && b.subject) {
+    if ([11, 12].includes(b.grade) && b.subject) {
       const study = el<HTMLAnchorElement>("book-study");
       study.href =
         studyLink(b.grade, b.track, b.subject) +

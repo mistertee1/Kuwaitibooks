@@ -93,7 +93,7 @@ function paint() {
   trail.lastElementChild?.setAttribute("aria-current", "page");
   const hasBooks = !!term || !!(selected && (g < 11 || track));
   const study = el<HTMLAnchorElement>("grade-study");
-  study.hidden = !selected || !!term;
+  study.hidden = !selected || !!term || g < 11;
   if (selected) study.href = studyLink(g, track?.id || "");
   heading.textContent = term
     ? "نتائج البحث"

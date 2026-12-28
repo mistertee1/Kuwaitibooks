@@ -526,8 +526,9 @@ test("study sections respect actual inventory, tracks, versions and return path"
   await section("language-functions").click();
   await expect(cards).toHaveCount(1);
   await expect(cards).toContainText("اللغة الإنجليزية");
-  await page.locator("#study-grade").selectOption("1");
-  await expect(page.locator("#study-track")).toBeHidden();
+  await expect(page.locator("#study-grade option")).toHaveCount(2);
+  await page.locator("#study-grade").selectOption("11");
+  await expect(page.locator("#study-track")).toBeVisible();
   await expect(cards).toHaveCount(1);
   await page.locator("#study-term").selectOption("2");
   await expect(cards).toHaveCount(0);
@@ -537,6 +538,8 @@ test("study sections respect actual inventory, tracks, versions and return path"
   await page.locator("#theme").click();
   await check(page, "study night");
   for (const width of [320, 390, 768, 1440]) await snap(page, "study", width);
+  await page.goto("/study/?grade=10");
+  await expect(page.locator("#study-grade")).toHaveValue("12");
   await page.goto("/grades/?grade=12&track=literary");
   await page.locator("#grade-study").click();
   await expect(page.locator("#study-track")).toHaveValue("literary");

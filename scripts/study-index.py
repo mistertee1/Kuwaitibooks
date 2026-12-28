@@ -44,7 +44,7 @@ def build(paths):
         if rows.keys() & batch.keys():
             raise ValueError("Duplicate grade and subject")
         rows.update(batch)
-    if {g for g, _, _ in rows} != set(range(1, 13)):
+    if {g for g, _, _ in rows} != {11, 12}:
         raise ValueError("Missing grade")
     result = []
     for (grade, subject, track), parts in sorted(rows.items()):
@@ -65,7 +65,7 @@ def build(paths):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archives", nargs=12, type=Path)
+    parser.add_argument("archives", nargs=2, type=Path)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     output = Path(__file__).resolve().parents[1] / "src/lib/study-index.json"
