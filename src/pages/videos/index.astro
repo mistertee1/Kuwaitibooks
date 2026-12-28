@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import catalogue from '../../lib/video-catalogue.json'
+const grades = Array.from({length:12},(_,i)=>i+1)
+const ar=(n:number)=>n.toLocaleString('ar-EG')
+---
+<Layout title="دروس الفيديو" active="/videos/">
+<section class="study-intro">
+  <img src="/art/secondary.webp" width="106" height="106" alt=""/>
+  <div><h1>دروس الفيديو</h1><p>شرح المنهج الكويتي حسب الصف والمادة · الفصل الدراسي الأول</p></div>
+</section>
+<div class="video-notice" role="note"><strong>الدروس قيد الإعداد</strong><p>هذا فهرس خطة الدروس، وليس مكتبة فيديوهات منشورة. ستظهر الدروس المتاحة بعد اعتماد المحتوى ورفعه.</p></div>
+<div class="video-stats" aria-label="إجمالي خطة الفصل الأول">
+  <div><strong>{ar(catalogue.length)}</strong><span>مادة دراسية</span></div>
+  <div><strong>{ar(catalogue.reduce((n,x)=>n+x.total,0))}</strong><span>درسًا مخططًا</span></div>
+  <div><strong>{ar(catalogue.reduce((n,x)=>n+x.ideas,0))}</strong><span>فكرة تعليمية</span></div>
+</div>
+<nav class="video-grade-nav" aria-label="اختر الصف">{grades.map(g=><a href={'#grade-'+g}>الصف {ar(g)}</a>)}</nav>
+{grades.map(g=>{
+  const subjects=catalogue.filter(x=>x.grade===g)
+  return <section class="video-grade" id={'grade-'+g} aria-labelledby={'grade-title-'+g}>
+    <div class="bar"><h2 id={'grade-title-'+g}>الصف {ar(g)}</h2><span>{ar(subjects.length)} مواد · {ar(subjects.reduce((n,x)=>n+x.total,0))} درسًا</span></div>
+    <div class="video-grid">{subjects.map(s=><a class="video-card folder" href={'/videos/'+g+'/'+s.id+'/'}>
+      <div><h3>{s.name}</h3><p>{s.track} · {ar(s.chapters)} فصول</p></div>
+      <strong>{ar(s.total)} درسًا مخططًا ←</strong>
+    </a>)}</div>
+  </section>
+})}
+<p class="video-notice">الفصل الدراسي الثاني: لم يُدرج في التقرير. تُضاف بياناته بعد اعتمادها.</p>
+</Layout>

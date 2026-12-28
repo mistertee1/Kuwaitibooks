@@ -870,3 +870,50 @@ test("PDF preview scrolls beyond the first page", async ({ page }) => {
   await page.locator("#open").click();
   await expect(status).toContainText("صفحة 2 من 3");
 });
+
+test("video plan covers all grades and does not advertise unavailable videos", async ({
+  page,
+}) => {
+  await page.goto("/videos/");
+  await expect(page.locator(".video-card")).toHaveCount(120);
+  await expect(page.locator(".video-grade")).toHaveCount(12);
+  await page.locator('a[href="/videos/12/biology/"]').click();
+  await expect(page.locator(".video-lessons li")).toHaveCount(15);
+  await expect(page.locator(".video-grade h2")).toHaveCount(4);
+  await expect(page.locator("video")).toHaveCount(0);
+  await expect(page.locator(".video-notice").first()).toContainText(
+    "٠ فيديو متاح",
+  );
+  await snap(page, "video-subject", 320);
+  await page.goto("/videos/11/geology/");
+  await expect(page.locator(".video-lessons li")).toHaveCount(20);
+  await expect(page.locator(".video-grade")).toHaveCount(2);
+});
+
+test("section motion respects reduced motion and keeps links usable", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/grades/");
+  const cards = page.locator("#sections a");
+  await expect(cards).toHaveCount(3);
+  const first = cards.first();
+  await expect(first).toHaveCSS("animation-name", "kb-enter");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(first).toHaveCSS("animation-name", "none");
+  await expect(first).toHaveCSS("transition-duration", "0s");
+  await expect(first).toHaveCSS("translate", "none");
+  await cards.filter({ hasText: "المرحلة الثانوية" }).click();
+  await expect(page.locator("#sections a")).toHaveCount(3);
+  await expect(page.locator("#sections a").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await snap(page, "reduced-motion-sections", 320);
+  await page
+    .locator("#sections a")
+    .filter({ hasText: "الصف الثاني عشر" })
+    .click();
+  await expect(page.locator("#sections a")).toHaveCount(2);
+});

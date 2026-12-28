@@ -1,0 +1,33 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import catalogue from '../../../lib/video-catalogue.json'
+export function getStaticPaths(){
+  return catalogue.map(subject=>({params:{grade:String(subject.grade),subject:subject.id},props:{subject}}))
+}
+const {subject:s}=Astro.props
+const ar=(n:number)=>n.toLocaleString('ar-EG')
+const groups=s.chapterLessons?.map((count,i)=>({chapter:i+1,first:s.chapterLessons!.slice(0,i).reduce((a,b)=>a+b,0)+1,count}))
+const lessonNumbers=(first:number,count:number)=>Array.from({length:count},(_,i)=>first+i)
+---
+<Layout title={'دروس '+s.name+' – الصف '+ar(s.grade)} active="/videos/">
+<a class="back" href={'/videos/#grade-'+s.grade}>العودة إلى مواد الصف {ar(s.grade)}</a>
+<section class="study-intro">
+  <div><h1>{s.name}</h1><p>الصف {ar(s.grade)} · {s.track} · الفصل الدراسي الأول</p></div>
+</section>
+<div class="video-stats" aria-label="خطة المادة">
+  <div><strong>{ar(s.total)}</strong><span>درسًا مخططًا</span></div>
+  <div><strong>{ar(s.chapters)}</strong><span>فصول</span></div>
+  <div><strong>{ar(s.ideas)}</strong><span>فكرة</span></div>
+  <div><strong>{ar(s.questions)}</strong><span>سؤال امتحان</span></div>
+</div>
+<div class="video-notice"><strong>قيد الإعداد · ٠ فيديو متاح حاليًا</strong><p>الأرقام من تقرير خطة الدروس. لا تُعرض روابط فيديو أو اختبارات قبل اعتماد المحتوى وإتاحته.</p></div>
+{groups ? groups.map(group=><section class="video-grade">
+  <h2>الفصل {ar(group.chapter)} · {ar(group.count)} دروس</h2>
+  <ol class="video-lessons">{lessonNumbers(group.first,group.count).map(n=><li><span>الدرس {ar(n)}</span><small>قيد الإعداد</small></li>)}</ol>
+</section>) : <section class="video-grade">
+  <h2>ترتيب الدروس المخطط</h2><p>عدد الفصول {ar(s.chapters)}. توزيع الدروس وعناوينها داخل الفصول لم يُرفق بالتقرير، ويُضاف بعد مطابقته مع المذكرة.</p>
+  <ol class="video-lessons">{lessonNumbers(1,s.lessons).map(n=><li><span>الدرس {ar(n)}</span><small>قيد الإعداد</small></li>)}</ol>
+</section>}
+{s.review ? <section class="video-grade"><h2>المراجعة الختامية</h2><ol class="video-lessons"><li><span>الدرس {ar(s.total)} · ملحق المراجعة</span><small>قيد الإعداد</small></li></ol></section> : null}
+<section class="video-notice"><h2>مواصفات الدرس المخطط</h2><p>فيديو أفقي بدقة 1080p، مدة ٢:٣٠–٤:٠٠ دقائق، تعليق كويتي، مثال امتحان لكل فكرة واختبار سريع في نهاية الدرس.</p></section>
+</Layout>

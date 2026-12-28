@@ -1637,3 +1637,155 @@ progress::-moz-progress-bar {
     flex: 1 1 auto;
   }
 }
+
+.video-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-block: 18px;
+}
+.video-stats > div,
+.video-notice {
+  border: 1px solid var(--line);
+  background: var(--tint);
+  border-radius: 14px;
+  padding: 16px;
+}
+.video-stats strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1.6rem;
+}
+.video-stats span {
+  color: var(--muted);
+}
+.video-grade-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 20px;
+}
+.video-grade-nav a {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--paper);
+}
+.video-grade {
+  margin-block: 26px;
+  scroll-margin-block-start: 16px;
+}
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 12px;
+}
+.video-card {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.video-card h3 {
+  font-size: 1.1rem;
+}
+.video-lessons {
+  list-style: none;
+  padding: 0;
+  margin-block: 12px;
+}
+.video-lessons li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-block: 6px;
+  background: var(--paper);
+}
+.video-lessons small {
+  color: var(--muted);
+}
+
+/* Short, non-blocking feedback for navigation and newly loaded sections. */
+@keyframes kb-enter {
+  from {
+    opacity: 0.92;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation-duration: 120ms;
+  }
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+  @supports not (view-transition-name: none) {
+    #main > h1,
+    #main > .intro,
+    #main > .prose {
+      animation: kb-enter 180ms var(--ease-out);
+    }
+  }
+  :is(#sections, #results, #shelf, #study-list, #gallery) > :nth-child(-n + 8) {
+    animation: kb-enter 160ms var(--ease-out);
+  }
+  .folder,
+  .illustrated,
+  .study-links a,
+  #gallery button,
+  .stage > a {
+    transition:
+      translate 150ms var(--ease-out),
+      background-color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out);
+  }
+  .top nav a {
+    transition: color 150ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .folder:hover,
+    .illustrated:hover,
+    .study-links a:hover,
+    #gallery button:hover,
+    .stage > a:hover {
+      translate: 0 -2px;
+    }
+    .top nav a:hover {
+      color: var(--accent);
+    }
+  }
+  .folder:active,
+  .illustrated:active,
+  .study-links a:active,
+  #gallery button:active,
+  .stage > a:active {
+    translate: 0 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  .folder,
+  .illustrated,
+  .study-links a,
+  #gallery button,
+  .stage > a,
+  .top nav a {
+    transition: none;
+    translate: none;
+  }
+}

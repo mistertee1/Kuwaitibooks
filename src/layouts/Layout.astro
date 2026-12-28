@@ -20,7 +20,7 @@ const {title,active=''}=Astro.props
 <a class="skip" href="#main">انتقل للمحتوى</a>
 <header><div class="wrap top">
 <a class="logo" href="/"><img class="light" src="/brand/horizontal.svg" alt="كويتي بوكس" width="164" height="54"/><img class="night" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس" width="164" height="54"/></a>
-<nav aria-label="القائمة الرئيسية">{[['/','الرئيسية'],['/grades/','الصفوف'],['/library/','المكتبة'],['/study/','المذاكرة']].map(([href,text])=><a href={href} aria-current={active===href?'page':undefined}>{text}</a>)}</nav>
+<nav aria-label="القائمة الرئيسية">{[['/','الرئيسية'],['/grades/','الصفوف'],['/library/','المكتبة'],['/study/','المذاكرة'],['/videos/','دروس الفيديو']].map(([href,text])=><a href={href} aria-current={active===href?'page':undefined}>{text}</a>)}</nav>
 <div class="actions"><a href="/library/?saved=1" class="saved" aria-label="المفضلة"><Icon name="bookmark"/><span>المفضلة</span></a>
 <button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><span class="light"><Icon name="moon"/></span><span class="night"><Icon name="sun"/></span></button></div>
 </div></header>
