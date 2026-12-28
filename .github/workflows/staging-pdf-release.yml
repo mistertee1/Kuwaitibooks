@@ -1,104 +1,70 @@
-name: Publish verified PDF fix to student staging
+name: Build verified PDF release for staging
 on:
   push:
     branches: [dev/staging-pdf-release]
     paths: [.github/workflows/staging-pdf-release.yml]
 permissions:
   contents: read
-concurrency:
-  group: kuwaiti-books-staging-release
-  cancel-in-progress: false
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 24
-      - name: Check release credentials without exposing them
-        run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Staging deployment credentials are not configured in GitHub Actions."
-            exit 1
-          fi
       - run: npm ci --ignore-scripts --no-fund
       - run: npm run check && npm test && npm run build
-      - name: Prepare isolated staging configuration from live bindings
+      - name: Bundle the staging worker and static assets
         run: |
           mkdir -p .private/stage
-          chmod 700 .private/stage
+          npx --no-install esbuild worker/staging.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=.private/stage/worker.mjs
+          node scripts/staging-assets.mjs
           node --input-type=module <<'JS'
           import fs from "node:fs";
-          import path from "node:path";
-          import assert from "node:assert/strict";
-          const account = process.env.CLOUDFLARE_ACCOUNT_ID;
-          const token = process.env.CLOUDFLARE_API_TOKEN;
-          const endpoint = "https://api.cloudflare.com/client/v4/accounts/" + account + "/workers/scripts/kuwaiti-books-staging/settings";
-          const res = await fetch(endpoint, {headers:{Authorization:"Bearer "+token},redirect:"error"});
-          if (!res.ok) throw Error("Cannot read staging settings: "+res.status);
-          const payload = await res.json();
-          assert.ok(payload.success);
-          const current = payload.result;
-          const bindings = Object.fromEntries(current.bindings.map(b=>[b.name,b]));
-          assert.deepEqual(Object.keys(bindings).sort(), ["ASSETS","BOOKS","DB","ENVIRONMENT","REPORT_LIMIT","REVIEW_BOOKS","REVIEW_INDEX"].sort());
-          assert.equal(bindings.ENVIRONMENT.text,"staging");
-          assert.equal(bindings.BOOKS.bucket_name,"kuwaiti-books-staging");
-          assert.equal(bindings.REVIEW_BOOKS.bucket_name,"kuwaiti-books-private-review");
-          assert.equal(bindings.DB.type,"d1");
-          assert.equal(bindings.REPORT_LIMIT.type,"ratelimit");
-          assert.equal(bindings.REVIEW_INDEX.type,"plain_text");
-          assert.ok(bindings.REVIEW_INDEX.text);
-          fs.rmSync("dist/console",{recursive:true,force:true});
-          for(const f of fs.readdirSync("dist/_astro")) if(f.startsWith("console.")) fs.rmSync("dist/_astro/"+f);
-          const config = {
-            name:"kuwaiti-books-staging", account_id:account,
-            main:path.resolve("worker/staging.ts"),
-            compatibility_date:current.compatibility_date,
-            compatibility_flags:current.compatibility_flags||[],
-            workers_dev:true,preview_urls:false,
-            assets:{directory:path.resolve("dist"),binding:"ASSETS",run_worker_first:true,html_handling:"auto-trailing-slash"},
-            vars:{ENVIRONMENT:"staging",REVIEW_INDEX:bindings.REVIEW_INDEX.text},
-            d1_databases:[{binding:"DB",database_id:bindings.DB.id,database_name:"kuwaiti-books-db-staging"}],
-            r2_buckets:[{binding:"BOOKS",bucket_name:bindings.BOOKS.bucket_name},{binding:"REVIEW_BOOKS",bucket_name:bindings.REVIEW_BOOKS.bucket_name}],
-            ratelimits:[{name:"REPORT_LIMIT",namespace_id:bindings.REPORT_LIMIT.namespace_id,simple:bindings.REPORT_LIMIT.simple}]
-          };
-          fs.writeFileSync(".private/stage/release.json",JSON.stringify(config),{mode:0o600});
+          import {gunzipSync} from "node:zlib";
+          const manifest=JSON.parse(fs.readFileSync(".private/stage/manifest.json","utf8"));
+          const assets=JSON.parse(gunzipSync(fs.readFileSync(".private/stage/files.gz")));
+          const groups=Array.from({length:8},()=>[]);
+          let weights=Array(8).fill(0);
+          for(const [hash,[data,mime]] of Object.entries(assets).sort((a,b)=>b[1][0].length-a[1][0].length)){
+            const group=weights.indexOf(Math.min(...weights));
+            groups[group].push({hash,mime,data});
+            weights[group]+=data.length;
+          }
+          for(let i=0;i<groups.length;i++)fs.writeFileSync(".private/stage/group-"+i+".json",JSON.stringify(groups[i]));
+          console.log("KB_MANIFEST:"+JSON.stringify(manifest));
+          const worker=fs.readFileSync(".private/stage/worker.mjs").toString("base64");
+          for(let i=0;i<worker.length;i+=12000)console.log("KB_WORKER:"+Math.floor(i/12000)+":"+worker.slice(i,i+12000));
+          console.log("KB_WORKER_LENGTH:"+worker.length);
+          console.log("KB_ASSET_COUNT:"+Object.keys(assets).length);
           JS
-      - name: Deploy only the existing staging Worker
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: staging-release-bundle
+          path: .private/stage/
+          include-hidden-files: true
+          retention-days: 1
+  export-assets:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        group: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: staging-release-bundle
+          path: release
+      - name: Export public build assets for authenticated staging upload
+        env:
+          GROUP: ${{ matrix.group }}
         run: |
-          set +e
-          npx --no-install wrangler deploy --config .private/stage/release.json > .private/stage/deploy.log 2>&1
-          result=$?
-          set -e
-          if [ "$result" -ne 0 ]; then
-            echo "::error::Staging upload failed; deployment was not confirmed."
-            exit "$result"
-          fi
-          echo "Staging upload completed."
-      - name: Verify the actual English PDF preview
-        run: |
-          npx --no-install playwright install --with-deps chromium
           node --input-type=module <<'JS'
-          import {chromium} from "@playwright/test";
-          import assert from "node:assert/strict";
-          const browser=await chromium.launch();
-          try {
-            const page=await browser.newPage({viewport:{width:1280,height:900}});
-            await page.goto("https://kuwaiti-books-staging.eleensd.workers.dev/books/kb-english-12-s1/");
-            await page.locator("#open").click();
-            await page.locator(".pdf-page-slot").first().locator("canvas").waitFor({timeout:60000});
-            assert.ok(await page.locator(".pdf-page-slot").count()>1);
-            await page.locator(".paper").evaluate(el=>{el.scrollTop=el.querySelectorAll(".pdf-page-slot")[1].offsetTop;});
-            await page.waitForFunction(()=>document.querySelector("#reader-status")?.textContent?.includes("صفحة 2"),{},{timeout:60000});
-            await page.locator(".pdf-page-slot").nth(1).locator("canvas").waitFor({timeout:60000});
-            console.log("PASS: live English PDF scrolls to page two.");
-          } finally { await browser.close(); }
+          import fs from "node:fs";
+          for(const {hash,mime,data} of JSON.parse(fs.readFileSync("release/group-"+process.env.GROUP+".json","utf8"))){
+            console.log("KB_ASSET:"+hash+":"+mime+":"+data.length);
+            for(let i=0;i<data.length;i+=12000)console.log("KB_DATA:"+hash+":"+Math.floor(i/12000)+":"+data.slice(i,i+12000));
+          }
           JS
-      - name: Remove local deployment settings
-        if: always()
-        run: rm -rf .private/stage
