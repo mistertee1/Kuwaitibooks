@@ -5,6 +5,7 @@ import {
 } from "pdfjs-dist";
 import workerURL from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { el, send, store, searchable } from "./local";
+import { ContinuousPages } from "./continuous-pages";
 GlobalWorkerOptions.workerSrc = workerURL;
 const reader = el("reader"),
   status = el("reader-status"),
@@ -69,11 +70,12 @@ export async function open(
   };
   ready(false);
   let pending: ReturnType<typeof getDocument> | undefined;
+  let flow: ContinuousPages | undefined;
   let resizeTimer = 0;
   const resize = () => {
     clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
-      if (active === session) void draw(num);
+      if (active === session) void draw(num, false);
     }, 150);
   };
   reader.hidden = false;
@@ -114,6 +116,8 @@ export async function open(
     alternative.open = false;
     resetText();
     void pending?.destroy().catch(() => {});
+    flow?.dispose();
+    flow = undefined;
     doc = undefined;
     canvas.width = 0;
     zoom = 1;
@@ -121,6 +125,10 @@ export async function open(
   }
   el("close").onclick = close;
   retry.onclick = () => {
+    if (doc) {
+      void draw(num);
+      return;
+    }
     close();
     el("open").click();
   };
@@ -133,13 +141,15 @@ export async function open(
     canvas.width = 0;
     void event("preview_error");
   };
-  async function draw(n: number) {
+  async function draw(n: number, scroll = true) {
     if (!doc || session !== active) return;
     const seq = ++sequence;
     searchRequest++;
     stop.hidden = true;
     rendering?.cancel();
     num = Math.min(doc.numPages, Math.max(1, Math.round(n) || 1));
+    flow?.select(num);
+    if (scroll) flow?.go(num);
     resetText();
     reader.setAttribute("aria-busy", "true");
     field.removeAttribute("aria-invalid");
@@ -151,9 +161,13 @@ export async function open(
       if (sequence !== seq) return;
       const width =
         Math.min(920, canvas.parentElement!.clientWidth - 12) * zoom;
-      const view = page.getViewport({
-        scale: width / page.getViewport({ scale: 1 }).width,
-      });
+      flow?.configure(width, page, num);
+      if (scroll) flow?.go(num);
+      const view =
+        flow?.viewport(page) ||
+        page.getViewport({
+          scale: width / page.getViewport({ scale: 1 }).width,
+        });
       const ratio = Math.min(
         2,
         devicePixelRatio,
@@ -170,14 +184,8 @@ export async function open(
       await rendering.promise;
       if (seq !== sequence) return;
       rendering = undefined;
-      canvas.width = buffer.width;
-      canvas.height = buffer.height;
-      canvas.style.width = view.width + "px";
-      canvas.style.maxWidth = zoom * 100 + "%";
-      canvas.style.height = "auto";
-      canvas.getContext("2d")!.drawImage(buffer, 0, 0);
-      canvas.setAttribute("aria-label", "صفحة " + num);
-      canvas.parentElement!.scrollTo(0, 0);
+      flow?.paint(num, buffer, view.width, view.height);
+      flow?.warm();
       if (!started) {
         started = true;
         void event("preview_started");
@@ -194,14 +202,17 @@ export async function open(
       status.textContent = "صفحة " + num + " من " + doc.numPages;
       reader.removeAttribute("aria-busy");
       retry.hidden = true;
-      const txt = await extracted(page).catch(() => null);
-      if (seq !== sequence || !txt) return;
-      const text = txt.extra || txt.native;
-      if (text) {
-        find.hidden = false;
-        pageText.textContent = text;
-        alternative.hidden = false;
-      }
+      void extracted(page)
+        .then((txt) => {
+          if (seq !== sequence || session !== active) return;
+          const text = txt.extra || txt.native;
+          if (text) {
+            find.hidden = false;
+            pageText.textContent = text;
+            alternative.hidden = false;
+          }
+        })
+        .catch(() => {});
     } catch {
       if (seq === sequence) error();
     }
@@ -224,6 +235,9 @@ export async function open(
       return;
     }
     doc = opened;
+    flow = new ContinuousPages(canvas, opened, (page) => {
+      if (session === active) void draw(page, false);
+    });
     window.addEventListener("resize", resize);
     progress.max = doc.numPages;
     el("total").textContent = "من " + ar(doc.numPages);
