@@ -14,6 +14,8 @@ export interface Env {
   ADMIN_ORIGIN?: string;
   REPORT_LIMIT?: RateLimit;
   PUBLIC_ORIGIN?: string;
+  PUBLIC_OPERATOR?: string;
+  PUBLIC_CONTACT?: string;
 }
 export type Book = {
   id: string;
@@ -96,8 +98,16 @@ export async function input(req: Request) {
   if (req.headers.get("content-type")?.split(";")[0] !== "application/json")
     fail(415);
   const size = Number(req.headers.get("content-length"));
-  if (!size || size > 4096) fail(413);
-  const value: unknown = await req.json().catch(() => fail());
+  if (!Number.isSafeInteger(size) || size < 1 || size > 4096) fail(413);
+  if (req.headers.has("content-encoding")) fail(415);
+  const bytes = await req.arrayBuffer();
+  if (bytes.byteLength !== size || bytes.byteLength > 4096) fail(413);
+  let value: unknown;
+  try {
+    value = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  } catch {
+    fail();
+  }
   if (!value || typeof value !== "object" || Array.isArray(value)) fail();
   return value as Record<string, unknown>;
 }

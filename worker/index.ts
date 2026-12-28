@@ -12,6 +12,7 @@ import {
   type Env,
 } from "./common.ts";
 import { file } from "./storage.ts";
+import { metadata } from "./metadata.ts";
 
 async function handle(req: Request, env: Env, ctx: ExecutionContext) {
   const u = new URL(req.url),
@@ -283,11 +284,8 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
         })
         .on("head", {
           element(e) {
-            if (publicSite)
-              e.append(
-                '<link rel="canonical" href="' + u.origin + path + '">',
-                { html: true },
-              );
+            if (publicSite && !u.search)
+              e.append(metadata(u.origin, b), { html: true });
           },
         });
       const fields = {
@@ -329,7 +327,46 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
     }
   }
   if (path === "/" && req.method === "GET") record("page_view");
+  if (path.startsWith("/books/") && !detail) fail(404);
   const response = await env.ASSETS.fetch(req);
+  if (
+    path === "/contact/" &&
+    response.ok &&
+    response.headers.get("content-type")?.includes("text/html")
+  ) {
+    const name = env.PUBLIC_OPERATOR?.trim(),
+      email = env.PUBLIC_CONTACT?.trim();
+    if (
+      name &&
+      name.length <= 90 &&
+      !/[<>\r\n]/.test(name) &&
+      email &&
+      email.length <= 200 &&
+      /^[a-zA-Z0-9_+.-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,24}$/.test(
+        email,
+      )
+    ) {
+      return new HTMLRewriter()
+        .on("#direct-contact", {
+          element(e) {
+            e.setInnerContent(
+              "الجهة المشغّلة " +
+                name +
+                "، للتواصل بشأن الحقوق أو الخصوصية اكتب إلى ",
+            );
+            e.append(
+              '<a dir="ltr" rel="noreferrer" href="mailto:' +
+                email +
+                '">' +
+                email +
+                "</a>",
+              { html: true },
+            );
+          },
+        })
+        .transform(response);
+    }
+  }
   if (
     path === "/" &&
     publicSite &&
@@ -340,9 +377,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
     const view = new HTMLRewriter()
       .on("head", {
         element(e) {
-          e.append('<link rel="canonical" href="' + u.origin + '/">', {
-            html: true,
-          });
+          e.append(metadata(u.origin), { html: true });
         },
       })
       .transform(response);
@@ -377,6 +412,9 @@ export default {
     h.set("Referrer-Policy", "no-referrer");
     h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     h.set("X-Frame-Options", "DENY");
+    h.set("Cross-Origin-Resource-Policy", "same-origin");
+    h.set("Cross-Origin-Opener-Policy", "same-origin");
+    h.set("X-Permitted-Cross-Domain-Policies", "none");
     h.set("Cache-Control", "private, no-store");
     const home = url.pathname === "/" && h.get("X-KB-Indexable") === "home";
     h.delete("X-KB-Indexable");
@@ -389,7 +427,7 @@ export default {
       (!home && !/^\/books\/[a-z0-9-]+\/$/.test(url.pathname))
     )
       h.set("X-Robots-Tag", "noindex");
-    if (res.status >= 400)
+    if (res.status >= 400 || Date.now() - start >= 2000)
       console.warn(
         JSON.stringify({
           requestId,

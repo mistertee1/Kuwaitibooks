@@ -36,7 +36,13 @@ export async function authorize(req: Request, env: Env, action: string) {
     audience: env.ACCESS_AUD,
     requiredClaims: ["sub", "exp", "iat"],
   }).catch(() => fail(403));
-  if (!payload.sub) fail(403);
+  if (
+    typeof payload.sub !== "string" ||
+    !payload.sub.trim() ||
+    typeof payload.iat !== "number" ||
+    payload.iat > Math.floor(Date.now() / 1000) + 60
+  )
+    fail(403);
   const row = await env.DB.prepare(
     "SELECT role FROM admins WHERE subject=? AND active=1",
   )

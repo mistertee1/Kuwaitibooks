@@ -5,14 +5,14 @@ import '@fontsource-variable/manrope'
 import '../styles/tokens.css'
 import '../styles/site.css'
 import Icon from '../components/Icon.astro'
-const {title,active=''}=Astro.props
+const {title,active='',description='ابحث في مكتبة كويتي بوكس حسب الصف والمادة والفصل الدراسي. اقرأ الكتاب أو نزّله بدون تسجيل.'}=Astro.props
 ---
 <!doctype html>
 <html lang="ar-KW" dir="rtl">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title} | كويتي بوكس</title>
-<meta name="description" content="ابحث في مكتبة كويتي بوكس حسب الصف والمادة والفصل الدراسي. اقرأ الكتاب أو نزّله بدون تسجيل."/>
+<meta name="description" content={description}/>
 <link rel="icon" href="/brand/micro.svg" type="image/svg+xml"/><link rel="manifest" href="/manifest.webmanifest"/>
 <script is:inline src="/theme.js"></script>
 </head>
