@@ -854,10 +854,8 @@ test("PDF preview scrolls beyond the first page", async ({ page }) => {
   });
   await page.locator("#after").click();
   await expect(status).toContainText("صفحة 2 من 3");
-  await expect(slots.nth(1).locator("canvas")).toHaveAttribute(
-    "data-reuse-probe",
-    "yes",
-  );
+  const reused = slots.nth(1).locator("canvas");
+  await expect(reused).toHaveAttribute("data-reuse-probe", "yes");
   await paper.evaluate((node) => {
     node.scrollTop = node.scrollHeight;
   });
