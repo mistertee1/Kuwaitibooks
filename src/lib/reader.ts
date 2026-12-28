@@ -163,28 +163,30 @@ export async function open(
         Math.min(920, canvas.parentElement!.clientWidth - 12) * zoom;
       flow?.configure(width, page, num);
       if (scroll) flow?.go(num);
-      const view =
-        flow?.viewport(page) ||
-        page.getViewport({
-          scale: width / page.getViewport({ scale: 1 }).width,
+      if (!flow?.hasPage(num)) {
+        const view =
+          flow?.viewport(page) ||
+          page.getViewport({
+            scale: width / page.getViewport({ scale: 1 }).width,
+          });
+        const ratio = Math.min(
+          2,
+          devicePixelRatio,
+          Math.sqrt(4000000 / (view.width * view.height)),
+        );
+        const buffer = document.createElement("canvas");
+        buffer.width = Math.ceil(view.width * ratio);
+        buffer.height = Math.ceil(view.height * ratio);
+        rendering = page.render({
+          canvas: buffer,
+          viewport: view,
+          transform: [ratio, 0, 0, ratio, 0, 0],
         });
-      const ratio = Math.min(
-        2,
-        devicePixelRatio,
-        Math.sqrt(8000000 / (view.width * view.height)),
-      );
-      const buffer = document.createElement("canvas");
-      buffer.width = Math.ceil(view.width * ratio);
-      buffer.height = Math.ceil(view.height * ratio);
-      rendering = page.render({
-        canvas: buffer,
-        viewport: view,
-        transform: [ratio, 0, 0, ratio, 0, 0],
-      });
-      await rendering.promise;
-      if (seq !== sequence) return;
-      rendering = undefined;
-      flow?.paint(num, buffer, view.width, view.height);
+        await rendering.promise;
+        if (seq !== sequence) return;
+        rendering = undefined;
+        flow?.paint(num, buffer, view.width, view.height);
+      }
       flow?.warm();
       if (!started) {
         started = true;
@@ -224,7 +226,7 @@ export async function open(
       enableXfa: false,
       disableAutoFetch: true,
       disableStream: true,
-      rangeChunkSize: 262144,
+      rangeChunkSize: 524288,
       standardFontDataUrl: "/pdf-fonts/",
       cMapUrl: "/cmaps/",
       cMapPacked: true,
