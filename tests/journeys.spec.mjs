@@ -781,3 +781,42 @@ test("failed module gives an explicit retry without automatic reloads", async ({
   await expect(page.locator("#study-grade")).toHaveValue("11");
   await expect(page.locator("#module-retry")).toHaveCount(0);
 });
+
+test("a second tab follows verified reading progress even with delayed metadata", async ({
+  page,
+  context,
+}) => {
+  const home = await context.newPage();
+  let release;
+  const waitForMetadata = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/api/v1/books/" + id, async (route) => {
+    await waitForMetadata;
+    await route.continue();
+  });
+  try {
+    await home.goto("/");
+    await expect(home.locator("#shelf a")).toHaveCount(1);
+    await page.goto("/books/" + id + "/");
+    await page.locator("#open").click();
+    await expect(page.locator("#reader-status")).toContainText("صفحة 1", {
+      timeout: 12000,
+    });
+    await page.locator("#after").click();
+    await expect(page.locator("#reader-status")).toContainText("صفحة 2");
+    await expect(home.locator("#resume")).toBeHidden();
+    release();
+    const progress = home.locator("#resume-location");
+    await expect(progress).toContainText("الصفحة ٢ من ٣");
+    await page.locator("#after").click();
+    await expect(progress).toContainText("الصفحة ٣ من ٣");
+    await home.locator("#resume-hide").click();
+    await expect(home.locator("#resume")).toBeHidden();
+    await page.locator("#close").click();
+    await expect(page.locator("#open")).toContainText("صفحة ٣");
+  } finally {
+    release();
+    await home.close();
+  }
+});
