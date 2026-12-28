@@ -1454,3 +1454,164 @@ html:not([data-trial]) .trial-gallery {
     width: 100%;
   }
 }
+
+#resume,
+#module-retry {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-block-start: 20px;
+  padding: clamp(12px, 2vw, 22px);
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+#module-retry {
+  flex-wrap: wrap;
+  margin-block: 0 16px;
+}
+#resume-cover {
+  border-radius: 6px;
+  object-fit: contain;
+  background: var(--paper);
+  box-shadow: 0 4px 10px #142d3514;
+}
+.resume-copy {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.resume-copy h2 {
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.resume-copy strong {
+  font-size: 1.17rem;
+}
+#resume-warning {
+  font-weight: 700;
+  color: var(--ink);
+}
+#resume-link,
+#go {
+  background: var(--brand-primary);
+  color: white;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 12px;
+}
+#resume-hide {
+  background: transparent;
+  color: var(--accent);
+  padding: 0;
+  border: 0;
+  min-width: 44px;
+  align-self: flex-start;
+}
+#resume progress,
+#reader progress {
+  display: block;
+  appearance: none;
+  accent-color: var(--accent);
+  width: 100%;
+  height: 7px;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--line);
+}
+#resume progress {
+  max-width: 380px;
+  margin-block: 7px 3px;
+}
+#reader progress {
+  max-width: 920px;
+  margin: 12px auto 0;
+}
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 8px;
+}
+progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.pagination,
+#jump {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pagination {
+  margin-inline: auto;
+  max-width: 920px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+#jump {
+  gap: 6px;
+}
+#jump input {
+  width: 72px;
+  padding: 6px;
+  text-align: center;
+}
+#jump input[aria-invalid="true"] {
+  border: 2px dashed currentColor;
+}
+#total {
+  white-space: nowrap;
+}
+.pagination button svg {
+  width: 20px;
+}
+@media (max-width: 680px) {
+  #resume {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+  }
+  #resume-cover {
+    width: 48px;
+    height: 68px;
+  }
+  #resume-link {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-content: center;
+  }
+  #resume-hide {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  #resume-cover[hidden] + .resume-copy {
+    grid-column: 1/3;
+  }
+  .pagination {
+    gap: 4px;
+  }
+  .pagination button > span:not(.icon) {
+    display: none;
+  }
+  #jump {
+    gap: 4px;
+  }
+  #jump input {
+    width: 56px;
+    padding-inline: 3px;
+  }
+  #reader .pagination button {
+    padding: 6px;
+  }
+  #reader .buttons {
+    gap: 4px;
+  }
+  #reader .buttons > * {
+    flex: 1 1 auto;
+  }
+}

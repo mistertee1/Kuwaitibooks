@@ -221,6 +221,7 @@ if (filters) {
     .catch(() => {
       selects[3].disabled = true;
     });
+  if (query.value) update("q", query.value.trim());
   restore();
   window.onpopstate = () => {
     clearTimeout(timer);
@@ -251,6 +252,79 @@ window.addEventListener("pageshow", (e) => {
 });
 
 if (quick) {
+  const recent = el("resume");
+  const cover = el<HTMLImageElement>("resume-cover");
+  const link = el<HTMLAnchorElement>("resume-link");
+  const ar = (n: number) => n.toLocaleString("ar-EG");
+  let request = 0;
+  async function resume() {
+    const serial = ++request;
+    recent.hidden = true;
+    const key = read("recent");
+    if (!/^[a-z0-9-]{3,120}:[1-9][0-9]{0,14}$/.test(key)) return;
+    const [id, version] = key.split(":");
+    const page = Number(read(key));
+    if (!Number.isSafeInteger(page) || page < 1) return;
+    try {
+      // Revalidate the edition. Never retain a title, cover or PDF on the device.
+      const response = await fetch("/api/v1/books/" + id + "?v=" + version);
+      if (!response.ok) return;
+      const book: Item = await response.json();
+      if (
+        request !== serial ||
+        read("recent") !== key ||
+        book.id !== id ||
+        book.version !== Number(version) ||
+        ![11, 12].includes(book.grade) ||
+        !Number.isSafeInteger(book.pages) ||
+        page > book.pages
+      )
+        return;
+      const warning = reviewNotice(book.review);
+      el("resume-title").textContent = book.title;
+      el("resume-location").textContent =
+        "الصف " +
+        ar(book.grade) +
+        " · الصفحة " +
+        ar(page) +
+        " من " +
+        ar(book.pages);
+      const progress = el<HTMLProgressElement>("resume-progress");
+      progress.max = book.pages;
+      progress.value = page;
+      el("resume-warning").textContent = warning;
+      el("resume-warning").hidden = !warning;
+      cover.hidden = false;
+      cover.onerror = () => {
+        cover.hidden = true;
+      };
+      cover.src =
+        book.kind === "trial"
+          ? "/api/v1/books/" + id + "/cover?v=" + version
+          : "/brand/mark.svg";
+      link.href = "/books/" + id + "/" + (warning ? "" : "#resume");
+      link.querySelector("span")!.textContent = warning
+        ? "عرض التفاصيل"
+        : "متابعة القراءة";
+      recent.hidden = false;
+    } catch {
+      // The rest of the library remains usable when the latest edition can't be verified.
+    }
+  }
+  el("resume-hide").onclick = () => {
+    request++;
+    recent.hidden = true;
+    store("recent", "");
+    query.focus();
+  };
+  window.addEventListener("storage", (e) => {
+    if (!e.key || e.key === "kb:recent" || e.key === "kb:" + read("recent"))
+      void resume();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) void resume();
+  });
+  void resume();
   const g = read("grade");
   fetch(
     "/api/v1/books?" +

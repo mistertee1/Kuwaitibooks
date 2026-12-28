@@ -12,6 +12,18 @@ const stages=[{label:'الابتدائي',key:'primary',range:[1,2,3,4,5]},{labe
 <div class="intro-copy"><div class="hero-tag">المعرفة أقرب إليك</div><h1>كل كتبك، بمكان واحد.</h1><p>تصفّح المنهج الكويتي واقرأ كتبك بدون تسجيل.</p>
 <Search/></div></section>
 <div id="quick" hidden><p role="status" id="message"></p><div id="results"></div></div>
+<section id="resume" aria-labelledby="resume-heading" hidden>
+  <img id="resume-cover" width="64" height="90" src="/brand/mark.svg" alt=""/>
+  <div class="resume-copy">
+    <h2 id="resume-heading">آخر قراءة على هذا الجهاز</h2>
+    <strong id="resume-title"></strong>
+    <p id="resume-location"></p>
+    <progress id="resume-progress" aria-label="موضع القراءة"></progress>
+    <p id="resume-warning" hidden></p>
+  </div>
+  <a id="resume-link"><span></span><Icon name="arrow-left"/></a>
+  <button id="resume-hide" aria-label="إخفاء آخر كتاب من الرئيسية" title="إخفاء من الرئيسية"><Icon name="x"/></button>
+</section>
 <div class="bar"><h2>اختَر صفّك</h2><a class="browse" href="/grades/">استكشف المواد <Icon name="arrow-left"/></a><a hidden id="last"></a></div>
 <section class="stages" aria-label="المراحل الدراسية">
 {stages.map(s=><div class={'stage '+s.key}>
