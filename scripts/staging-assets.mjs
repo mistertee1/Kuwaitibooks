@@ -15,8 +15,7 @@ for (const file of readdirSync("dist", {
     path.startsWith("/console/") ||
     path.startsWith("/cmaps/") ||
     path.startsWith("/_astro/console.") ||
-    path.startsWith("/pdf-fonts/") ||
-    /manrope-(?!latin-wght)/.test(path)
+    path.startsWith("/pdf-fonts/")
   )
     continue;
   const ext = extname(path).slice(1);
@@ -41,6 +40,20 @@ for (const file of readdirSync("dist", {
     .slice(0, 32);
   manifest[path] = { hash, size: data.length };
   filedata[hash] = [data.toString("base64"), mime];
+}
+// A CSS unicode-range may request additional glyphs only on some pages.
+for (const path of Object.keys(manifest).filter((p) => p.endsWith(".css"))) {
+  const css = readFileSync("dist" + path, "utf8");
+  for (const ref of css.matchAll(
+    /url\(\s*["']?([^"'()\s]+\.woff2)(?:[?#][^)"']*)?["']?\s*\)/gi,
+  )) {
+    const font = new URL(ref[1], "https://local.invalid" + path);
+    if (
+      font.origin === "https://local.invalid" &&
+      !Object.hasOwn(manifest, font.pathname)
+    )
+      throw new Error("Missing font in staging manifest: " + font.pathname);
+  }
 }
 writeFileSync(".private/stage/manifest.json", JSON.stringify(manifest));
 writeFileSync(
