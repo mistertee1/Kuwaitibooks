@@ -1647,7 +1647,11 @@ progress::-moz-progress-bar {
   :is(#sections, #results, #shelf, #study-list, #gallery) > :nth-child(-n + 8) {
     animation: kb-enter 160ms var(--ease-out);
   }
-  :is(.folder, .illustrated, .study-links a, #gallery button, .stage > a) {
+  .folder,
+  .illustrated,
+  .study-links a,
+  #gallery button,
+  .stage > a {
     transition:
       translate 150ms var(--ease-out),
       background-color 150ms var(--ease-out),
@@ -1657,14 +1661,22 @@ progress::-moz-progress-bar {
     transition: color 150ms var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
-    :is(.folder, .illustrated, .study-links a, #gallery button, .stage > a):hover {
+    .folder:hover,
+    .illustrated:hover,
+    .study-links a:hover,
+    #gallery button:hover,
+    .stage > a:hover {
       translate: 0 -2px;
     }
     .top nav a:hover {
       color: var(--accent);
     }
   }
-  :is(.folder, .illustrated, .study-links a, #gallery button, .stage > a):active {
+  .folder:active,
+  .illustrated:active,
+  .study-links a:active,
+  #gallery button:active,
+  .stage > a:active {
     translate: 0 1px;
   }
 }
@@ -1676,7 +1688,11 @@ progress::-moz-progress-bar {
   ::view-transition-new(root) {
     animation: none;
   }
-  :is(.folder, .illustrated, .study-links a, #gallery button, .stage > a),
+  .folder,
+  .illustrated,
+  .study-links a,
+  #gallery button,
+  .stage > a,
   .top nav a {
     transition: none;
     translate: none;
