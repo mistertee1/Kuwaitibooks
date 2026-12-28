@@ -1,4 +1,4 @@
-import { el, reviewNotice } from "./local";
+import { el, reviewNotice, searchable } from "./local";
 import catalogue from "./study-index.json";
 import { sections, subjects } from "./study-sections";
 
@@ -6,6 +6,8 @@ type Group = (typeof catalogue)[number];
 type Book = Pick<Group, "grade" | "track" | "subject"> & {
   id: string;
   review?: string;
+  kind?: string;
+  version?: number;
   semester: number;
 };
 const select = (name: string) => el<HTMLSelectElement>("study-" + name);
@@ -17,6 +19,8 @@ const grade = select("grade"),
 const list = el("study-list"),
   counter = el("study-count"),
   info = el("study-info");
+const query = el<HTMLInputElement>("study-query");
+const retrySlot = el("study-retry");
 const all = el<HTMLAnchorElement>("all-sections");
 const links = document.querySelectorAll<HTMLAnchorElement>(".study-choices a");
 const ar = (n: number) => n.toLocaleString("ar-EG");
@@ -45,7 +49,12 @@ function path(section: string) {
   if (subject.value) p.set("subject", subject.value);
   if (version.value) p.set("version", version.value);
   if (section) p.set("section", section);
-  return "/study/?" + p;
+  // Keep free-form searches out of requests and referrer headers.
+  return (
+    "/study/?" +
+    p +
+    (query.value ? "#" + new URLSearchParams({ q: query.value }) : "")
+  );
 }
 function allowed(group: Group, key: string) {
   return (
@@ -79,6 +88,9 @@ function options(previous: string) {
 }
 function restore() {
   const p = new URLSearchParams(location.search);
+  query.value = (
+    new URLSearchParams(location.hash.slice(1)).get("q") || ""
+  ).slice(0, query.maxLength);
   grade.value = /^1[12]$/.test(p.get("grade") || "") ? p.get("grade")! : "12";
   term.value = p.get("semester") === "2" ? "2" : "1";
   track.value = ["science", "literary"].includes(p.get("track") || "")
@@ -90,12 +102,24 @@ function restore() {
   current = sections.find((s) => s[0] === p.get("section"))?.[0] || "";
   draw(false, p.get("subject") || "");
 }
+const aliases: Record<string, string> = {
+  "question-bank": "بنك اسئلة",
+  "model-exam": "نموذج اختبار امتحان",
+  "past-exams": "اختبار سابق امتحانات سابقة",
+  "short-tests": "اختبار قصير",
+  "mind-maps": "خريطة ذهنية",
+  "language-functions": "language functions",
+  terms: "تعريف تعاريف",
+  geology: "جيولوجيا",
+  english: "انجليزي انكليزي انكليزية",
+  it: "حاسوب حاسبات",
+};
 function renderGroup(g: Group, slots: Map<Group, HTMLElement>) {
   const matching = sections.filter(
     ([key]) =>
       (!current || current === key) && allowed(g, key) && parts(key).length,
   );
-  if (!matching.length) return 0;
+  if (!matching.length) return;
   const panel = add(list, "article");
   panel.className = "study-group";
   const header = add(panel, "div");
@@ -106,21 +130,22 @@ function renderGroup(g: Group, slots: Map<Group, HTMLElement>) {
   const slot = add(header, "div");
   slots.set(g, slot);
   const details = document.createElement("details");
-  const summary = add(details, "summary");
+  add(details, "summary");
   const files = add(details, "div");
   files.className = "study-files";
-  let count = 0;
   for (const [key, title] of matching) {
     const models =
       key === "model-exam" ? ["النموذج الأول", "النموذج الثاني"] : [title];
     for (const model of models) {
       const row = add(files, "div");
       row.className = "study-row";
+      row.dataset.keywords = searchable(
+        [name, aliases[g.subject], title, model, aliases[key]].join(" "),
+      );
       add(row, "strong", model);
       const choices = add(row, "div");
       for (const edition of parts(key)) {
         add(choices, "span", editions[edition]);
-        count++;
       }
       const ready =
         g.grade === 12 &&
@@ -129,10 +154,7 @@ function renderGroup(g: Group, slots: Map<Group, HTMLElement>) {
       add(row, "small", ready ? "للتدقيق العلمي" : "قيد المراجعة");
     }
   }
-  summary.textContent = "تفاصيل الملفات · " + ar(count);
-  details.open = !!current || !!subject.value;
   panel.append(details);
-  return count;
 }
 async function attachBooks(slots: Map<Group, HTMLElement>) {
   const c = new AbortController();
@@ -153,10 +175,27 @@ async function attachBooks(slots: Map<Group, HTMLElement>) {
           b.semester === 1 &&
           /^[a-z0-9-]+$/.test(b.id),
       );
-      if (!b) continue;
+      if (!b) {
+        add(slot, "small", "الكتاب المدرسي غير متاح حاليًا");
+        continue;
+      }
       const link = document.createElement("a");
       link.href = "/books/" + b.id + "/";
       link.textContent = "فتح الكتاب المدرسي ←";
+      link.setAttribute(
+        "aria-label",
+        "فتح الكتاب المدرسي، " + subjects[g.subject] + "، " + labels[g.track],
+      );
+      if (b.kind === "trial" && Number.isSafeInteger(b.version)) {
+        const cover = document.createElement("img");
+        cover.alt = "";
+        cover.loading = "lazy";
+        cover.width = 50;
+        cover.height = 71;
+        cover.src = "/api/v1/books/" + b.id + "/cover?v=" + b.version;
+        cover.onerror = () => cover.remove();
+        link.prepend(cover);
+      }
       link.onclick = () => {
         try {
           sessionStorage.setItem(
@@ -171,7 +210,7 @@ async function attachBooks(slots: Map<Group, HTMLElement>) {
     }
   } catch {
     if (!c.signal.aborted) {
-      const retry = add(info, "button", "إعادة تحميل روابط الكتب");
+      const retry = add(retrySlot, "button", "إعادة تحميل روابط الكتب");
       retry.onclick = () => draw(false);
     }
   }
@@ -209,34 +248,87 @@ function draw(push: boolean, previous = subject.value) {
     " · الصف " +
     ar(Number(grade.value));
   list.replaceChildren();
+  retrySlot.replaceChildren();
   const slots = new Map<Group, HTMLElement>();
-  let count = 0;
   if (term.value === "1")
     for (const g of groups)
-      if (!subject.value || subject.value === g.subject)
-        count += renderGroup(g, slots);
+      if (!subject.value || subject.value === g.subject) renderGroup(g, slots);
+  filterRows();
+  if (slots.size) void attachBooks(slots);
+}
+function filterRows() {
+  const words = searchable(query.value).split(" ").filter(Boolean);
+  let count = 0;
+  for (const panel of list.querySelectorAll<HTMLElement>(".study-group")) {
+    let groupCount = 0;
+    for (const row of panel.querySelectorAll<HTMLElement>(".study-row")) {
+      row.hidden = !words.every((word) => row.dataset.keywords!.includes(word));
+      if (!row.hidden) groupCount += row.querySelectorAll("span").length;
+    }
+    panel.hidden = !groupCount;
+    panel.querySelector("summary")!.textContent =
+      "تفاصيل الملفات · " + ar(groupCount);
+    panel.querySelector("details")!.open = !!(
+      words.length ||
+      current ||
+      subject.value
+    );
+    count += groupCount;
+  }
+  list.classList.toggle(
+    "single-result",
+    list.querySelectorAll("article:not([hidden])").length === 1,
+  );
   counter.textContent = count ? "عدد الملفات · " + ar(count) : "";
   info.textContent = count
     ? "يمكنك فتح الكتاب المدرسي المتاح. ملفات المذاكرة قيد المراجعة ولا تتاح للتنزيل بعد."
     : term.value === "2"
       ? "لم تُضف حزم الفصل الثاني بعد."
-      : "لا توجد ملفات بهذا الاختيار. جرّب قسمًا أو نسخة أخرى.";
+      : words.length
+        ? "لا توجد نتائج مطابقة ضمن اختياراتك."
+        : "لا توجد ملفات بهذا الاختيار. جرّب قسمًا أو نسخة أخرى.";
   if (!count) {
     const reset = add(
       info,
       "button",
-      term.value === "2" ? "عرض الفصل الأول" : "عرض جميع الأقسام والنسخ",
+      term.value === "2"
+        ? "عرض الفصل الأول"
+        : words.length
+          ? "مسح البحث"
+          : "عرض جميع الأقسام والنسخ",
     );
     reset.onclick = () => {
       if (term.value === "2") term.value = "1";
-      else {
+      else if (words.length) {
+        query.value = "";
+        searchChanged();
+        query.focus();
+        return;
+      } else {
         current = "";
         version.value = "";
       }
       draw(true);
     };
-  } else void attachBooks(slots);
+  }
 }
+function searchChanged() {
+  filterRows();
+  history.replaceState(null, "", path(current));
+  for (const link of [...links, all])
+    link.href = path(link.dataset.section || "");
+}
+query.oninput = searchChanged;
+el("study-find").onsubmit = (e) => {
+  e.preventDefault();
+  el("study-title").focus();
+};
+el("study-reset").onclick = () => {
+  query.value = track.value = version.value = current = "";
+  term.value = "1";
+  draw(true, "");
+  query.focus();
+};
 for (const field of [grade, term, track, subject, version])
   field.onchange = () => draw(true, field === grade ? "" : subject.value);
 for (const link of [...links, all])

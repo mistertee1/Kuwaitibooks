@@ -20,9 +20,15 @@ import Icon from '../components/Icon.astro'
 <div class="bar"><h2>نوع الملف</h2><a id="all-sections" href="/study/">كل الأقسام</a></div>
 <StudyLinks filters/>
 </section>
-<div class="bar study-results" id="study-results"><h2 id="study-title" tabindex="-1">ملفات المواد</h2><span id="study-count" role="status"></span></div>
+<section id="study-results" class="study-results" aria-labelledby="study-title">
+<form id="study-find" role="search" aria-label="البحث في أقسام المذاكرة">
+  <label><Icon name="search"/><input id="study-query" type="search" maxlength="72" autocomplete="off" placeholder="ابحث بالمادة أو نوع الملف" aria-label="ابحث بالمادة أو نوع الملف"/></label>
+  <button id="study-reset" type="button"><Icon name="rotate-ccw"/>مسح الفلاتر</button>
+</form>
+<div class="bar"><h2 id="study-title" tabindex="-1">ملفات المواد</h2><span id="study-count" role="status"></span></div>
 <p id="study-info">الملفات قيد المراجعة تظهر للتعريف بمحتواها فقط.</p>
-<div id="study-list"></div>
+<div id="study-retry"></div><div id="study-list"></div>
+</section>
 <noscript>فعّل جافاسكربت لعرض ملفات الصف حسب المادة.</noscript>
 <script src="../lib/study.ts"></script>
 </Layout>

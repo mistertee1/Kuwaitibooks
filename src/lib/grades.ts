@@ -61,7 +61,7 @@ function card(
           "kb:return",
           JSON.stringify({
             id: path.split("/")[2],
-            path: location.pathname + location.search,
+            path: location.pathname + location.search + location.hash,
           }),
         );
       } catch {}
@@ -208,7 +208,21 @@ async function books(term: string, token: number) {
 }
 let timer = 0;
 query.placeholder = "ابحث بالصف أو باسم المادة";
+function restoreQuery() {
+  query.value = (
+    new URLSearchParams(location.hash.slice(1)).get("q") || ""
+  ).slice(0, query.maxLength);
+  clearTimeout(timer);
+  paint();
+}
 query.oninput = () => {
+  history.replaceState(
+    null,
+    "",
+    location.pathname +
+      location.search +
+      (query.value ? "#" + new URLSearchParams({ q: query.value }) : ""),
+  );
   serial++;
   clearTimeout(timer);
   timer = window.setTimeout(paint, 220);
@@ -218,4 +232,5 @@ el("search").onsubmit = (e) => {
   clearTimeout(timer);
   paint();
 };
-paint();
+window.addEventListener("popstate", restoreQuery);
+restoreQuery();
