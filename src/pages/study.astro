@@ -6,12 +6,12 @@ import Icon from '../components/Icon.astro'
 <Layout title="أقسام المذاكرة" active="/study/">
 <div class="study-intro">
   <img src="/art/middle.webp" width="106" height="106" alt=""/>
-  <div><h1>أقسام المذاكرة</h1><p>اختر صفّك ومادتك، ثم اختر نوع الملف.</p></div>
+  <div><h1>أقسام المذاكرة</h1><p>للصفين الثاني عشر والحادي عشر. اختر المادة ونوع الملف.</p></div>
   <a id="study-back" href="/grades/">العودة للصفوف <Icon name="arrow-left"/></a>
 </div>
 <section aria-label="اختيار ملفات الدراسة">
 <div class="filters study-filters">
-  <label>الصف<select id="study-grade">{Array.from({length:12},(_,i)=><option value={i+1} selected={i===11}>الصف {(i+1).toLocaleString("ar-EG")}</option>)}</select></label>
+  <label>الصف<select id="study-grade">{[12,11].map(g=><option value={g} selected={g===12}>الصف {g.toLocaleString("ar-EG")}</option>)}</select></label>
   <label>الفصل الدراسي<select id="study-term"><option value="1">الأول</option><option value="2">الثاني</option></select></label>
   <label id="study-track-label">المسار<select id="study-track"><option value="">كل المسارات</option><option value="science">علمي</option><option value="literary">أدبي</option></select></label>
   <label>المادة<select id="study-subject"><option value="">كل المواد</option></select></label>

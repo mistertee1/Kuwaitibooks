@@ -79,9 +79,7 @@ function options(previous: string) {
 }
 function restore() {
   const p = new URLSearchParams(location.search);
-  grade.value = /^([1-9]|1[0-2])$/.test(p.get("grade") || "")
-    ? p.get("grade")!
-    : "12";
+  grade.value = /^1[12]$/.test(p.get("grade") || "") ? p.get("grade")! : "12";
   term.value = p.get("semester") === "2" ? "2" : "1";
   track.value = ["science", "literary"].includes(p.get("track") || "")
     ? p.get("track")!
