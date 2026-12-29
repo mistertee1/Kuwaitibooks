@@ -233,3 +233,36 @@ test("QR links redirect to allowed destinations without storing personal data", 
   assert.equal((await get("/qr", {}, {})).status, 302);
   assert.equal(writes.length, 1);
 });
+
+test("Ad layout preview stays isolated from live pages and PDF readers", async () => {
+  const preview = { ENVIRONMENT: "local", ADS_LAYOUT_PREVIEW: "true" };
+  const front = await get("/", preview);
+  assert.equal(front.status, 200);
+  assert.equal(front.headers.get("x-robots-tag"), "noindex, nofollow");
+  const page = await front.text();
+  assert.match(page, /data-ad-placement="top"/);
+  assert.match(page, /data-ad-placement="bottom"/);
+  assert.match(page, /id="kb-ad-dialog"/);
+  assert.doesNotMatch(page, /adsbygoogle\.js/);
+  const directory = await (await get("/study/memo/", preview)).text();
+  assert.match(directory, /data-ad-placement="grid"/);
+  assert.match(directory, /data-ad-placement="side"/);
+  for (const path of [
+    "/study/memo/12/science/biology/solved/",
+    "/privacy/",
+    "/contact/",
+    "/favorites/",
+  ]) {
+    assert.doesNotMatch(
+      await (await get(path, preview)).text(),
+      /data-ad-placement=/,
+    );
+  }
+  for (const env of [
+    {},
+    { ENVIRONMENT: "production", ADS_LAYOUT_PREVIEW: "true" },
+    { ...preview, SEO_PUBLIC: "true" },
+  ]) {
+    assert.doesNotMatch(await (await get("/", env)).text(), /data-ad-placement=/);
+  }
+});
