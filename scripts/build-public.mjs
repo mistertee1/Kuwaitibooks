@@ -10,6 +10,9 @@ export function publicAssets() {
     "/brand/micro.svg": "public/brand/micro.svg",
     "/art/kuwait-book-480.webp": "public/art/kuwait-book-480.webp",
     "/art/kuwait-book-880.webp": "public/art/kuwait-book-880.webp",
+    "/art/primary.webp": "public/art/primary.webp",
+    "/art/middle.webp": "public/art/middle.webp",
+    "/art/secondary.webp": "public/art/secondary.webp",
     "/theme.js": "public/theme.js",
     "/400.woff2":
       "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2",
