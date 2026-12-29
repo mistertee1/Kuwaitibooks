@@ -1,3 +1,8 @@
+import {
+  publicReviewBuild,
+  reviewResource,
+  reviewMarkup,
+} from "./layout-review.ts";
 import { healthy } from "./heartbeat.ts";
 import { enabled } from "./trial.ts";
 import { studyAvailable } from "./study-files.ts";
@@ -46,6 +51,10 @@ export default {
         },
       });
     }
+    // A public layout review must never expose the private trial index.
+    if (publicReviewBuild) env = { ...env, REVIEW_INDEX: "", STUDY_INDEX: "" };
+    const resource = reviewResource(path, req.method);
+    if (resource) return resource;
     const response = await app.fetch(req, env, ctx);
     if (
       !response.headers.get("content-type")?.includes("text/html") ||
@@ -53,7 +62,7 @@ export default {
     )
       return response;
     const study = path === "/study/" && (await studyAvailable(env));
-    return new HTMLRewriter()
+    const rendered = new HTMLRewriter()
       .on("html", {
         element(e) {
           if (enabled(env)) e.setAttribute("data-trial", "true");
@@ -108,5 +117,6 @@ export default {
         },
       })
       .transform(response);
+    return reviewMarkup(req, rendered);
   },
 } satisfies ExportedHandler<Env>;

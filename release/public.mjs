@@ -7,7 +7,14 @@ const email =
   '<a dir="ltr" href="mailto:contact@kuwaitibooks.com">contact@kuwaitibooks.com</a>';
 const pages = {
   "/about/": ["عن كويتي بوكس", [["نحو تجربة تعليمية أذكى", "منصة تعليمية مستقلة تجمع الكتب والمذكرات وفهرس دروس الفيديو حسب الصف والمادة."]]],
-  "/cookies/": ["التخزين والإعلانات", [["التخزين على جهازك", "نحتفظ محليًا بالمفضلة وآخر قراءة والمظهر. لا نستخدم الإعلانات أو التتبع التسويقي في هذا الإصدار."], ["إعلانات مستقبلية", "نجهّز إثبات ملكية الموقع في Google AdSense. لا يحمّل الموقع حالياً شيفرة الإعلانات أو ملفات تعريف ارتباط إعلانية. قبل أي تفعيل سنراجع حماية الطلاب وإعدادات الموافقة ونحدّث الإفصاح عن التخزين والمعالجة."]]],
+  "/cookies/": [
+    "التخزين والإعلانات",
+    [
+      ["التخزين على جهازك", "نستخدم التخزين المحلي لحفظ المظهر والمفضلة وآخر قراءة. يمكنك مسح هذه البيانات من إعدادات متصفحك، وقد يؤدي ذلك إلى فقد تفضيلاتك المحفوظة."],
+      ["الإعلانات وملفات الارتباط", "نجهّز إثبات ملكية الموقع لدى Google AdSense. لا تُحمّل شيفرة الإعلانات في الإصدار الحالي. عند تشغيل الإعلانات مستقبلًا، قد تستخدم Google وموردو الإعلانات الخارجيون ملفات تعريف الارتباط وتقنيات مماثلة لعرض الإعلانات وقياسها ومنع الاحتيال، وذلك وفق ضوابط الخصوصية والموافقة وحماية القاصرين."],
+      ["التحكم في الخيارات", 'يمكن التحكم في ملفات الارتباط من المتصفح، وفي تخصيص إعلانات Google عبر <a href="https://myadcenter.google.com/" rel="external noreferrer">مركز إعلاناتي</a>، كما يوفر <a href="https://optout.aboutads.info/" rel="external noreferrer">برنامج خيارات الإعلانات</a> خيارات لبعض الموردين المشاركين. لن نفعّل الإعلانات قبل إعداد آلية الموافقة حيث تلزم. انظر <a href="/privacy/">سياسة الخصوصية</a>.'],
+    ],
+  ],
   "/rights/": ["حقوق النشر", [["حقوق المواد", "تبقى حقوق المواد لأصحابها. للتصحيح أو طلب إزالة مادة، تواصل معنا عبر صفحة التواصل مع رابط المادة."]]],
 
   "/method/": [
@@ -55,7 +62,15 @@ const pages = {
       ],
       [
         "الخصوصية والإعلانات",
-        'تجري تهيئة إثبات ملكية الموقع لدى Google AdSense فقط. لا تُرسل بيانات تصفح الطلاب إلى خدمة الإعلانات عبر شيفرة إعلانية في هذا الإصدار. عند أي تفعيل مستقبلي ستُراجع متطلبات حماية القاصرين والموافقة والإفصاح عن ملفات الارتباط ومعرّفات الأجهزة وعناوين الشبكة قبل تشغيلها. اقرأ <a href="https://policies.google.com/technologies/partner-sites" rel="external noreferrer">كيف تستخدم Google معلومات المواقع الشريكة</a>.',
+        'نجهّز خدمة Google AdSense لإعلانات مستقبلية؛ لا تُحمّل شيفرة الإعلانات حاليًا. عند تفعيل الخدمة، قد تستخدم Google وموردون خارجيون ملفات تعريف الارتباط أو إشارات الويب أو عناوين IP أو معرّفات الأجهزة لعرض الإعلانات وقياس أدائها ومنع الاحتيال. وتتيح تقنيات الإعلانات، حيث يُسمح بالتخصيص، استخدام معلومات الزيارات السابقة لهذا الموقع أو مواقع أخرى لاختيار الإعلانات. لا نسمح باستهداف الطلاب القاصرين بناءً على اهتماماتهم أو إعادة استهدافهم. اقرأ <a href="https://policies.google.com/technologies/partner-sites" rel="external noreferrer">كيف تستخدم Google معلومات المواقع الشريكة</a>.',
+      ],
+      [
+        "اختيارات الإعلانات والموافقة",
+        'يمكن إيقاف تخصيص إعلانات Google من <a href="https://myadcenter.google.com/" rel="external noreferrer">مركز إعلاناتي</a>، وإدارة خيارات بعض الموردين عبر <a href="https://optout.aboutads.info/" rel="external noreferrer">برنامج خيارات الإعلانات</a>، والتحكم في ملفات الارتباط من المتصفح. قبل التشغيل، سنحدد الموردين الفعليين ونراجع سياسة البيانات ونهيئ إدارة الموافقة حيث تلزم. راجع <a href="/cookies/">سياسة التخزين والإعلانات</a>.',
+      ],
+      [
+        "حماية الأطفال والطلاب",
+        "المنصة تعليمية وتشمل صفوفًا يدرس فيها الأطفال. لا نطلب حسابًا أو تاريخ ميلاد أو رقمًا مدنيًا للتصفح، ولا نستخدم الإحصاءات المجمعة لتكوين ملفات شخصية إعلانية للطلاب. قبل تشغيل الإعلانات سنطبق المعالجة المناسبة للمحتوى الموجه للقاصرين، ونمنع الإعلانات المخصصة وإعادة الاستهداف لهم، ونراجع ملاءمة الإعلانات ومتطلبات الموافقة. يمكن لولي الأمر التواصل معنا للاستفسار أو طلب المساعدة.",
       ],
       [
         "الاتصال بالموقع",
@@ -125,7 +140,7 @@ export function html(path, view) {
     ? page[1].map(([heading, p]) => `<h2>${heading}</h2><p>${p}</p>`).join("")
     : "<p>تأكّد من العنوان أو ارجع إلى الصفحة الرئيسية.</p>";
   return protectStudyLinks(`<!doctype html><html lang="ar-KW" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${path === "/" ? '<meta name="google-adsense-account" content="ca-' + publisher + '">' : ""}<title>${attr(title)} | كويتي بوكس</title><meta name="robots" content="${view?.index ? "index, follow" : "noindex"}"><meta name="description" content="${attr(view?.description || "كويتي بوكس، كتب ومذكرات المنهج الكويتي.")}"><link rel="canonical" href="${attr(view?.canonical || root + path)}">${view?.structured ? view.structured.map(data => '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>").join("") : ""}<link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css"><script type="module" src="/student.js"></script>' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
+${path === "/" ? '<meta name="google-adsense-account" content="ca-' + publisher + '">' : ""}<title>${attr(title)} | كويتي بوكس</title><meta name="robots" content="${view?.index ? "index, follow" : "noindex"}"><meta name="description" content="${attr(view?.description || "كويتي بوكس، كتب ومذكرات المنهج الكويتي.")}"><link rel="canonical" href="${attr(view?.canonical || root + path)}">${view?.structured ? view.structured.map(data => '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>").join("") : ""}<link rel="preload" as="font" type="font/woff2" href="/400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/700.woff2" crossorigin><link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css"><script type="module" src="/student.js"></script>' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
 <body><a href="#main" class="skip">انتقل للمحتوى</a><header><div class="wrap bar top"><a class="logo" href="/"><img width="164" height="54" src="/brand/horizontal.svg" alt="كويتي بوكس"><img width="164" height="54" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس"></a>
 <nav aria-label="القائمة الرئيسية">${view ? '<a href="/">الرئيسية</a><a href="/books/">الكتب المدرسية</a><a href="/study/">المذكرات</a><a href="/videos/">دروس الفيديو</a><a href="/favorites/">المفضلة</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
 <main id="main" class="wrap">${view ? view.main : path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${article}</article>`}</main>
