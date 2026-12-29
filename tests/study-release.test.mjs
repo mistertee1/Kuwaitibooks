@@ -269,3 +269,36 @@ test("Ad layout preview stays isolated from live pages and PDF readers", async (
     );
   }
 });
+
+test("study routes retain navigation to all five policies and contact", async () => {
+  const policyPaths = [
+    "/privacy/",
+    "/cookies/",
+    "/terms/",
+    "/rights/",
+    "/about/",
+  ];
+  for (const path of [
+    "/",
+    "/study/",
+    "/study/memo/",
+    "/study/memo/12/science/biology/solved/",
+    "/books/",
+    "/favorites/",
+    "/videos/",
+    ...policyPaths,
+  ]) {
+    const response = await get(path);
+    assert.equal(response.status, 200);
+    const markup = await response.text();
+    const footer = markup.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer);
+    for (const href of [...policyPaths, "/contact/"]) {
+      assert.ok(footer.includes('href="' + href + '"'), path + " " + href);
+      assert.equal((await get(href)).status, 200);
+    }
+    if (policyPaths.includes(path)) {
+      assert.match(markup, /آخر تحديث: <time datetime="2026-12-30">/);
+    }
+  }
+});

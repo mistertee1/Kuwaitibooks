@@ -15,7 +15,16 @@ test("public release serves a fixed set of pages and assets with no storage bind
   ).default;
   const fetch = (p, method = "GET", host = base) =>
     web.fetch(new Request(host + p, { method }));
-  for (const path of ["/", "/contact/", "/method/", "/terms/", "/privacy/"]) {
+  for (const path of [
+    "/",
+    "/contact/",
+    "/method/",
+    "/terms/",
+    "/privacy/",
+    "/cookies/",
+    "/rights/",
+    "/about/",
+  ]) {
     const r = fetch(path);
     assert.equal(r.status, 200);
     assert.equal(r.headers.get("X-Robots-Tag"), "noindex");
@@ -113,4 +122,41 @@ test("AdSense ownership uses a passive tag and a plain-text ads.txt", async () =
     assert.doesNotMatch(page, /adsbygoogle|googlesyndication\.com/);
   }
   assert.match(await get("/privacy/").text(), /حماية الأطفال والطلاب/);
+});
+
+test("five updated policies have a date, common footer and truthful data disclosures", async () => {
+  const script = await publicBuild();
+  const web = (
+    await import(
+      "data:text/javascript;base64," + Buffer.from(script).toString("base64")
+    )
+  ).default;
+  const get = (path) => web.fetch(new Request(base + path));
+  const paths = ["/privacy/", "/cookies/", "/terms/", "/rights/", "/about/"];
+  for (const path of ["/", "/contact/", "/method/", ...paths]) {
+    const response = get(path);
+    assert.equal(response.status, 200);
+    const markup = await response.text();
+    const footer = markup.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer);
+    for (const link of [...paths, "/contact/"]) {
+      assert.ok(footer.includes('href="' + link + '"'));
+      assert.equal(get(link).status, 200);
+    }
+    assert.doesNotMatch(markup, /adsbygoogle|googlesyndication\.com/);
+    if (paths.includes(path)) {
+      assert.match(markup, /آخر تحديث: <time datetime="2026-12-30">/);
+      assert.doesNotMatch(markup, /\[(?:البريد|التاريخ|المدة|اسم الأداة)\]/);
+    }
+  }
+  const privacy = await get("/privacy/").text();
+  assert.match(privacy, /المالك والمشغّل: كويتي بوكس/);
+  assert.match(privacy, /Cloudflare D1/);
+  assert.match(privacy, /mailto:contact@kuwaitibooks\.com/);
+  assert.match(privacy, /المعاملة العمرية للأطفال لكل طلب إعلاني/);
+  assert.match(privacy, /دون تخصيص أو إعادة استهداف/);
+  assert.match(privacy, /موافقة خطية من ولي الأمر/);
+  assert.match(await get("/cookies/").text(), /Local Storage/);
+  assert.match(await get("/rights/").text(), /ثلاثة أيام عمل/);
+  assert.match(await get("/terms/").text(), /قوانين.*دولة الكويت/);
 });
