@@ -54,6 +54,7 @@ async function draw() {
     status.textContent = "الصفحة " + ar(at) + " من " + ar(doc.numPages);
     try {
       localStorage.setItem(saved, String(at));
+      localStorage.setItem("kb:production-last", JSON.stringify({ path: location.pathname, title: document.querySelector("h1")?.textContent || document.title, page: at }));
     } catch {}
     page.cleanup();
   } catch {

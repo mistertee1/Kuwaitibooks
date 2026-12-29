@@ -27,6 +27,7 @@ export async function studyBuild() {
   for (const [out, entry] of [
     ["filters", "study-filters"],
     ["read", "study-reader"],
+    ["student", "student-extras"],
   ]) {
     const compiled = await build({
       ...options,
