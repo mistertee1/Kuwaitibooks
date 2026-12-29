@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { local } from "./local.mjs";
+import { healthy } from "../worker/heartbeat.ts";
 import { saveDay, tick } from "../worker/operations.ts";
 import { verifyBackup } from "../scripts/verify-backup.mjs";
 import { createHash } from "node:crypto";
@@ -93,8 +94,10 @@ test("private scheduler detects an outage without saving response bodies or call
     },
   };
   assert.equal((await tick(env, now)).ok, true);
+  assert.equal(await healthy(db, now), true);
   fail = true;
   await assert.rejects(tick(env, now + 60000), /checks failed/);
+  assert.equal(await healthy(db, now + 60000), false);
   const report = await (await bucket.get("health/last-error.json")).text();
   assert.ok(!JSON.parse(report).ok);
   assert.doesNotMatch(report, /redact-this|https:|intent|\.dev/);

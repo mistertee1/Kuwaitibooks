@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { probe, annotations } from "../scripts/monitor-staging.mjs";
+import { recordTick } from "../worker/heartbeat.ts";
 import { local } from "./local.mjs";
 import { restoreSamples } from "./stage-fixture.mjs";
 import { execFileSync } from "node:child_process";
@@ -18,10 +19,10 @@ test("monitor keeps the URL fixed and emits no response body, URL, request or ex
     if (url.endsWith("/robots.txt")) throw Error("hidden-marker");
     return new Response("hidden-marker", { status: 503 });
   });
-  assert.equal(log.length, 7);
+  assert.equal(log.length, 8);
   assert.equal(report.ok, false);
   const alerts = annotations(report);
-  assert.equal(alerts.length, 7);
+  assert.equal(alerts.length, 8);
   assert.ok(alerts.every((s) => s.startsWith("::error title=")));
   assert.match(alerts[0], /home HTTP 503$/);
   assert.doesNotMatch(
@@ -50,6 +51,13 @@ test("healthy probes pass, sample removal affects only the corresponding checks"
       headers: options.headers,
     });
   };
+  await recordTick(stage.db, Date.now() - 36 * 60_000, true);
+  const stale = await probe(request);
+  assert.equal(stale.ok, false);
+  assert.deepEqual(annotations(stale), [
+    "::error title=KuwaitiBooks staging::scheduler HTTP 503",
+  ]);
+  await recordTick(stage.db, Date.now(), true);
   const good = await probe(request);
   assert.deepEqual(annotations(good), []);
   assert.equal(good.ok, true);
