@@ -18,6 +18,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts --no-fund
+      - name: Print canonical test formatting
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { format } from 'prettier';
+          const path = 'tests/books-release.test.mjs';
+          const text = await format(readFileSync(path, 'utf8'), { filepath: path });
+          console.log('FORMATTED_TEST:' + Buffer.from(text).toString('base64'));
+          JS
       - run: node --test tests/study-release.test.mjs tests/books-release.test.mjs
       - run: node scripts/build-study.mjs
       - run: sha256sum study-worker.mjs
