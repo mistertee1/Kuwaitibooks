@@ -61,7 +61,12 @@ test("isolated owner management behind Access without file bindings", async (t) 
     "reports",
     "audit",
     "settings",
+    "qr",
   ]);
+  assert.equal((await call(api + "qr", "")).status, 403);
+  assert.equal((await call(api + "qr", await token("other"))).status, 403);
+  assert.equal((await call(api + "qr?days=365")).status, 400);
+  assert.deepEqual(await (await call(api + "qr")).json(), { available: false });
   for (const path of ["publish", "sync", "review", "approve", "withdraw"]) {
     assert.equal((await call(api + path)).status, 404);
     assert.equal((await call(api + path, jwt, { method: "POST" })).status, 405);
