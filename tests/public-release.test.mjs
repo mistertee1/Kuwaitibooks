@@ -105,6 +105,12 @@ test("AdSense ownership uses a passive tag and a plain-text ads.txt", async () =
     ),
     base + "/ads.txt",
   );
-  assert.match(await get("/privacy/").text(), /Google AdSense/);
-  assert.match(await get("/cookies/").text(), /Google AdSense/);
+  for (const path of ["/privacy/", "/cookies/"]) {
+    const page = await get(path).text();
+    assert.match(page, /Google AdSense/);
+    assert.match(page, /https:\/\/myadcenter\.google\.com\//);
+    assert.match(page, /https:\/\/optout\.aboutads\.info\//);
+    assert.doesNotMatch(page, /adsbygoogle|googlesyndication\.com/);
+  }
+  assert.match(await get("/privacy/").text(), /حماية الأطفال والطلاب/);
 });
