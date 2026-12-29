@@ -187,6 +187,9 @@ test("vignette opt-out protects reading, download and resume links", async () =>
     /<a[^>]*href="\/preview\/memo\/12\/science\/biology\/solved"[^>]*data-google-vignette="false"/,
   );
   const home = await (await get("/")).text();
-  assert.match(home, /<a[^>]*id="resume-link"[^>]*data-google-vignette="false"/);
+  assert.match(
+    home,
+    /<a[^>]*id="resume-link"[^>]*data-google-vignette="false"/,
+  );
   assert.doesNotMatch(home, /adsbygoogle|googlesyndication\.com/);
 });
