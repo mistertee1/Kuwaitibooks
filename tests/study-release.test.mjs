@@ -157,11 +157,17 @@ test("only the pinned release serves PDF bytes and withdrawal closes access", as
 test("production study release exposes passive AdSense verification without ad scripts", async () => {
   const r = await get("/", { ENVIRONMENT: "production" });
   const html = await r.text();
-  assert.match(html, /<meta name="google-adsense-account" content="ca-pub-9486087451686381">/);
+  assert.match(
+    html,
+    /<meta name="google-adsense-account" content="ca-pub-9486087451686381">/,
+  );
   assert.doesNotMatch(html, /adsbygoogle|googlesyndication\.com/);
   assert.equal(r.headers.get("x-robots-tag"), "noindex");
   assert.match(r.headers.get("content-security-policy"), /script-src 'self'/);
   const ads = await get("/ads.txt", { ENVIRONMENT: "production" });
   assert.equal(ads.status, 200);
-  assert.equal(await ads.text(), "google.com, pub-9486087451686381, DIRECT, f08c47fec0942fa0\n");
+  assert.equal(
+    await ads.text(),
+    "google.com, pub-9486087451686381, DIRECT, f08c47fec0942fa0\n",
+  );
 });
