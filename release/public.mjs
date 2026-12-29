@@ -1,0 +1,176 @@
+const root = "https://kuwaitibooks.com";
+const library = "https://elibrary.moe.edu.kw/StudentsLibrary";
+const assets = PUBLIC_FILES;
+const email =
+  '<a dir="ltr" href="mailto:contact@kuwaitibooks.com">contact@kuwaitibooks.com</a>';
+const pages = {
+  "/method/": [
+    "كيف نراجع الكتب؟",
+    [
+      [
+        "المادة والطبعة",
+        "نطابق اسم الكتاب والصف والمسار والفصل مع بيانات الطبعة. وإذا كان الكتاب في جزأين نتحقق من الأجزاء والصفحات قبل إتاحته.",
+      ],
+      [
+        "الحقوق والمحتوى",
+        "نراجع إذن النشر والمصدر ووضوح الصفحات، ونشترط مراجعتين موثّقتين للإصدار قبل إتاحته في مكتبتنا.",
+      ],
+      [
+        "التجربة والتصحيح",
+        "نختبر فتح الكتاب والتنقّل بين صفحاته وتنزيله. إذا لاحظت خطأً يمكنك إبلاغنا باسم الكتاب والطبعة ورقم الصفحة من خلال <a href='/contact/'>صفحة التواصل</a>.",
+      ],
+    ],
+  ],
+  "/contact/": [
+    "تواصل معنا",
+    [
+      [
+        "فريق كويتي بوكس",
+        "للاستفسارات والملاحظات وطلبات الخصوصية وحقوق النشر، راسلنا عبر " +
+          email +
+          ".",
+      ],
+      [
+        "ماذا أكتب في الرسالة؟",
+        "اذكر الموضوع في العنوان. عند الإبلاغ عن خطأ في مادة دراسية، اذكر الصف والمادة والطبعة ورقم الصفحة إن توفرت. لا ترسل رقمًا مدنيًا أو كلمة مرور أو مستندًا شخصيًا.",
+      ],
+      [
+        "خدمات خارجية",
+        "إن كان سؤالك يتعلق بمكتبة الطالب التابعة لوزارة التربية، استخدم قنوات التواصل الموضّحة في موقعها.",
+      ],
+    ],
+  ],
+  "/privacy/": [
+    "سياسة الخصوصية",
+    [
+      [
+        "تصفّح دون حساب",
+        "هذه الواجهة العامة لا تتطلب تسجيلًا ولا تجمع ملفات شخصية للطلاب. لا نستخدم إعلانات أو أدوات تتبّع تسويقي هنا. يُخزّن تفضيل المظهر على جهازك ويمكن حذفه بمسح بيانات الموقع.",
+      ],
+      [
+        "الاتصال بالموقع",
+        "تستضيف Cloudflare الموقع وتعالج بيانات الاتصال مثل عنوان الشبكة ووقت الطلب لتوفير الخدمة والحماية. قد تتم المعالجة خارج الكويت. لا تنشئ هذه الواجهة قاعدة بيانات للزيارات.",
+      ],
+      [
+        "البريد والروابط الخارجية",
+        "عند مراسلتنا يصل عنوانك ونص الرسالة إلى فريق الموقع عبر خدمة توجيه البريد. نستخدمهما لمعالجة طلبك. تجنّب إرسال بيانات الطلاب الشخصية. تسري سياسات الجهات الأخرى عند الانتقال إلى مواقعها.",
+      ],
+      [
+        "طلبات الخصوصية",
+        "للاستفسار عن بيانات رسالتك أو طلب تصحيحها أو حذفها تواصل عبر " +
+          email +
+          ".",
+      ],
+    ],
+  ],
+  "/terms/": [
+    "شروط الاستخدام",
+    [
+      [
+        "عن الخدمة",
+        "كويتي بوكس منصة تعليمية مستقلة. هذه الصفحة تتيح الوصول إلى دليل المراجعة والتواصل ورابط مكتبة الطالب الخارجية. لا تمثل المنصة وزارة التربية الكويتية.",
+      ],
+      [
+        "حقوق النشر",
+        "تبقى حقوق المواد والعلامات لأصحابها. الإشارة إلى مادة خارجية لا تمنح حق إعادة نشرها. لطلب تصحيح أو إزالة، اذكر الرابط والسبب وأرسل طلبك إلى " +
+          email +
+          ".",
+      ],
+      [
+        "استخدام الموقع",
+        "استخدم الخدمة للأغراض التعليمية المشروعة واحترم خصوصية الآخرين. انتبه إلى شروط المواقع الخارجية قبل استخدام خدماتها.",
+      ],
+    ],
+  ],
+};
+const cta =
+  '<a class="cta" href="' +
+  library +
+  '" rel="external noreferrer">مكتبة الطالب بوزارة التربية <span aria-hidden="true">↖</span></a>';
+const home = `<section class="hero"><div><p class="tag">المعرفة أقرب إليك</p><h1>كتب المنهج الكويتي</h1>
+<p class="intro">نراجع الكتب والطبعات قبل إتاحتها هنا. تقدر الآن تبحث عن كتابك في مكتبة الطالب التابعة لوزارة التربية.</p>
+${cta}<small>رابط خارجي يفتح موقع الوزارة</small></div>
+<img class="art" src="/art/kuwait-book-480.webp" srcset="/art/kuwait-book-480.webp 480w, /art/kuwait-book-880.webp 880w" sizes="(max-width:720px) 260px, 430px" width="880" height="579" alt="" fetchpriority="high"></section>
+<section class="steps"><h2>كيف تلقى كتابك في مكتبة الطالب؟</h2>
+<ol><li><b>١</b><div><h3>اختَر مرحلتك</h3><p>حدّد نوع التعليم والمرحلة الدراسية.</p></div></li>
+<li><b>٢</b><div><h3>حدّد الصف والمادة</h3><p>اختَر صفّك ثم المادة والفصل الدراسي.</p></div></li>
+<li><b>٣</b><div><h3>اضغط على بحث</h3><p>افتح قسم الكتب الدراسية وتحقّق من الطبعة.</p></div></li></ol></section>`;
+function html(path) {
+  const page = pages[path];
+  const title =
+    page?.[0] ?? (path === "/" ? "كتب المنهج الكويتي" : "الصفحة غير موجودة");
+  const article = page
+    ? page[1].map(([heading, p]) => `<h2>${heading}</h2><p>${p}</p>`).join("")
+    : "<p>تأكّد من العنوان أو ارجع إلى الصفحة الرئيسية.</p>";
+  return `<!doctype html><html lang="ar-KW" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} | كويتي بوكس</title><meta name="robots" content="noindex"><meta name="description" content="كويتي بوكس، دليل الوصول إلى الكتب المدرسية في الكويت."><link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script></head>
+<body><a href="#main" class="skip">انتقل للمحتوى</a><header><div class="wrap bar"><a class="logo" href="/"><img width="164" height="54" src="/brand/horizontal.svg" alt="كويتي بوكس"><img width="164" height="54" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس"></a>
+<nav aria-label="القائمة الرئيسية"><a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
+<main id="main" class="wrap">${path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${article}</article>`}</main>
+<footer><div class="wrap bar"><span>كويتي بوكس منصة مستقلة عن وزارة التربية الكويتية</span><nav aria-label="روابط إضافية"><a href="/privacy/">الخصوصية</a><a href="/terms/">شروط الاستخدام</a><a href="/contact/">التواصل</a></nav></div></footer></body></html>`;
+}
+const mime = {
+  css: "text/css",
+  js: "text/javascript",
+  woff2: "font/woff2",
+  webp: "image/webp",
+  svg: "image/svg+xml",
+};
+export default {
+  fetch(request) {
+    const u = new URL(request.url),
+      path = u.pathname;
+    const headers = {
+      "Content-Security-Policy":
+        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "X-Robots-Tag": "noindex",
+      "Referrer-Policy": "no-referrer",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    };
+    const send = (status, body = null, type = "text/html; charset=utf-8") =>
+      new Response(request.method === "HEAD" ? null : body, {
+        status,
+        headers: { ...headers, "Content-Type": type },
+      });
+    if (!["kuwaitibooks.com", "www.kuwaitibooks.com"].includes(u.host))
+      return send(403);
+    if (/^\/(admin|console|api\/v1\/admin)/i.test(path)) return send(403);
+    if (!["GET", "HEAD"].includes(request.method)) return send(405);
+    if (u.origin !== root) {
+      headers.Location = root + path;
+      return send(308);
+    }
+    if (path === "/robots.txt")
+      return send(
+        200,
+        "User-agent: *\nDisallow: /\n",
+        "text/plain; charset=utf-8",
+      );
+    if (path === "/sitemap.xml")
+      return send(
+        200,
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>',
+        "application/xml",
+      );
+    if (Object.hasOwn(assets, path)) {
+      headers["Cache-Control"] = "public, max-age=3600";
+      return send(
+        200,
+        Uint8Array.from(atob(assets[path]), (c) => c.charCodeAt(0)),
+        mime[path.split(".").pop()],
+      );
+    }
+    if (path === "/" || Object.hasOwn(pages, path))
+      return send(200, html(path));
+    if (Object.hasOwn(pages, path + "/")) {
+      headers.Location = root + path + "/";
+      return send(308);
+    }
+    if (path.startsWith("/api/") || path.startsWith("/books/"))
+      return send(404);
+    return send(404, html("/404/"));
+  },
+};
