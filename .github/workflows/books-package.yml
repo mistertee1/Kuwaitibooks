@@ -1,0 +1,36 @@
+name: Build approved textbook release
+on:
+  push:
+    branches: [release/books-build-20261229]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c22d13b13e28f6506fbce1e5bdb6ca4aad511c8c
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-fund
+      - run: node --test tests/study-release.test.mjs tests/books-release.test.mjs
+      - run: node scripts/build-study.mjs
+      - run: sha256sum study-worker.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: books-worker-approved
+          path: study-worker.mjs
+          retention-days: 1
+      - name: Transfer built public bundle
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { gzipSync } from 'node:zlib';
+          const data = gzipSync(readFileSync('study-worker.mjs'), { level: 9 }).toString('base64');
+          for (let i = 0; i < data.length; i += 8192) console.log('BOOKS_BUNDLE:' + data.slice(i, i + 8192));
+          JS
