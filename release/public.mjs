@@ -45,7 +45,7 @@ const pages = {
     [
       [
         "تصفّح دون حساب",
-        "هذه الواجهة العامة لا تتطلب تسجيلًا ولا تجمع ملفات شخصية للطلاب. لا نستخدم إعلانات أو أدوات تتبّع تسويقي هنا. يُخزّن تفضيل المظهر على جهازك ويمكن حذفه بمسح بيانات الموقع.",
+        "واجهة الطلاب لا تتطلب تسجيلًا ولا تجمع ملفات شخصية للطلاب. لا نستخدم إعلانات أو أدوات تتبّع تسويقي هنا. يُخزّن تفضيل المظهر وآخر صفحة قرأتها على جهازك ويمكن حذفه بمسح بيانات الموقع.",
       ],
       [
         "الاتصال بالموقع",
@@ -68,7 +68,7 @@ const pages = {
     [
       [
         "عن الخدمة",
-        "كويتي بوكس منصة تعليمية مستقلة. هذه الصفحة تتيح الوصول إلى دليل المراجعة والتواصل ورابط مكتبة الطالب الخارجية. لا تمثل المنصة وزارة التربية الكويتية.",
+        "كويتي بوكس منصة تعليمية مستقلة. يتيح الموقع مواد المذاكرة حسب الصف والمادة وروابط لمكتبة الطالب الخارجية. لا تمثل المنصة وزارة التربية الكويتية.",
       ],
       [
         "حقوق النشر",
@@ -95,18 +95,20 @@ ${cta}<small>رابط خارجي يفتح موقع الوزارة</small></div>
 <ol><li><b>١</b><div><h3>اختَر مرحلتك</h3><p>حدّد نوع التعليم والمرحلة الدراسية.</p></div></li>
 <li><b>٢</b><div><h3>حدّد الصف والمادة</h3><p>اختَر صفّك ثم المادة والفصل الدراسي.</p></div></li>
 <li><b>٣</b><div><h3>اضغط على بحث</h3><p>افتح قسم الكتب الدراسية وتحقّق من الطبعة.</p></div></li></ol></section>`;
-function html(path) {
+export function html(path, view) {
   const page = pages[path];
   const title =
-    page?.[0] ?? (path === "/" ? "كتب المنهج الكويتي" : "الصفحة غير موجودة");
+    view?.title ??
+    page?.[0] ??
+    (path === "/" ? "كتب المنهج الكويتي" : "الصفحة غير موجودة");
   const article = page
     ? page[1].map(([heading, p]) => `<h2>${heading}</h2><p>${p}</p>`).join("")
     : "<p>تأكّد من العنوان أو ارجع إلى الصفحة الرئيسية.</p>";
   return `<!doctype html><html lang="ar-KW" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | كويتي بوكس</title><meta name="robots" content="noindex"><meta name="description" content="كويتي بوكس، دليل الوصول إلى الكتب المدرسية في الكويت."><link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script></head>
+<title>${title} | كويتي بوكس</title><meta name="robots" content="noindex"><meta name="description" content="كويتي بوكس، دليل الوصول إلى الكتب المدرسية في الكويت."><link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css">' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
 <body><a href="#main" class="skip">انتقل للمحتوى</a><header><div class="wrap bar"><a class="logo" href="/"><img width="164" height="54" src="/brand/horizontal.svg" alt="كويتي بوكس"><img width="164" height="54" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس"></a>
-<nav aria-label="القائمة الرئيسية"><a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
-<main id="main" class="wrap">${path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${article}</article>`}</main>
+<nav aria-label="القائمة الرئيسية">${view ? '<a href="/study/">الأقسام</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
+<main id="main" class="wrap">${view ? view.main : path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${article}</article>`}</main>
 <footer><div class="wrap bar"><span>كويتي بوكس منصة مستقلة عن وزارة التربية الكويتية</span><nav aria-label="روابط إضافية"><a href="/privacy/">الخصوصية</a><a href="/terms/">شروط الاستخدام</a><a href="/contact/">التواصل</a></nav></div></footer></body></html>`;
 }
 const mime = {

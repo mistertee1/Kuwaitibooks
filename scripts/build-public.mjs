@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 
-export async function publicBuild() {
+export function publicAssets() {
   const files = {
     "/brand/horizontal.svg": "public/brand/horizontal.svg",
     "/brand/horizontal-reverse.svg": "public/brand/horizontal-reverse.svg",
@@ -27,6 +27,10 @@ export async function publicBuild() {
       .map((p) => readFileSync(p, "utf8"))
       .join("\n"),
   ).toString("base64");
+  return assets;
+}
+export async function publicBuild() {
+  const assets = publicAssets();
   const out = await build({
     entryPoints: ["release/public.mjs"],
     bundle: true,

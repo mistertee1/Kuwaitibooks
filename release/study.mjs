@@ -1,0 +1,197 @@
+import initial, { html } from "./public.mjs";
+import {
+  catalogue,
+  files,
+  ar,
+  grades,
+  tracks,
+  subjects,
+  editions,
+} from "./study-model.mjs";
+import { deliver } from "./study-delivery.mjs";
+const icons = STUDY_ICONS;
+const resources = STUDY_ASSETS;
+const svg = (id) =>
+  '<span class="glyph" aria-hidden="true">' + icons[id] + "</span>";
+const iconLink = (href, t, icon, cls = "") =>
+  `<a class="action ${cls}" href="${href}">${svg(icon)}${t}</a>`;
+const gradeName = (g) => "الصف " + grades[g];
+const common = `<a href="/study/">أقسام المذاكرة</a>`;
+const crumbs = (links) =>
+  `<nav class="crumbs" aria-label="مسار الرجوع"><a href="/">الرئيسية</a>${links.map((item) => '<span aria-hidden="true">‹</span>' + item).join("")}</nav>`;
+const subjectOptions = Object.entries(subjects)
+  .filter(([value]) =>
+    catalogue.some((s) => s.rows.some((r) => r.subject === value)),
+  )
+  .map(([value, name]) => [value, name]);
+function picker(label, name, items, first) {
+  return `<label>${label}<select id="pick-${name}" name="${name}"><option value="">${first}</option>${items.map(([id, text]) => `<option value="${id}">${text}</option>`).join("")}</select></label>`;
+}
+function filters(rows, inside) {
+  const options = subjectOptions.filter(([id]) =>
+    rows.some((r) => r.subject === id),
+  );
+  return `<div class="controls" id="filters">
+ ${picker(
+   "الصف",
+   "grade",
+   Object.keys(grades)
+     .reverse()
+     .filter((g) => rows.some((r) => String(r.grade) === g))
+     .map((g) => [g, gradeName(g)]),
+   "كل الصفوف",
+ )}
+ ${picker("المسار", "track", Object.entries(tracks), "كل المسارات")}
+ ${picker("المادة", "subject", options, "كل المواد")}
+ ${
+   inside && rows.some((r) => r.choices.length > 1)
+     ? picker(
+         "النسخة",
+         "version",
+         [
+           ["solved", editions.solved],
+           ["unsolved", editions.unsolved],
+         ],
+         "كل النسخ",
+       )
+     : ""
+ }
+ <label class="search">بحث ${inside ? "داخل القسم" : "عن قسم أو مادة"}<input type="search" id="lookup" autocomplete="off" maxlength="65" placeholder="${inside ? "مثلاً أحياء" : "مثلاً بنك أسئلة الفيزياء"}"></label>
+ <button class="reset" type="button" id="reset">مسح</button>
+ </div><p aria-live="polite" class="summary" id="matches"></p>`;
+}
+const tiles = () =>
+  `<div class="tile-list">${catalogue
+    .map(
+      (s) => `<a class="tile" data-key="${s.key}" href="/study/${s.key}/">
+ <span class="badge">${svg(s.icon)}</span><span class="tile-text"><strong>${s.label}</strong><small>${s.hint}</small></span>
+ <span class="count">${ar(s.count)} ملفًا</span>${svg("arrow-left")}</a>`,
+    )
+    .join("")}</div>`;
+const home =
+  () => `<section class="hero"><div><p class="tag">المعرفة أقرب إليك</p>
+<h1>مذاكرتك حسب المادة</h1><p class="intro">اختر صفّك ومادتك، ثم افتح القسم اللي تحتاجه. اقرأ الملف أو نزّله مباشرة.</p>
+<div class="picks">${iconLink("/study/", "تصفّح الأقسام", "book-open", "primary")}${iconLink("#grades", "اختر صفّك", "graduation-cap")}</div></div>
+<img class="art" src="/art/kuwait-book-480.webp" srcset="/art/kuwait-book-480.webp 480w, /art/kuwait-book-880.webp 880w" sizes="(max-width:720px) 250px, 430px" width="880" height="579" alt="" fetchpriority="high"></section>
+<section id="grades" class="shelf"><h2>اختر صفّك</h2><div class="levels">${[
+    ["الثانوي", [12, 11, 10]],
+    ["المتوسط", [9, 8, 7, 6]],
+    ["الابتدائي", [5, 4, 3]],
+  ]
+    .map(
+      ([stage, nums]) =>
+        `<div class="level"><h3>${stage}</h3><div class="picks">${nums.map((n) => `<a href="/study/?grade=${n}" aria-label="${gradeName(n)}">${ar(n)}</a>`).join("")}</div></div>`,
+    )
+    .join("")}</div></section>
+<section class="shelf"><div class="line"><h2>أقسام المذاكرة</h2><a href="/study/">اختيار المادة والصف ←</a></div>${tiles()}</section>
+<section class="external"><div><h2>الكتب المدرسية</h2><p>تصفّح كتب المنهج في مكتبة الطالب التابعة لوزارة التربية.</p></div><a class="action" href="https://elibrary.moe.edu.kw/StudentsLibrary/" rel="external noreferrer">مكتبة الطالب ↖</a></section>`;
+const directory =
+  () => `${crumbs(["أقسام المذاكرة"])}<div class="line"><h1>أقسام المذاكرة</h1><span>الفصل الدراسي الأول</span></div>
+<p class="blurb">حدّد صفك ومادتك، ثم اختر قسمًا لعرض ملفاته.</p>${filters(
+    catalogue.flatMap((s) => s.rows),
+    false,
+  )}${tiles()}`;
+function sectionPage(s) {
+  return `${crumbs([common, s.label])}<div class="line"><div class="section-title"><span class="badge">${svg(s.icon)}</span><h1>${s.label}</h1></div><span>الفصل الدراسي الأول</span></div>
+ <p class="blurb">${s.hint}</p>${filters(s.rows, true)}
+ <div id="groups" class="group-list" data-category="${s.key}">${s.rows
+   .map(
+     (
+       row,
+     ) => `<section class="course" data-grade="${row.grade}" data-track="${row.track}" data-subject="${row.subject}" data-model="${row.model}">
+ <div class="course-head"><h2>${row.title}</h2><p>${gradeName(row.grade)} · ${row.grade >= 11 ? tracks[row.track] : "الفصل الأول"}</p></div>
+ ${row.choices
+   .map(
+     ({
+       slug,
+       edition,
+     }) => `<div class="choice" data-version="${edition}"><strong>${editions[edition]}</strong>
+ <div class="picks">${iconLink("/study/" + slug + "/", "قراءة", "book-open", "primary")}${iconLink("/download/" + slug, "تنزيل", "download")}</div></div>`,
+   )
+   .join("")}
+ </section>`,
+   )
+   .join("")}</div>`;
+}
+const reader = (
+  v,
+) => `${crumbs([common, `<a id="go-back" href="/study/${v.key}/?grade=${v.grade}&amp;track=${v.track}&amp;subject=${v.subject}">${v.label}</a>`])}
+ <div class="line"><div><h1>${v.title}</h1><p class="blurb">${gradeName(v.grade)} · ${v.grade >= 11 ? tracks[v.track] : "الفصل الأول"} · ${v.label} · ${editions[v.edition]}</p></div><div class="picks">${iconLink("/download/" + v.slug, "تنزيل", "download", "primary")}</div></div>
+ <div class="read-bar"><button id="prev" disabled aria-label="الصفحة السابقة">${svg("chevron-right")}</button>
+ <label>صفحة <input id="pn" type="number" min="1" value="1" inputmode="numeric" disabled></label><span id="total"></span>
+ <button id="next" disabled aria-label="الصفحة التالية">${svg("chevron-left")}</button>
+ <button id="plus" aria-label="تكبير">+</button><button id="minus" aria-label="تصغير">−</button></div>
+ <div id="book-view"><canvas id="sheet" aria-label="صفحة الملف" hidden></canvas></div>
+ <p id="reader-info" role="status">جارٍ فتح الملف…</p><div class="line"><a id="source" href="/preview/${v.slug}">فتح ملف PDF مباشرة</a><a id="return" href="/study/${v.key}/">الرجوع إلى ${v.label}</a></div>`;
+const secure = {
+  "Cache-Control": "no-store",
+  "X-Frame-Options": "DENY",
+  "X-Content-Type-Options": "nosniff",
+  "X-Robots-Tag": "noindex",
+  "Referrer-Policy": "no-referrer",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  "Content-Security-Policy":
+    "default-src 'none'; style-src 'self'; script-src 'self'; worker-src 'self'; img-src 'self' data:; font-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+};
+export default {
+  async fetch(req, env = {}) {
+    const u = new URL(req.url),
+      p = u.pathname;
+    if (
+      u.origin !== "https://kuwaitibooks.com" ||
+      !["GET", "HEAD"].includes(req.method)
+    )
+      return initial.fetch(req);
+    const send = (
+      status,
+      body,
+      type = "text/html; charset=utf-8",
+      overrides = {},
+    ) =>
+      new Response(req.method === "HEAD" ? null : body, {
+        status,
+        headers: { ...secure, "Content-Type": type, ...overrides },
+      });
+    if (Object.hasOwn(resources, p)) {
+      const [type, data, packed] = resources[p];
+      const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+      return send(
+        200,
+        packed
+          ? new Blob([bytes])
+              .stream()
+              .pipeThrough(new DecompressionStream("gzip"))
+          : bytes,
+        type,
+        { "Cache-Control": "public,max-age=3600" },
+      );
+    }
+    if (/^\/(preview|download)\//.test(p))
+      return deliver(
+        req,
+        env,
+        p.slice(p.indexOf("/", 1) + 1),
+        p.startsWith("/download/"),
+      );
+    const go = (path) =>
+      send(308, null, "text/plain", { Location: u.origin + path });
+    const render = (title, main, script = "") =>
+      send(200, html(p, { title, main, script }));
+    if (p === "/") return render("ملخصات ومراجعات المنهج الكويتي", home());
+    if (p === "/study") return go("/study/");
+    if (p === "/study/")
+      return render("أقسام المذاكرة", directory(), "/filters.js");
+    if (p.startsWith("/study/")) {
+      const part = p.slice(7).replace(/\/$/, ""),
+        s = catalogue.find((i) => i.key === part);
+      const v = files.get(part);
+      if (s || v) {
+        if (!p.endsWith("/")) return go(p + "/");
+        if (s) return render(s.label, sectionPage(s), "/filters.js");
+        return render(v.title + " · " + v.label, reader(v), "/read.js");
+      }
+      return send(404, html("/404/"));
+    }
+    return initial.fetch(req);
+  },
+};

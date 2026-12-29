@@ -16,3 +16,4 @@ test-results/
 coverage/
 /management-worker.mjs
 /public-worker.mjs
+/study-worker.mjs
