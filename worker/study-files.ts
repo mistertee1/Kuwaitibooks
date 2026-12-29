@@ -20,8 +20,8 @@ async function studyRows(env: Env) {
   const obj = await env.REVIEW_BOOKS!.get(p.key, {
     onlyIf: { etagMatches: p.etag },
   });
-  if (!obj || !("body" in obj) || obj.etag !== p.etag || obj.size > 96000)
-    return null;
+  if (!obj || !("body" in obj)) return null;
+  if (obj.etag !== p.etag || obj.size > 96000) return null;
   const rows = await obj.json<StudyRow[]>();
   if (!Array.isArray(rows) || rows.length !== 474) return null;
   const ids = new Set<string>();
@@ -57,8 +57,9 @@ export async function studyFile(req: Request, env: Env) {
   const match = /^\/api\/v1\/study\/([a-z0-9-]+)\/(preview|download)$/.exec(
     url.pathname,
   );
-  if (!match || url.search || !idPattern.test(match[1]) || !pin(env))
-    fail(404);
+  const configured = pin(env);
+  if (!match || url.search || !configured) fail(404);
+  if (!idPattern.test(match[1])) fail(404);
   const rows = await studyRows(env);
   if (!rows) fail(503);
   const row = rows.find((item) => item.id === match[1]);

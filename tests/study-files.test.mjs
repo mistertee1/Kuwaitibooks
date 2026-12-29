@@ -61,7 +61,8 @@ function env() {
 test("study files are staging-only and pinned, with byte-range support", async () => {
   const e = env();
   assert.equal(await studyAvailable(e), true);
-  assert.equal(await studyAvailable({ ...e, ENVIRONMENT: "production" }), false);
+  const production = { ...e, ENVIRONMENT: "production" };
+  assert.equal(await studyAvailable(production), false);
   const url = "https://example.test/api/v1/study/" + id;
   const response = await studyFile(
     new Request(url + "/preview", { headers: { Range: "bytes=0-4" } }),
@@ -73,14 +74,14 @@ test("study files are staging-only and pinned, with byte-range support", async (
   assert.equal(download.status, 200);
   assert.match(download.headers.get("Content-Disposition"), /^attachment/);
   await assert.rejects(
-    studyFile(new Request(url + "/preview"), { ...e, ENVIRONMENT: "production" }),
+    studyFile(new Request(url + "/preview"), production),
     (error) => error.status === 404,
   );
+  const unknown = new Request(
+    "https://example.test/api/v1/study/unknown/preview",
+  );
   await assert.rejects(
-    studyFile(
-      new Request("https://example.test/api/v1/study/unknown/preview"),
-      e,
-    ),
+    studyFile(unknown, e),
     (error) => error.status === 404,
   );
 });
