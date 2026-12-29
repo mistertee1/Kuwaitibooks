@@ -193,3 +193,43 @@ test("vignette opt-out protects reading, download and resume links", async () =>
   );
   assert.doesNotMatch(home, /adsbygoogle|googlesyndication\.com/);
 });
+
+test("QR links redirect to allowed destinations without storing personal data", async () => {
+  const writes = [];
+  const env = {
+    ENVIRONMENT: "production",
+    QR_ENABLED: "true",
+    QR_DB: {
+      prepare(sql) {
+        return {
+          bind(...args) {
+            return {
+              async run() {
+                writes.push({ sql, args });
+              },
+            };
+          },
+        };
+      },
+    },
+  };
+  const r = await get("/qr/grades/12/science/biology", env);
+  assert.equal(r.status, 302);
+  assert.equal(
+    r.headers.get("location"),
+    origin + "/grades/12/science/biology",
+  );
+  assert.equal(writes.length, 1);
+  assert.deepEqual(writes[0].args.slice(1), [
+    "/grades/12/science/biology",
+    12,
+    "science",
+    "biology",
+  ]);
+  assert.equal((await get("/qr", env, { method: "HEAD" })).status, 302);
+  assert.equal((await get("/qr/grades/99/unknown", env)).status, 404);
+  assert.equal((await get("/qr?next=https://example.com", env)).status, 404);
+  assert.equal((await get("/qr", env, { method: "POST" })).status, 405);
+  assert.equal((await get("/qr", {}, {})).status, 302);
+  assert.equal(writes.length, 1);
+});

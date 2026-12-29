@@ -57,6 +57,7 @@ export async function local({
   assets = false,
   staging = false,
   consoleScript = "",
+  qrTest = false,
   simulateIndexing = false,
   trialIndex = "",
   seed = true,
@@ -136,7 +137,7 @@ export async function local({
             req.url === issuer + "/cdn-cgi/access/certs"
               ? Response.json({ keys: [jwk] })
               : new Response(null, { status: 403 }),
-          d1Databases: ["DB"],
+          d1Databases: qrTest && consoleScript ? ["DB", "QR_DB"] : ["DB"],
           r2Buckets: consoleScript
             ? []
             : trialIndex

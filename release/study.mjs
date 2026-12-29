@@ -11,7 +11,8 @@ import {
 import { deliver } from "./study-delivery.mjs";
 import { libraryResponse } from "./library.mjs";
 import { videoView } from "./videos.mjs";
-import { seoResponse } from "./seo.mjs";
+import { seoResponse, curriculum } from "./seo.mjs";
+import { qrResponse } from "./qr-analytics.mjs";
 import { studyTitle, subjectPath } from "./seo-titles.mjs";
 const icons = STUDY_ICONS;
 const resources = STUDY_ASSETS;
@@ -138,6 +139,8 @@ export default {
       !["GET", "HEAD"].includes(req.method)
     )
       return initial.fetch(req);
+    const qr = await qrResponse(req, env, curriculum);
+    if (qr) return qr;
     const seo = await seoResponse(req, env);
     if (seo) return seo;
     const books = await libraryResponse(req, env);

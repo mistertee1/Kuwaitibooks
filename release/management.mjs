@@ -1,9 +1,10 @@
 import { admin, authorize, analytics } from "../worker/admin.ts";
+import { qrReport } from "./qr-analytics.mjs";
 
 // The operator console is a different origin from both the student app and staging.
 // Its API is intentionally narrower than the full review/publish workflow.
 const assets = MANAGEMENT_FILES;
-const actions = ["analytics", "catalog", "reports", "audit", "settings"];
+const actions = ["analytics", "catalog", "reports", "audit", "settings", "qr"];
 const headers = {
   "Content-Security-Policy":
     "default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'",
@@ -72,6 +73,11 @@ export default {
             ).all()
           ).results,
         );
+      if (path === "/api/v1/admin/qr") {
+        const days = u.searchParams.get("days") ?? "30";
+        if ([...u.searchParams.keys()].some(k=>k!=="days")||u.searchParams.getAll("days").length>1||!["7", "30", "90"].includes(days)) return send(400);
+        return json(await qrReport(env.QR_DB, Number(days)));
+      }
       if (path === "/api/v1/admin/analytics") {
         const result = await analytics(env, u.searchParams);
         return json(await result.json());
