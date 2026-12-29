@@ -12,6 +12,7 @@ import {
   type Env,
 } from "./common.ts";
 import { file } from "./storage.ts";
+import { studyFile } from "./study-files.ts";
 import { metadata } from "./metadata.ts";
 
 async function handle(req: Request, env: Env, ctx: ExecutionContext) {
@@ -63,6 +64,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext) {
   const record = (name: string, v = 0) =>
     ctx.waitUntil(metric(db, name, v).catch(() => {}));
   if (path.startsWith("/api/")) {
+    if (path.startsWith("/api/v1/study/")) return studyFile(req, env);
     if (!read) {
       if (req.method !== "POST") fail(405);
       if (env.ENVIRONMENT !== "local" && !env.REPORT_LIMIT) fail(503);

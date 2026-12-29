@@ -142,10 +142,14 @@ async function finishIntent(
       .bind(version),
   ]);
 }
+type StoredBook = Pick<
+  Book,
+  "id" | "kind" | "version" | "bytes" | "object_key" | "etag"
+>;
 export async function file(
   req: Request,
   env: Env,
-  book: Book,
+  book: StoredBook,
   download: boolean,
 ) {
   const intent = new URL(req.url).searchParams.get("intent");
@@ -167,7 +171,12 @@ export async function file(
     await finishIntent(env.DB, book.version, intent!, true).catch(() => {});
   return result;
 }
-async function serve(req: Request, env: Env, book: Book, download: boolean) {
+async function serve(
+  req: Request,
+  env: Env,
+  book: StoredBook,
+  download: boolean,
+) {
   const { bytes, object_key, etag } = book;
   const bucket =
     book.kind === "trial"
