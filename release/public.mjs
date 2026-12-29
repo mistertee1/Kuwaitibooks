@@ -109,7 +109,7 @@ export function html(path, view) {
 <body><a href="#main" class="skip">انتقل للمحتوى</a><header><div class="wrap bar top"><a class="logo" href="/"><img width="164" height="54" src="/brand/horizontal.svg" alt="كويتي بوكس"><img width="164" height="54" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس"></a>
 <nav aria-label="القائمة الرئيسية">${view ? '<a href="/">الرئيسية</a><a href="/books/">الكتب المدرسية</a><a href="/study/">المذكرات</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
 <main id="main" class="wrap">${view ? view.main : path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${article}</article>`}</main>
-<footer><div class="wrap bar"><span>كويتي بوكس منصة مستقلة عن وزارة التربية الكويتية</span><nav aria-label="روابط إضافية"><a href="/privacy/">الخصوصية</a><a href="/terms/">شروط الاستخدام</a><a href="/contact/">التواصل</a></nav></div></footer></body></html>`;
+<footer><div class="wrap bar"><span>كويتي بوكس | نحو تجربة تعليمية أذكى.</span><nav aria-label="روابط إضافية"><a href="/privacy/">الخصوصية</a><a href="/terms/">شروط الاستخدام</a><a href="/contact/">التواصل</a></nav></div></footer></body></html>`;
 }
 const mime = {
   css: "text/css",
