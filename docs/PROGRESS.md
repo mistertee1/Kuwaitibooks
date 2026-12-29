@@ -223,3 +223,8 @@
 - Node 24 و`npm ci --ignore-scripts` و`node scripts/build-study.mjs` من مساحة نظيفة. يوضع ملف الطالب وحده في deploy/student. تحقق محلي فقط عبر `wrangler deploy --dry-run --config deploy/wrangler.student.jsonc`. حجم gzip نحو 853 KiB. لا تفعّل Workers Builds أو نشرًا تلقائيًا. إعداد تطوير الجذر محلي فقط. التهيئة تتطلب تثبيت سر STUDY_PIN القائم خارج Git ومقارنة جميع الارتباطات والإصدار وسجل الرجوع قبل أي نشر مصرح به. راجع [البناء](https://developers.cloudflare.com/workers/ci-cd/builds/) و[حدود Workers](https://developers.cloudflare.com/workers/platform/pricing/) و[D1](https://developers.cloudflare.com/d1/platform/pricing/) و[R2](https://developers.cloudflare.com/r2/pricing/).
 - لم نكرر الرفع المرفوض. النطاق خلف Access على #40 والمعاينة على #36. يلزم مسار نشر مصرح به للمراجعة، إثبات إصدار V11، اعتماد الكتب، دخول المالك الفعلي، البريد ذهابًا وإيابًا، نسخة إنتاج كاملة واستعادة مستقلة ومراقبة، وقرار الإتاحة بعد المعاينة. لا تغيير DNS أو حسابات Google أو الجدولة أو المشاريع الأخرى.
 
+
+
+## ٢٩ ديسمبر ٢٠٢٦ | مراجعة جاهزية خصوصية AdSense
+
+راجعنا متطلبات Google للإفصاح عن ملفات الارتباط والموردين والخيارات وحماية القاصرين. أُعدّ تحديث لصفحتي الخصوصية والتخزين يميز بين العدادات الحالية وخدمة الإعلانات المستقبلية، ويشرح التقنيات وخيارات المستخدم وروابط Google. لا تُحمّل شيفرة الإعلان ولا تتغير CSP أو الفهرسة أو Access. قبل تشغيلها يلزم تحديد الموردين الفعليين وإعداد الموافقة والمعالجة الملائمة للأعمار؛ لا ادعاء بقبول Google. يجب التحقق من الموقع الحي وads.txt ومن حقوق المحتوى قبل طلب المراجعة. نتائج CI والنشر لهذا التحديث لم تُثبت بعد. المراجع: https://support.google.com/adsense/answer/1348695 وhttps://support.google.com/adsense/answer/10502938 وhttps://support.google.com/adsense/answer/3248194.
