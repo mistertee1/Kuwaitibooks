@@ -13,7 +13,7 @@ const pages = {
       ],
       [
         "الحقوق والمحتوى",
-        "نراجع إذن النشر والمصدر ووضوح الصفحات، ونشترط مراجعتين موثّقتين للإصدار قبل إتاحته في مكتبتنا.",
+        "نراجع إذن النشر والمصدر ووضوح الصفحات، ونعمل على مراجعة الإصدارات وتحديثها.",
       ],
       [
         "التجربة والتصحيح",
@@ -68,7 +68,7 @@ const pages = {
     [
       [
         "عن الخدمة",
-        "كويتي بوكس منصة تعليمية مستقلة. يتيح الموقع مواد المذاكرة حسب الصف والمادة وروابط لمكتبة الطالب الخارجية. لا تمثل المنصة وزارة التربية الكويتية.",
+        "كويتي بوكس منصة تعليمية مستقلة. يتيح الموقع الكتب المدرسية ومواد المذاكرة حسب الصف والمادة وروابط لمكتبة الطالب الخارجية. لا تمثل المنصة وزارة التربية الكويتية.",
       ],
       [
         "حقوق النشر",
@@ -107,7 +107,7 @@ export function html(path, view) {
   return `<!doctype html><html lang="ar-KW" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} | كويتي بوكس</title><meta name="robots" content="noindex"><meta name="description" content="كويتي بوكس، دليل الوصول إلى الكتب المدرسية في الكويت."><link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css">' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
 <body><a href="#main" class="skip">انتقل للمحتوى</a><header><div class="wrap bar"><a class="logo" href="/"><img width="164" height="54" src="/brand/horizontal.svg" alt="كويتي بوكس"><img width="164" height="54" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس"></a>
-<nav aria-label="القائمة الرئيسية">${view ? '<a href="/study/">الأقسام</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
+<nav aria-label="القائمة الرئيسية">${view ? '<a href="/study/">الأقسام</a><a href="/books/">الكتب</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
 <main id="main" class="wrap">${view ? view.main : path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${article}</article>`}</main>
 <footer><div class="wrap bar"><span>كويتي بوكس منصة مستقلة عن وزارة التربية الكويتية</span><nav aria-label="روابط إضافية"><a href="/privacy/">الخصوصية</a><a href="/terms/">شروط الاستخدام</a><a href="/contact/">التواصل</a></nav></div></footer></body></html>`;
 }
