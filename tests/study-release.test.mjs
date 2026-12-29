@@ -1,0 +1,155 @@
+import { test } from "node:test";
+import { strict as assert } from "node:assert";
+import { createHash } from "node:crypto";
+import { studyBuild } from "../scripts/build-study.mjs";
+import { files, catalogue } from "../release/study-model.mjs";
+import { rangeFor } from "../release/study-delivery.mjs";
+const origin = "https://kuwaitibooks.com";
+const compiled = await studyBuild();
+const site = (
+  await import(
+    "data:text/javascript;base64," + Buffer.from(compiled).toString("base64")
+  )
+).default;
+const get = (path, env = {}, options = {}) =>
+  site.fetch(new Request(origin + path, options), env);
+
+test("each directory link resolves to only its own grades, variants and downloads", async () => {
+  const front = await (await get("/")).text(),
+    dir = await (await get("/study/")).text();
+  assert.equal(catalogue.length, 9);
+  assert.equal(files.size, 1196);
+  assert.equal([...files.values()].filter((i) => i.grade === 12).length, 221);
+  assert.equal([...files.values()].filter((i) => i.grade === 11).length, 253);
+  for (const [grade, num] of Object.entries({
+    3: 24,
+    4: 41,
+    5: 31,
+    6: 71,
+    7: 123,
+    8: 131,
+    9: 129,
+    10: 172,
+  }))
+    assert.equal(
+      [...files.values()].filter((r) => r.grade === Number(grade)).length,
+      num,
+    );
+  assert.equal(files.has("short-tests/4/common/math/solved"), false);
+  assert.equal(files.has("short-tests/4/common/math/unsolved"), true);
+  assert.equal(files.has("model-exam/7/common/science/2-unsolved"), false);
+  const seen = new Set();
+  for (const { key, label, count } of catalogue) {
+    const path = "/study/" + key + "/";
+    assert.ok(
+      front.includes('href="' + path + '"') &&
+        dir.includes('href="' + path + '"'),
+    );
+    const section = await get(path);
+    assert.equal(section.status, 200);
+    assert.equal(section.headers.get("x-robots-tag"), "noindex");
+    const page = await section.text();
+    assert.ok(page.includes("<h1>" + label + "</h1>"));
+    const choices = [...page.matchAll(/href="\/download\/([^"]+)"/g)];
+    assert.equal(choices.length, count);
+    for (const [, slug] of choices) {
+      const record = files.get(slug);
+      assert.ok(record && !seen.has(slug));
+      seen.add(slug);
+      assert.equal(record.key, key);
+      if (key === "language-functions") assert.equal(record.subject, "english");
+      assert.ok(page.includes('href="/study/' + slug + '/"'));
+      const read = await (await get("/study/" + slug + "/")).text();
+      assert.ok(read.includes('href="/preview/' + slug + '"'));
+      assert.ok(read.includes('href="/download/' + slug + '"'));
+      assert.doesNotMatch(
+        read,
+        /bucket|\.pdf"|workers\.dev|etag|STUDY_PIN|private-review|releases\/s1/,
+      );
+    }
+  }
+  assert.equal(seen.size, files.size);
+  for (const bad of [
+    "/study/wrong/",
+    "/study/memo/11/science/math/1-solved/",
+    "/download/other",
+    "/preview/indexes/a",
+    "/books/test/",
+  ])
+    assert.equal((await get(bad)).status, 404);
+  for (const bad of ["/admin/", "/api/v1/admin/analytics"])
+    assert.equal((await get(bad)).status, 403);
+  assert.equal(
+    (
+      await site.fetch(new Request("https://www.kuwaitibooks.com/study/memo/"))
+    ).headers.get("location"),
+    origin + "/study/memo/",
+  );
+});
+test("only the pinned release serves PDF bytes and withdrawal closes access", async () => {
+  const slug = "memo/12/science/biology/solved",
+    etag = "f".repeat(32);
+  const bytes = new TextEncoder().encode("%PDF-1.7");
+  const json = JSON.stringify({
+    release: "study-s1",
+    files: [...files.keys()].map((p) => [p, 8, etag]),
+  });
+  const pin = createHash("sha256").update(json).digest("hex");
+  let withdrawn = false,
+    changed = false;
+  const head = { size: 8, etag };
+  const env = {
+    ENVIRONMENT: "production",
+    STUDY_PIN: pin,
+    STUDY: {
+      async head() {
+        return withdrawn ? null : head;
+      },
+      async get(key, opt) {
+        if (key === "indexes/" + pin + ".json")
+          return {
+            size: json.length,
+            arrayBuffer: async () =>
+              new TextEncoder().encode(changed ? "[]" : json).buffer,
+          };
+        assert.equal(key, "releases/s1/" + slug + ".pdf");
+        assert.equal(opt.onlyIf.etagMatches, etag);
+        const r = opt.range;
+        return withdrawn
+          ? null
+          : {
+              ...head,
+              body: r ? bytes.slice(r.offset, r.offset + r.length) : bytes,
+            };
+      },
+    },
+  };
+  const url = "/preview/" + slug;
+  assert.equal((await get(url, {})).status, 503);
+  assert.equal(
+    (await get(url, { ...env, ENVIRONMENT: "staging" })).status,
+    503,
+  );
+  assert.equal((await get(url + "?a=b", env)).status, 404);
+  const r = await get(url, env, { headers: { Range: "bytes=0-4" } });
+  assert.equal(r.status, 206);
+  assert.equal(await r.text(), "%PDF-");
+  assert.equal(r.headers.get("Content-Range"), "bytes 0-4/8");
+  assert.match(r.headers.get("Content-Disposition"), /^inline/);
+  assert.match(r.headers.get("Cache-Control"), /no-store/);
+  assert.equal(r.headers.get("etag"), null);
+  assert.equal(
+    (await get(url, env, { headers: { Range: "bytes=8-" } })).status,
+    416,
+  );
+  assert.deepEqual(rangeFor("bytes=-3", 8), { offset: 5, length: 3 });
+  assert.equal(rangeFor("bytes=0-1,3-4", 8), null);
+  const binary = await get("/download/" + slug, env);
+  assert.match(binary.headers.get("Content-Disposition"), /^attachment/);
+  assert.equal(await binary.text(), "%PDF-1.7");
+  assert.equal(await (await get(url, env, { method: "HEAD" })).text(), "");
+  withdrawn = true;
+  assert.equal((await get(url, env)).status, 404);
+  changed = true;
+  assert.equal((await get(url, env)).status, 503);
+});
