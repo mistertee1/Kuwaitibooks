@@ -68,6 +68,28 @@ test("all 119 textbooks are available only from the pinned library", async () =>
     119,
   );
   assert.doesNotMatch(page, /intake\/|مراجعة يدوية|hold\/|LIBRARY_PIN/);
+  const home = await (await get("/")).text();
+  assert.match(home, /class="landing-hero"/);
+  assert.match(home, /href="\/books\/grade\/1\/"/);
+  assert.match(home, /href="\/books\/grade\/12\/"/);
+  assert.match(home, /href="\/study\/memo\/"/);
+  assert.match(home, /action="\/books\/"/);
+  for (const stage of ["primary", "middle", "secondary"]) {
+    const art = await get("/art/" + stage + ".webp");
+    assert.equal(art.status, 200);
+    assert.equal(art.headers.get("content-type"), "image/webp");
+  }
+  const grade = await (await get("/books/?grade=1")).text();
+  assert.equal(
+    (grade.match(/href="\/books\/\d+\/download"/g) || []).length,
+    10,
+  );
+  const empty = await (await get("/books/?q=missing")).text();
+  assert.match(empty, /لم يتم العثور على كتب/);
+  const study = await (await get("/study/")).text();
+  assert.doesNotMatch(study, /class="book-card"/);
+  assert.doesNotMatch(page, /class="tile-list"/);
+  assert.equal((await get("/books/50001/preview?q=x")).status, 404);
   assert.match(await (await get("/books/grade/1/")).text(), /الصف ١/);
   assert.equal((await get("/books/50001/")).status, 200);
   const pdf = await get("/books/50001/preview", {
