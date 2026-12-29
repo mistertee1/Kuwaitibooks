@@ -1,0 +1,18 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "kuwaiti-books-public",
+  "main": "./student/study-worker.mjs",
+  "no_bundle": true,
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "keep_vars": true,
+  "vars": {
+    "ENVIRONMENT": "production",
+    "SEO_PUBLIC": "false",
+    "QR_ENABLED": "false"
+  },
+  "r2_buckets": [
+    { "binding": "STUDY", "bucket_name": "kuwaiti-books-study-release" }
+  ]
+}

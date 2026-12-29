@@ -8,9 +8,9 @@ const roleNames: Record<string, string> = {
   support: "الدعم",
 };
 const names: Record<string, string> = {
-  page_view: "مشاهدات الرئيسية",
-  book_open: "فتح كتاب",
-  preview_started: "بدء القراءة",
+  page_view: "مشاهدات الصفحات",
+  book_open: "فتح كتاب أو مذكرة",
+  preview_started: "استجابات بدء المعاينة",
   preview_error: "تعذّر القراءة",
   download_failed: "تعذّر إرسال ملف التنزيل",
   download_requested: "طلبات التنزيل",
@@ -90,7 +90,8 @@ async function stats() {
       card,
       "strong",
       String(
-        rows.find((r: { event: string }) => r.event === ev)?.current ?? "—",
+        rows.find((r: { event: string }) => r.event === ev)?.current ??
+          (result.unlinked ? "—" : 0),
       ),
     );
   }
@@ -99,9 +100,11 @@ async function stats() {
     for (const val of [names[r.event] || r.event, r.current, r.previous])
       text(tr, "td", String(val));
   }
-  notice.textContent = rows.length
-    ? "عدادات مجمعة حسب الساعة، بدون معرف للطالب."
-    : "ما في بيانات مسجلة لهالفترة.";
+  notice.textContent = result.unlinked
+    ? "لم يُربط عداد موقع الطلاب. المعروض يخص السجل المحلي للإدارة فقط."
+    : rows.length
+      ? "عدادات مجمعة حسب اليوم، بدون معرف للطالب."
+      : "ما في بيانات مسجلة لهالفترة.";
 }
 async function qrStats() {
   const form = el<HTMLFormElement>("qr-period");

@@ -1,4 +1,7 @@
 import { admin, authorize, analytics } from "../worker/admin.ts";
+import { enabled, summary } from "./activity.mjs";
+import { input } from "../worker/common.ts";
+import { subjects } from "./study-model.mjs";
 import { qrReport } from "./qr-analytics.mjs";
 
 // The operator console is a different origin from both the student app and staging.
@@ -49,6 +52,73 @@ export default {
       }
       if (path === "/api/v1/admin/overview")
         return json({ role: identity.role, actions });
+      if (enabled(env)) {
+        const db = env.ACTIVITY_DB;
+        if (path === "/api/v1/subjects")
+          return json(
+            Object.entries(subjects).map(([subject, subject_name]) => ({
+              subject,
+              subject_name,
+            })),
+          );
+        if (path === "/api/v1/admin/analytics")
+          return json(await summary(db, u.searchParams));
+        if (path === "/api/v1/admin/reports")
+          return json(
+            (
+              await db
+                .prepare(
+                  "SELECT asset AS version,page,reason FROM feedback ORDER BY rowid DESC LIMIT 100",
+                )
+                .all()
+            ).results,
+          );
+        if (path === "/api/v1/admin/audit") {
+          const list = (
+            await db
+              .prepare(
+                "SELECT * FROM control_log ORDER BY rowid DESC LIMIT 100",
+              )
+              .all()
+          ).results;
+          const past = (
+            await env.DB.prepare(
+              "SELECT created,action,target,result FROM audit ORDER BY id DESC LIMIT 100",
+            ).all()
+          ).results;
+          return json(
+            [...list, ...past]
+              .sort((a, b) => b.created.localeCompare(a.created))
+              .slice(0, 100),
+          );
+        }
+        if (path === settings) {
+          if (req.method === "GET")
+            return json([
+              {
+                key: "reports",
+                value: String(
+                  !!(await db
+                    .prepare("SELECT enabled FROM control WHERE key='reports'")
+                    .first("enabled")),
+                ),
+              },
+            ]);
+          const data = await input(req);
+          if (typeof data.enabled !== "boolean") return send(400);
+          await db.batch([
+            db
+              .prepare("INSERT OR REPLACE INTO control VALUES('reports',?)")
+              .bind(Number(data.enabled)),
+            db
+              .prepare(
+                "INSERT INTO control_log(action,target,result) VALUES('settings','reports',?)",
+              )
+              .bind(String(data.enabled)),
+          ]);
+          return json({ ok: true });
+        }
+      }
       if (path === "/api/v1/subjects")
         return json(
           (
@@ -75,12 +145,17 @@ export default {
         );
       if (path === "/api/v1/admin/qr") {
         const days = u.searchParams.get("days") ?? "30";
-        if ([...u.searchParams.keys()].some(k=>k!=="days")||u.searchParams.getAll("days").length>1||!["7", "30", "90"].includes(days)) return send(400);
+        if (
+          [...u.searchParams.keys()].some((k) => k !== "days") ||
+          u.searchParams.getAll("days").length > 1 ||
+          !["7", "30", "90"].includes(days)
+        )
+          return send(400);
         return json(await qrReport(env.QR_DB, Number(days)));
       }
       if (path === "/api/v1/admin/analytics") {
         const result = await analytics(env, u.searchParams);
-        return json(await result.json());
+        return json({ ...(await result.json()), unlinked: true });
       }
       if (path === settings || path === "/api/v1/admin/catalog") {
         const result = await admin(

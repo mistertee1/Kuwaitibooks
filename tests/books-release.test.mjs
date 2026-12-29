@@ -12,6 +12,8 @@ test("all 119 textbooks are available only from the pinned library", async () =>
   const bytes = new TextEncoder().encode("%PDF-1.7");
   const items = Array.from({ length: 119 }, (_, i) => ({
     title: "كتاب",
+    approved: true,
+    state: "published",
     grade: (i % 12) + 1,
     track: "common",
     subject: "math",
@@ -19,17 +21,12 @@ test("all 119 textbooks are available only from the pinned library", async () =>
     year: "2026-2027",
     pages: 100,
     book: {
-      key:
-        "intake/" +
-        (i === 0 ? "hold" : "trial") +
-        "/" +
-        i.toString(16).padStart(64, "0") +
-        ".pdf",
+      key: "published/books/" + i.toString(16).padStart(64, "0") + ".pdf",
       bytes: 8,
       etag: "f".repeat(32),
     },
     cover: {
-      key: "intake/trial/" + i.toString(16).padStart(64, "0") + ".webp",
+      key: "published/books/" + i.toString(16).padStart(64, "0") + ".webp",
       bytes: 8,
       etag: "f".repeat(32),
     },
@@ -68,6 +65,39 @@ test("all 119 textbooks are available only from the pinned library", async () =>
     119,
   );
   assert.doesNotMatch(page, /intake\/|مراجعة يدوية|hold\/|LIBRARY_PIN/);
+  for (const tag of ["hold", "manual", "trial"]) {
+    const untrusted = structuredClone(items);
+    untrusted[0].book.key = untrusted[0].book.key.replace(
+      "published/books",
+      "intake/" + tag,
+    );
+    const data = JSON.stringify({
+      format: 1,
+      scope: "books-s1",
+      items: untrusted,
+    });
+    const testEnv = {
+      ...env,
+      LIBRARY_PIN: createHash("sha256").update(data).digest("hex"),
+      LIBRARY: {
+        get: async () => ({
+          size: data.length,
+          arrayBuffer: async () => new TextEncoder().encode(data).buffer,
+        }),
+      },
+    };
+    for (const target of [
+      "/books/50000/preview",
+      "/books/50000/download",
+      "/books/50000/cover",
+    ])
+      assert.equal((await get(target, {}, testEnv)).status, 503);
+  }
+  for (const path of ["/books/", "/favorites/", "/covers/"]) {
+    const res = await get(path, {}, {});
+    assert.equal(res.status, 200);
+    assert.doesNotMatch(await res.text(), /href="\/books\/\d+\/download/);
+  }
   const home = await (await get("/")).text();
   assert.match(home, /class="landing-hero"/);
   assert.match(home, /href="\/books\/grade\/1\/"/);

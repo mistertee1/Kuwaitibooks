@@ -110,6 +110,16 @@ try {
   }).promise;
   $("total").textContent = "من " + ar(doc.numPages);
   input.max = String(doc.numPages);
+  if(document.querySelector("[data-feedback]")){
+   const button=document.querySelector("[data-feedback]");
+   button.onclick=async()=>{
+    button.disabled=true;
+    try{
+     const r=await fetch("/api/v1/reports",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:location.pathname,page:number,reason:$("reason").value})});
+     status.textContent=r.status===204?"تم استلام البلاغ":"تعذّر إرسال البلاغ. تواصل معنا عبر صفحة التواصل.";
+    }catch{status.textContent="تعذّر إرسال البلاغ."}finally{button.disabled=false}
+   };
+  }
   try {
     number = Number(localStorage.getItem(saved)) || 1;
   } catch {}

@@ -130,8 +130,17 @@ const secure = {
   "Content-Security-Policy":
     "default-src 'none'; style-src 'self'; script-src 'self'; worker-src 'self'; img-src 'self' data:; font-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
 };
+import {feedback,reportControl,record,enabled as activityEnabled} from "./activity.mjs";
 export default {
-  async fetch(req, env = {}) {
+ async fetch(req,env={},ctx){
+  const path=new URL(req.url).pathname;
+  if(path==="/api/v1/reports")return feedback(req,env).catch(()=>new Response(null,{status:503}));
+  const r=await respond(req,env);
+  if(activityEnabled(env)&&ctx?.waitUntil)ctx.waitUntil(record(req,env,r).catch(()=>{}));
+  return r;
+ }
+};
+async function respond(req,env){
     const u = new URL(req.url),
       p = u.pathname;
     if (
@@ -202,10 +211,9 @@ export default {
         if (!p.endsWith("/")) return go(p + "/");
         if (s) return render(s.label, sectionPage(s), "/filters.js");
         const title = studyTitle(v, subjects[v.subject]);
-        return send(200, html(p, { title, description: title + " في المنهج الكويتي، قراءة وتنزيل PDF من كويتي بوكس.", main: reader(v) + '<p><a href="' + subjectPath(v) + '">جميع مذكرات المادة</a></p>', script: "/read.js" }));
+        return send(200, html(p, { title, description: title + " في المنهج الكويتي، قراءة وتنزيل PDF من كويتي بوكس.", main: reader(v) + await reportControl(env) + '<p><a href="' + subjectPath(v) + '">جميع مذكرات المادة</a></p>', script: "/read.js" }));
       }
       return send(404, html("/404/"));
     }
     return initial.fetch(req);
-  },
-};
+  }

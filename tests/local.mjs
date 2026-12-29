@@ -58,6 +58,7 @@ export async function local({
   staging = false,
   consoleScript = "",
   qrTest = false,
+  activityTest = false,
   simulateIndexing = false,
   trialIndex = "",
   seed = true,
@@ -120,6 +121,9 @@ export async function local({
               }
             : {}),
           bindings: {
+            ...(activityTest && consoleScript
+              ? { ACTIVITY_ENABLED: "true" }
+              : {}),
             ENVIRONMENT: staging
               ? "staging"
               : consoleScript || simulateIndexing
@@ -137,7 +141,12 @@ export async function local({
             req.url === issuer + "/cdn-cgi/access/certs"
               ? Response.json({ keys: [jwk] })
               : new Response(null, { status: 403 }),
-          d1Databases: qrTest && consoleScript ? ["DB", "QR_DB"] : ["DB"],
+          d1Databases:
+            activityTest && consoleScript
+              ? ["DB", "ACTIVITY_DB"]
+              : qrTest && consoleScript
+                ? ["DB", "QR_DB"]
+                : ["DB"],
           r2Buckets: consoleScript
             ? []
             : trialIndex
