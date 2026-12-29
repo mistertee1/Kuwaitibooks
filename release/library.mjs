@@ -14,37 +14,9 @@ const secure = {
 const ar = (n) => n.toLocaleString("ar-EG", { useGrouping: false });
 const esc = (s) =>
   String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const track = { common: "", science: " · علمي", literary: " · أدبي" };
-function validAsset(a, ext) {
-  return a &&
-    new RegExp("^intake/(trial|hold|manual)/[a-f0-9]{64}\\." + ext + "$").test(a.key) &&
-    Number.isSafeInteger(a.bytes) && a.bytes > 0 && a.bytes <= 100000000 &&
-    /^[a-f0-9]{32}$/.test(a.etag);
-}
-export async function readLibrary(env) {
-  if (env.ENVIRONMENT !== "production" || !env.LIBRARY || !/^[a-f0-9]{64}$/.test(env.LIBRARY_PIN || "")) return null;
-  const obj = await env.LIBRARY.get("releases/index-" + env.LIBRARY_PIN + ".json");
-  if (!obj || obj.size > 100000) return null;
-  const raw = await obj.arrayBuffer();
-  const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", raw))]
-    .map((n) => n.toString(16).padStart(2, "0")).join("");
-  if (hash !== env.LIBRARY_PIN) return null;
-  const index = JSON.parse(new TextDecoder().decode(raw));
-  if (index.format !== 1 || index.scope !== "books-s1" || !Array.isArray(index.items) || index.items.length !== 119) return null;
-  const versions = new Set(), keys = new Set();
-  for (const r of index.items) {
-    if (!r || !Number.isSafeInteger(r.version) || r.version < 50000 ||
-        versions.has(r.version) || !Number.isInteger(r.grade) || r.grade < 1 || r.grade > 12 ||
-        !Object.hasOwn(track, r.track) || (r.grade < 11 && r.track !== "common") ||
-        typeof r.title !== "string" || !r.title || r.title.length > 100 ||
-        !/^[a-z-]{2,32}$/.test(r.subject) || !/^20\d\d-20\d\d$/.test(r.year) ||
-        !Number.isSafeInteger(r.pages) || r.pages < 1 ||
-        !validAsset(r.book, "pdf") || !validAsset(r.cover, "webp") ||
-        keys.has(r.book.key) || keys.has(r.cover.key)) return null;
-    versions.add(r.version); keys.add(r.book.key); keys.add(r.cover.key);
-  }
-  return index.items;
-}
+import {readLibrary,track} from "./library-index.mjs";
+export {readLibrary};
+import {reportControl} from "./activity.mjs";
 const link = (url, text, cls = "") => '<a class="action ' + cls + '" href="' + url + '">' + text + "</a>";
 const desc = (r) => "الصف " + ar(r.grade) + track[r.track] + " · " + ar(r.pages) + " صفحة · " + esc(r.year);
 const stages = { primary: [1, 2, 3, 4, 5], middle: [6, 7, 8, 9], secondary: [10, 11, 12] };
@@ -122,6 +94,12 @@ export async function libraryResponse(req, env) {
   if (item && u.search) return send(404);
   if (!item && [...u.searchParams.keys()].some((key) => !["q", "stage", "grade", "subject", "track"].includes(key))) return send(404);
   try {
+    if (!env.LIBRARY && !env.LIBRARY_PIN && !item) {
+      const favorites = p === "/favorites/";
+      const title = favorites ? "المفضلة" : p === "/covers/" ? "معرض الأغلفة" : "الكتب المدرسية";
+      const list = favorites ? '<p id="favorite-status" role="status"></p><div id="favorite-notes" class="picks"></div><button id="clear-device" class="action">مسح بيانات القراءة المحلية</button><div hidden id="favorite-data"></div>' : '<p>لا تتوفر كتب منشورة في هذه النسخة بعد.</p>';
+      return send(200,html(p,{title,main:'<h1>'+title+'</h1>'+list+'<p><a href="/study/">تصفّح أقسام المذاكرة</a></p>'}));
+    }
     const rows = await readLibrary(env);
     if (!rows) return send(503);
     if (p === "/covers/") return send(200, html(p, { title: "معرض الأغلفة", main: '<h1>معرض أغلفة الكتب</h1><p>جميع الصفوف · الفصل الأول</p><div class="book-grid">' + rows.map(r=>'<a class="book-cover" href="/books/'+r.version+'/"><img src="/books/'+r.version+'/cover" alt="'+esc(r.title)+'" width="160" height="226" loading="lazy"><span>'+esc(r.title)+' · الصف '+ar(r.grade)+'</span></a>').join("")+'</div>' }));
@@ -136,7 +114,7 @@ export async function libraryResponse(req, env) {
     const title = bookTitle(row);
     const description = title + " وفق المنهج الكويتي للعام " + row.year + "، قراءة مباشرة وتحميل PDF من كويتي بوكس.";
     const index = env.ENVIRONMENT === "production" && env.SEO_PUBLIC === "true";
-    return send(200, html(p, { title, description, index, structured: [{"@context":"https://schema.org","@type":"Book",name:title,inLanguage:"ar",numberOfPages:row.pages,url:"https://kuwaitibooks.com"+p}], main: reader(row), script: "/read.js" }), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
+    return send(200, html(p, { title, description, index, structured: [{"@context":"https://schema.org","@type":"Book",name:title,inLanguage:"ar",numberOfPages:row.pages,url:"https://kuwaitibooks.com"+p}], main: reader(row) + await reportControl(env), script: "/read.js" }), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
   } catch {
     return send(503);
   }
