@@ -171,3 +171,22 @@ test("production study release exposes passive AdSense verification without ad s
     "google.com, pub-9486087451686381, DIRECT, f08c47fec0942fa0\n",
   );
 });
+
+test("vignette opt-out protects reading, download and resume links", async () => {
+  const slug = "memo/12/science/biology/solved";
+  const section = await (await get("/study/memo/")).text();
+  for (const url of ["/study/" + slug + "/", "/download/" + slug]) {
+    const tag = [...section.matchAll(/<a\b[^>]*>/g)]
+      .map((m) => m[0])
+      .find((a) => a.includes('href="' + url + '"'));
+    assert.ok(tag && tag.includes('data-google-vignette="false"'), url);
+  }
+  const reader = await (await get("/study/" + slug + "/")).text();
+  assert.match(
+    reader,
+    /<a[^>]*href="\/preview\/memo\/12\/science\/biology\/solved"[^>]*data-google-vignette="false"/,
+  );
+  const home = await (await get("/")).text();
+  assert.match(home, /<a[^>]*id="resume-link"[^>]*data-google-vignette="false"/);
+  assert.doesNotMatch(home, /adsbygoogle|googlesyndication\.com/);
+});
