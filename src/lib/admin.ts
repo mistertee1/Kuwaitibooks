@@ -120,15 +120,19 @@ async function qrStats() {
       return;
     }
     status.textContent = result.from + " — " + result.to + " (توقيت الكويت)";
-    text(cards, "p", "إجمالي الزيارات: " + result.total);
+    text(cards, "p", "إجمالي طلبات الروابط الموسومة " + result.total);
+    for (const r of result.grades)
+      text(cards, "p", "الصف " + r.grade + " · " + r.hits + " طلب");
     text(cards, "p", "باركود المنصة: " + result.platform);
     text(cards, "p", "باركود المواد: " + (result.total - result.platform));
     if (!result.rows.length) {
-      text(cards, "p", "لا توجد زيارات QR مسجلة.");
+      text(cards, "p", "لا توجد طلبات روابط موسومة في هذه الفترة.");
       return;
     }
     const trackNames: Record<string, string> = {
-      science: "علمي", literary: "أدبي", common: "مشترك",
+      science: "علمي",
+      literary: "أدبي",
+      common: "مشترك",
     };
     for (const r of result.rows) {
       const tr = text(ranking, "tr", "");
@@ -143,7 +147,8 @@ async function qrStats() {
         trackNames[r.track] || "—",
         subject || r.subject || "—",
         r.hits,
-      ]) text(tr, "td", String(v));
+      ])
+        text(tr, "td", String(v));
     }
     el("qr-table").hidden = false;
   } catch {

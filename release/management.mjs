@@ -75,7 +75,7 @@ export default {
         );
       if (path === "/api/v1/admin/qr") {
         const days = u.searchParams.get("days") ?? "30";
-        if (!["7", "30", "90"].includes(days)) return send(400);
+        if ([...u.searchParams.keys()].some(k=>k!=="days")||u.searchParams.getAll("days").length>1||!["7", "30", "90"].includes(days)) return send(400);
         return json(await qrReport(env.QR_DB, Number(days)));
       }
       if (path === "/api/v1/admin/analytics") {

@@ -154,6 +154,46 @@ test("only the pinned release serves PDF bytes and withdrawal closes access", as
   assert.equal((await get(url, env)).status, 503);
 });
 
+test("production study release exposes passive AdSense verification without ad scripts", async () => {
+  const r = await get("/", { ENVIRONMENT: "production" });
+  const html = await r.text();
+  assert.match(
+    html,
+    /<meta name="google-adsense-account" content="ca-pub-9486087451686381">/,
+  );
+  assert.doesNotMatch(html, /adsbygoogle|googlesyndication\.com/);
+  assert.equal(r.headers.get("x-robots-tag"), "noindex");
+  assert.match(r.headers.get("content-security-policy"), /script-src 'self'/);
+  const ads = await get("/ads.txt", { ENVIRONMENT: "production" });
+  assert.equal(ads.status, 200);
+  assert.equal(
+    await ads.text(),
+    "google.com, pub-9486087451686381, DIRECT, f08c47fec0942fa0\n",
+  );
+});
+
+test("vignette opt-out protects reading, download and resume links", async () => {
+  const slug = "memo/12/science/biology/solved";
+  const section = await (await get("/study/memo/")).text();
+  for (const url of ["/study/" + slug + "/", "/download/" + slug]) {
+    const tag = [...section.matchAll(/<a\b[^>]*>/g)]
+      .map((m) => m[0])
+      .find((a) => a.includes('href="' + url + '"'));
+    assert.ok(tag && tag.includes('data-google-vignette="false"'), url);
+  }
+  const reader = await (await get("/study/" + slug + "/")).text();
+  assert.match(
+    reader,
+    /<a[^>]*href="\/preview\/memo\/12\/science\/biology\/solved"[^>]*data-google-vignette="false"/,
+  );
+  const home = await (await get("/")).text();
+  assert.match(
+    home,
+    /<a[^>]*id="resume-link"[^>]*data-google-vignette="false"/,
+  );
+  assert.doesNotMatch(home, /adsbygoogle|googlesyndication\.com/);
+});
+
 test("QR links redirect to allowed destinations without storing personal data", async () => {
   const writes = [];
   const env = {
@@ -163,7 +203,11 @@ test("QR links redirect to allowed destinations without storing personal data", 
       prepare(sql) {
         return {
           bind(...args) {
-            return { async run() { writes.push({ sql, args }); } };
+            return {
+              async run() {
+                writes.push({ sql, args });
+              },
+            };
           },
         };
       },
@@ -171,10 +215,16 @@ test("QR links redirect to allowed destinations without storing personal data", 
   };
   const r = await get("/qr/grades/12/science/biology", env);
   assert.equal(r.status, 302);
-  assert.equal(r.headers.get("location"), origin + "/grades/12/science/biology");
+  assert.equal(
+    r.headers.get("location"),
+    origin + "/grades/12/science/biology",
+  );
   assert.equal(writes.length, 1);
   assert.deepEqual(writes[0].args.slice(1), [
-    "/grades/12/science/biology", 12, "science", "biology",
+    "/grades/12/science/biology",
+    12,
+    "science",
+    "biology",
   ]);
   assert.equal((await get("/qr", env, { method: "HEAD" })).status, 302);
   assert.equal((await get("/qr/grades/99/unknown", env)).status, 404);

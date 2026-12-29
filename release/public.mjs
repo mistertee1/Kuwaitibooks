@@ -1,11 +1,13 @@
 const root = "https://kuwaitibooks.com";
 const library = "https://elibrary.moe.edu.kw/StudentsLibrary";
 const assets = PUBLIC_FILES;
+const publisher = "pub-9486087451686381";
+const adsTxt = "google.com, " + publisher + ", DIRECT, f08c47fec0942fa0\n";
 const email =
   '<a dir="ltr" href="mailto:contact@kuwaitibooks.com">contact@kuwaitibooks.com</a>';
 const pages = {
   "/about/": ["عن كويتي بوكس", [["نحو تجربة تعليمية أذكى", "منصة تعليمية مستقلة تجمع الكتب والمذكرات وفهرس دروس الفيديو حسب الصف والمادة."]]],
-  "/cookies/": ["التخزين والإعلانات", [["التخزين على جهازك", "نحتفظ محليًا بالمفضلة وآخر قراءة والمظهر. لا نستخدم الإعلانات أو التتبع التسويقي في هذا الإصدار."]]],
+  "/cookies/": ["التخزين والإعلانات", [["التخزين على جهازك", "نحتفظ محليًا بالمفضلة وآخر قراءة والمظهر. لا نستخدم الإعلانات أو التتبع التسويقي في هذا الإصدار."], ["إعلانات مستقبلية", "نجهّز إثبات ملكية الموقع في Google AdSense. لا يحمّل الموقع حالياً شيفرة الإعلانات أو ملفات تعريف ارتباط إعلانية. قبل أي تفعيل سنراجع حماية الطلاب وإعدادات الموافقة ونحدّث الإفصاح عن التخزين والمعالجة."]]],
   "/rights/": ["حقوق النشر", [["حقوق المواد", "تبقى حقوق المواد لأصحابها. للتصحيح أو طلب إزالة مادة، تواصل معنا عبر صفحة التواصل مع رابط المادة."]]],
 
   "/method/": [
@@ -50,6 +52,10 @@ const pages = {
       [
         "تصفّح دون حساب",
         "واجهة الطلاب لا تتطلب تسجيلًا ولا تجمع ملفات شخصية للطلاب. لا نستخدم إعلانات أو أدوات تتبّع تسويقي هنا. يُخزّن تفضيل المظهر وآخر صفحة قرأتها على جهازك ويمكن حذفه بمسح بيانات الموقع.",
+      ],
+      [
+        "الخصوصية والإعلانات",
+        'تجري تهيئة إثبات ملكية الموقع لدى Google AdSense فقط. لا تُرسل بيانات تصفح الطلاب إلى خدمة الإعلانات عبر شيفرة إعلانية في هذا الإصدار. عند أي تفعيل مستقبلي ستُراجع متطلبات حماية القاصرين والموافقة والإفصاح عن ملفات الارتباط ومعرّفات الأجهزة وعناوين الشبكة قبل تشغيلها. اقرأ <a href="https://policies.google.com/technologies/partner-sites" rel="external noreferrer">كيف تستخدم Google معلومات المواقع الشريكة</a>.',
       ],
       [
         "الاتصال بالموقع",
@@ -100,6 +106,15 @@ ${cta}<small>رابط خارجي يفتح موقع الوزارة</small></div>
 <li><b>٢</b><div><h3>حدّد الصف والمادة</h3><p>اختَر صفّك ثم المادة والفصل الدراسي.</p></div></li>
 <li><b>٣</b><div><h3>اضغط على بحث</h3><p>افتح قسم الكتب الدراسية وتحقّق من الطبعة.</p></div></li></ol></section>`;
 const attr = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+// Google-supported vignette opt-out for reading and download links.
+const protectStudyLinks = (markup) =>
+  markup.replace(/<a\b[^>]*\shref=(["'])([^"']+)\1[^>]*>/gi, (tag, quote, href) => {
+    const protectedPath = /^(?:\/(?:download|preview|pdf)\/|\/books\/\d+(?:\/|[?#]|$)|\/study\/[^/?#]+\/[^/?#]+\/)/.test(href);
+    const resume = /\bid=["']resume-link["']/.test(tag);
+    return (protectedPath || resume) && !/\bdata-google-vignette=/.test(tag)
+      ? tag.slice(0, -1) + ' data-google-vignette="false">'
+      : tag;
+  });
 export function html(path, view) {
   const page = pages[path];
   const title =
@@ -109,12 +124,12 @@ export function html(path, view) {
   const article = page
     ? page[1].map(([heading, p]) => `<h2>${heading}</h2><p>${p}</p>`).join("")
     : "<p>تأكّد من العنوان أو ارجع إلى الصفحة الرئيسية.</p>";
-  return `<!doctype html><html lang="ar-KW" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${attr(title)} | كويتي بوكس</title><meta name="robots" content="${view?.index ? "index, follow" : "noindex"}"><meta name="description" content="${attr(view?.description || "كويتي بوكس، كتب ومذكرات المنهج الكويتي.")}"><link rel="canonical" href="${attr(view?.canonical || root + path)}">${view?.structured ? view.structured.map(data => '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>").join("") : ""}<link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css"><script type="module" src="/student.js"></script>' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
+  return protectStudyLinks(`<!doctype html><html lang="ar-KW" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+${path === "/" ? '<meta name="google-adsense-account" content="ca-' + publisher + '">' : ""}<title>${attr(title)} | كويتي بوكس</title><meta name="robots" content="${view?.index ? "index, follow" : "noindex"}"><meta name="description" content="${attr(view?.description || "كويتي بوكس، كتب ومذكرات المنهج الكويتي.")}"><link rel="canonical" href="${attr(view?.canonical || root + path)}">${view?.structured ? view.structured.map(data => '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>").join("") : ""}<link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css"><script type="module" src="/student.js"></script>' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
 <body><a href="#main" class="skip">انتقل للمحتوى</a><header><div class="wrap bar top"><a class="logo" href="/"><img width="164" height="54" src="/brand/horizontal.svg" alt="كويتي بوكس"><img width="164" height="54" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس"></a>
 <nav aria-label="القائمة الرئيسية">${view ? '<a href="/">الرئيسية</a><a href="/books/">الكتب المدرسية</a><a href="/study/">المذكرات</a><a href="/videos/">دروس الفيديو</a><a href="/favorites/">المفضلة</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
 <main id="main" class="wrap">${view ? view.main : path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${article}</article>`}</main>
-<footer><div class="wrap bar"><span>كويتي بوكس | نحو تجربة تعليمية أذكى.</span><nav aria-label="روابط إضافية"><a href="/about/">عن المنصة</a><a href="/privacy/">الخصوصية</a><a href="/terms/">شروط الاستخدام</a><a href="/cookies/">التخزين</a><a href="/rights/">حقوق النشر</a><a href="/contact/">التواصل</a></nav></div></footer></body></html>`;
+<footer><div class="wrap bar"><span>كويتي بوكس | نحو تجربة تعليمية أذكى.</span><nav aria-label="روابط إضافية"><a href="/about/">عن المنصة</a><a href="/privacy/">الخصوصية</a><a href="/terms/">شروط الاستخدام</a><a href="/cookies/">التخزين</a><a href="/rights/">حقوق النشر</a><a href="/contact/">التواصل</a></nav></div></footer></body></html>`);
 }
 const mime = {
   css: "text/css",
@@ -150,6 +165,7 @@ export default {
       headers.Location = root + path;
       return send(308);
     }
+    if (path === "/ads.txt") return send(200, adsTxt, "text/plain; charset=utf-8");
     if (path === "/robots.txt")
       return send(
         200,

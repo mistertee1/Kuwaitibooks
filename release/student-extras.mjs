@@ -15,7 +15,7 @@ if(location.pathname==="/favorites/"){
   let count=0;
   for(const card of document.querySelectorAll("[data-favorite-card]")){card.hidden=!favorites.has(card.dataset.favoriteCard);if(!card.hidden)count++;}
   const status=$("favorite-status");if(status)status.textContent=count?"الكتب والمذكرات التي حفظتها على هذا الجهاز":"ما حفظت أي ملف بعد.";
-  const notes=$("favorite-notes");if(notes)for(const path of favorites)if(path.startsWith("/study/")){const a=document.createElement("a");a.className="action";a.href=path;const parts=path.split("/");a.textContent="مذكرة · الصف "+parts[3]+" · "+parts[5]+" · "+parts[6];notes.append(a);}
+  const notes=$("favorite-notes");if(notes)for(const path of favorites)if(path.startsWith("/study/")){const a=document.createElement("a");a.className="action";a.href=path;a.setAttribute("data-google-vignette","false");const parts=path.split("/");a.textContent="مذكرة · الصف "+parts[3]+" · "+parts[5]+" · "+parts[6];notes.append(a);}
 }
 const recent=$("resume");
 const last=read("kb:production-last",null);
