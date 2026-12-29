@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: 6a3c485ca00d9b598a3e8e01e52a90a82bb9f1e3
+          ref: efc63101cbbac13d17371183293196ecf8111108
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
@@ -24,6 +24,6 @@ jobs:
       - run: sha256sum study-worker.mjs
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: production-layout-bundle
+          name: kuwaitibooks-release-42
           path: study-worker.mjs
           retention-days: 7
