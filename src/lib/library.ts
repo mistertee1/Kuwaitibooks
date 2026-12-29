@@ -221,7 +221,10 @@ if (filters) {
     .catch(() => {
       selects[3].disabled = true;
     });
-  if (query.value) update("q", query.value.trim());
+  if (query.value && query.value.trim() !== (params.get("q") || "")) {
+    update("q", query.value.trim());
+    history.replaceState(null, "", "/library/?" + params);
+  }
   restore();
   window.onpopstate = () => {
     clearTimeout(timer);
@@ -234,11 +237,16 @@ let timer = 0;
 query.oninput = () => {
   clearTimeout(timer);
   pending?.abort();
-  timer = window.setTimeout(() => {
-    update("q", query.value.trim());
-    if (filters) history.replaceState(null, "", "/library/?" + params);
-    void load();
-  }, 300);
+  // Save the filter before the wait. Never navigate from results of an older query.
+  update("q", query.value.trim());
+  if (filters) {
+    history.replaceState(null, "", "/library/?" + params);
+    el("prev").hidden = el("next").hidden = true;
+  }
+  results.replaceChildren();
+  message.textContent = "جارٍ البحث…";
+  if (quick) quick.hidden = !query.value.trim();
+  timer = window.setTimeout(() => void load(), 300);
 };
 el("search").onsubmit = (e) => {
   e.preventDefault();

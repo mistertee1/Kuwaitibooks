@@ -403,7 +403,7 @@ test("legal policies are reachable without an account", async ({ page }) => {
     await link.click();
     await expect(page.locator("main h1")).toHaveText(title);
     const date = page.locator("main time");
-    await expect(date).toHaveAttribute("datetime", "2026-12-28");
+    await expect(date).toHaveAttribute("datetime", "2026-12-29");
     await expect(link).toHaveAttribute("aria-current", "page");
     await expect(page.locator("main h2").first()).toBeVisible();
     const width = await page.evaluate(() => document.body.scrollWidth);
@@ -916,4 +916,67 @@ test("section motion respects reduced motion and keeps links usable", async ({
     .filter({ hasText: "الصف الثاني عشر" })
     .click();
   await expect(page.locator("#sections a")).toHaveCount(2);
+});
+
+test("device privacy controls require confirmation and only clear this site's preferences", async ({
+  page,
+}) => {
+  await page.goto("/privacy/");
+  await page.evaluate(() => {
+    localStorage.setItem("kb:saved", "demo-1");
+    localStorage.setItem("kb:recent", "demo-1:3");
+    sessionStorage.setItem("kb:return", "fixture");
+    localStorage.setItem("unrelated", "retained");
+    sessionStorage.setItem("other", "kept");
+  });
+  const start = page.getByRole("button", { name: "مسح بيانات هذا الجهاز" });
+  await start.click();
+  await page.getByRole("button", { name: "إلغاء" }).click();
+  await expect(start).toBeFocused();
+  expect(await page.evaluate(() => localStorage.getItem("kb:saved"))).toBe(
+    "demo-1",
+  );
+  await start.click();
+  await page.getByRole("button", { name: "تأكيد المسح" }).click();
+  await expect(page.locator("#clear-result")).toContainText("تم مسح");
+  expect(
+    await page.evaluate(() => [
+      localStorage.getItem("kb:saved"),
+      localStorage.getItem("kb:recent"),
+      sessionStorage.getItem("kb:return"),
+      localStorage.getItem("unrelated"),
+      sessionStorage.getItem("other"),
+    ]),
+  ).toEqual([null, null, null, "retained", "kept"]);
+  await page.goto("/contact/");
+  await expect(page.locator("#direct-contact")).toContainText("قيد التجهيز");
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+});
+
+test("a slow reader can return to the same search without a login prompt", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 770 });
+  let delayed = 0;
+  await page.route("**/preview**", async (route) => {
+    delayed++;
+    await new Promise((r) => setTimeout(r, 500));
+    await route.continue();
+  });
+  await page.goto("/library/?grade=12&semester=1");
+  await expect(page.locator("#results a")).toHaveCount(1);
+  await page.locator("#query").fill("فيزياء");
+  expect(
+    await page.evaluate(() => new URL(location.href).searchParams.get("q")),
+  ).toBe("فيزياء");
+  await page.locator('a[href^="/books/"]').first().click();
+  await page.locator("#open").click();
+  await expect(page.locator("#reader-status")).toContainText("صفحة 1 من 3");
+  await page.locator("#after").click();
+  await expect(page.locator("#reader-status")).toContainText("صفحة 2 من 3");
+  expect(delayed).toBeGreaterThan(0);
+  await page.locator("#close").click();
+  await page.locator("#back").click();
+  await expect(page.locator("#query")).toHaveValue("فيزياء");
+  await expect(page.locator('a[href^="/books/"]').first()).toBeVisible();
 });
