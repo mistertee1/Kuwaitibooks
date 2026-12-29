@@ -355,3 +355,5 @@ article p {
 @media (max-width: 640px) {
   .kb-ad-top, .kb-ad-bottom { width: min(100%, 320px); min-height: 100px; }
 }
+
+main>article>a,main>p>a:only-child{display:inline-flex;align-items:center;min-height:44px}main>article,main>article a{overflow-wrap:anywhere}main>article a{max-width:100%}

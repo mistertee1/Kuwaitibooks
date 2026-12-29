@@ -37,3 +37,36 @@ test("Review styles are built for staging and ad demos require an explicit URL o
     assert.doesNotMatch(await live.text(), /data-ad-placement|kb-ad-dialog/);
   }
 });
+
+test("Staging layout refuses the private trial even with a legacy binding", async () => {
+  const worker = (
+    await import(
+      "data:text/javascript;base64," +
+        Buffer.from(await reviewBuild()).toString("base64")
+    )
+  ).default;
+  let reads = 0;
+  const env = {
+    ENVIRONMENT: "staging",
+    REVIEW_INDEX: "a".repeat(32),
+    REVIEW_BOOKS: {
+      get: async () => {
+        reads++;
+        throw Error("unexpected private read");
+      },
+    },
+  };
+  for (const path of [
+    "/api/v1/books/kb-example/preview",
+    "/api/v1/books/kb-example/download",
+    "/api/v1/books/kb-example/cover",
+  ]) {
+    const res = await worker.fetch(
+      new Request("https://preview.invalid" + path),
+      env,
+      { waitUntil() {} },
+    );
+    assert.equal(res.status, 404);
+  }
+  assert.equal(reads, 0);
+});

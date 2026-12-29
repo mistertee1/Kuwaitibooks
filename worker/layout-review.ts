@@ -73,3 +73,5 @@ export function reviewMarkup(req: Request, response: Response) {
   }
   return out.transform(response);
 }
+
+export const publicReviewBuild = typeof REVIEW_STYLE !== "undefined";

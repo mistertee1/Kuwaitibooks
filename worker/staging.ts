@@ -1,4 +1,8 @@
-import { reviewResource, reviewMarkup } from "./layout-review.ts";
+import {
+  publicReviewBuild,
+  reviewResource,
+  reviewMarkup,
+} from "./layout-review.ts";
 import { healthy } from "./heartbeat.ts";
 import { enabled } from "./trial.ts";
 import { studyAvailable } from "./study-files.ts";
@@ -47,6 +51,8 @@ export default {
         },
       });
     }
+    // A public layout review must never expose the private trial index.
+    if (publicReviewBuild) env = { ...env, REVIEW_INDEX: "", STUDY_INDEX: "" };
     const resource = reviewResource(path, req.method);
     if (resource) return resource;
     const response = await app.fetch(req, env, ctx);
