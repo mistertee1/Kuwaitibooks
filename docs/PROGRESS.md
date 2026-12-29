@@ -237,3 +237,28 @@
 طلب المالك نقل الواجهة إلى الموقع الرسمي بعد مراجعة التوزيع أولاً. يبقى تقديم طلب AdSense للمالك شخصيًا. جمعنا #49 و#48 و#47 في فرع واحد وفصلنا #46 التشغيلي. نجح 21 اختبارًا محليًا ضمن ملفات الإصدار المتاحة، وفحص TypeScript للعامل. لا يعد ذلك اجتياز CI أو دليل نشر. تُسجل النتيجة النهائية في طلب الدمج وسجل التشغيل.
 - بناء المعاينة عبر node scripts/build-review.mjs من مجلد نظيف يحتفظ بأصول Astro وربط المعاينة ويضيف ورقة تنسيق ونموذجًا محليًا منفصلين على نفس المضيف. لا تستخدم إعداد التطوير للنشر.
 - بناء الطالب عبر node scripts/build-study.mjs. التوزيع متاح للطلاب، أما العرض التوضيحي في الدومين الرسمي فيقتصر على فتح رابط المعاينة صراحة ولا يفهرس. لا تحميل لمنصة إعلانات، ولا نافذة تلقائية أو تغييرات على CSP أو على بيانات النشر.
+
+## إطلاق الطلاب · ٢٩ ديسمبر ٢٠٢٦ · توقيت الكويت
+
+وافق المالك صراحة على فتح الموقع وتفعيل الفهرسة. حلّت تعليماته محل انتظار المعاينة. عدد الصفحات تقديري. احتفظنا بالأصول المختلفة دون استبدال صامت. لم نغيّر main أو DNS أو أي مشروع آخر.
+
+- اجتاز [فرع #45](https://github.com/mistertee1/Kuwaitibooks/actions/runs/52544556742) و[رأس القبول 95ae7e32df](https://github.com/mistertee1/Kuwaitibooks/actions/runs/52545374752) 52 اختبارًا و60 رحلة متصفح تحت المحركات الثلاثة. طابقنا الملفات الـ19 مع رأس القبول.
+- رُفع بناء #45 المقيّد بنسخة المذكرات المثبتة، من دون إتاحة مخزن المراجعة أو الكتب غير المعتمدة. طابق SHA-256 من Cloudflare بصمتي الطالب والإدارة المذكورتين أعلاه. الإصداران 100%، الطالب be82810c والإدارة 0b54fb54. حُفظ الإصدار السابق وإعدادات الاستعادة في مخزن نسخ إنتاج خاص قبل التبديل. لم يتم تفعيل بناء تلقائي.
+- تحقّق الوصول من خارج جلسة دخول. https://kuwaitibooks.com/ أعاد 200 وwww أعاد 308 للجذر. robots يسمح بالفهرسة وخريطة الموقع 1293 رابطًا فريدًا منها 1196 ملفًا و96 مسار صفوف ومواد والرئيسية. صفحة الأحياء والرابط القياسي للملف يسمحان بالفهرسة. روابط القراءة والتنزيل غير مفهرسة. لا إثبات لزحف Google أو إرسال يدوي إلى Search Console.
+- نجاح دليل المذكرات والكتب والأغلفة والمفضلة والفيديو والسياسات والتواصل. القارئ في Chromium مع استجابات HTTPS من الدومين على مقاس 390×844 عرض 33 صفحة لعينة أحياء وأعاد فتح الصفحة 2 والرجوع إلى الصف المختار. نزلت 1138006 بايت مطابقة للحجم والبصمة. القراءة الجزئية 206. ملف مجهول 404 والإدارة عبر مضيف الطالب 403. بقيت المعاينة منفصلة.
+- تحقّقنا من D1 للإنتاج. فتح المذكرة وبدء القراءة ومحاولة التنزيل ونجاح الاستجابة، كل حدث مرة في الفحص الأول. طلب QR موسوم سجّل واحدًا في فترات 7 و30 و90 يومًا. الرابط العادي لم يزِد حساب QR. تشمل الأرقام طلبات فحص الإطلاق. فُعّلت البلاغات مع محدد معدل. تحققت مطابقة هوية Access لمستخدم المالك الفعال وتطابق جمهور التطبيق ومصادقة TOTP. أصدر المضيف الإداري وواجهة التحليلات تحويل دخول 302 للضيف. لم ندّعِ جلسة مالك تفاعلية.
+- المخزن الخاص يشمل إصداري ما قبل الإطلاق وما بعده والإعدادات والفهرس وخريطة الاستعادة. استعادة قاعدة الفهرس إلى D1 منفصلة طابقت 19 جدولًا و35 عنصر مخطط و21 صفًا ونجح فحص السلامة دون أخطاء مراجع. لكل من الملفات الـ1196 نظير مستقل مطابق للحجم وETag في مخزن المراجعة الخاص. لا تحذف النسخ المقابلة. استعدنا ملفات للصفوف 3 و11 و12 إلى مساحة خاصة وطابقنا SHA-256. لم نجر استعادة بايتات جماعية لكل الملفات.
+- لا كتاب مؤهلًا في الإنتاج. العينات الأربع تخص التجربة. لم نتجاوز فحوص الكتب أو نخلط 510 ملفات إضافية بمراجعة سابقة. حالة DNSSEC ما زالت معلقة. لم نفعل إعلانات.
+- الرجوع عند خلل جوهري يبدأ بإعادة قيد المراجعة لمضيفَي الطلاب فقط من نسخة الإعدادات، ثم إعادة توزيع نسختي الطالب والإدارة السابقتين المؤرشفَتين، وفحص الربط وقراءة النطاقات. استعادة البيانات إلى موارد جديدة وفحصها قبل تبديل أي ربط. عدم توسيع صلاحيات الإدارة أو الكتابة فوق الأصل.
+- برنامج النسخ الدوري منفصل عن خادم الطالب ولا يقدّم HTTP. لقطات خاصة للمخطط والسجلات دون طلبات التنزيل المؤقتة، ومجاميع متداخلة لثلاثة أيام بتوقيت الكويت. لاستعادة سلسلة العدادات يؤخذ آخر سجل لكل مفتاح يومي ولا تُجمع النسخ المكررة. لا حذف لمجاميع QR بعد 90 يومًا إلا بعد قراءة النسخ والتحقق من بصماتها. الاختبار المحلي تحقق من منع تشغيله في المعاينة وفشل القراءة ومنع التكرار. تحقق التشغيل الفعلي يسجل في طلب المراجعة.
+
+
+### 2026-12-29 · Kuwait Books release verification
+
+- [#50](https://github.com/mistertee1/Kuwaitibooks/pull/50) includes #47, #48 and #49. GitHub confirms all four merged into dev/acceptance at f52d927762e50bc13c045f0598f2b69e43b3fb35. [Push checks](https://github.com/mistertee1/Kuwaitibooks/actions/runs/52600904156) for 3e57aee178b49947b19357c5669fdfbf806f1a0d passed 55 tests, 60 browser journeys and the isolated 503 drill.
+- Owner authorized promotion. Cloudflare reports 100% traffic and a matching SHA-256 read back for each build.
+  - public version 6b166b90-f95c-4c8d-b313-4986927b716c with digest 255ff908ce9420b61d7c784e56f9d07e0a43c64c2f76a46f21430a4bb27ea035
+  - staging version c1619283-c203-4577-93bd-37a1c95c1c16 with digest b98607ede5d4183e2d5cb5acf08a25ff0f103226742fdb474e1e193eb0f5edc9
+- Preserve the locked recovery copies of scripts and settings for both targets. Previous public version be82810c-f8e2-4cae-b206-966698777bbb. If rollback is necessary, verify the current head, restore only that worker's previous traffic allocation and smoke test the student and protected routes. Never restore the former trial catalogue to a public staging host.
+- Staging responded 200 with noindex, served the layout stylesheet and dialog script, blocked /admin/ with 403, returned an empty trial list and rejected a non-demo preview with 404. The public domain keeps study-only bindings and no library binding. The optional placement preview uses /?preview=layout. No real advertising, automatic popups or review submission.
+- The scheduled backup is an independent build. A passing branch or merge is not proof of a live trigger or a successful recovery. Record the observed drill and remaining checks after deployment.
