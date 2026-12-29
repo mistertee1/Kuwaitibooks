@@ -56,10 +56,16 @@ export async function local({
   port = 0,
   assets = false,
   staging = false,
+  consoleScript = "",
   simulateIndexing = false,
   trialIndex = "",
   seed = true,
 } = {}) {
+  if (
+    consoleScript &&
+    (port !== 0 || staging || trialIndex || assets || simulateIndexing || seed)
+  )
+    throw Error("Isolated console requires a private, empty fixture");
   if (simulateIndexing && (port !== 0 || staging))
     throw Error("Indexing fixture requires a private, ephemeral worker");
   const { privateKey, publicKey } = await generateKeyPair("RS256");
@@ -79,15 +85,19 @@ export async function local({
       .setSubject(role)
       .setExpirationTime(opts.exp || "10m")
       .sign(privateKey);
-  const bundle = await build({
-    entryPoints: [staging ? "worker/staging.ts" : "worker/index.ts"],
-    bundle: true,
-    format: "esm",
-    target: "es2022",
-    platform: "browser",
-    write: false,
-  });
-  const origin = "http://127.0.0.1:" + (port || 8795);
+  const bundle = consoleScript
+    ? null
+    : await build({
+        entryPoints: [staging ? "worker/staging.ts" : "worker/index.ts"],
+        bundle: true,
+        format: "esm",
+        target: "es2022",
+        platform: "browser",
+        write: false,
+      });
+  const origin = consoleScript
+    ? "https://admin.kuwaitibooks.com"
+    : "http://127.0.0.1:" + (port || 8795);
   const mf = new Miniflare(
     convertV4MiniflareOptions({
       port,
@@ -97,7 +107,7 @@ export async function local({
           name: "kb",
           compatibilityDate: "2026-12-01",
           modules: true,
-          script: bundle.outputFiles[0].text,
+          script: consoleScript || bundle.outputFiles[0].text,
           ...(assets
             ? {
                 assets: {
@@ -111,7 +121,7 @@ export async function local({
           bindings: {
             ENVIRONMENT: staging
               ? "staging"
-              : simulateIndexing
+              : consoleScript || simulateIndexing
                 ? "production"
                 : "local",
             ...(simulateIndexing
@@ -127,7 +137,11 @@ export async function local({
               ? Response.json({ keys: [jwk] })
               : new Response(null, { status: 403 }),
           d1Databases: ["DB"],
-          r2Buckets: trialIndex ? ["BOOKS", "REVIEW_BOOKS"] : ["BOOKS"],
+          r2Buckets: consoleScript
+            ? []
+            : trialIndex
+              ? ["BOOKS", "REVIEW_BOOKS"]
+              : ["BOOKS"],
         },
       ],
     }),
@@ -135,7 +149,7 @@ export async function local({
   try {
     await mf.ready;
     const db = await mf.getD1Database("DB"),
-      bucket = await mf.getR2Bucket("BOOKS");
+      bucket = consoleScript ? null : await mf.getR2Bucket("BOOKS");
     // D1 exec separates statements by line. Keep trigger bodies intact.
     const statements = (
       staging
