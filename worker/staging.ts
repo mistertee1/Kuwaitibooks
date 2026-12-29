@@ -1,5 +1,6 @@
 import { healthy } from "./heartbeat.ts";
 import { enabled } from "./trial.ts";
+import { studyAvailable } from "./study-files.ts";
 import samples from "./samples.json" with { type: "json" };
 // Separate entry point. Never expose management on the preview hostname.
 import app from "./index.ts";
@@ -51,10 +52,12 @@ export default {
       !response.body
     )
       return response;
+    const study = path === "/study/" && (await studyAvailable(env));
     return new HTMLRewriter()
       .on("html", {
         element(e) {
           if (enabled(env)) e.setAttribute("data-trial", "true");
+          if (study) e.setAttribute("data-study-files", "true");
         },
       })
       .on("body", {

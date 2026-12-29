@@ -6,6 +6,7 @@ export interface Env {
   DB: D1Database;
   REVIEW_BOOKS?: R2Bucket;
   REVIEW_INDEX?: string;
+  STUDY_INDEX?: string;
   BOOKS: R2Bucket;
   ASSETS: Fetcher;
   ENVIRONMENT: string;
