@@ -70,3 +70,41 @@ test("public release serves a fixed set of pages and assets with no storage bind
   ])
     assert.ok((await fetch(path).arrayBuffer()).byteLength > 10000);
 });
+
+test("AdSense ownership uses a passive tag and a plain-text ads.txt", async () => {
+  const script = await publicBuild();
+  const web = (
+    await import(
+      "data:text/javascript;base64," + Buffer.from(script).toString("base64")
+    )
+  ).default;
+  const get = (p, method = "GET", host = base) =>
+    web.fetch(new Request(host + p, { method }));
+  const home = await get("/").text();
+  assert.match(
+    home,
+    /<meta name="google-adsense-account" content="ca-pub-9486087451686381">/,
+  );
+  assert.doesNotMatch(home, /adsbygoogle|googlesyndication\.com/);
+  const ads = get("/ads.txt");
+  assert.equal(ads.status, 200);
+  assert.match(ads.headers.get("content-type"), /^text\/plain/);
+  assert.equal(
+    await ads.text(),
+    "google.com, pub-9486087451686381, DIRECT, f08c47fec0942fa0\n",
+  );
+  assert.equal(await get("/ads.txt", "HEAD").text(), "");
+  assert.equal(
+    get("/ads.txt", "GET", "https://admin.kuwaitibooks.com").status,
+    403,
+  );
+  assert.equal(get("/ads.txt", "POST").status, 405);
+  assert.equal(
+    get("/ads.txt", "GET", "https://www.kuwaitibooks.com").headers.get(
+      "location",
+    ),
+    base + "/ads.txt",
+  );
+  assert.match(await get("/privacy/").text(), /Google AdSense/);
+  assert.match(await get("/cookies/").text(), /Google AdSense/);
+});
