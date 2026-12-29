@@ -36,7 +36,11 @@ export async function studyBuild() {
     });
     add("/" + out + ".js", js, compiled.outputFiles[0].contents);
   }
-  add("/study.css", "text/css; charset=utf-8", load("release/study.css"));
+  add(
+    "/study.css",
+    "text/css; charset=utf-8",
+    load("release/study.css") + "\n" + load("release/layout.css"),
+  );
   for (const unit of ["pdf", "pdf.worker", "pdf.renderer"]) {
     const file = unit + ".min.mjs";
     add(
