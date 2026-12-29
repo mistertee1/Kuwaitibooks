@@ -263,6 +263,9 @@ test("Ad layout preview stays isolated from live pages and PDF readers", async (
     { ENVIRONMENT: "production", ADS_LAYOUT_PREVIEW: "true" },
     { ...preview, SEO_PUBLIC: "true" },
   ]) {
-    assert.doesNotMatch(await (await get("/", env)).text(), /data-ad-placement=/);
+    assert.doesNotMatch(
+      await (await get("/", env)).text(),
+      /data-ad-placement=/,
+    );
   }
 });
