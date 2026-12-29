@@ -77,11 +77,7 @@ test("study files are staging-only and pinned, with byte-range support", async (
     studyFile(new Request(url + "/preview"), production),
     (error) => error.status === 404,
   );
-  const unknown = new Request(
-    "https://example.test/api/v1/study/unknown/preview",
-  );
-  await assert.rejects(
-    studyFile(unknown, e),
-    (error) => error.status === 404,
-  );
+  const unknown = new Request(url.replace(id, "unknown") + "/preview");
+  const notFound = (error) => error.status === 404;
+  await assert.rejects(studyFile(unknown, e), notFound);
 });
