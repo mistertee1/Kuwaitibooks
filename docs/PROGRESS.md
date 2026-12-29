@@ -224,6 +224,20 @@
 - لم نكرر الرفع المرفوض. النطاق خلف Access على #40 والمعاينة على #36. يلزم مسار نشر مصرح به للمراجعة، إثبات إصدار V11، اعتماد الكتب، دخول المالك الفعلي، البريد ذهابًا وإيابًا، نسخة إنتاج كاملة واستعادة مستقلة ومراقبة، وقرار الإتاحة بعد المعاينة. لا تغيير DNS أو حسابات Google أو الجدولة أو المشاريع الأخرى.
 
 
+## 29 ديسمبر 2026 | توزيع معاينة كويتي بوكس المستوحى من أماسي
+- تعديل CSS لواجهة Astro فقط: حاوية موحدة، مراحل متساوية، بطاقات أقسام عمودية وشبكات مواد وكتب متجاوبة. تبقى الألوان والشعار والأيقونات والرسوم والبيانات والصلاحيات والروابط كما كانت. لا تغيير لعامل الإنتاج أو ملفات المحتوى أو التخزين أو Access. طلب المالك المعاينة على كويتي بوكس لا إيلين. يلزم نجاح CI ومعاينة الشاشات قبل نشر الفرع على هدف المعاينة المعزول. لم يثبت النشر أو الاختبار البصري لهذا التعديل بعد.
+
+
+## ٢٩ ديسمبر ٢٠٢٦ | مراجعة جاهزية خصوصية AdSense
+
+راجعنا متطلبات Google للإفصاح عن ملفات الارتباط والموردين والخيارات وحماية القاصرين. أُعدّ تحديث لصفحتي الخصوصية والتخزين يميز بين العدادات الحالية وخدمة الإعلانات المستقبلية، ويشرح التقنيات وخيارات المستخدم وروابط Google. لا تُحمّل شيفرة الإعلان ولا تتغير CSP أو الفهرسة أو Access. قبل تشغيلها يلزم تحديد الموردين الفعليين وإعداد الموافقة والمعالجة الملائمة للأعمار؛ لا ادعاء بقبول Google. يجب التحقق من الموقع الحي وads.txt ومن حقوق المحتوى قبل طلب المراجعة. نتائج CI والنشر لهذا التحديث لم تُثبت بعد. المراجع: https://support.google.com/adsense/answer/1348695 وhttps://support.google.com/adsense/answer/10502938 وhttps://support.google.com/adsense/answer/3248194.
+
+## 29 ديسمبر · توحيد التوزيع والمراجعة
+
+طلب المالك نقل الواجهة إلى الموقع الرسمي بعد مراجعة التوزيع أولاً. يبقى تقديم طلب AdSense للمالك شخصيًا. جمعنا #49 و#48 و#47 في فرع واحد وفصلنا #46 التشغيلي. نجح 21 اختبارًا محليًا ضمن ملفات الإصدار المتاحة، وفحص TypeScript للعامل. لا يعد ذلك اجتياز CI أو دليل نشر. تُسجل النتيجة النهائية في طلب الدمج وسجل التشغيل.
+- بناء المعاينة عبر node scripts/build-review.mjs من مجلد نظيف يحتفظ بأصول Astro وربط المعاينة ويضيف ورقة تنسيق ونموذجًا محليًا منفصلين على نفس المضيف. لا تستخدم إعداد التطوير للنشر.
+- بناء الطالب عبر node scripts/build-study.mjs. التوزيع متاح للطلاب، أما العرض التوضيحي في الدومين الرسمي فيقتصر على فتح رابط المعاينة صراحة ولا يفهرس. لا تحميل لمنصة إعلانات، ولا نافذة تلقائية أو تغييرات على CSP أو على بيانات النشر.
+
 ## إطلاق الطلاب · ٢٩ ديسمبر ٢٠٢٦ · توقيت الكويت
 
 وافق المالك صراحة على فتح الموقع وتفعيل الفهرسة. حلّت تعليماته محل انتظار المعاينة. عدد الصفحات تقديري. احتفظنا بالأصول المختلفة دون استبدال صامت. لم نغيّر main أو DNS أو أي مشروع آخر.
@@ -237,3 +251,14 @@
 - لا كتاب مؤهلًا في الإنتاج. العينات الأربع تخص التجربة. لم نتجاوز فحوص الكتب أو نخلط 510 ملفات إضافية بمراجعة سابقة. حالة DNSSEC ما زالت معلقة. لم نفعل إعلانات.
 - الرجوع عند خلل جوهري يبدأ بإعادة قيد المراجعة لمضيفَي الطلاب فقط من نسخة الإعدادات، ثم إعادة توزيع نسختي الطالب والإدارة السابقتين المؤرشفَتين، وفحص الربط وقراءة النطاقات. استعادة البيانات إلى موارد جديدة وفحصها قبل تبديل أي ربط. عدم توسيع صلاحيات الإدارة أو الكتابة فوق الأصل.
 - برنامج النسخ الدوري منفصل عن خادم الطالب ولا يقدّم HTTP. لقطات خاصة للمخطط والسجلات دون طلبات التنزيل المؤقتة، ومجاميع متداخلة لثلاثة أيام بتوقيت الكويت. لاستعادة سلسلة العدادات يؤخذ آخر سجل لكل مفتاح يومي ولا تُجمع النسخ المكررة. لا حذف لمجاميع QR بعد 90 يومًا إلا بعد قراءة النسخ والتحقق من بصماتها. الاختبار المحلي تحقق من منع تشغيله في المعاينة وفشل القراءة ومنع التكرار. تحقق التشغيل الفعلي يسجل في طلب المراجعة.
+
+
+### 2026-12-29 · Kuwait Books release verification
+
+- [#50](https://github.com/mistertee1/Kuwaitibooks/pull/50) includes #47, #48 and #49. GitHub confirms all four merged into dev/acceptance at f52d927762e50bc13c045f0598f2b69e43b3fb35. [Push checks](https://github.com/mistertee1/Kuwaitibooks/actions/runs/52600904156) for 3e57aee178b49947b19357c5669fdfbf806f1a0d passed 55 tests, 60 browser journeys and the isolated 503 drill.
+- Owner authorized promotion. Cloudflare reports 100% traffic and a matching SHA-256 read back for each build.
+  - public version 6b166b90-f95c-4c8d-b313-4986927b716c with digest 255ff908ce9420b61d7c784e56f9d07e0a43c64c2f76a46f21430a4bb27ea035
+  - staging version c1619283-c203-4577-93bd-37a1c95c1c16 with digest b98607ede5d4183e2d5cb5acf08a25ff0f103226742fdb474e1e193eb0f5edc9
+- Preserve the locked recovery copies of scripts and settings for both targets. Previous public version be82810c-f8e2-4cae-b206-966698777bbb. If rollback is necessary, verify the current head, restore only that worker's previous traffic allocation and smoke test the student and protected routes. Never restore the former trial catalogue to a public staging host.
+- Staging responded 200 with noindex, served the layout stylesheet and dialog script, blocked /admin/ with 403, returned an empty trial list and rejected a non-demo preview with 404. The public domain keeps study-only bindings and no library binding. The optional placement preview uses /?preview=layout. No real advertising, automatic popups or review submission.
+- The scheduled backup is an independent build. A passing branch or merge is not proof of a live trigger or a successful recovery. Record the observed drill and remaining checks after deployment.

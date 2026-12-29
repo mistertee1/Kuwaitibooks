@@ -1,3 +1,4 @@
+import { maybeAdLayout } from "./ad-layout.mjs";
 import initial, { html } from "./public.mjs";
 import {
   catalogue,
@@ -137,7 +138,7 @@ export default {
   if(path==="/api/v1/reports")return feedback(req,env).catch(()=>new Response(null,{status:503}));
   const r=await respond(req,env);
   if(activityEnabled(env)&&ctx?.waitUntil)ctx.waitUntil(record(req,env,r).catch(()=>{}));
-  return r;
+  return maybeAdLayout(req,env,r);
  }
 };
 async function respond(req,env){

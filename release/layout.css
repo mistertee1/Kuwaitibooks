@@ -1,0 +1,314 @@
+/* The two entry points share rhythm, spacing and hit areas. */
+.wrap {
+  width: min(1160px, 92%);
+}
+main.wrap {
+  min-width: 0;
+  padding-block: clamp(18px, 2.2vw, 32px) 3rem;
+}
+main :is(.intro, .landing-hero) {
+  border-radius: clamp(18px, 2vw, 26px);
+  min-height: clamp(300px, 27vw, 372px);
+}
+main :is(.intro, .landing-hero) h1 {
+  font-size: clamp(1.85rem, 3.45vw, 3.15rem);
+  text-wrap: balance;
+}
+.intro-copy :is(#search, .book-search) {
+  max-width: 34rem;
+  min-height: 56px;
+  margin-block: 16px 0;
+}
+.top nav a,
+footer nav a,
+.line > a,
+.bar > a,
+.crumbs a,
+.picks a,
+.video-grade-nav a,
+.stage > div a,
+.study-links a,
+.top .saved {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+main .stage > div a {
+  min-width: 44px;
+  justify-content: center;
+}
+main
+  :is(.stages, .tile-list, .study-links, .video-grid, #sections, .book-grid) {
+  gap: 16px;
+}
+main .stage {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 1.5vw, 22px);
+}
+main .stage > a {
+  margin-block: 0 14px;
+  gap: 14px;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+main .stage > div {
+  margin-block-start: auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(44px, 1fr));
+  gap: 7px;
+}
+main .stage:nth-child(2) > div {
+  grid-template-columns: repeat(4, minmax(44px, 1fr));
+}
+main .stage:nth-child(3) > div {
+  grid-template-columns: repeat(3, minmax(44px, 1fr));
+}
+main .stage-art {
+  width: clamp(64px, 6vw, 80px);
+  height: auto;
+  aspect-ratio: 1;
+}
+main .shelf,
+main.wrap > .bar:not(:first-child) {
+  margin-block: clamp(24px, 2.5vw, 36px) 16px;
+}
+main .tile-list .tile,
+main .study-links:not(.study-choices) > a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+  min-height: 165px;
+  padding: 20px 16px;
+  text-align: center;
+}
+main .tile-list .tile > .glyph {
+  position: absolute;
+  inset-inline-end: 16px;
+  top: 20px;
+  color: var(--accent);
+}
+main .tile-list .tile .study-icon,
+main .study-links .study-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
+main .tile-text {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+}
+main .tile-text .count {
+  margin: 0;
+}
+main :is(.video-card, .folder, .study-group, .course, .book-card) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+main .folder:not(.video-card) {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+main .folder:not(.video-card) :is(img, .icon) {
+  grid-area: auto;
+}
+main .controls,
+main .filters {
+  align-items: end;
+}
+:is(input, select, button) {
+  min-width: 0;
+}
+button:not([hidden]),
+input[type="search"],
+select {
+  min-height: 44px;
+}
+:is(button, a, input, select):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+main :is(.intro, .landing-hero) :focus-visible {
+  outline-color: var(--brand-energy);
+}
+@media (min-width: 981px) {
+  main .stages,
+  main .tile-list,
+  main .video-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 980px) {
+  main .stages {
+    grid-template-columns: 1fr;
+  }
+  main .stage {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 1fr);
+    gap: 14px;
+  }
+  main .stage > a {
+    margin: 0;
+  }
+  main .stage > div {
+    margin-block: 0;
+  }
+  main .tile-list,
+  main .study-links,
+  main .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  main .stage {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+  }
+  main .stage-art {
+    width: 58px;
+  }
+  main .stage > div {
+    gap: 5px;
+  }
+  main :is(.intro, .landing-hero) {
+    min-height: 0;
+    padding: 18px 16px 22px;
+  }
+  main .tile-list,
+  main .study-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  main .tile-list .tile,
+  main .study-links:not(.study-choices) > a {
+    padding: 16px 8px;
+    min-height: 128px;
+    gap: 9px;
+  }
+  main .tile-list .tile > .glyph {
+    display: none;
+  }
+  main .tile-list .tile strong,
+  main .study-links strong {
+    font-size: 1rem;
+  }
+  main .tile-list .tile small,
+  main .study-links small {
+    font-size: 0.9rem;
+  }
+  main .video-grid {
+    grid-template-columns: 1fr;
+  }
+  .top nav {
+    max-width: 100%;
+    min-width: 0;
+  }
+  main .stage h3 {
+    font-size: 1.18rem;
+  }
+}
+@media (max-width: 365px) {
+  main .stage {
+    padding: 12px;
+  }
+  main .stage > div {
+    gap: 4px;
+  }
+  .intro-copy :is(#search, .book-search) {
+    max-width: 100%;
+  }
+}
+.kb-ad-slot {
+  box-sizing: border-box;
+  line-height: 1.3;
+  gap: 3px;
+  padding: 8px;
+  align-content: center;
+  overflow-wrap: anywhere;
+}
+.kb-ad-slot :is(small, span) {
+  font-size: 0.85rem;
+}
+.kb-ad-top,
+.kb-ad-bottom {
+  height: 90px;
+}
+.kb-ad-grid {
+  width: min(100%, 300px);
+  height: 250px;
+  justify-self: center;
+}
+.kb-ad-demo button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  padding: 8px 18px;
+  cursor: pointer;
+  min-width: 44px;
+}
+#kb-ad-dialog {
+  box-sizing: border-box;
+  max-height: 90dvh;
+  overflow: auto;
+  margin: auto;
+}
+#kb-ad-dialog .kb-ad-close {
+  width: 100%;
+  background: var(--brand-primary);
+  color: var(--white);
+}
+.kb-ad-modal-space {
+  min-height: min(250px, 28dvh);
+}
+@media (max-width: 640px) {
+  .kb-ad-top,
+  .kb-ad-bottom {
+    height: 100px;
+  }
+}
+@media (min-width: 1280px) {
+  .kb-ad-side {
+    height: 600px;
+  }
+  main.wrap:has(> .kb-ad-side) {
+    position: relative;
+    padding-inline-end: 324px;
+    min-height: 720px;
+  }
+  main.wrap > .kb-ad-side {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 108px;
+  }
+}
+main[data-kb-review="/library/"]:not(:has(#results a)):is(main),
+main[data-kb-review="/grades/"]:not(:has(#sections a)):is(main) {
+  padding-inline-end: 0;
+  min-height: 0;
+}
+main[data-kb-review="/library/"]:not(:has(#results a))
+  :is(.kb-ad-demo, .kb-ad-slot),
+main[data-kb-review="/grades/"]:not(:has(#sections a))
+  :is(.kb-ad-demo, .kb-ad-slot),
+main[data-kb-review="/study/"]:has(#study-results:not([hidden])):not(
+    :has(#study-list .study-group)
+  )
+  :is(.kb-ad-demo, .kb-ad-slot) {
+  display: none;
+}

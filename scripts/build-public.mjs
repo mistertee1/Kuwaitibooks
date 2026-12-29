@@ -14,6 +14,7 @@ export function publicAssets() {
     "/art/middle.webp": "public/art/middle.webp",
     "/art/secondary.webp": "public/art/secondary.webp",
     "/theme.js": "public/theme.js",
+    "/ad-layout-preview.js": "public/ad-layout-preview.js",
     "/400.woff2":
       "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2",
     "/700.woff2":

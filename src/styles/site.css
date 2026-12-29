@@ -1789,3 +1789,104 @@ progress::-moz-progress-bar {
     translate: none;
   }
 }
+
+/* Amasy-inspired spatial rhythm for the Astro review interface.
+   Preserve all brand tokens, artwork, icons and existing content controls. */
+.top {
+  column-gap: clamp(12px, 2vw, 28px);
+}
+main.wrap {
+  min-width: 0;
+}
+main.wrap > section + section {
+  margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
+}
+main.wrap > .bar {
+  margin-block: clamp(1.5rem, 3vw, 2.5rem) 1rem;
+}
+.stages {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+.stage {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.stage > a {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.stage > div {
+  margin-block-start: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 6px;
+}
+.stage > div a {
+  min-width: 0;
+}
+.study-links:not(.study-choices) {
+  align-items: stretch;
+  gap: 16px;
+}
+.study-links:not(.study-choices) a {
+  min-height: 138px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+#sections,
+#results:has(.illustrated),
+#shelf {
+  align-items: stretch;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+:is(#results, #shelf) a.illustrated {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+}
+:is(#results, #shelf) .illustrated img {
+  grid-area: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+:is(#results, #shelf) .illustrated b {
+  grid-area: auto;
+}
+@media (max-width: 950px) {
+  #sections,
+  #results:has(.illustrated),
+  #shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stages {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  main.wrap > section + section {
+    margin-block-start: 1.5rem;
+  }
+  .study-links:not(.study-choices) {
+    gap: 10px;
+  }
+  .study-links:not(.study-choices) a {
+    min-height: 112px;
+  }
+  #sections,
+  #results:has(.illustrated),
+  #shelf {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .stage > a {
+    justify-content: start;
+  }
+}
