@@ -34,6 +34,7 @@ const checks = [
     },
   ],
   ["admin-disabled", "/admin/", 403],
+  ["scheduler", "/.well-known/staging-check", 204],
   [
     "robots",
     "/robots.txt",

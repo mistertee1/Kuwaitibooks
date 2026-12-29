@@ -208,3 +208,32 @@ test("blank verification fields cannot authorize distribution or keep a book liv
     );
   }
 });
+
+test("first successful partial download counts once across ranges and a full retry", async (t) => {
+  const { publish, db, request, mf, origin } = await fixture(t);
+  await publish();
+  const intent = crypto.randomUUID();
+  const task = await request("analyst", "/api/v1/intents", {
+    id,
+    version: 1,
+    intent,
+  });
+  assert.equal(task.status, 200);
+  const url = origin + "/api/v1/books/" + id + "/download?intent=" + intent;
+  const count = () =>
+    db
+      .prepare(
+        "SELECT coalesce(sum(total),0) n FROM metrics WHERE event='download_response_success'",
+      )
+      .first("n");
+  assert.equal((await mf.dispatchFetch(url, { method: "HEAD" })).status, 200);
+  assert.equal(await count(), 0);
+  for (const range of ["bytes=0-4", "bytes=5-9", "bytes=0-4"]) {
+    const response = await mf.dispatchFetch(url, { headers: { Range: range } });
+    assert.equal(response.status, 206);
+    assert.equal((await response.arrayBuffer()).byteLength, 5);
+    assert.equal(await count(), 1);
+  }
+  assert.equal((await mf.dispatchFetch(url)).status, 200);
+  assert.equal(await count(), 1);
+});
