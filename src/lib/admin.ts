@@ -103,6 +103,53 @@ async function stats() {
     ? "عدادات مجمعة حسب الساعة، بدون معرف للطالب."
     : "ما في بيانات مسجلة لهالفترة.";
 }
+async function qrStats() {
+  const form = el<HTMLFormElement>("qr-period");
+  const status = el("qr-status");
+  const days = String(new FormData(form).get("days") ?? "30");
+  const cards = el("qr-stats");
+  const ranking = el("qr-ranking");
+  cards.replaceChildren();
+  ranking.replaceChildren();
+  el("qr-table").hidden = true;
+  status.textContent = "جارٍ تحميل إحصاءات الباركود…";
+  try {
+    const result = await api("qr?days=" + encodeURIComponent(days));
+    if (!result.available) {
+      status.textContent = "لم تُربط قاعدة إحصاءات الباركود بعد.";
+      return;
+    }
+    status.textContent = result.from + " — " + result.to + " (توقيت الكويت)";
+    text(cards, "p", "إجمالي الزيارات: " + result.total);
+    text(cards, "p", "باركود المنصة: " + result.platform);
+    text(cards, "p", "باركود المواد: " + (result.total - result.platform));
+    if (!result.rows.length) {
+      text(cards, "p", "لا توجد زيارات QR مسجلة.");
+      return;
+    }
+    const trackNames: Record<string, string> = {
+      science: "علمي", literary: "أدبي", common: "مشترك",
+    };
+    for (const r of result.rows) {
+      const tr = text(ranking, "tr", "");
+      const subject = Array.from(
+        el<HTMLFormElement>("period").querySelectorAll<HTMLOptionElement>(
+          '[name="subject"] option',
+        ),
+      ).find((o) => o.value === r.subject)?.textContent;
+      for (const v of [
+        r.target === "/" ? "المنصة" : r.target,
+        r.grade || "—",
+        trackNames[r.track] || "—",
+        subject || r.subject || "—",
+        r.hits,
+      ]) text(tr, "td", String(v));
+    }
+    el("qr-table").hidden = false;
+  } catch {
+    status.textContent = "تعذّر تحميل إحصاءات الباركود.";
+  }
+}
 async function start() {
   const { role, actions }: { role: string; actions: string[] } =
     await api("overview");
@@ -126,6 +173,14 @@ async function start() {
       stats().catch(failed);
     };
     await stats();
+  }
+  if (actions.includes("qr")) {
+    el("qr-insights").hidden = false;
+    el("qr-period").onsubmit = (e) => {
+      e.preventDefault();
+      qrStats().catch(failed);
+    };
+    await qrStats();
   }
   if (actions.includes("sync")) {
     const dry = el<HTMLButtonElement>("dry"),
