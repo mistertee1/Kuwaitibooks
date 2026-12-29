@@ -9,6 +9,7 @@ import {
   editions,
 } from "./study-model.mjs";
 import { deliver } from "./study-delivery.mjs";
+import { libraryResponse } from "./library.mjs";
 const icons = STUDY_ICONS;
 const resources = STUDY_ASSETS;
 const svg = (id) =>
@@ -84,7 +85,7 @@ const home =
     )
     .join("")}</div></section>
 <section class="shelf"><div class="line"><h2>أقسام المذاكرة</h2><a href="/study/">اختيار المادة والصف ←</a></div>${tiles()}</section>
-<section class="external"><div><h2>الكتب المدرسية</h2><p>تصفّح كتب المنهج في مكتبة الطالب التابعة لوزارة التربية.</p></div><a class="action" href="https://elibrary.moe.edu.kw/StudentsLibrary/" rel="external noreferrer">مكتبة الطالب ↖</a></section>`;
+<section class="external"><div><h2>الكتب المدرسية</h2><p>تصفّح الكتب المدرسية حسب الصف والمادة، واقرأها أو نزّلها.</p></div><a class="action primary" href="/books/">تصفّح الكتب المدرسية</a></section>`;
 const directory =
   () => `${crumbs(["أقسام المذاكرة"])}<div class="line"><h1>أقسام المذاكرة</h1><span>الفصل الدراسي الأول</span></div>
 <p class="blurb">حدّد صفك ومادتك، ثم اختر قسمًا لعرض ملفاته.</p>${filters(
@@ -142,6 +143,8 @@ export default {
       !["GET", "HEAD"].includes(req.method)
     )
       return initial.fetch(req);
+    const books = await libraryResponse(req, env);
+    if (books) return books;
     const send = (
       status,
       body,
