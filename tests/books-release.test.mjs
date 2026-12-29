@@ -114,10 +114,7 @@ test("all 119 textbooks are available only from the pinned library", async () =>
   assert.equal((await get("/books/50001/preview", {}, {})).status, 503);
   assert.equal((await get("/admin/")).status, 403);
   const gallery = await (await get("/covers/")).text();
-  assert.equal(
-    (gallery.match(/src="\/books\/\d+\/cover"/g) || []).length,
-    119,
-  );
+  assert.equal((gallery.match(/src="\/books\/\d+\/cover"/g) || []).length, 119);
   const favorites = await (await get("/favorites/")).text();
   assert.match(favorites, /id="favorite-status"/);
   assert.match(favorites, /data-save-path="\/books\/50001\/"/);

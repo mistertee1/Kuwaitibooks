@@ -1,3 +1,4 @@
+import { bookTitle } from "./seo-titles.mjs";
 import { html } from "./public.mjs";
 import { rangeFor } from "./study-delivery.mjs";
 
@@ -80,7 +81,7 @@ function listing(rows, grade, query) {
     found.map((r) => {
       const url = "/books/" + r.version + "/";
       return '<section class="course book-card" data-favorite-card="' + url + '"><a class="book-cover" href="' + url + '"><img src="' + url + 'cover" alt="' + esc(r.title) + '" width="160" height="226" loading="lazy"></a>' +
-        '<div class="course-head"><h2>' + esc(r.title) + '</h2><p>' + desc(r) + '</p><p>نسخة محلولة</p></div><div class="picks">' +
+        '<div class="course-head"><h2>' + esc(bookTitle(r)) + '</h2><p>' + desc(r) + '</p><p>نسخة محلولة</p></div><div class="picks">' +
         link(url, "قراءة", "primary") + link(url + "download", "تنزيل") + '<button class="action" data-save-path="' + url + '" aria-pressed="false">أضف للمفضلة</button></div></section>';
     }).join("") + '</div>' + (found.length ? "" : '<p>لم يتم العثور على كتب بهذه الفلاتر.</p>');
 }
@@ -88,7 +89,7 @@ function reader(r) {
   const url = "/books/" + r.version + "/";
   const back = "/books/grade/" + r.grade + "/";
   return '<nav class="crumbs"><a href="/">الرئيسية</a> ‹ <a id="go-back" href="' + back + '">الكتب المدرسية</a></nav>' +
-    '<div class="line"><div><h1>' + esc(r.title) + '</h1><p class="blurb">' + desc(r) + '</p></div><div class="picks">' +
+    '<div class="line"><div><h1>' + esc(bookTitle(r)) + '</h1><p class="blurb">' + desc(r) + '</p></div><div class="picks">' +
     link(url + "download", "تنزيل", "primary") + '<button class="action" data-save-path="' + url + '" aria-pressed="false">أضف للمفضلة</button></div></div>' +
     '<div class="read-bar"><button id="prev" disabled aria-label="الصفحة السابقة">‹</button><label>صفحة <input id="pn" type="number" min="1" value="1" inputmode="numeric" disabled></label><span id="total"></span><button id="next" disabled aria-label="الصفحة التالية">›</button><button id="plus" aria-label="تكبير">+</button><button id="minus" aria-label="تصغير">−</button></div><div id="book-view"><canvas id="sheet" aria-label="صفحة الكتاب" hidden></canvas></div><p id="reader-info" role="status">جارٍ فتح الملف…</p><div class="line"><a id="source" href="' + url + 'preview">فتح ملف PDF مباشرة</a><a id="return" href="' + back + '">الرجوع إلى الكتب</a></div>';
 }
@@ -125,11 +126,17 @@ export async function libraryResponse(req, env) {
     if (!rows) return send(503);
     if (p === "/covers/") return send(200, html(p, { title: "معرض الأغلفة", main: '<h1>معرض أغلفة الكتب</h1><p>جميع الصفوف · الفصل الأول</p><div class="book-grid">' + rows.map(r=>'<a class="book-cover" href="/books/'+r.version+'/"><img src="/books/'+r.version+'/cover" alt="'+esc(r.title)+'" width="160" height="226" loading="lazy"><span>'+esc(r.title)+' · الصف '+ar(r.grade)+'</span></a>').join("")+'</div>' }));
     if (p === "/favorites/") return send(200, html(p, { title: "المفضلة", main: '<h1>المفضلة</h1><p id="favorite-status" role="status"></p><div id="favorite-notes" class="picks"></div><button id="clear-device" class="action">مسح بيانات القراءة المحلية</button><div hidden id="favorite-data"></div>' + listing(rows, 0, new URLSearchParams()) }));
-    if (!item) return send(200, html(p, { title: "الكتب المدرسية", main: listing(rows, grade ? Number(grade[1]) : 0, u.searchParams) }));
+    if (!item) {
+      const index = p === "/books/" && !u.search && env.ENVIRONMENT === "production" && env.SEO_PUBLIC === "true";
+      return send(200, html(p, { title: "حلول الكتب المدرسية للمنهج الكويتي الفصل الأول", description: "حلول الكتب المدرسية لجميع الصفوف في الكويت، قراءة وتحميل PDF.", index, main: listing(rows, grade ? Number(grade[1]) : 0, u.searchParams) }), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
+    }
     const row = rows.find((r) => r.version === Number(item[1]));
     if (!row) return send(404);
     if (item[2]) return asset(req, env, row, item[2], send);
-    return send(200, html(p, { title: esc(row.title), main: reader(row), script: "/read.js" }));
+    const title = bookTitle(row);
+    const description = title + " وفق المنهج الكويتي للعام " + row.year + "، قراءة مباشرة وتحميل PDF من كويتي بوكس.";
+    const index = env.ENVIRONMENT === "production" && env.SEO_PUBLIC === "true";
+    return send(200, html(p, { title, description, index, structured: [{"@context":"https://schema.org","@type":"Book",name:title,inLanguage:"ar",numberOfPages:row.pages,url:"https://kuwaitibooks.com"+p}], main: reader(row), script: "/read.js" }), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
   } catch {
     return send(503);
   }

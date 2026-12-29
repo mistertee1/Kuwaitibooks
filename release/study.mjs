@@ -11,6 +11,8 @@ import {
 import { deliver } from "./study-delivery.mjs";
 import { libraryResponse } from "./library.mjs";
 import { videoView } from "./videos.mjs";
+import { seoResponse } from "./seo.mjs";
+import { studyTitle, subjectPath } from "./seo-titles.mjs";
 const icons = STUDY_ICONS;
 const resources = STUDY_ASSETS;
 const svg = (id) =>
@@ -77,7 +79,7 @@ const home =
     ["المتوسط", "middle", [6, 7, 8, 9]],
     ["الثانوي", "secondary", [10, 11, 12]],
   ].map(([stage, key, nums]) => `<section class="stage"><a href="/books/?stage=${key}"><img class="stage-art" src="/art/${key}.webp" width="80" height="80" alt=""><h3>${stage}</h3>${svg("chevron-left")}</a><div>${nums.map((n) => `<a href="/books/grade/${n}/" aria-label="الصف ${n}">${n}</a>`).join("")}</div></section>`).join("")}</div></section>
-<section class="shelf" aria-labelledby="study-heading"><div class="line"><h2 id="study-heading">المذكرات وأقسام المذاكرة</h2><a href="/study/">كل الأقسام ${svg("arrow-left")}</a></div>${tiles()}</section>
+<section class="shelf" aria-labelledby="study-heading"><div class="line"><h2 id="study-heading">المذكرات وأقسام المذاكرة</h2><a href="/study/">كل الأقسام ${svg("arrow-left")}</a><a href="/grades">المذكرات حسب الصف والمادة</a></div>${tiles()}</section>
 <section class="external"><div><h2>دروس الفيديو</h2><p>تصفّح خطة الدروس حسب الصف والمادة.</p></div><a class="action primary" href="/videos/">دروس الفيديو</a></section><section class="external"><div><h2>تواصل معنا</h2><p>للاستفسارات أو طلب تصحيح مادة دراسية، تواصل مع فريق كويتي بوكس.</p></div><a class="action" href="/contact/">تواصل معنا</a></section>`;
 const directory =
   () => `${crumbs(["أقسام المذاكرة"])}<div class="line"><h1>أقسام المذاكرة</h1><span>الفصل الدراسي الأول</span></div>
@@ -110,7 +112,7 @@ function sectionPage(s) {
 const reader = (
   v,
 ) => `${crumbs([common, `<a id="go-back" href="/study/${v.key}/?grade=${v.grade}&amp;track=${v.track}&amp;subject=${v.subject}">${v.label}</a>`])}
- <div class="line"><div><h1>${v.title}</h1><p class="blurb">${gradeName(v.grade)} · ${v.grade >= 11 ? tracks[v.track] : "الفصل الأول"} · ${v.label} · ${editions[v.edition]}</p></div><div class="picks">${iconLink("/download/" + v.slug, "تنزيل", "download", "primary")}<button class="action" data-save-path="/study/${v.slug}/" aria-pressed="false">أضف للمفضلة</button></div></div>
+ <div class="line"><div><h1>${studyTitle(v, subjects[v.subject])}</h1><p class="blurb">${gradeName(v.grade)} · ${v.grade >= 11 ? tracks[v.track] : "الفصل الأول"} · ${v.label} · ${editions[v.edition]}</p></div><div class="picks">${iconLink("/download/" + v.slug, "تنزيل", "download", "primary")}<button class="action" data-save-path="/study/${v.slug}/" aria-pressed="false">أضف للمفضلة</button></div></div>
  <div class="read-bar"><button id="prev" disabled aria-label="الصفحة السابقة">${svg("chevron-right")}</button>
  <label>صفحة <input id="pn" type="number" min="1" value="1" inputmode="numeric" disabled></label><span id="total"></span>
  <button id="next" disabled aria-label="الصفحة التالية">${svg("chevron-left")}</button>
@@ -136,6 +138,8 @@ export default {
       !["GET", "HEAD"].includes(req.method)
     )
       return initial.fetch(req);
+    const seo = await seoResponse(req, env);
+    if (seo) return seo;
     const books = await libraryResponse(req, env);
     if (books) return books;
     const send = (
@@ -173,7 +177,10 @@ export default {
       send(308, null, "text/plain", { Location: u.origin + path });
     const render = (title, main, script = "") =>
       send(200, html(p, { title, main, script }));
-    if (p === "/") return render("كتب ومذكرات المنهج الكويتي", home());
+    if (p === "/") {
+      const index = env.ENVIRONMENT === "production" && env.SEO_PUBLIC === "true";
+      return send(200, html(p, {title:"حلول الكتب ومذكرات المنهج الكويتي", description:"حلول الكتب المدرسية ومذكرات المنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.", index, main:home()}), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
+    }
     if (p === "/videos") return go("/videos/");
     if (p.startsWith("/videos/")) {
       const view = videoView(p);
@@ -191,7 +198,8 @@ export default {
       if (s || v) {
         if (!p.endsWith("/")) return go(p + "/");
         if (s) return render(s.label, sectionPage(s), "/filters.js");
-        return render(v.title + " · " + v.label, reader(v), "/read.js");
+        const title = studyTitle(v, subjects[v.subject]);
+        return send(200, html(p, { title, description: title + " في المنهج الكويتي، قراءة وتنزيل PDF من كويتي بوكس.", main: reader(v) + '<p><a href="' + subjectPath(v) + '">جميع مذكرات المادة</a></p>', script: "/read.js" }));
       }
       return send(404, html("/404/"));
     }
