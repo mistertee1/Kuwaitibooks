@@ -10,6 +10,9 @@ import {
 } from "./study-model.mjs";
 import { deliver } from "./study-delivery.mjs";
 import { libraryResponse } from "./library.mjs";
+import { videoView } from "./videos.mjs";
+import { seoResponse } from "./seo.mjs";
+import { studyTitle, subjectPath } from "./seo-titles.mjs";
 const icons = STUDY_ICONS;
 const resources = STUDY_ASSETS;
 const svg = (id) =>
@@ -65,27 +68,19 @@ const tiles = () =>
   `<div class="tile-list">${catalogue
     .map(
       (s) => `<a class="tile" data-key="${s.key}" href="/study/${s.key}/">
- <span class="badge">${svg(s.icon)}</span><span class="tile-text"><strong>${s.label}</strong><small>${s.hint}</small></span>
+ <span class="badge study-icon">${svg(s.icon)}</span><span class="tile-text"><strong>${s.label}</strong><small>${s.hint}</small></span>
  <span class="count">${ar(s.count)} ملفًا</span>${svg("arrow-left")}</a>`,
     )
     .join("")}</div>`;
 const home =
-  () => `<section class="hero"><div><p class="tag">المعرفة أقرب إليك</p>
-<h1>مذاكرتك حسب المادة</h1><p class="intro">اختر صفّك ومادتك، ثم افتح القسم اللي تحتاجه. اقرأ الملف أو نزّله مباشرة.</p>
-<div class="picks">${iconLink("/study/", "تصفّح الأقسام", "book-open", "primary")}${iconLink("#grades", "اختر صفّك", "graduation-cap")}</div></div>
-<img class="art" src="/art/kuwait-book-480.webp" srcset="/art/kuwait-book-480.webp 480w, /art/kuwait-book-880.webp 880w" sizes="(max-width:720px) 250px, 430px" width="880" height="579" alt="" fetchpriority="high"></section>
-<section id="grades" class="shelf"><h2>اختر صفّك</h2><div class="levels">${[
-    ["الثانوي", [12, 11, 10]],
-    ["المتوسط", [9, 8, 7, 6]],
-    ["الابتدائي", [5, 4, 3]],
-  ]
-    .map(
-      ([stage, nums]) =>
-        `<div class="level"><h3>${stage}</h3><div class="picks">${nums.map((n) => `<a href="/study/?grade=${n}" aria-label="${gradeName(n)}">${ar(n)}</a>`).join("")}</div></div>`,
-    )
-    .join("")}</div></section>
-<section class="shelf"><div class="line"><h2>أقسام المذاكرة</h2><a href="/study/">اختيار المادة والصف ←</a></div>${tiles()}</section>
-<section class="external"><div><h2>الكتب المدرسية</h2><p>تصفّح الكتب المدرسية حسب الصف والمادة، واقرأها أو نزّلها.</p></div><a class="action primary" href="/books/">تصفّح الكتب المدرسية</a></section>`;
+  () => `<section class="landing-hero"><div class="coast"><img src="/art/kuwait-book-480.webp" srcset="/art/kuwait-book-480.webp 480w, /art/kuwait-book-880.webp 880w" sizes="(max-width:620px) 200px, 430px" width="880" height="579" alt="" fetchpriority="high"></div><div class="intro-copy"><p class="hero-tag">المعرفة أقرب إليك</p><h1>كل كتبك ومذكراتك في مكان واحد</h1><p>تصفّح المنهج الكويتي واقرأ كتبك ومذكراتك بسهولة.</p><form class="book-search" action="/books/" role="search">${svg("book-open")}<input type="search" name="q" maxlength="80" placeholder="شنو اللي تدور عليه؟" aria-label="ابحث عن كتاب"><button type="submit">بحث</button></form><div class="picks hero-actions">${iconLink("/books/", "الكتب المدرسية", "book-open", "primary")}${iconLink("/study/", "المذكرات", "graduation-cap")}</div></div></section>
+<section id="resume" class="external" hidden><div><h2>آخر قراءة على هذا الجهاز</h2><strong id="resume-title"></strong><p id="resume-page"></p></div><div class="picks"><a class="action primary" id="resume-link" href="/">متابعة القراءة</a><button class="action" id="resume-hide">إخفاء</button></div></section><section id="grades" class="shelf" aria-labelledby="books-heading"><div class="line"><h2 id="books-heading">الكتب المدرسية — اختَر صفّك</h2><a href="/books/">جميع الكتب ${svg("arrow-left")}</a></div><div class="stages">${[
+    ["الابتدائي", "primary", [1, 2, 3, 4, 5]],
+    ["المتوسط", "middle", [6, 7, 8, 9]],
+    ["الثانوي", "secondary", [10, 11, 12]],
+  ].map(([stage, key, nums]) => `<section class="stage"><a href="/books/?stage=${key}"><img class="stage-art" src="/art/${key}.webp" width="80" height="80" alt=""><h3>${stage}</h3>${svg("chevron-left")}</a><div>${nums.map((n) => `<a href="/books/grade/${n}/" aria-label="الصف ${n}">${n}</a>`).join("")}</div></section>`).join("")}</div></section>
+<section class="shelf" aria-labelledby="study-heading"><div class="line"><h2 id="study-heading">المذكرات وأقسام المذاكرة</h2><a href="/study/">كل الأقسام ${svg("arrow-left")}</a><a href="/grades">المذكرات حسب الصف والمادة</a></div>${tiles()}</section>
+<section class="external"><div><h2>دروس الفيديو</h2><p>تصفّح خطة الدروس حسب الصف والمادة.</p></div><a class="action primary" href="/videos/">دروس الفيديو</a></section><section class="external"><div><h2>تواصل معنا</h2><p>للاستفسارات أو طلب تصحيح مادة دراسية، تواصل مع فريق كويتي بوكس.</p></div><a class="action" href="/contact/">تواصل معنا</a></section>`;
 const directory =
   () => `${crumbs(["أقسام المذاكرة"])}<div class="line"><h1>أقسام المذاكرة</h1><span>الفصل الدراسي الأول</span></div>
 <p class="blurb">حدّد صفك ومادتك، ثم اختر قسمًا لعرض ملفاته.</p>${filters(
@@ -117,7 +112,7 @@ function sectionPage(s) {
 const reader = (
   v,
 ) => `${crumbs([common, `<a id="go-back" href="/study/${v.key}/?grade=${v.grade}&amp;track=${v.track}&amp;subject=${v.subject}">${v.label}</a>`])}
- <div class="line"><div><h1>${v.title}</h1><p class="blurb">${gradeName(v.grade)} · ${v.grade >= 11 ? tracks[v.track] : "الفصل الأول"} · ${v.label} · ${editions[v.edition]}</p></div><div class="picks">${iconLink("/download/" + v.slug, "تنزيل", "download", "primary")}</div></div>
+ <div class="line"><div><h1>${studyTitle(v, subjects[v.subject])}</h1><p class="blurb">${gradeName(v.grade)} · ${v.grade >= 11 ? tracks[v.track] : "الفصل الأول"} · ${v.label} · ${editions[v.edition]}</p></div><div class="picks">${iconLink("/download/" + v.slug, "تنزيل", "download", "primary")}<button class="action" data-save-path="/study/${v.slug}/" aria-pressed="false">أضف للمفضلة</button></div></div>
  <div class="read-bar"><button id="prev" disabled aria-label="الصفحة السابقة">${svg("chevron-right")}</button>
  <label>صفحة <input id="pn" type="number" min="1" value="1" inputmode="numeric" disabled></label><span id="total"></span>
  <button id="next" disabled aria-label="الصفحة التالية">${svg("chevron-left")}</button>
@@ -132,7 +127,7 @@ const secure = {
   "Referrer-Policy": "no-referrer",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   "Content-Security-Policy":
-    "default-src 'none'; style-src 'self'; script-src 'self'; worker-src 'self'; img-src 'self' data:; font-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    "default-src 'none'; style-src 'self'; script-src 'self'; worker-src 'self'; img-src 'self' data:; font-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
 };
 export default {
   async fetch(req, env = {}) {
@@ -143,6 +138,8 @@ export default {
       !["GET", "HEAD"].includes(req.method)
     )
       return initial.fetch(req);
+    const seo = await seoResponse(req, env);
+    if (seo) return seo;
     const books = await libraryResponse(req, env);
     if (books) return books;
     const send = (
@@ -180,7 +177,17 @@ export default {
       send(308, null, "text/plain", { Location: u.origin + path });
     const render = (title, main, script = "") =>
       send(200, html(p, { title, main, script }));
-    if (p === "/") return render("ملخصات ومراجعات المنهج الكويتي", home());
+    if (p === "/") {
+      const index = env.ENVIRONMENT === "production" && env.SEO_PUBLIC === "true";
+      return send(200, html(p, {title:"حلول الكتب ومذكرات المنهج الكويتي", description:"حلول الكتب المدرسية ومذكرات المنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.", index, main:home()}), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
+    }
+    if (p === "/videos") return go("/videos/");
+    if (p.startsWith("/videos/")) {
+      const view = videoView(p);
+      return view ? render(view.title, view.main) : send(404, html("/404/"));
+    }
+    if (p === "/grades/") return go("/#grades");
+    if (p === "/library/") return go("/books/" + u.search);
     if (p === "/study") return go("/study/");
     if (p === "/study/")
       return render("أقسام المذاكرة", directory(), "/filters.js");
@@ -191,7 +198,8 @@ export default {
       if (s || v) {
         if (!p.endsWith("/")) return go(p + "/");
         if (s) return render(s.label, sectionPage(s), "/filters.js");
-        return render(v.title + " · " + v.label, reader(v), "/read.js");
+        const title = studyTitle(v, subjects[v.subject]);
+        return send(200, html(p, { title, description: title + " في المنهج الكويتي، قراءة وتنزيل PDF من كويتي بوكس.", main: reader(v) + '<p><a href="' + subjectPath(v) + '">جميع مذكرات المادة</a></p>', script: "/read.js" }));
       }
       return send(404, html("/404/"));
     }

@@ -4,6 +4,10 @@ const assets = PUBLIC_FILES;
 const email =
   '<a dir="ltr" href="mailto:contact@kuwaitibooks.com">contact@kuwaitibooks.com</a>';
 const pages = {
+  "/about/": ["عن كويتي بوكس", [["نحو تجربة تعليمية أذكى", "منصة تعليمية مستقلة تجمع الكتب والمذكرات وفهرس دروس الفيديو حسب الصف والمادة."]]],
+  "/cookies/": ["التخزين والإعلانات", [["التخزين على جهازك", "نحتفظ محليًا بالمفضلة وآخر قراءة والمظهر. لا نستخدم الإعلانات أو التتبع التسويقي في هذا الإصدار."]]],
+  "/rights/": ["حقوق النشر", [["حقوق المواد", "تبقى حقوق المواد لأصحابها. للتصحيح أو طلب إزالة مادة، تواصل معنا عبر صفحة التواصل مع رابط المادة."]]],
+
   "/method/": [
     "كيف نراجع الكتب؟",
     [
@@ -95,6 +99,7 @@ ${cta}<small>رابط خارجي يفتح موقع الوزارة</small></div>
 <ol><li><b>١</b><div><h3>اختَر مرحلتك</h3><p>حدّد نوع التعليم والمرحلة الدراسية.</p></div></li>
 <li><b>٢</b><div><h3>حدّد الصف والمادة</h3><p>اختَر صفّك ثم المادة والفصل الدراسي.</p></div></li>
 <li><b>٣</b><div><h3>اضغط على بحث</h3><p>افتح قسم الكتب الدراسية وتحقّق من الطبعة.</p></div></li></ol></section>`;
+const attr = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 export function html(path, view) {
   const page = pages[path];
   const title =
@@ -105,11 +110,11 @@ export function html(path, view) {
     ? page[1].map(([heading, p]) => `<h2>${heading}</h2><p>${p}</p>`).join("")
     : "<p>تأكّد من العنوان أو ارجع إلى الصفحة الرئيسية.</p>";
   return `<!doctype html><html lang="ar-KW" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | كويتي بوكس</title><meta name="robots" content="noindex"><meta name="description" content="كويتي بوكس، دليل الوصول إلى الكتب المدرسية في الكويت."><link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css">' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
-<body><a href="#main" class="skip">انتقل للمحتوى</a><header><div class="wrap bar"><a class="logo" href="/"><img width="164" height="54" src="/brand/horizontal.svg" alt="كويتي بوكس"><img width="164" height="54" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس"></a>
-<nav aria-label="القائمة الرئيسية">${view ? '<a href="/study/">الأقسام</a><a href="/books/">الكتب</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
+<title>${attr(title)} | كويتي بوكس</title><meta name="robots" content="${view?.index ? "index, follow" : "noindex"}"><meta name="description" content="${attr(view?.description || "كويتي بوكس، كتب ومذكرات المنهج الكويتي.")}"><link rel="canonical" href="${attr(view?.canonical || root + path)}">${view?.structured ? view.structured.map(data => '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>").join("") : ""}<link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css"><script type="module" src="/student.js"></script>' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
+<body><a href="#main" class="skip">انتقل للمحتوى</a><header><div class="wrap bar top"><a class="logo" href="/"><img width="164" height="54" src="/brand/horizontal.svg" alt="كويتي بوكس"><img width="164" height="54" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس"></a>
+<nav aria-label="القائمة الرئيسية">${view ? '<a href="/">الرئيسية</a><a href="/books/">الكتب المدرسية</a><a href="/study/">المذكرات</a><a href="/videos/">دروس الفيديو</a><a href="/favorites/">المفضلة</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
 <main id="main" class="wrap">${view ? view.main : path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${article}</article>`}</main>
-<footer><div class="wrap bar"><span>كويتي بوكس منصة مستقلة عن وزارة التربية الكويتية</span><nav aria-label="روابط إضافية"><a href="/privacy/">الخصوصية</a><a href="/terms/">شروط الاستخدام</a><a href="/contact/">التواصل</a></nav></div></footer></body></html>`;
+<footer><div class="wrap bar"><span>كويتي بوكس | نحو تجربة تعليمية أذكى.</span><nav aria-label="روابط إضافية"><a href="/about/">عن المنصة</a><a href="/privacy/">الخصوصية</a><a href="/terms/">شروط الاستخدام</a><a href="/cookies/">التخزين</a><a href="/rights/">حقوق النشر</a><a href="/contact/">التواصل</a></nav></div></footer></body></html>`;
 }
 const mime = {
   css: "text/css",

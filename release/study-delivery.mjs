@@ -1,4 +1,5 @@
 import { files } from "./study-model.mjs";
+import { filename as originalFilename } from "./seo-titles.mjs";
 
 // Only this exact release can serve a file. No direct object paths or bucket listing.
 const fail = (status, extra = {}) =>
@@ -22,7 +23,7 @@ export function rangeFor(header, size) {
   if (start >= size || end < start) return null;
   return { offset: start, length: end - start + 1 };
 }
-async function release(env) {
+export async function studyRelease(env) {
   const pin = env.STUDY_PIN;
   if (
     !env.STUDY ||
@@ -60,11 +61,11 @@ async function release(env) {
   }
   return map;
 }
-export async function deliver(req, env, slug, download) {
+export async function deliver(req, env, slug, download, canonical = false) {
   if (!files.has(slug) || new URL(req.url).search) return fail(404);
   if (!["HEAD", "GET"].includes(req.method)) return fail(405);
   try {
-    const info = (await release(env))?.get(slug);
+    const info = (await studyRelease(env))?.get(slug);
     if (!info) return fail(503);
     const { size, etag } = info;
     const header = req.headers.get("Range"),
@@ -81,7 +82,8 @@ export async function deliver(req, env, slug, download) {
     if (!obj || obj.size !== size || obj.etag !== etag) return fail(404);
     if (!range) return fail(416, { "Content-Range": "bytes */" + size });
     if (!head && !obj.body) return fail(404);
-    const filename = "kuwaiti-books-" + slug.replaceAll("/", "-") + ".pdf";
+    const filename = originalFilename(files.get(slug));
+    const index = canonical && env.ENVIRONMENT === "production" && env.SEO_PUBLIC === "true";
     const headers = {
       "Content-Type": "application/pdf",
       "Content-Disposition":
@@ -90,7 +92,8 @@ export async function deliver(req, env, slug, download) {
       "Accept-Ranges": "bytes",
       "X-Content-Type-Options": "nosniff",
       "Cache-Control": "private, no-store",
-      "X-Robots-Tag": "noindex, nofollow, noarchive",
+      "X-Robots-Tag": index ? "index, follow" : "noindex, nofollow, noarchive",
+      Link: '<https://kuwaitibooks.com/pdf/' + filename + '>; rel="canonical"',
       "Cross-Origin-Resource-Policy": "same-origin",
       "Referrer-Policy": "no-referrer",
       "Content-Security-Policy":

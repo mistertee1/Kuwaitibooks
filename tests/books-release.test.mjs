@@ -68,6 +68,28 @@ test("all 119 textbooks are available only from the pinned library", async () =>
     119,
   );
   assert.doesNotMatch(page, /intake\/|مراجعة يدوية|hold\/|LIBRARY_PIN/);
+  const home = await (await get("/")).text();
+  assert.match(home, /class="landing-hero"/);
+  assert.match(home, /href="\/books\/grade\/1\/"/);
+  assert.match(home, /href="\/books\/grade\/12\/"/);
+  assert.match(home, /href="\/study\/memo\/"/);
+  assert.match(home, /action="\/books\/"/);
+  for (const stage of ["primary", "middle", "secondary"]) {
+    const art = await get("/art/" + stage + ".webp");
+    assert.equal(art.status, 200);
+    assert.equal(art.headers.get("content-type"), "image/webp");
+  }
+  const grade = await (await get("/books/?grade=1")).text();
+  assert.equal(
+    (grade.match(/href="\/books\/\d+\/download"/g) || []).length,
+    10,
+  );
+  const empty = await (await get("/books/?q=missing")).text();
+  assert.match(empty, /لم يتم العثور على كتب/);
+  const study = await (await get("/study/")).text();
+  assert.doesNotMatch(study, /class="book-card"/);
+  assert.doesNotMatch(page, /class="tile-list"/);
+  assert.equal((await get("/books/50001/preview?q=x")).status, 404);
   assert.match(await (await get("/books/grade/1/")).text(), /الصف ١/);
   assert.equal((await get("/books/50001/")).status, 200);
   const pdf = await get("/books/50001/preview", {
@@ -91,4 +113,23 @@ test("all 119 textbooks are available only from the pinned library", async () =>
   assert.equal((await get("/books/99999/preview")).status, 404);
   assert.equal((await get("/books/50001/preview", {}, {})).status, 503);
   assert.equal((await get("/admin/")).status, 403);
+  const gallery = await (await get("/covers/")).text();
+  assert.equal((gallery.match(/src="\/books\/\d+\/cover"/g) || []).length, 119);
+  const favorites = await (await get("/favorites/")).text();
+  assert.match(favorites, /id="favorite-status"/);
+  assert.match(favorites, /data-save-path="\/books\/50001\/"/);
+  const homeExtras = await (await get("/")).text();
+  assert.match(homeExtras, /id="resume"/);
+  assert.match(homeExtras, /href="\/videos\/"/);
+  assert.match(homeExtras, /كل كتبك ومذكراتك في مكان واحد/);
+  assert.match(homeExtras, /شنو اللي تدور عليه؟/);
+  const videos = await (await get("/videos/")).text();
+  assert.match(videos, /لا توجد فيديوهات منشورة حاليًا/);
+  assert.match(videos, /href="\/videos\/1\/islamic\/"/);
+  assert.equal((await get("/videos/1/islamic/")).status, 200);
+  assert.equal((await get("/videos/12/unknown/")).status, 404);
+  assert.equal((await get("/student.js")).status, 200);
+  for (const path of ["/about/", "/cookies/", "/rights/"]) {
+    assert.equal((await get(path)).status, 200);
+  }
 });
