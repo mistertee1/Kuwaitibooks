@@ -1,3 +1,4 @@
+import { healthy } from "./heartbeat.ts";
 import { enabled } from "./trial.ts";
 import samples from "./samples.json" with { type: "json" };
 // Separate entry point. Never expose management on the preview hostname.
@@ -25,6 +26,25 @@ export default {
           "Referrer-Policy": "no-referrer",
         },
       });
+    if (path === "/.well-known/staging-check") {
+      const allowed = req.method === "GET" && !new URL(req.url).search;
+      return new Response(null, {
+        status: !allowed
+          ? 404
+          : (await healthy(env.DB, Date.now()))
+            ? 204
+            : 503,
+        headers: {
+          "Cache-Control": "private, no-store",
+          "X-Robots-Tag": "noindex",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Content-Security-Policy":
+            "default-src 'none'; frame-ancestors 'none'",
+          "Referrer-Policy": "no-referrer",
+        },
+      });
+    }
     const response = await app.fetch(req, env, ctx);
     if (
       !response.headers.get("content-type")?.includes("text/html") ||

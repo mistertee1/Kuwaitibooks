@@ -1,3 +1,4 @@
+import { recordTick } from "./heartbeat.ts";
 // Staging-only cron. No public fetch handler, user input, book bucket or token.
 export interface Operations {
   ENVIRONMENT: string;
@@ -36,7 +37,16 @@ const snapshotKey = (time: number) =>
 export async function saveDay(env: Operations, time: number) {
   if (env.ENVIRONMENT !== "staging") throw Error("environment");
   const key = snapshotKey(time);
-  if (await env.VAULT.head(key)) return "exists";
+  const existing = await env.VAULT.head(key);
+  if (existing) {
+    if (
+      existing.size <= 0 ||
+      existing.size > 2_000_000 ||
+      existing.checksums.sha256?.byteLength !== 32
+    )
+      throw Error("snapshot metadata");
+    return "exists";
+  }
   const probe = await env.DB.prepare(schemaSQL).all<{
     name: string;
     type: string;
@@ -151,7 +161,14 @@ export async function tick(env: Operations, now: number) {
     backup,
     cleanup,
   };
-  await env.VAULT.put("health/latest.json", JSON.stringify(state));
+  try {
+    if (!(await env.VAULT.put("health/latest.json", JSON.stringify(state))))
+      throw Error("health write");
+  } catch {
+    await recordTick(env.DB, now, false);
+    throw Error("health write");
+  }
+  await recordTick(env.DB, now, ok);
   if (!ok) {
     await env.VAULT.put("health/last-error.json", JSON.stringify(state));
     console.error(JSON.stringify(state));
