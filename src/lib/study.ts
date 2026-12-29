@@ -136,7 +136,7 @@ function renderGroup(g: Group, slots: Map<Group, HTMLElement>) {
   for (const [key, title] of matching) {
     const models =
       key === "model-exam" ? ["النموذج الأول", "النموذج الثاني"] : [title];
-    for (const model of models) {
+    for (const [modelIndex, model] of models.entries()) {
       const row = add(files, "div");
       row.className = "study-row";
       row.dataset.keywords = searchable(
@@ -145,13 +145,48 @@ function renderGroup(g: Group, slots: Map<Group, HTMLElement>) {
       add(row, "strong", model);
       const choices = add(row, "div");
       for (const edition of parts(key)) {
-        add(choices, "span", editions[edition]);
+        const choice = add(choices, "span", editions[edition]);
+        if (document.documentElement.dataset.studyFiles) {
+          const subjectKey = g.subject === "math" ? "maths" : g.subject;
+          const part =
+            key === "model-exam" ? key + "-" + (modelIndex + 1) : key;
+          const suffix = edition === "single" ? part : part + "-" + edition;
+          const id =
+            "kuwaiti-books-" +
+            subjectKey +
+            "-" +
+            g.grade +
+            (g.track === "literary" ? "-lit" : "") +
+            "-s1-" +
+            suffix;
+          const prefix = "/api/v1/study/" + id;
+          const label = model + "، " + editions[edition] + "، " + name;
+          for (const [action, title] of [
+            ["preview", "معاينة"],
+            ["download", "تنزيل"],
+          ]) {
+            choice.append(document.createTextNode(" · "));
+            const a = document.createElement("a");
+            a.href = prefix + "/" + action;
+            a.textContent = title;
+            a.setAttribute("aria-label", title + " " + label);
+            choice.append(a);
+          }
+        }
       }
       const ready =
         g.grade === 12 &&
         g.subject === "biology" &&
         ["terms", "quick-revision"].includes(key);
-      add(row, "small", ready ? "للتدقيق العلمي" : "قيد المراجعة");
+      add(
+        row,
+        "small",
+        document.documentElement.dataset.studyFiles
+          ? "متاح للتجربة · قيد المراجعة العلمية"
+          : ready
+            ? "للتدقيق العلمي"
+            : "قيد المراجعة",
+      );
     }
   }
   panel.append(details);
@@ -281,7 +316,9 @@ function filterRows() {
   );
   counter.textContent = count ? "عدد الملفات · " + ar(count) : "";
   info.textContent = count
-    ? "يمكنك فتح الكتاب المدرسي المتاح. ملفات المذاكرة قيد المراجعة ولا تتاح للتنزيل بعد."
+    ? document.documentElement.dataset.studyFiles
+      ? "يمكنك معاينة ملفات المذاكرة وتنزيلها للتجربة. لا تزال قيد المراجعة العلمية."
+      : "يمكنك فتح الكتاب المدرسي المتاح. ملفات المذاكرة قيد المراجعة ولا تتاح للتنزيل بعد."
     : term.value === "2"
       ? "لم تُضف حزم الفصل الثاني بعد."
       : words.length
