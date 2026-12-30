@@ -453,3 +453,18 @@
 @media(prefers-reduced-motion:no-preference){.landing-hero,.stage{animation:kb-release-enter 180ms var(--ease-out)}.stage>div a,.book-card{transition:transform 160ms var(--ease-out)}.stage>div a:active{transform:scale(.97)}@keyframes kb-release-enter{from{opacity:.82;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
 
 .video-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:18px 0}.video-stats>div,.video-notice{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:16px}.video-stats strong,.video-stats span{display:block}.video-stats strong{font-size:1.6rem;color:var(--accent)}.video-lessons{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.video-lessons li{display:block}.book-cover span{margin-top:8px;font-weight:700;text-align:center}.book-card button.action,#resume-hide,#clear-device{width:auto;height:auto;font:inherit;min-height:44px;font-weight:700}.book-card button.action{flex:1}.book-card button[aria-pressed=true]{background:var(--tint)}#resume{margin-top:20px}#favorite-notes{margin-block:12px}
+
+/* Keep the save label and the paired zoom controls together on phones. */
+.line .picks button[data-save-path] {
+  width: auto;
+  padding-inline: 0.8rem;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .read-bar label { gap: 0.25rem; }
+  .read-bar input { width: 3rem; padding-inline: 0.1rem; }
+  .read-bar { gap: 0.24rem; padding-inline: 0.2rem; }
+}
+@media (max-width: 369px) {
+  .read-bar label { flex-basis: calc(100% - 6.5rem); justify-content: center; }
+}

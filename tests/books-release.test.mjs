@@ -189,7 +189,7 @@ test("isolated library validates its pin, public student routing always redirect
   assert.match(favorites, /data-save-path="\/books\/50001\/"/);
   const homeExtras = await (await get("/")).text();
   assert.match(homeExtras, /id="resume"/);
-  assert.match(homeExtras, /href="\/videos\/"/);
+  assert.doesNotMatch(homeExtras, /href="\/videos\/"/);
   assert.match(homeExtras, /كل مذكراتك في مكان واحد/);
   assert.match(homeExtras, /شنو اللي تدور عليه؟/);
   const videos = await (await get("/videos/")).text();
