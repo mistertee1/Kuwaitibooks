@@ -1,3 +1,4 @@
+import { gradeDescription, metaDescription, trail } from "./search-metadata.mjs";
 import { files, subjects, catalogue } from "./study-model.mjs";
 import { filename, studyTitle, gradeLabel, grades, subjectPath, esc } from "./seo-titles.mjs";
 import { studyRelease, deliver } from "./study-delivery.mjs";
@@ -40,11 +41,11 @@ export async function seoResponse(req,env){
  const records=r?available(r,m):[];
  const selected=rows.filter(x=>(!g||x.grade===Number(g[1]))&&available(x,m).length);
  const title=r?"مذكرات "+label(r)+" الفصل الأول":g?"مذكرات ومواد الصف "+grades[Number(g[1])]+" الفصل الأول":"صفوف ومواد المنهج الكويتي الفصل الأول";
- const description=r?("مذكرات "+label(r)+" في المنهج الكويتي للفصل الدراسي الأول. "+(records.length?"تصفّح "+records.length+" ملف PDF متاحًا بحسب نوع المذكرة.":"فهرس المادة، لم ترفع ملفاتها بعد.")+" كويتي بوكس."):"تصفح الصفوف والمواد الدراسية في الكويت للفصل الأول.";
+ const description=r?("مذكرات "+label(r)+" في المنهج الكويتي للفصل الدراسي الأول. "+(records.length?"تصفّح "+records.length+" ملف PDF متاحًا بحسب نوع المذكرة.":"فهرس المادة، لم ترفع ملفاتها بعد.")+" كويتي بوكس."):g ? gradeDescription(grades[Number(g[1])], selected) : metaDescription(p);
  const index=live&&(r?records.length>0:selected.some(x=>available(x,m).length));
  const nav=r?'<nav class="crumbs">'+breadcrumb(r).slice(0,-1).map(([name,path])=>link(path,name)).join(" › ")+'</nav>':'<nav class="crumbs">'+link("/","الرئيسية")+' › '+link("/grades","الصفوف")+'</nav>';
  const cards=r?(records.length?records.map(v=>{const t=studyTitle(v,subjects[v.subject]);return '<section class="course"><h2>'+esc(t)+'</h2><div class="picks">'+link("/study/"+v.slug+"/","معاينة "+t)+link("/pdf/"+filename(v),"تحميل PDF "+t)+'</div></section>';}).join(""):'<p>لم ترفع مذكرات هذه المادة بعد.</p>'):selected.map(x=>'<section class="course">'+link(subjectPath(x),label(x))+'<p>'+available(x,m).length+' ملفًا متاحًا</p></section>').join("");
  const main=nav+'<h1>'+esc(title)+'</h1><p>'+esc(description)+'</p>' +(r?'': '<div class="picks">'+[...new Set(rows.filter(x=>available(x,m).length).map(x=>x.grade))].map(n=>'<a '+([1,6,10].includes(n)?'id="'+({1:'primary',6:'middle',10:'secondary'})[n]+'" ':'')+'href="/grades/'+n+'">الصف '+grades[n]+'</a>').join(' ')+'</div>')+'<section class="group-list">'+cards+'</section>'+(r?'<h2>مواد الصف</h2><div class="picks">'+rows.filter(x=>x.grade===r.grade&&subjectPath(x)!==p&&available(x,m).length).map(x=>link(subjectPath(x),label(x))).join(" · ")+'</div>':"");
- const structured=r?[{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:breadcrumb(r).map(([name,path],i)=>({"@type":"ListItem",position:i+1,name,item:origin+path}))},{"@context":"https://schema.org","@type":"CollectionPage",name:title,description,url:origin+p,inLanguage:"ar-KW",mainEntity:{"@type":"ItemList",itemListElement:records.map((v,i)=>({"@type":"ListItem",position:i+1,item:{"@type":"Book",name:studyTitle(v,subjects[v.subject]),url:origin+"/pdf/"+filename(v),inLanguage:"ar"}}))}}]:[];
+ const structured=r?[{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:breadcrumb(r).map(([name,path],i)=>({"@type":"ListItem",position:i+1,name,item:origin+path}))},{"@context":"https://schema.org","@type":"CollectionPage",name:title,description,url:origin+p,inLanguage:"ar-KW",mainEntity:{"@type":"ItemList",itemListElement:records.map((v,i)=>({"@type":"ListItem",position:i+1,item:{"@type":"Book",name:studyTitle(v,subjects[v.subject]),url:origin+"/pdf/"+filename(v),inLanguage:"ar"}}))}}]:g ? trail([["الصفوف", "/grades"], ["الصف " + grades[Number(g[1])], p]]) : trail([["الصفوف", p]]);
  return send(200,html(p,{title,description,main,index,canonical:origin+p,structured}),"text/html; charset=utf-8",index);
 }

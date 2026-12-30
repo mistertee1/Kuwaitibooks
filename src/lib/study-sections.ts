@@ -41,7 +41,7 @@ export const subjects: Record<string, string> = {
   quran: "القرآن الكريم",
   balagha: "فنون البلاغة",
   geography: "الجغرافيا",
-  geology: "علم الأرض",
+  geology: "علم الأرض (الجيولوجيا)",
   nahw: "قواعد النحو والصرف",
   psychology: "علم النفس وعلم الاجتماع",
   kuwait: "الاجتماعيات",

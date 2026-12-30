@@ -1,3 +1,4 @@
+import { website, studyTrail } from "./search-metadata.mjs";
 import { introduction } from "./study-pages.mjs";
 import { maybeAdLayout } from "./ad-layout.mjs";
 import initial, { html } from "./public.mjs";
@@ -193,11 +194,11 @@ async function respond(req,env){
       send(308, null, "text/plain", { Location: u.origin + path });
     const indexable = env.ENVIRONMENT === "production" && env.SEO_PUBLIC === "true" && !u.search && p.startsWith("/study/");
     const indexing = {"X-Robots-Tag": indexable ? "index, follow" : "noindex"};
-    const render = (title, main, script = "") =>
-      send(200, html(p, { title, main, script, index: indexable }), "text/html; charset=utf-8", indexing);
+    const render = (title, main, script = "", structured = []) =>
+      send(200, html(p, { title, main, script, index: indexable, structured: indexable ? structured : [] }), "text/html; charset=utf-8", indexing);
     if (p === "/") {
       const index = env.ENVIRONMENT === "production" && env.SEO_PUBLIC === "true";
-      return send(200, html(p, {title:"مذكرات وملخصات المنهج الكويتي", description:"مذكرات وملخصات ونماذج اختبارات للمنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.", index, main:home()}), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
+      return send(200, html(p, {title:"مذكرات وملخصات المنهج الكويتي", description:"مذكرات وملخصات ونماذج اختبارات للمنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.", index, structured: index ? [website] : [], main:home()}), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
     }
     if (p === "/videos") return go("/videos/");
     if (p.startsWith("/videos/")) {
@@ -208,16 +209,16 @@ async function respond(req,env){
 
     if (p === "/study") return go("/study/");
     if (p === "/study/")
-      return render("أقسام المذاكرة", directory(), "/filters.js");
+      return render("أقسام المذاكرة", directory(), "/filters.js", studyTrail());
     if (p.startsWith("/study/")) {
       const part = p.slice(7).replace(/\/$/, ""),
         s = catalogue.find((i) => i.key === part);
       const v = files.get(part);
       if (s || v) {
         if (!p.endsWith("/")) return go(p + "/");
-        if (s) return render(s.label, sectionPage(s), "/filters.js");
+        if (s) return render(s.label + " للفصل الأول في الكويت", sectionPage(s), "/filters.js", studyTrail(s));
         const title = studyTitle(v, subjects[v.subject]);
-        return send(200, html(p, { title, description: title + ". " + introduction(v, ar), main: reader(v) + await reportControl(env) + '<p><a href="' + subjectPath(v) + '">جميع مذكرات المادة</a></p><p class="blurb">© 2026 شركة كويتي بوكس. جميع الحقوق محفوظة. يُمنع الاستخدام التجاري دون إذن كتابي.</p>', script: "/read.js", index: indexable }), "text/html; charset=utf-8", indexing);
+        return send(200, html(p, { title, description: title + ". " + introduction(v, ar), main: reader(v) + await reportControl(env) + '<p><a href="' + subjectPath(v) + '">جميع مذكرات المادة</a></p><p class="blurb">© 2026 شركة كويتي بوكس. جميع الحقوق محفوظة. يُمنع الاستخدام التجاري دون إذن كتابي.</p>', script: "/read.js", index: indexable, structured: indexable ? studyTrail(v, [title, p]) : [] }), "text/html; charset=utf-8", indexing);
       }
       return send(404, html("/404/"));
     }
