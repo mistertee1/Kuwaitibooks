@@ -298,3 +298,10 @@
 - Derive Arabic topic snippets from each document's own contents and body using a controlled vocabulary, with the actual page count. This is not a certification of syllabus alignment. Keep the unpopulated video plan reachable by its old URL only. No public ads, manuscript corrections, or textbook publication.
 - For this release only, the second page is a uniform index. Its blank footer rectangle, object references, and startxref were checked on all 1697 files. Append an incremental PDF revision at delivery time. Do not modify private originals. Preserve the page contents and QR codes. Repeat the geometry, raster and reference checks and regenerate study-pages.json on any input update before changing the manifest.
 - Local verification included 17 targeted tests, browser PDF.js on a 390px viewport with Miniflare R2 (grades 1, 11 and 12), full and split byte checks and a crawl of 7850 internal destinations including 1697 reader pages and 5091 PDF routes. Separate fitz renders passed for 1196 existing and 501 extra index pages. No inference of Google indexing or AdSense acceptance. Search Console and the ad review are separate account actions.
+
+## 2026-12-30 · Search result site icon
+
+- Reused the original emerald micro mark for 96 and 192 px PNGs, a 180 px Apple touch icon and an ICO with 16, 32 and 48 px entries. All public templates share the icon links.
+- On the canonical production host only, with SEO_PUBLIC enabled, the four exact asset URLs and the existing micro SVG allow indexing. Query variants, other assets and non-public configurations retain noindex.
+- Verified the unmodified study build against the live Worker SHA-256 before patching. All 28 release tests available in the local release workspace passed, including GET, HEAD, media types, dimensions, discovery from grades and public pages, and isolation. Confirmed the three embedded ICO dimensions independently.
+- Search result display depends on Google's recrawl and selection. No change to private study objects, account access, routes, or admin.

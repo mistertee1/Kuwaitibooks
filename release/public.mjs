@@ -203,7 +203,7 @@ export function html(path, view, allowIndex = false) {
     ? page[1].map(([heading, p]) => `<h2>${heading}</h2><p>${p}</p>`).join("")
     : "<p>تأكّد من العنوان أو ارجع إلى الصفحة الرئيسية.</p>";
   return protectStudyLinks(`<!doctype html><html lang="ar-KW" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${path === "/" ? '<meta name="google-adsense-account" content="ca-' + publisher + '">' : ""}<title>${attr(title)} | كويتي بوكس</title><meta name="robots" content="${(view?.index || (allowIndex && page)) ? "index, follow" : "noindex"}"><meta name="description" content="${attr(view?.description || "مذكرات وملخصات ونماذج اختبارات للمنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.")}"><link rel="canonical" href="${attr(view?.canonical || root + path)}">${view?.structured ? view.structured.map(data => '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>").join("") : ""}<link rel="preload" as="font" type="font/woff2" href="/400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/700.woff2" crossorigin><link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css"><script type="module" src="/student.js"></script>' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
+${path === "/" ? '<meta name="google-adsense-account" content="ca-' + publisher + '">' : ""}<title>${attr(title)} | كويتي بوكس</title><meta name="robots" content="${(view?.index || (allowIndex && page)) ? "index, follow" : "noindex"}"><meta name="description" content="${attr(view?.description || "مذكرات وملخصات ونماذج اختبارات للمنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.")}"><link rel="canonical" href="${attr(view?.canonical || root + path)}">${view?.structured ? view.structured.map(data => '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>").join("") : ""}<link rel="preload" as="font" type="font/woff2" href="/400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/700.woff2" crossorigin><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon"><link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png"><link rel="icon" href="/favicon.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css"><script type="module" src="/student.js"></script>' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
 <body><a href="#main" class="skip">انتقل للمحتوى</a><header><div class="wrap bar top"><a class="logo" href="/"><img width="164" height="54" src="/brand/horizontal.svg" alt="كويتي بوكس"><img width="164" height="54" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس"></a>
 <nav aria-label="القائمة الرئيسية">${view ? '<a href="/">الرئيسية</a><a href="/study/">المذكرات</a><a href="/favorites/">المفضلة</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
 <main id="main" class="wrap">${view ? view.main : path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${updatedPolicyPaths.has(path) ? policyUpdate : ""}${article}</article>`}</main>
@@ -215,6 +215,8 @@ const mime = {
   woff2: "font/woff2",
   webp: "image/webp",
   svg: "image/svg+xml",
+  ico: "image/x-icon",
+  png: "image/png",
 };
 export default {
   fetch(request, env = {}) {
@@ -258,6 +260,12 @@ export default {
       );
     if (Object.hasOwn(assets, path)) {
       headers["Cache-Control"] = "public, max-age=3600";
+      if (
+        env.ENVIRONMENT === "production" &&
+        env.SEO_PUBLIC === "true" &&
+        !u.search &&
+        ["/favicon.ico", "/favicon.png", "/favicon-96x96.png", "/apple-touch-icon.png", "/brand/micro.svg"].includes(path)
+      ) headers["X-Robots-Tag"] = "index, follow";
       return send(
         200,
         Uint8Array.from(atob(assets[path]), (c) => c.charCodeAt(0)),
