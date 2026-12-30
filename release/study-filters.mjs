@@ -1,12 +1,5 @@
-import { searchable } from "../src/lib/search.ts";
-import {
-  catalogue,
-  ar,
-  subjects,
-  tracks,
-  grades,
-  editions,
-} from "./study-model.mjs";
+import { studyMatcher } from "./study-query.mjs";
+import { catalogue, ar } from "./study-model.mjs";
 const $ = (s) => document.getElementById(s);
 const category = $("groups")?.dataset.category;
 const tiles = [...document.querySelectorAll(".tile")];
@@ -15,20 +8,6 @@ const shown = category
   : catalogue;
 const controls = [...document.querySelectorAll("#filters select")];
 const lookup = $("lookup");
-const aliases = {
-  it: "حاسوب حاسبات",
-  geology: "جيولوجيا",
-  english: "انجليزي انكليزي انكليزية english",
-  memo: "ملخص مذكرة مذكرات",
-  "question-bank": "بنك اسئلة",
-  "model-exam": "نموذج اختبار امتحان",
-  "past-exams": "اختبار سابق امتحانات سابقة",
-  "short-tests": "اختبار قصير",
-  "mind-maps": "خريطة ذهنية",
-  "language-functions": "language functions",
-  terms: "تعريف تعاريف",
-  "quick-revision": "مراجعات مراجعة",
-};
 const groups = shown.flatMap((s) => s.rows);
 const select = (k) => $("pick-" + k)?.value || "";
 const accepts = (r, g, t) =>
@@ -64,8 +43,8 @@ function draw() {
   for (const o of subject.options)
     o.hidden = o.disabled = !!o.value && !available.has(o.value);
   if (subject.value && !available.has(subject.value)) subject.value = "";
-  const q = searchable(lookup.value);
-  const words = q.split(" ").filter(Boolean);
+  const q = lookup.value.trim();
+  const matches = studyMatcher(q);
   const params = new URLSearchParams();
   for (const c of controls) if (c.value) params.set(c.name, c.value);
   const base = params.size ? "?" + params : "";
@@ -81,27 +60,11 @@ function draw() {
       const card = groupEls[i];
       let count = 0;
       r.choices.forEach((item, j) => {
-        const text = searchable(
-          [
-            s.label,
-            aliases[s.key],
-            subjects[r.subject],
-            aliases[r.subject],
-            r.title,
-            r.grade,
-            grades[r.grade],
-            tracks[r.track],
-            item.model,
-            editions[item.edition],
-          ].join(" "),
-        );
         const match =
           accepts(r, g, t) &&
           (!subject.value || r.subject === subject.value) &&
           (!v || item.edition === v) &&
-          words.every((w) => text.includes(w)) &&
-          (!q.includes("محلول") ||
-            item.edition === (q.includes("غير محلول") ? "unsolved" : "solved"));
+          matches(item);
         if (card) {
           const pick = card.querySelectorAll(".choice")[j];
           pick.hidden = !match;
