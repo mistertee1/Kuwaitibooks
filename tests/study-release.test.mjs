@@ -18,14 +18,16 @@ test("each directory link resolves to only its own grades, variants and download
   const front = await (await get("/")).text(),
     dir = await (await get("/study/")).text();
   assert.equal(catalogue.length, 9);
-  assert.equal(files.size, 1196);
+  assert.equal(files.size, 1697);
   assert.equal([...files.values()].filter((i) => i.grade === 12).length, 221);
   assert.equal([...files.values()].filter((i) => i.grade === 11).length, 253);
   for (const [grade, num] of Object.entries({
-    3: 24,
-    4: 41,
-    5: 31,
-    6: 71,
+    1: 108,
+    2: 108,
+    3: 108,
+    4: 106,
+    5: 107,
+    6: 131,
     7: 123,
     8: 131,
     9: 129,
@@ -35,7 +37,7 @@ test("each directory link resolves to only its own grades, variants and download
       [...files.values()].filter((r) => r.grade === Number(grade)).length,
       num,
     );
-  assert.equal(files.has("short-tests/4/common/math/solved"), false);
+  assert.equal(files.has("short-tests/4/common/math/solved"), true);
   assert.equal(files.has("short-tests/4/common/math/unsolved"), true);
   assert.equal(files.has("model-exam/7/common/science/2-unsolved"), false);
   const seen = new Set();
@@ -74,7 +76,6 @@ test("each directory link resolves to only its own grades, variants and download
     "/study/memo/11/science/math/1-solved/",
     "/download/other",
     "/preview/indexes/a",
-    "/books/test/",
   ])
     assert.equal((await get(bad)).status, 404);
   for (const bad of ["/admin/", "/api/v1/admin/analytics"])
@@ -283,7 +284,6 @@ test("study routes retain navigation to all five policies and contact", async ()
     "/study/",
     "/study/memo/",
     "/study/memo/12/science/biology/solved/",
-    "/books/",
     "/favorites/",
     "/videos/",
     ...policyPaths,
@@ -301,4 +301,32 @@ test("study routes retain navigation to all five policies and contact", async ()
       assert.match(markup, /آخر تحديث: <time datetime="2026-12-30">/);
     }
   }
+});
+
+test("public study pages and policies are indexable and do not expose books", async () => {
+  const env = { ENVIRONMENT: "production", SEO_PUBLIC: "true" };
+  for (const path of [
+    "/",
+    "/study/",
+    "/study/terms/",
+    "/study/terms/12/science/biology/single/",
+    "/rights/",
+    "/about/",
+    "/terms/",
+    "/privacy/",
+    "/cookies/",
+    "/method/",
+    "/contact/",
+  ]) {
+    const res = await get(path, env);
+    const text = await res.text();
+    assert.equal(res.status, 200, path);
+    assert.equal(res.headers.get("x-robots-tag"), "index, follow", path);
+    assert.ok(text.includes('name="robots" content="index, follow"'), path);
+    assert.ok(!text.includes('href="/books/'));
+    if (path.includes("biology")) assert.match(text, /© 2026 شركة كويتي بوكس/);
+    if (path === "/rights/") assert.match(text, /75 لسنة 2019/);
+  }
+  for (const path of ["/favorites/", "/study/?q=x", "/study/terms/?grade=12"])
+    assert.match((await get(path, env)).headers.get("x-robots-tag"), /noindex/);
 });

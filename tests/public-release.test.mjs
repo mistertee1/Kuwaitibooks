@@ -150,7 +150,7 @@ test("five updated policies have a date, common footer and truthful data disclos
     }
   }
   const privacy = await get("/privacy/").text();
-  assert.match(privacy, /المالك والمشغّل: كويتي بوكس/);
+  assert.match(privacy, /المالك والمشغّل: شركة كويتي بوكس/);
   assert.match(privacy, /Cloudflare D1/);
   assert.match(privacy, /mailto:contact@kuwaitibooks\.com/);
   assert.match(privacy, /المعاملة العمرية للأطفال لكل طلب إعلاني/);
