@@ -44,7 +44,9 @@ function restore() {
       : "";
   }
   lookup.value = (
-    new URLSearchParams(location.hash.slice(1)).get("q") || ""
+    new URLSearchParams(location.hash.slice(1)).get("q") ||
+    p.get("q") ||
+    ""
   ).slice(0, 65);
   draw();
 }

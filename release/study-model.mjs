@@ -16,6 +16,8 @@ export const grades = {
   5: "الخامس",
   4: "الرابع",
   3: "الثالث",
+  2: "الثاني",
+  1: "الأول",
 };
 export const tracks = { science: "علمي", literary: "أدبي", common: "مشترك" };
 export const editions = {

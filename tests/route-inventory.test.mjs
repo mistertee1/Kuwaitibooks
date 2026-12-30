@@ -54,6 +54,16 @@ test("120 subject and QR destinations respect the pinned PDF inventory", async (
   const sitemap = await (
     await get("/sitemap.xml", { ...env, SEO_PUBLIC: "true" })
   ).text();
+  assert.doesNotMatch(
+    sitemap,
+    /books\/grade|\/books\/|\/favorites\/|\/download\//,
+  );
+  assert.match(sitemap, /\/rights\//);
+  assert.equal(
+    new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]))
+      .size,
+    3545,
+  );
   for (const [p] of curriculum)
     assert.equal(sitemap.includes(root + p + "</loc>"), present.has(p));
   for (const item of files.values())

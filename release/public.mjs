@@ -15,7 +15,7 @@ const pages = {
       ],
       [
         "المحتوى والتواصل",
-        "نعمل على مراجعة المواد وتصحيحها وتوسيع تغطية المنهج. تظهر المواد المتاحة بالفعل في فهرس الموقع. للتصحيح أو الملاحظات تواصل عبر " + email + " أو <a href=\"/contact/\">صفحة التواصل</a>."
+        "جميع المذكرات ومواد المذاكرة من إعداد وتصميم شركة كويتي بوكس. نعمل على مراجعة المواد وتصحيحها وتوسيع تغطية المنهج. تظهر المواد المتاحة بالفعل في فهرس الموقع. للتصحيح أو الملاحظات تواصل عبر " + email + " أو <a href=\"/contact/\">صفحة التواصل</a>."
       ]
     ]
   ],
@@ -44,8 +44,8 @@ const pages = {
     "حقوق النشر وطلبات الإزالة",
     [
       [
-        "حقوق المواد",
-        "تبقى حقوق المواد والعلامات لأصحابها. نراجع حقوق النشر والمصادر ونعمل على عدم إتاحة المواد التي لا نملك حق نشرها. لا تعني إتاحة المادة تنازل صاحب الحق عن حقوقه."
+        "حقوق المذكرات ومواد المذاكرة",
+        "جميع المذكرات ومواد المذاكرة، المنشورة منها وغير المنشورة، من صنع شركة كويتي بوكس بالكامل، وجميع حقوقها محفوظة للشركة. يُسمح بقراءتها وتنزيلها للمذاكرة الشخصية. لا يجوز استخدامها تجارياً، ومن ذلك بيعها أو طباعتها للبيع أو إعادة نشرها بمقابل، إلا بإذن كتابي من الشركة. وسنقاضي كل من يخالف ذلك وفق القانون الكويتي، ومنه قانون حقوق المؤلف والحقوق المجاورة رقم 75 لسنة 2019. لطلب الإذن: " + email + "."
       ],
       [
         "طلبات الإزالة",
@@ -58,11 +58,11 @@ const pages = {
     ]
   ],
   "/method/": [
-    "كيف نراجع الكتب؟",
+    "كيف نراجع المذكرات؟",
     [
       [
         "المادة والطبعة",
-        "نطابق اسم الكتاب والصف والمسار والفصل مع بيانات الطبعة. وإذا كان الكتاب في جزأين نتحقق من الأجزاء والصفحات قبل إتاحته.",
+        "نتحقق من اسم المادة والصف والمسار والفصل الدراسي، ونراجع عناوين الوحدات وترتيب الموضوعات وأسئلة التدريب.",
       ],
       [
         "الحقوق والمحتوى",
@@ -70,7 +70,7 @@ const pages = {
       ],
       [
         "التجربة والتصحيح",
-        "نختبر فتح الكتاب والتنقّل بين صفحاته وتنزيله. إذا لاحظت خطأً يمكنك إبلاغنا باسم الكتاب والطبعة ورقم الصفحة من خلال <a href='/contact/'>صفحة التواصل</a>.",
+        "نختبر فتح الملف والتنقّل بين صفحاته وتنزيله. إذا لاحظت خطأً يمكنك إبلاغنا باسم الملف والطبعة ورقم الصفحة من خلال <a href='/contact/'>صفحة التواصل</a>.",
       ],
     ],
   ],
@@ -98,7 +98,7 @@ const pages = {
     [
       [
         "المالك والتواصل",
-        "المالك والمشغّل: كويتي بوكس. للاستفسارات وطلبات الخصوصية، راسل " + email + "."
+        "المالك والمشغّل: شركة كويتي بوكس. للاستفسارات وطلبات الخصوصية، راسل " + email + "."
       ],
       [
         "التصفح دون حساب",
@@ -151,7 +151,7 @@ const pages = {
       ],
       [
         "الاستخدام الشخصي والحقوق",
-        "يُسمح باستخدام المواد لأغراض المذاكرة الشخصية غير التجارية، مع مراعاة حقوق أصحابها. يُمنع إعادة نشر المواد أو بيعها دون إذن صاحب الحق. راجع <a href=\"/rights/\">حقوق النشر وطلبات الإزالة</a>."
+        "المذكرات ومواد المذاكرة، المنشورة وغير المنشورة، ملك لشركة كويتي بوكس. يُسمح باستخدامها للمذاكرة الشخصية غير التجارية. يُمنع استخدامها تجارياً أو إعادة نشرها إلا بإذن كتابي من الشركة، وسنقاضي كل من يخالف ذلك وفق القانون الكويتي. راجع <a href=\"/rights/\">حقوق النشر وطلبات الإزالة</a>."
       ],
       [
         "الاستخدام المقبول",
@@ -192,7 +192,8 @@ const protectStudyLinks = (markup) =>
       ? tag.slice(0, -1) + ' data-google-vignette="false">'
       : tag;
   });
-export function html(path, view) {
+export const information = Object.keys(pages);
+export function html(path, view, allowIndex = false) {
   const page = pages[path];
   const title =
     view?.title ??
@@ -202,9 +203,9 @@ export function html(path, view) {
     ? page[1].map(([heading, p]) => `<h2>${heading}</h2><p>${p}</p>`).join("")
     : "<p>تأكّد من العنوان أو ارجع إلى الصفحة الرئيسية.</p>";
   return protectStudyLinks(`<!doctype html><html lang="ar-KW" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${path === "/" ? '<meta name="google-adsense-account" content="ca-' + publisher + '">' : ""}<title>${attr(title)} | كويتي بوكس</title><meta name="robots" content="${view?.index ? "index, follow" : "noindex"}"><meta name="description" content="${attr(view?.description || "كويتي بوكس، كتب ومذكرات المنهج الكويتي.")}"><link rel="canonical" href="${attr(view?.canonical || root + path)}">${view?.structured ? view.structured.map(data => '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>").join("") : ""}<link rel="preload" as="font" type="font/woff2" href="/400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/700.woff2" crossorigin><link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css"><script type="module" src="/student.js"></script>' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
+${path === "/" ? '<meta name="google-adsense-account" content="ca-' + publisher + '">' : ""}<title>${attr(title)} | كويتي بوكس</title><meta name="robots" content="${(view?.index || (allowIndex && page)) ? "index, follow" : "noindex"}"><meta name="description" content="${attr(view?.description || "مذكرات وملخصات ونماذج اختبارات للمنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.")}"><link rel="canonical" href="${attr(view?.canonical || root + path)}">${view?.structured ? view.structured.map(data => '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>").join("") : ""}<link rel="preload" as="font" type="font/woff2" href="/400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/700.woff2" crossorigin><link rel="icon" href="/brand/micro.svg"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css"><script type="module" src="/student.js"></script>' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
 <body><a href="#main" class="skip">انتقل للمحتوى</a><header><div class="wrap bar top"><a class="logo" href="/"><img width="164" height="54" src="/brand/horizontal.svg" alt="كويتي بوكس"><img width="164" height="54" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس"></a>
-<nav aria-label="القائمة الرئيسية">${view ? '<a href="/">الرئيسية</a><a href="/books/">الكتب المدرسية</a><a href="/study/">المذكرات</a><a href="/videos/">دروس الفيديو</a><a href="/favorites/">المفضلة</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
+<nav aria-label="القائمة الرئيسية">${view ? '<a href="/">الرئيسية</a><a href="/study/">المذكرات</a><a href="/videos/">دروس الفيديو</a><a href="/favorites/">المفضلة</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
 <main id="main" class="wrap">${view ? view.main : path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${updatedPolicyPaths.has(path) ? policyUpdate : ""}${article}</article>`}</main>
 <footer><div class="wrap bar"><span>كويتي بوكس | نحو تجربة تعليمية أذكى.</span><nav aria-label="روابط إضافية"><a href="/about/">عن المنصة</a><a href="/privacy/">الخصوصية</a><a href="/terms/">شروط الاستخدام</a><a href="/cookies/">التخزين</a><a href="/rights/">حقوق النشر</a><a href="/contact/">التواصل</a></nav></div></footer></body></html>`);
 }
@@ -216,7 +217,7 @@ const mime = {
   svg: "image/svg+xml",
 };
 export default {
-  fetch(request) {
+  fetch(request, env = {}) {
     const u = new URL(request.url),
       path = u.pathname;
     const headers = {
@@ -263,8 +264,11 @@ export default {
         mime[path.split(".").pop()],
       );
     }
-    if (path === "/" || Object.hasOwn(pages, path))
-      return send(200, html(path));
+    if (path === "/" || Object.hasOwn(pages, path)) {
+      const index = path !== "/" && !u.search && env.ENVIRONMENT === "production" && env.SEO_PUBLIC === "true";
+      if (index) headers["X-Robots-Tag"] = "index, follow";
+      return send(200, html(path, undefined, index));
+    }
     if (Object.hasOwn(pages, path + "/")) {
       headers.Location = root + path + "/";
       return send(308);

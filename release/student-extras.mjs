@@ -1,7 +1,7 @@
 const $=(s)=>document.getElementById(s);
 function read(key, fallback) {try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}}
 function save(key, value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}
-const pathOK=(s)=>typeof s==="string"&&(/^\/books\/\d{5,8}\/$/.test(s)||/^\/study\/[a-z0-9-]+\/\d{1,2}\/[a-z-]+\/[a-z-]+\/[a-z0-9-]+\/$/.test(s));
+const pathOK=(s)=>typeof s==="string"&&(/^\/study\/[a-z0-9-]+\/\d{1,2}\/[a-z-]+\/[a-z-]+\/[a-z0-9-]+\/$/.test(s));
 const key="kb:production-favorites";
 let favorites=new Set(read(key,[]).filter(pathOK));
 for(const b of document.querySelectorAll("[data-save-path]")){
@@ -14,7 +14,7 @@ for(const b of document.querySelectorAll("[data-save-path]")){
 if(location.pathname==="/favorites/"){
   let count=0;
   for(const card of document.querySelectorAll("[data-favorite-card]")){card.hidden=!favorites.has(card.dataset.favoriteCard);if(!card.hidden)count++;}
-  const status=$("favorite-status");if(status)status.textContent=count?"الكتب والمذكرات التي حفظتها على هذا الجهاز":"ما حفظت أي ملف بعد.";
+  const status=$("favorite-status");if(status)status.textContent=count?"المذكرات التي حفظتها على هذا الجهاز":"ما حفظت أي ملف بعد.";
   const notes=$("favorite-notes");if(notes)for(const path of favorites)if(path.startsWith("/study/")){const a=document.createElement("a");a.className="action";a.href=path;a.setAttribute("data-google-vignette","false");const parts=path.split("/");a.textContent="مذكرة · الصف "+parts[3]+" · "+parts[5]+" · "+parts[6];notes.append(a);}
 }
 const recent=$("resume");
