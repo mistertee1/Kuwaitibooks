@@ -1,3 +1,4 @@
+import { supplement } from "./study-pages.mjs";
 import { files } from "./study-model.mjs";
 import { filename as originalFilename } from "./seo-titles.mjs";
 
@@ -67,23 +68,33 @@ export async function deliver(req, env, slug, download, canonical = false) {
   try {
     const info = (await studyRelease(env))?.get(slug);
     if (!info) return fail(503);
-    const { size, etag } = info;
+    const { size: original, etag } = info;
+    const footer = supplement(slug, original);
+    const size = original + footer.length;
     const header = req.headers.get("Range"),
       range = rangeFor(header, size);
     const object = "releases/s1/" + slug + ".pdf";
     const head = req.method === "HEAD";
-    const obj =
-      !range || head
-        ? await env.STUDY.head(object)
-        : await env.STUDY.get(object, {
-            onlyIf: { etagMatches: etag },
-            ...(header === null ? {} : { range }),
-          });
-    if (!obj || obj.size !== size || obj.etag !== etag) return fail(404);
+    const originalBytes =
+      range && !head
+        ? Math.max(0, Math.min(range.length, original - range.offset))
+        : 0;
+    const obj = !originalBytes
+      ? await env.STUDY.head(object)
+      : await env.STUDY.get(object, {
+          onlyIf: { etagMatches: etag },
+          ...(header === null
+            ? {}
+            : { range: { offset: range.offset, length: originalBytes } }),
+        });
+    if (!obj || obj.size !== original || obj.etag !== etag) return fail(404);
     if (!range) return fail(416, { "Content-Range": "bytes */" + size });
-    if (!head && !obj.body) return fail(404);
+    if (originalBytes && !obj.body) return fail(404);
     const filename = originalFilename(files.get(slug));
-    const index = canonical && env.ENVIRONMENT === "production" && env.SEO_PUBLIC === "true";
+    const index =
+      canonical &&
+      env.ENVIRONMENT === "production" &&
+      env.SEO_PUBLIC === "true";
     const headers = {
       "Content-Type": "application/pdf",
       "Content-Disposition":
@@ -93,7 +104,7 @@ export async function deliver(req, env, slug, download, canonical = false) {
       "X-Content-Type-Options": "nosniff",
       "Cache-Control": "private, no-store",
       "X-Robots-Tag": index ? "index, follow" : "noindex, nofollow, noarchive",
-      Link: '<https://kuwaitibooks.com/pdf/' + filename + '>; rel="canonical"',
+      Link: "<https://kuwaitibooks.com/pdf/" + filename + '>; rel="canonical"',
       "Cross-Origin-Resource-Policy": "same-origin",
       "Referrer-Policy": "no-referrer",
       "Content-Security-Policy":
@@ -102,7 +113,38 @@ export async function deliver(req, env, slug, download, canonical = false) {
     if (header !== null)
       headers["Content-Range"] =
         `bytes ${range.offset}-${range.offset + range.length - 1}/${size}`;
-    return new Response(head ? null : obj.body, {
+    let body = null;
+    if (!head) {
+      const tail = footer.subarray(
+        Math.max(0, range.offset - original),
+        Math.max(0, range.offset + range.length - original),
+      );
+      if (!tail.length) body = obj.body;
+      else if (!originalBytes) body = tail;
+      else {
+        // Keep Content-Length for PDF.js on Workers while streaming through R2.
+        const reader = obj.body.getReader();
+        const joined = new ReadableStream({
+          async pull(controller) {
+            const part = await reader.read();
+            if (part.done) {
+              controller.enqueue(tail);
+              controller.close();
+            } else controller.enqueue(part.value);
+          },
+          cancel(reason) {
+            return reader.cancel(reason);
+          },
+        });
+        if (typeof FixedLengthStream !== "undefined") {
+          const pipe = new FixedLengthStream(range.length);
+          // pipeTo propagates failures to the response and cancellation to R2.
+          joined.pipeTo(pipe.writable).catch(() => {});
+          body = pipe.readable;
+        } else body = joined;
+      }
+    }
+    return new Response(body, {
       status: header === null ? 200 : 206,
       headers,
     });

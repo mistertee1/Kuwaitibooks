@@ -1,3 +1,4 @@
+import { introduction } from "./study-pages.mjs";
 import { maybeAdLayout } from "./ad-layout.mjs";
 import initial, { html } from "./public.mjs";
 import {
@@ -82,7 +83,7 @@ const home =
     ["الثانوي", "secondary", [10, 11, 12]],
   ].map(([stage, key, nums]) => `<section class="stage"><a href="/grades#${key}"><img class="stage-art" src="/art/${key}.webp" width="80" height="80" alt=""><h3>${stage}</h3>${svg("chevron-left")}</a><div>${nums.map((n) => `<a href="/grades/${n}" aria-label="الصف ${n}">${n}</a>`).join("")}</div></section>`).join("")}</div></section>
 <section class="shelf" aria-labelledby="study-heading"><div class="line"><h2 id="study-heading">المذكرات وأقسام المذاكرة</h2><a href="/study/">كل الأقسام ${svg("arrow-left")}</a><a href="/grades">المذكرات حسب الصف والمادة</a></div>${tiles()}</section>
-<section class="external"><div><h2>دروس الفيديو</h2><p>تصفّح خطة الدروس حسب الصف والمادة.</p></div><a class="action primary" href="/videos/">دروس الفيديو</a></section><section class="external"><div><h2>تواصل معنا</h2><p>للاستفسارات أو طلب تصحيح مادة دراسية، تواصل مع فريق كويتي بوكس.</p></div><a class="action" href="/contact/">تواصل معنا</a></section>`;
+<section class="external"><div><h2>تواصل معنا</h2><p>للاستفسارات أو طلب تصحيح مادة دراسية، تواصل مع فريق كويتي بوكس.</p></div><a class="action" href="/contact/">تواصل معنا</a></section>`;
 const directory =
   () => `${crumbs(["أقسام المذاكرة"])}<div class="line"><h1>أقسام المذاكرة</h1><span>الفصل الدراسي الأول</span></div>
 <p class="blurb">حدّد صفك ومادتك، ثم اختر قسمًا لعرض ملفاته.</p>${filters(
@@ -115,6 +116,7 @@ const reader = (
   v,
 ) => `${crumbs([common, `<a id="go-back" href="/study/${v.key}/?grade=${v.grade}&amp;track=${v.track}&amp;subject=${v.subject}">${v.label}</a>`])}
  <div class="line"><div><h1>${studyTitle(v, subjects[v.subject])}</h1><p class="blurb">${gradeName(v.grade)} · ${v.grade >= 11 ? tracks[v.track] : "الفصل الأول"} · ${v.label} · ${editions[v.edition]}</p></div><div class="picks">${iconLink("/download/" + v.slug, "تنزيل", "download", "primary")}<button class="action" data-save-path="/study/${v.slug}/" aria-pressed="false">أضف للمفضلة</button></div></div>
+ <p class="blurb" data-study-topics>${introduction(v, ar)}</p>
  <div class="read-bar"><button id="prev" disabled aria-label="الصفحة السابقة">${svg("chevron-right")}</button>
  <label>صفحة <input id="pn" type="number" min="1" value="1" inputmode="numeric" disabled></label><span id="total"></span>
  <button id="next" disabled aria-label="الصفحة التالية">${svg("chevron-left")}</button>
@@ -215,7 +217,7 @@ async function respond(req,env){
         if (!p.endsWith("/")) return go(p + "/");
         if (s) return render(s.label, sectionPage(s), "/filters.js");
         const title = studyTitle(v, subjects[v.subject]);
-        return send(200, html(p, { title, description: title + " في المنهج الكويتي، قراءة وتنزيل PDF من كويتي بوكس.", main: reader(v) + await reportControl(env) + '<p><a href="' + subjectPath(v) + '">جميع مذكرات المادة</a></p><p class="blurb">© 2026 شركة كويتي بوكس. جميع الحقوق محفوظة. يُمنع الاستخدام التجاري دون إذن كتابي.</p>', script: "/read.js", index: indexable }), "text/html; charset=utf-8", indexing);
+        return send(200, html(p, { title, description: title + ". " + introduction(v, ar), main: reader(v) + await reportControl(env) + '<p><a href="' + subjectPath(v) + '">جميع مذكرات المادة</a></p><p class="blurb">© 2026 شركة كويتي بوكس. جميع الحقوق محفوظة. يُمنع الاستخدام التجاري دون إذن كتابي.</p>', script: "/read.js", index: indexable }), "text/html; charset=utf-8", indexing);
       }
       return send(404, html("/404/"));
     }
