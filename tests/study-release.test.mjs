@@ -330,3 +330,71 @@ test("public study pages and policies are indexable and do not expose books", as
   for (const path of ["/favorites/", "/study/?q=x", "/study/terms/?grade=12"])
     assert.match((await get(path, env)).headers.get("x-robots-tag"), /noindex/);
 });
+
+test("public pages share fetchable brand icons without opening other assets to indexing", async () => {
+  const prod = { ENVIRONMENT: "production", SEO_PUBLIC: "true" };
+  const icons = [
+    ["/favicon.ico", "image/x-icon", 0],
+    ["/favicon-96x96.png", "image/png", 96],
+    ["/favicon.png", "image/png", 192],
+    ["/apple-touch-icon.png", "image/png", 180],
+  ];
+  for (const path of [
+    "/",
+    "/grades",
+    "/grades/11",
+    "/grades/6",
+    "/study/",
+    "/privacy/",
+  ]) {
+    const page = await get(path, prod);
+    assert.equal(page.status, 200, path);
+    const html = await page.text();
+    for (const [href] of icons)
+      assert.ok(html.includes('href="' + href + '"'), path + " " + href);
+  }
+  for (const [path, mime, size] of icons) {
+    const res = await get(path, prod);
+    const data = Buffer.from(await res.arrayBuffer());
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("content-type"), mime);
+    assert.equal(res.headers.get("x-robots-tag"), "index, follow");
+    if (size) {
+      assert.equal(data.toString("hex", 0, 8), "89504e470d0a1a0a");
+      assert.equal(data.readUInt32BE(16), size);
+      assert.equal(data.readUInt32BE(20), size);
+    } else {
+      assert.equal(data.toString("hex", 0, 6), "000001000300");
+      assert.deepEqual([data[6], data[22], data[38]], [16, 32, 48]);
+    }
+    const head = await get(path, prod, { method: "HEAD" });
+    assert.equal(head.status, 200);
+    assert.equal(head.headers.get("content-type"), mime);
+    assert.equal(await head.text(), "");
+    for (const env of [
+      {},
+      { ...prod, ENVIRONMENT: "staging" },
+      { ...prod, SEO_PUBLIC: "false" },
+    ])
+      assert.equal(
+        (await get(path, env)).headers.get("x-robots-tag"),
+        "noindex",
+      );
+    assert.equal(
+      (await get(path + "?test=1", prod)).headers.get("x-robots-tag"),
+      "noindex",
+    );
+  }
+  assert.equal(
+    (await get("/brand/micro.svg", prod)).headers.get("x-robots-tag"),
+    "index, follow",
+  );
+  assert.equal(
+    (await get("/brand/horizontal.svg", prod)).headers.get("x-robots-tag"),
+    "noindex",
+  );
+  assert.equal(
+    (await get("/favicon.ico", prod, { method: "POST" })).status,
+    405,
+  );
+});

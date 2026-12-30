@@ -5,6 +5,10 @@ import { build } from "esbuild";
 
 export function publicAssets() {
   const files = {
+    "/favicon.ico": "public/favicon.ico",
+    "/favicon.png": "public/favicon.png",
+    "/favicon-96x96.png": "public/favicon-96x96.png",
+    "/apple-touch-icon.png": "public/apple-touch-icon.png",
     "/brand/horizontal.svg": "public/brand/horizontal.svg",
     "/brand/horizontal-reverse.svg": "public/brand/horizontal-reverse.svg",
     "/brand/micro.svg": "public/brand/micro.svg",
