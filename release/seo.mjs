@@ -1,3 +1,5 @@
+import {catalogMain} from "./catalog-cards.mjs";
+import {glyph} from "./catalog-icons.mjs";
 import { gradeDescription, metaDescription, trail } from "./search-metadata.mjs";
 import { files, subjects, catalogue } from "./study-model.mjs";
 import { filename, studyTitle, gradeLabel, grades, subjectPath, esc } from "./seo-titles.mjs";
@@ -11,7 +13,6 @@ const pdfs=new Map([...files.values()].map(v=>[filename(v),v]));
 if(pdfs.size!==files.size)throw Error("Duplicate PDF name");
 const available=(r,m)=>[...files.values()].filter(v=>m?.has(v.slug)&&v.grade===r.grade&&v.track===r.track&&v.subject===r.subject);
 const label=r=>subjects[r.subject]+" "+gradeLabel(r);
-const link=(p,t)=>'<a href="'+esc(p)+'">'+esc(t)+'</a>';
 const breadcrumb=(r)=>[["الرئيسية","/"],["الصفوف","/grades"],["الصف "+grades[r.grade],"/grades/"+r.grade],[label(r),subjectPath(r)]];
 const enabled=(env,m)=>env.ENVIRONMENT==="production"&&env.SEO_PUBLIC==="true"&&!!m;
 const secure={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"};
@@ -39,13 +40,14 @@ export async function seoResponse(req,env){
  const g=/^\/grades\/([1-9]|1[0-2])$/.exec(p),r=curriculum.get(p);
  if(!r&&!g&&p!=="/grades")return send(404,"");
  const records=r?available(r,m):[];
- const selected=rows.filter(x=>(!g||x.grade===Number(g[1]))&&available(x,m).length);
+ const active=rows.map(x=>[x,available(x,m).length]).filter(([,n])=>n);
+ const selected=active.map(([x])=>x).filter(x=>!g||x.grade===Number(g[1]));
  const title=r?"مذكرات "+label(r)+" الفصل الأول":g?"مذكرات ومواد الصف "+grades[Number(g[1])]+" الفصل الأول":"صفوف ومواد المنهج الكويتي الفصل الأول";
  const description=r?("مذكرات "+label(r)+" في المنهج الكويتي للفصل الدراسي الأول. "+(records.length?"تصفّح "+records.length+" ملف PDF متاحًا بحسب نوع المذكرة.":"فهرس المادة، لم ترفع ملفاتها بعد.")+" كويتي بوكس."):g ? gradeDescription(grades[Number(g[1])], selected) : metaDescription(p);
- const index=live&&(r?records.length>0:selected.some(x=>available(x,m).length));
- const nav=r?'<nav class="crumbs">'+breadcrumb(r).slice(0,-1).map(([name,path])=>link(path,name)).join(" › ")+'</nav>':'<nav class="crumbs">'+link("/","الرئيسية")+' › '+link("/grades","الصفوف")+'</nav>';
- const cards=r?(records.length?records.map(v=>{const t=studyTitle(v,subjects[v.subject]);return '<section class="course"><h2>'+esc(t)+'</h2><div class="picks">'+link("/study/"+v.slug+"/","معاينة "+t)+link("/pdf/"+filename(v),"تحميل PDF "+t)+'</div></section>';}).join(""):'<p>لم ترفع مذكرات هذه المادة بعد.</p>'):selected.map(x=>'<section class="course">'+link(subjectPath(x),label(x))+'<p>'+available(x,m).length+' ملفًا متاحًا</p></section>').join("");
- const main=nav+'<h1>'+esc(title)+'</h1><p>'+esc(description)+'</p>' +(r?'': '<div class="picks">'+[...new Set(rows.filter(x=>available(x,m).length).map(x=>x.grade))].map(n=>'<a '+([1,6,10].includes(n)?'id="'+({1:'primary',6:'middle',10:'secondary'})[n]+'" ':'')+'href="/grades/'+n+'">الصف '+grades[n]+'</a>').join(' ')+'</div>')+'<section class="group-list">'+cards+'</section>'+(r?'<h2>مواد الصف</h2><div class="picks">'+rows.filter(x=>x.grade===r.grade&&subjectPath(x)!==p&&available(x,m).length).map(x=>link(subjectPath(x),label(x))).join(" · ")+'</div>':"");
+ const index=live&&(r?records.length>0:selected.length>0);
+ const crumbs=r?breadcrumb(r).slice(0,-1):[["الرئيسية","/"],...(g?[["الصفوف","/grades"]]:[])];
+ const nav='<nav class="crumbs" aria-label="مسار الرجوع">'+crumbs.map(([name,path],i)=>'<a href="'+path+'">'+glyph(["house","library-big","graduation-cap"][i])+esc(name)+'</a>').join(glyph("chevron-left"))+'</nav>';
+ const main=catalogMain({r,grade:g?Number(g[1]):0,nav,title,records,active});
  const structured=r?[{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:breadcrumb(r).map(([name,path],i)=>({"@type":"ListItem",position:i+1,name,item:origin+path}))},{"@context":"https://schema.org","@type":"CollectionPage",name:title,description,url:origin+p,inLanguage:"ar-KW",mainEntity:{"@type":"ItemList",itemListElement:records.map((v,i)=>({"@type":"ListItem",position:i+1,item:{"@type":"Book",name:studyTitle(v,subjects[v.subject]),url:origin+"/pdf/"+filename(v),inLanguage:"ar"}}))}}]:g ? trail([["الصفوف", "/grades"], ["الصف " + grades[Number(g[1])], p]]) : trail([["الصفوف", p]]);
  return send(200,html(p,{title,description,main,index,canonical:origin+p,structured}),"text/html; charset=utf-8",index);
 }

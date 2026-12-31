@@ -357,3 +357,25 @@ article p {
 }
 
 main>article>a,main>p>a:only-child{display:inline-flex;align-items:center;min-height:44px}main>article,main>article a{overflow-wrap:anywhere}main>article a{max-width:100%}
+
+/* Shared navigation icons stay local and keep the visible Arabic labels. */
+.bar nav a,article .info-back,article h1 {display:inline-flex;align-items:center;gap:.4rem}
+.bar nav {gap:.35rem clamp(.8rem,1.7vw,1.55rem);flex-wrap:wrap;justify-content:center}
+.bar nav a {white-space:nowrap}
+.bar .glyph,article .glyph {display:inline-flex;flex:none;color:var(--accent)}
+.bar nav .glyph,article .info-back .glyph {width:1.15rem;height:1.15rem}
+.bar .glyph svg,article .glyph svg {width:100%;height:100%}
+article h1 {display:flex;gap:.75rem}
+article h1 .glyph {width:1em;height:1em}
+footer .bar {flex-wrap:wrap;gap:.4rem 1rem}
+@media(max-width:940px){
+ header .top {flex-wrap:wrap;gap:.35rem 1rem;padding-block:.5rem}
+ header .top nav {order:3;width:100%;border-top:1px solid var(--line);justify-content:space-evenly;gap:0}
+ header .top nav a {padding-inline:.25rem}
+ footer .bar {justify-content:center;text-align:center}
+}
+@media(max-width:620px){
+ header .top nav a {flex-direction:column;gap:.22rem;font-size:.8rem;line-height:1.4;padding:.55rem .12rem .18rem;min-width:44px}
+ header .top nav a .glyph {height:1.25rem;width:1.25rem}
+}
+@media(max-width:360px){header .top nav a{font-size:.73rem}}
