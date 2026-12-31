@@ -89,6 +89,48 @@ test("public inventory has distinct titles, descriptions, canonical URLs and lin
     const r = await get(path);
     assert.equal(r.status, 200, path);
     const html = await r.text();
+    assert.equal(
+      (html.match(/<template data-kb-slot="bottom"><\/template>/g) ?? [])
+        .length,
+      1,
+      path,
+    );
+    assert.doesNotMatch(
+      html,
+      /data-ad-placement=|adsbygoogle|googlesyndication/,
+    );
+    const preview = await get(path + "?preview=layout");
+    assert.equal(preview.status, 200, path);
+    assert.match(preview.headers.get("x-robots-tag"), /noindex/, path);
+    const demo = await preview.text();
+    assert.match(demo, /name="robots" content="noindex, nofollow"/, path);
+    assert.equal(
+      (demo.match(/data-ad-placement="bottom"/g) ?? []).length,
+      1,
+      path,
+    );
+    assert.ok(
+      demo.includes('rel="canonical" href="' + root + path + '"'),
+      path,
+    );
+    if (demo.includes('id="book-view"')) {
+      assert.doesNotMatch(
+        demo,
+        /kb-ad-dialog|data-ad-placement="(top|grid|side)"/,
+      );
+      assert.ok(
+        demo.indexOf('data-ad-placement="bottom"') >
+          demo.indexOf('id="reader-info"'),
+      );
+    }
+    if (
+      path === "/grades/12/common/arabic" ||
+      path === "/grades/12" ||
+      path === "/study/memo/"
+    ) {
+      for (const kind of ["top", "grid", "side", "bottom"])
+        assert.equal(demo.split('data-ad-placement="' + kind + '"').length, 2);
+    }
     const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     assert.ok(desc && title, path);

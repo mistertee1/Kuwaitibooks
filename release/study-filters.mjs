@@ -50,7 +50,8 @@ function draw() {
   const base = params.size ? "?" + params : "";
   const state =
     base + (q ? "#" + new URLSearchParams({ q: lookup.value }) : "");
-  history.replaceState(null, "", location.pathname + state);
+  const preview = document.querySelector(".kb-ad-preview-note");
+  if (!preview) history.replaceState(null, "", location.pathname + state);
   let total = 0,
     sections = 0;
   const groupEls = [...document.querySelectorAll(".course")];
@@ -85,6 +86,12 @@ function draw() {
       tile.querySelector(".count").textContent =
         ar(n) + (n === 1 ? " ملف" : n < 11 ? " ملفات" : " ملفًا");
     }
+  }
+  const ad = preview && document.querySelector("#groups .kb-ad-grid");
+  if (ad) {
+    const visible = groupEls.filter((el) => !el.hidden);
+    ad.hidden = visible.length < 9;
+    if (!ad.hidden && visible[7].nextElementSibling !== ad) visible[7].after(ad);
   }
   const parent = document.querySelector('.crumbs a[href^="/study/"]');
   if (parent) parent.href = "/study/" + base;

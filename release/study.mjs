@@ -3,8 +3,8 @@ import { searchEvent } from "./search-events.mjs";
 import { pairLink } from "./reviewed-pairs.mjs";
 import { website, studyTrail } from "./search-metadata.mjs";
 import { introduction } from "./study-pages.mjs";
-import { maybeAdLayout } from "./ad-layout.mjs";
-import initial, { html } from "./public.mjs";
+import { isLayoutDemo, maybeAdLayout } from "./ad-layout.mjs";
+import initial, { html, information } from "./public.mjs";
 import {
   catalogue,
   files,
@@ -141,9 +141,12 @@ export default {
   const path=new URL(req.url).pathname;
   if(path==="/api/v1/search-visit")return searchEvent(req,env).catch(()=>new Response(null,{status:503,headers:{"Cache-Control":"no-store"}}));
   if(path==="/api/v1/reports")return feedback(req,env).catch(()=>new Response(null,{status:503}));
-  const r=await respond(req,env);
-  if(activityEnabled(env)&&ctx?.waitUntil)ctx.waitUntil(record(req,env,r).catch(()=>{}));
-  return maybeAdLayout(req,env,r);
+  const demo=isLayoutDemo(req,env,information);
+  const source=demo && (path==="/grades"||path.startsWith("/grades/")||path==="/favorites/")
+    ?new Request(new URL(path,req.url),req):req;
+  const r=await respond(source,env);
+  if(!demo&&activityEnabled(env)&&ctx?.waitUntil)ctx.waitUntil(record(req,env,r).catch(()=>{}));
+  return maybeAdLayout(req,env,r,demo);
  }
 };
 async function respond(req,env){
