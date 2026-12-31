@@ -403,3 +403,38 @@ test("public pages share fetchable brand icons without opening other assets to i
     405,
   );
 });
+
+test("Continuous PDF controls and local assets are confined to study readers", async () => {
+  const slug = "memo/12/common/arabic/solved";
+  const page = await (await get("/study/" + slug + "/")).text();
+  for (const id of [
+    "pdf-frame",
+    "pn",
+    "total",
+    "pdf-index",
+    "find-bar",
+    "expand",
+    "book-view",
+    "pdf-pages",
+    "fit",
+    "prev",
+    "next",
+    "plus",
+    "minus",
+  ])
+    assert.equal(page.split('id="' + id + '"').length, 2, id);
+  assert.match(page, /href="\/preview\/memo\/12\/common\/arabic\/solved"/);
+  assert.ok(page.includes('href="/download/' + slug + '"'));
+  const directory = await (await get("/study/memo/")).text();
+  for (const file of ["/continuous.js", "/continuous.css"]) {
+    assert.ok(page.includes('"' + file + '"'));
+    assert.ok(!directory.includes(file));
+    const asset = await get(file);
+    assert.equal(asset.status, 200);
+    assert.match(
+      asset.headers.get("content-type"),
+      file.endsWith("css") ? /text\/css/ : /text\/javascript/,
+    );
+    assert.doesNotMatch(await asset.text(), /adsbygoogle|googlesyndication/);
+  }
+});

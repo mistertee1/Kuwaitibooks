@@ -27,6 +27,7 @@ export async function studyBuild() {
   for (const [out, entry] of [
     ["filters", "study-filters"],
     ["read", "study-reader"],
+    ["continuous", "continuous-reader"],
     ["student", "student-extras"],
   ]) {
     const compiled = await build({
@@ -40,6 +41,11 @@ export async function studyBuild() {
     "/study.css",
     "text/css; charset=utf-8",
     load("release/study.css") + "\n" + load("release/layout.css"),
+  );
+  add(
+    "/continuous.css",
+    "text/css; charset=utf-8",
+    load("release/continuous.css"),
   );
   for (const unit of ["pdf", "pdf.worker", "pdf.renderer"]) {
     const file = unit + ".min.mjs";
@@ -88,6 +94,14 @@ export async function studyBuild() {
     "copyright",
     "scroll-text",
     "video",
+    "list",
+    "search",
+    "arrow-up",
+    "arrow-down",
+    "maximize",
+    "minus",
+    "plus",
+    "x",
     "zoom-in",
     "zoom-out",
     "external-link",
