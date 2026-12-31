@@ -1,0 +1,1377 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "maths",
+  "subject_ar": "الرياضيات",
+  "grade": 3,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً بسكربت extract-primary.py من مصدرنا فقط: workspace/kuwait-solved-books/memos/maths-3-s1/data.json (4 فصول، 40 فكرة، 80 سؤالاً)؛ الحقائق من إجابات أسئلة كل فكرة بعد تنظيف، وإثراء كلمات مفتاحية فقط من bundle.json (terms) عند مطابقة عنوان الفكرة (6 محوراً). لا محتوى من خارج هذه الملفات.",
+  "rules": [
+    "الحقائق من إجابات مذكرتنا فقط، بأرقامها وصياغتها كما في المصدر بعد حذف HTML/SVG وبادئات الاختيار و«صح./خطأ.» وحذف التكرار؛ لا مصدر خارجي ولا اختلاق",
+    "حد أدنى 6 أحرف للحقيقة (مستوى ابتدائي مبسط قصير)؛ الفكرة بلا حقيقة صالحة تُحذف وتُعدّ في knownGaps والتقرير",
+    "variants.report فقرة مركبة من حقائق المحور نفسه، وvariants.simplified جملة قصيرة من أول حقيقة دون تغيير المعنى، وvariants.qa أزواج السؤال/الجواب الأصلية بعد تنظيف HTML فقط",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في مصدرنا فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وكل المراجع verified=false؛ لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة المذكرة النموذجية كما هي بعد تنظيف، لا نص كتاب حرفي؛ بعضها قصير أو جزء جملة لأنه إجابة سؤال امتحاني، ويحتاج مراجعة مختص قبل أي رفع عن draft",
+    "لا ادعاء اعتماد رسمي من الوزارة",
+    "حُذفت 8 فكرة لعدم وجود حقيقة صالحة (إجاباتها أقصر من 6 أحرف بعد التنظيف، كالأرقام والكلمات المفردة و«صحيحة.» المنفردة): القيمة المكانية إلى ١٠٠٠؛ الآلاف الكاملة والأعداد الكبيرة؛ التقريب لأقرب مئة؛ العدد المجهول في الجمع؛ الجمع دون ومع إعادة التسمية؛ الطرح إلى ١٠٠٠؛ ضرب ١ في عدد من رقمين؛ ضرب ٣ أعداد"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g3-common-maths-s1-1",
+      "lesson": "1",
+      "grade": 3,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الأعداد وقيمتها المكانية",
+      "unit": "الوحدة التعليمية الأولى",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths3-1-3",
+          "title": "قراءة الأعداد من ٥ و٦ أرقام",
+          "keywords": [
+            "قراءة",
+            "الأعداد",
+            "أرقام",
+            "قراءة وكتابة الأعداد"
+          ],
+          "canonicalFacts": [
+            "خمسة وأربعون ألفاً وواحد وعشرون",
+            "٩٩٩٩٩٩"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "خمسة وأربعون ألفاً وواحد وعشرون. ٩٩٩٩٩٩."
+            ],
+            "simplified": [
+              "خمسة وأربعون ألفاً وواحد وعشرون."
+            ],
+            "qa": [
+              "س: اكتب العدد ٤٥٠٢١ بالكلمات. — ج: خمسة وأربعون ألفاً وواحد وعشرون.",
+              "س: اختر: أكبر عدد من ٦ أرقام: أ) ١٠٠٠٠٠ ب) ٩٩٩٩٩٩ ج) ٩٠٠٠٠٠ د) ٥٥٥٥٥٥. — ج: ب) ٩٩٩٩٩٩."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد وقيمتها المكانية»، فكرة 3 «قراءة الأعداد من ٥ و٦ أرقام»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-1-4",
+          "title": "العد التجاوزي",
+          "keywords": [
+            "العد",
+            "التجاوزي",
+            "العد التجاوزي",
+            "أنماط العد",
+            "العد بالعشرات والمئات"
+          ],
+          "canonicalFacts": [
+            "٢٥٠، ٢٦٠",
+            "١٤٠٠، ١٥٠٠"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٢٥٠، ٢٦٠. ١٤٠٠، ١٥٠٠."
+            ],
+            "simplified": [
+              "٢٥٠، ٢٦٠."
+            ],
+            "qa": [
+              "س: أكمل العد التجاوزي بالعشرات: ٢٣٠، ٢٤٠، ........، ........ — ج: ٢٥٠، ٢٦٠.",
+              "س: أكمل العد بالمئات: ١٢٠٠، ١٣٠٠، ........، ........ — ج: ١٤٠٠، ١٥٠٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد وقيمتها المكانية»، فكرة 4 «العد التجاوزي»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-1-5",
+          "title": "مقارنة الأعداد",
+          "keywords": [
+            "مقارنة",
+            "الأعداد",
+            "قراءة وكتابة الأعداد"
+          ],
+          "canonicalFacts": [
+            "٨١٩٨ > ٦٣٤١"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٨١٩٨ > ٦٣٤١."
+            ],
+            "simplified": [
+              "٨١٩٨ > ٦٣٤١."
+            ],
+            "qa": [
+              "س: قارن بوضع < أو > أو = : ٨١٩٨ ........ ٦٣٤١ — ج: ٨١٩٨ > ٦٣٤١.",
+              "س: اختر: العدد الأكبر: أ) ٩٩٧ ب) ٦٣٤١ ج) ٨١٩٨ د) ١٠٠٠. — ج: ج) ٨١٩٨."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد وقيمتها المكانية»، فكرة 5 «مقارنة الأعداد»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-1-6",
+          "title": "ترتيب الأعداد",
+          "keywords": [
+            "ترتيب",
+            "الأعداد",
+            "قراءة وكتابة الأعداد"
+          ],
+          "canonicalFacts": [
+            "٨١٩٨، ٦٣٤١، ٩٩٧",
+            "٣١، ٤٦، ٨٣، ٩٤"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٨١٩٨، ٦٣٤١، ٩٩٧. ٣١، ٤٦، ٨٣، ٩٤."
+            ],
+            "simplified": [
+              "٨١٩٨، ٦٣٤١، ٩٩٧."
+            ],
+            "qa": [
+              "س: رتب الأعداد تنازلياً من الأكبر إلى الأصغر: ٦٣٤١، ٩٩٧، ٨١٩٨. — ج: ٨١٩٨، ٦٣٤١، ٩٩٧.",
+              "س: رتب تصاعدياً: ٤٦، ٩٤، ٨٣، ٣١. — ج: ٣١، ٤٦، ٨٣، ٩٤."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد وقيمتها المكانية»، فكرة 6 «ترتيب الأعداد»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-1-7",
+          "title": "التقريب لأقرب عشرة",
+          "keywords": [
+            "التقريب",
+            "لأقرب",
+            "عشرة",
+            "لأقرب عشرة",
+            "لأقرب مئة"
+          ],
+          "canonicalFacts": [
+            "٣٧٠، ٤٠"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٣٧٠، ٤٠."
+            ],
+            "simplified": [
+              "٣٧٠، ٤٠."
+            ],
+            "qa": [
+              "س: قرب إلى أقرب عشرة: ٣٦٧ ≈ ........ و٤٣ ≈ ........ — ج: ٣٧٠، ٤٠.",
+              "س: اختر: تقريب ٨٥ لأقرب عشرة: أ) ٨٠ ب) ٩٠ ج) ١٠٠ د) ٨٥. — ج: ب) ٩٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد وقيمتها المكانية»، فكرة 7 «التقريب لأقرب عشرة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-1-10",
+          "title": "مسائل الأعداد",
+          "keywords": [
+            "مسائل",
+            "الأعداد",
+            "قراءة وكتابة الأعداد"
+          ],
+          "canonicalFacts": [
+            "١٢ و١٠؛ لأن ١٢ + ١٠ = ٢٢ و١٢ − ١٠ = ٢",
+            "قيمة الرقمين ٥ و٤ تختلف باختلاف منزلتيهما"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١٢ و١٠؛ لأن ١٢ + ١٠ = ٢٢ و١٢ − ١٠ = ٢. قيمة الرقمين ٥ و٤ تختلف باختلاف منزلتيهما."
+            ],
+            "simplified": [
+              "١٢ و١٠؛ لأن ١٢ + ١٠ = ٢٢ و١٢ − ١٠ = ٢."
+            ],
+            "qa": [
+              "س: مسألة: عددان مجموعهما ٢٢ والفرق بينهما ٢، فما هما؟ — ج: ١٢ و١٠؛ لأن ١٢ + ١٠ = ٢٢ و١٢ − ١٠ = ٢.",
+              "س: صح أم خطأ: العدد ٢٥٤ هو نفس العدد ٢٤٥. — ج: خطأ؛ قيمة الرقمين ٥ و٤ تختلف باختلاف منزلتيهما."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد وقيمتها المكانية»، فكرة 10 «مسائل الأعداد»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g3-common-maths-s1-2",
+      "lesson": "2",
+      "grade": 3,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الجمع والطرح",
+      "unit": "الوحدة التعليمية الثانية",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths3-2-1",
+          "title": "أنماط الجمع",
+          "keywords": [
+            "أنماط",
+            "الجمع",
+            "أنماط العشرات والمئات",
+            "تقدير ناتج الجمع"
+          ],
+          "canonicalFacts": [
+            "٧٠٠، ٨٠٠",
+            "٨٠، ٦٠٠"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٧٠٠، ٨٠٠. ٨٠، ٦٠٠."
+            ],
+            "simplified": [
+              "٧٠٠، ٨٠٠."
+            ],
+            "qa": [
+              "س: أكمل باستخدام الأنماط: ٥٠٠ + ٢٠٠ = ........ و٢٠٠ + ٦٠٠ = ........ — ج: ٧٠٠، ٨٠٠.",
+              "س: أكمل: ٤٠ + ........ = ١٢٠ و........ + ٣٠٠ = ٩٠٠ — ج: ٨٠، ٦٠٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع والطرح»، فكرة 1 «أنماط الجمع»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-2-2",
+          "title": "أنماط الطرح",
+          "keywords": [
+            "أنماط",
+            "الطرح",
+            "أنماط العشرات والمئات",
+            "تقدير ناتج الطرح"
+          ],
+          "canonicalFacts": [
+            "٤، ٤٠، ٤٠٠، ٤٠٠٠"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٤، ٤٠، ٤٠٠، ٤٠٠٠."
+            ],
+            "simplified": [
+              "٤، ٤٠، ٤٠٠، ٤٠٠٠."
+            ],
+            "qa": [
+              "س: أكمل باستخدام الأنماط: ٨ − ٤ = ........ و٨٠ − ٤٠ = ........ و٨٠٠ − ٤٠٠ = ........ و٨٠٠٠ − ٤٠٠٠ = ........ — ج: ٤، ٤٠، ٤٠٠، ٤٠٠٠.",
+              "س: أكمل: ٩٠٠٠ − ٦٠٠٠ = ........ — ج: ٣٠٠٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع والطرح»، فكرة 2 «أنماط الطرح»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-2-3",
+          "title": "تقدير ناتج الجمع والطرح",
+          "keywords": [
+            "تقدير",
+            "ناتج",
+            "الجمع",
+            "والطرح",
+            "تقدير ناتج الجمع",
+            "تقدير ناتج الطرح"
+          ],
+          "canonicalFacts": [
+            "التقدير: ٤٠٠ + ٣٠٠ = ٧٠٠. الناتج الدقيق: ٦٨٢"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "التقدير: ٤٠٠ + ٣٠٠ = ٧٠٠. الناتج الدقيق: ٦٨٢."
+            ],
+            "simplified": [
+              "التقدير: ٤٠٠ + ٣٠٠ = ٧٠٠."
+            ],
+            "qa": [
+              "س: قدر ناتج ٤٢٩ + ٢٥٣ بالتقريب لأقرب مئة، ثم أوجد الناتج الدقيق. — ج: التقدير: ٤٠٠ + ٣٠٠ = ٧٠٠. الناتج الدقيق: ٦٨٢.",
+              "س: اختر: تقدير ٧٨٩ − ٣١٢ لأقرب مئة: أ) ٤٠٠ ب) ٥٠٠ ج) ١١٠٠ د) ٣٠٠. — ج: ب) ٥٠٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع والطرح»، فكرة 3 «تقدير ناتج الجمع والطرح»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-2-5",
+          "title": "جمع عددين إلى ١٠٠٠٠",
+          "keywords": [
+            "جمع",
+            "عددين",
+            "تقدير ناتج الجمع"
+          ],
+          "canonicalFacts": [
+            "١٤٢ + ٥٣ = ١٩٥ كيلوغراماً"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١٤٢ + ٥٣ = ١٩٥ كيلوغراماً."
+            ],
+            "simplified": [
+              "١٤٢ + ٥٣ = ١٩٥ كيلوغراماً."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٤٥٨٥ + ٢٣٦٧ = ........ — ج: ٦٩٥٢.",
+              "س: مسألة: وزن الأسد ١٤٢ كيلوغراماً ووزن النمر ٥٣ كيلوغراماً، فما وزن الأسد والنمر معاً؟ — ج: ١٤٢ + ٥٣ = ١٩٥ كيلوغراماً."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع والطرح»، فكرة 5 «جمع عددين إلى ١٠٠٠٠»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-2-6",
+          "title": "جمع ٣ أعداد",
+          "keywords": [
+            "جمع",
+            "أعداد",
+            "الأعداد الكاملة",
+            "تقدير ناتج الجمع"
+          ],
+          "canonicalFacts": [
+            "١٢ + ٥١ + ٩٦ = ١٥٩ صفحة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١٢ + ٥١ + ٩٦ = ١٥٩ صفحة."
+            ],
+            "simplified": [
+              "١٢ + ٥١ + ٩٦ = ١٥٩ صفحة."
+            ],
+            "qa": [
+              "س: مسألة: قرأت مريم ١٢ صفحة في اليوم الأول و٥١ في الثاني و٩٦ في الثالث، فكم صفحة قرأت؟ — ج: ١٢ + ٥١ + ٩٦ = ١٥٩ صفحة.",
+              "س: أوجد الناتج: ١٢٠ + ٢٣٠ + ٣٤٠ = ........ — ج: ٦٩٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع والطرح»، فكرة 6 «جمع ٣ أعداد»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-2-8",
+          "title": "الطرح إلى ١٠٠٠٠",
+          "keywords": [
+            "الطرح",
+            "تقدير ناتج الطرح"
+          ],
+          "canonicalFacts": [
+            "١٣٦٠ − ١١٣٠ = ٢٣٠ متراً"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١٣٦٠ − ١١٣٠ = ٢٣٠ متراً."
+            ],
+            "simplified": [
+              "١٣٦٠ − ١١٣٠ = ٢٣٠ متراً."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٤٥٨٥ − ٤٢٦٧ = ........ — ج: ٣١٨.",
+              "س: مسألة: طول الممر ١٣٦٠ متراً، قطع سعد ١١٣٠ متراً، فكم متراً تبقى ليصل نهاية الممر؟ — ج: ١٣٦٠ − ١١٣٠ = ٢٣٠ متراً."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع والطرح»، فكرة 8 «الطرح إلى ١٠٠٠٠»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-2-9",
+          "title": "الحساب الذهني",
+          "keywords": [
+            "الحساب",
+            "الذهني",
+            "الحساب الذهني",
+            "حساب ذهني"
+          ],
+          "canonicalFacts": [
+            "٥٠، ٥٠",
+            "١٤٠٠ − ٦٠٠ = ٨٠٠ بينما ١٤٠ − ٦٠ = ٨٠"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٥٠، ٥٠. ١٤٠٠ − ٦٠٠ = ٨٠٠ بينما ١٤٠ − ٦٠ = ٨٠."
+            ],
+            "simplified": [
+              "٥٠، ٥٠."
+            ],
+            "qa": [
+              "س: أوجد ذهنياً: ٦٧ − ١٧ = ........ و٨٠ − ٣٠ = ........ — ج: ٥٠، ٥٠.",
+              "س: صح أم خطأ: التعبير ١٤٠ − ٦٠ يمكن استخدامه لإيجاد ناتج ١٤٠٠ − ٦٠٠. — ج: خطأ؛ ١٤٠٠ − ٦٠٠ = ٨٠٠ بينما ١٤٠ − ٦٠ = ٨٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع والطرح»، فكرة 9 «الحساب الذهني»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-2-10",
+          "title": "خمّن وتحقّق",
+          "keywords": [
+            "خم",
+            "ن",
+            "وتحق",
+            "ق",
+            "خمّن وتحقّق"
+          ],
+          "canonicalFacts": [
+            "١٨ و١٢؛ لأن ١٨ + ١٢ = ٣٠ و١٨ − ١٢ = ٦"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١٨ و١٢؛ لأن ١٨ + ١٢ = ٣٠ و١٨ − ١٢ = ٦."
+            ],
+            "simplified": [
+              "١٨ و١٢؛ لأن ١٨ + ١٢ = ٣٠ و١٨ − ١٢ = ٦."
+            ],
+            "qa": [
+              "س: مسألة: عددان مجموعهما ٣٠ والفرق بينهما ٦، خمّن وتحقّق لإيجادهما. — ج: ١٨ و١٢؛ لأن ١٨ + ١٢ = ٣٠ و١٨ − ١٢ = ٦.",
+              "س: اختر: إذا كان ٤٠٥ + ٤٨٠ = ٨٨٥ فإن ٤٠٥ + ٤٨٠ ........ ٨٨٠ : أ) < ب) > ج) = د) لا يمكن. — ج: ب) >."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع والطرح»، فكرة 10 «خمّن وتحقّق»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g3-common-maths-s1-3",
+      "lesson": "3",
+      "grade": 3,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الضرب",
+      "unit": "الوحدة التعليمية الثالثة",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths3-3-1",
+          "title": "مفهوم الضرب",
+          "keywords": [
+            "مفهوم",
+            "الضرب",
+            "عبارة الضرب",
+            "حقائق الضرب"
+          ],
+          "canonicalFacts": [
+            "٣ × ٦ = ١٨"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٣ × ٦ = ١٨."
+            ],
+            "simplified": [
+              "٣ × ٦ = ١٨."
+            ],
+            "qa": [
+              "س: اكتب عبارة الضرب لثلاث مجموعات في كل منها ٦. — ج: ٣ × ٦ = ١٨.",
+              "س: اختر: ٤ مجموعات في كل منها ٥ تساوي: أ) ٩ ب) ٢٠ ج) ٤٥ د) ١. — ج: ب) ٢٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الضرب»، فكرة 1 «مفهوم الضرب»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-3-2",
+          "title": "الضرب في ٢ و٥",
+          "keywords": [
+            "الضرب",
+            "عبارة الضرب",
+            "حقائق الضرب"
+          ],
+          "canonicalFacts": [
+            "١٤، ٤٥",
+            "١٥، ٢٠"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١٤، ٤٥. ١٥، ٢٠."
+            ],
+            "simplified": [
+              "١٤، ٤٥."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٧ × ٢ = ........ و٩ × ٥ = ........ — ج: ١٤، ٤٥.",
+              "س: أكمل مضاعفات ٥: ٥، ١٠، ........، ........، ٢٥ — ج: ١٥، ٢٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الضرب»، فكرة 2 «الضرب في ٢ و٥»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-3-3",
+          "title": "الضرب في ١ وصفر",
+          "keywords": [
+            "الضرب",
+            "وصفر",
+            "عبارة الضرب",
+            "حقائق الضرب"
+          ],
+          "canonicalFacts": [
+            "يساوي صفراً"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "يساوي صفراً."
+            ],
+            "simplified": [
+              "يساوي صفراً."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٨ × ١ = ........ و٨ × ٠ = ........ — ج: ٨، ٠.",
+              "س: صح أم خطأ: أي عدد يضرب في صفر يساوي العدد نفسه. — ج: خطأ؛ يساوي صفراً."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الضرب»، فكرة 3 «الضرب في ١ وصفر»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-3-4",
+          "title": "الضرب في ٣ و٤",
+          "keywords": [
+            "الضرب",
+            "عبارة الضرب",
+            "حقائق الضرب"
+          ],
+          "canonicalFacts": [
+            "١٨، ٢٨",
+            "٨ × ٤ = ٣٢ قلماً"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١٨، ٢٨. ٨ × ٤ = ٣٢ قلماً."
+            ],
+            "simplified": [
+              "١٨، ٢٨."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٦ × ٣ = ........ و٧ × ٤ = ........ — ج: ١٨، ٢٨.",
+              "س: مسألة: في كل علبة ٤ أقلام، فكم قلماً في ٨ علب؟ — ج: ٨ × ٤ = ٣٢ قلماً."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الضرب»، فكرة 4 «الضرب في ٣ و٤»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-3-5",
+          "title": "الضرب في ٦ و٧",
+          "keywords": [
+            "الضرب",
+            "عبارة الضرب",
+            "حقائق الضرب"
+          ],
+          "canonicalFacts": [
+            "٤٨، ٤٢"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٤٨، ٤٢."
+            ],
+            "simplified": [
+              "٤٨، ٤٢."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٨ × ٦ = ........ و٦ × ٧ = ........ — ج: ٤٨، ٤٢.",
+              "س: اختر: ناتج ٩ × ٦: أ) ٤٥ ب) ٥٤ ج) ٦٣ د) ١٥. — ج: ب) ٥٤."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الضرب»، فكرة 5 «الضرب في ٦ و٧»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-3-6",
+          "title": "الضرب في ٨ و٩",
+          "keywords": [
+            "الضرب",
+            "عبارة الضرب",
+            "حقائق الضرب"
+          ],
+          "canonicalFacts": [
+            "٥٦، ٧٢"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٥٦، ٧٢."
+            ],
+            "simplified": [
+              "٥٦، ٧٢."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٧ × ٨ = ........ و٨ × ٩ = ........ — ج: ٥٦، ٧٢.",
+              "س: أكمل: ٩ × ........ = ٨١ — ج: ٩."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الضرب»، فكرة 6 «الضرب في ٨ و٩»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-3-7",
+          "title": "خاصية الإبدال",
+          "keywords": [
+            "خاصية",
+            "الإبدال",
+            "خاصية الإبدال",
+            "خاصية الواحد",
+            "خاصية الصفر"
+          ],
+          "canonicalFacts": [
+            "تغيير ترتيب العددين في الضرب لا يغير الناتج",
+            "كلاهما ٢٠"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "تغيير ترتيب العددين في الضرب لا يغير الناتج. كلاهما ٢٠."
+            ],
+            "simplified": [
+              "تغيير ترتيب العددين في الضرب لا يغير الناتج."
+            ],
+            "qa": [
+              "س: صح أم خطأ: ٦ × ٧ = ٧ × ٦. — ج: صحيحة؛ تغيير ترتيب العددين في الضرب لا يغير الناتج.",
+              "س: أوجد الناتج بطريقتين: ٥ × ٤ و٤ × ٥. — ج: كلاهما ٢٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الضرب»، فكرة 7 «خاصية الإبدال»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-3-8",
+          "title": "ترتيب العمليات",
+          "keywords": [
+            "ترتيب",
+            "العمليات",
+            "ترتيب العمليات"
+          ],
+          "canonicalFacts": [
+            "١١؛ نضرب أولاً ٤ × ٢ = ٨ ثم نجمع ٣ + ٨ = ١١",
+            "٥؛ ٣ × ٥ = ١٥ ثم ٢٠ − ١٥ = ٥"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١١؛ نضرب أولاً ٤ × ٢ = ٨ ثم نجمع ٣ + ٨ = ١١. ٥؛ ٣ × ٥ = ١٥ ثم ٢٠ − ١٥ = ٥."
+            ],
+            "simplified": [
+              "١١؛ نضرب أولاً ٤ × ٢ = ٨ ثم نجمع ٣ + ٨ = ١١."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٣ + ٤ × ٢ = ........ — ج: ١١؛ نضرب أولاً ٤ × ٢ = ٨ ثم نجمع ٣ + ٨ = ١١.",
+              "س: أوجد الناتج: ٢٠ − ٣ × ٥ = ........ — ج: ٥؛ ٣ × ٥ = ١٥ ثم ٢٠ − ١٥ = ٥."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الضرب»، فكرة 8 «ترتيب العمليات»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-3-9",
+          "title": "تكوين جدول لحل مسألة",
+          "keywords": [
+            "تكوين",
+            "جدول",
+            "لحل",
+            "مسألة",
+            "حل المسائل بتكوين جدول"
+          ],
+          "canonicalFacts": [
+            "٥، ١٠، ١٥، ٢٠، ٢٥، ٣٠؛ توفر ٣٠ ديناراً"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٥، ١٠، ١٥، ٢٠، ٢٥، ٣٠؛ توفر ٣٠ ديناراً."
+            ],
+            "simplified": [
+              "٥، ١٠، ١٥، ٢٠، ٢٥، ٣٠؛ توفر ٣٠ ديناراً."
+            ],
+            "qa": [
+              "س: مسألة: توفر سارة ٥ دنانير كل أسبوع، فكم توفر في ٦ أسابيع؟ كوّن جدولاً. — ج: ٥، ١٠، ١٥، ٢٠، ٢٥، ٣٠؛ توفر ٣٠ ديناراً.",
+              "س: أكمل جدول الضرب في ٣: ١ ← ٣، ٢ ← ٦، ٣ ← ........، ٤ ← ........ — ج: ٩، ١٢."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الضرب»، فكرة 9 «تكوين جدول لحل مسألة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-3-10",
+          "title": "مسائل ضرب",
+          "keywords": [
+            "مسائل",
+            "ضرب",
+            "عبارة الضرب",
+            "حقائق الضرب"
+          ],
+          "canonicalFacts": [
+            "٩ × ٧ = ٦٣ مقعداً"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٩ × ٧ = ٦٣ مقعداً."
+            ],
+            "simplified": [
+              "٩ × ٧ = ٦٣ مقعداً."
+            ],
+            "qa": [
+              "س: مسألة: في صف ٩ مقاعد وفي القاعة ٧ صفوف، فكم مقعداً في القاعة؟ — ج: ٩ × ٧ = ٦٣ مقعداً.",
+              "س: اختر: ضعف العدد ٩ هو: أ) ١١ ب) ١٨ ج) ٨١ د) ٩٠. — ج: ب) ١٨."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الضرب»، فكرة 10 «مسائل ضرب»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g3-common-maths-s1-4",
+      "lesson": "4",
+      "grade": 3,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الضرب والهندسة والقياس",
+      "unit": "الوحدة التعليمية الرابعة",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths3-4-1",
+          "title": "الضرب في ١٠ و١٠٠ ومضاعفاتهما",
+          "keywords": [
+            "الضرب",
+            "ومضاعفاتهما",
+            "الضرب في ١٠ و١٠٠",
+            "ضرب ١×٢ و١×٣ وضرب ٣ أعداد"
+          ],
+          "canonicalFacts": [
+            "٧٠، ٧٠٠، ١٢٠"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٧٠، ٧٠٠، ١٢٠."
+            ],
+            "simplified": [
+              "٧٠، ٧٠٠، ١٢٠."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٧ × ١٠ = ........ و٧ × ١٠٠ = ........ و٣٠ × ٤ = ........ — ج: ٧٠، ٧٠٠، ١٢٠.",
+              "س: اختر: ناتج ٦ × ٥٠: أ) ٣٠ ب) ٣٠٠ ج) ٥٦ د) ٣٠٠٠. — ج: ب) ٣٠٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الضرب والهندسة والقياس»، فكرة 1 «الضرب في ١٠ و١٠٠ ومضاعفاتهما»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-4-3",
+          "title": "ضرب ١ في عدد من ٣ أرقام",
+          "keywords": [
+            "ضرب",
+            "أرقام",
+            "الضرب في ١٠ و١٠٠",
+            "ضرب ١×٢ و١×٣ وضرب ٣ أعداد"
+          ],
+          "canonicalFacts": [
+            "٢٥٦ × ٤ = ١٠٢٤ فلساً"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٢٥٦ × ٤ = ١٠٢٤ فلساً."
+            ],
+            "simplified": [
+              "٢٥٦ × ٤ = ١٠٢٤ فلساً."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ١٢٤ × ٣ = ........ — ج: ٣٧٢.",
+              "س: مسألة: ثمن الكتاب ٢٥٦ فلساً، فما ثمن ٤ كتب؟ — ج: ٢٥٦ × ٤ = ١٠٢٤ فلساً."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الضرب والهندسة والقياس»، فكرة 3 «ضرب ١ في عدد من ٣ أرقام»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-4-5",
+          "title": "المجسمات",
+          "keywords": [
+            "المجسمات",
+            "المجسم",
+            "الضرب",
+            "وضرب",
+            "الأوجه",
+            "الرؤوس"
+          ],
+          "canonicalFacts": [
+            "٦ أوجه، ١٢ حرفاً، ٨ رؤوس",
+            "الأسطوانة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٦ أوجه، ١٢ حرفاً، ٨ رؤوس. الأسطوانة."
+            ],
+            "simplified": [
+              "٦ أوجه، ١٢ حرفاً، ٨ رؤوس."
+            ],
+            "qa": [
+              "س: عدد أوجه المكعب وأحرفه ورؤوسه. — ج: ٦ أوجه، ١٢ حرفاً، ٨ رؤوس.",
+              "س: أكمل: المجسم الذي له وجهان دائريان وسطح منحني هو ........ — ج: الأسطوانة."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الضرب والهندسة والقياس»، فكرة 5 «المجسمات»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-4-6",
+          "title": "الأشكال المستوية",
+          "keywords": [
+            "الأشكال",
+            "المستوية",
+            "الأشكال المستوية",
+            "أنماط الأشكال"
+          ],
+          "canonicalFacts": [
+            "المربع",
+            "المثلث ٣، المستطيل ٤، الخماسي ٥"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "المربع. المثلث ٣، المستطيل ٤، الخماسي ٥."
+            ],
+            "simplified": [
+              "المربع."
+            ],
+            "qa": [
+              "س: اختر: شكل رباعي جميع أضلاعه متساوية وزواياه قائمة: أ) المثلث ب) المربع ج) الدائرة د) شبه المنحرف. — ج: ب) المربع.",
+              "س: عدد أضلاع المثلث والمستطيل والخماسي. — ج: المثلث ٣، المستطيل ٤، الخماسي ٥."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الضرب والهندسة والقياس»، فكرة 6 «الأشكال المستوية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-4-7",
+          "title": "حركة الأشكال",
+          "keywords": [
+            "حركة",
+            "الأشكال",
+            "الأشكال المستوية",
+            "أنماط الأشكال"
+          ],
+          "canonicalFacts": [
+            "الانزلاق (الانتقال)",
+            "انعكاس"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "الانزلاق (الانتقال). انعكاس."
+            ],
+            "simplified": [
+              "الانزلاق (الانتقال)."
+            ],
+            "qa": [
+              "س: اكتب المصطلح: حركة الشكل دون تدويره أو قلبه. — ج: الانزلاق (الانتقال).",
+              "س: اختر: قلب الشكل حول خط يسمى: أ) انزلاق ب) انعكاس ج) دوران د) تكبير. — ج: ب) انعكاس."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الضرب والهندسة والقياس»، فكرة 7 «حركة الأشكال»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-4-8",
+          "title": "المحيط",
+          "keywords": [
+            "المحيط",
+            "محيط الشكل"
+          ],
+          "canonicalFacts": [
+            "المحيط = ٨ + ٥ + ٨ + ٥ = ٢٦ سم",
+            "٧ × ٤ = ٢٨ سم"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "المحيط = ٨ + ٥ + ٨ + ٥ = ٢٦ سم. ٧ × ٤ = ٢٨ سم."
+            ],
+            "simplified": [
+              "المحيط = ٨ + ٥ + ٨ + ٥ = ٢٦ سم."
+            ],
+            "qa": [
+              "س: أوجد محيط مستطيل طوله ٨ سم وعرضه ٥ سم. — ج: المحيط = ٨ + ٥ + ٨ + ٥ = ٢٦ سم.",
+              "س: مسألة: مربع طول ضلعه ٧ سم، فما محيطه؟ — ج: ٧ × ٤ = ٢٨ سم."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الضرب والهندسة والقياس»، فكرة 8 «المحيط»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-4-9",
+          "title": "المساحة",
+          "keywords": [
+            "المساحة",
+            "مساحة المستطيل والمربع"
+          ],
+          "canonicalFacts": [
+            "٥ × ٣ = ١٥ وحدة مربعة",
+            "٣٦ سم مربعة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٥ × ٣ = ١٥ وحدة مربعة. ٣٦ سم مربعة."
+            ],
+            "simplified": [
+              "٥ × ٣ = ١٥ وحدة مربعة."
+            ],
+            "qa": [
+              "س: أوجد مساحة مستطيل طوله ٥ وحدات وعرضه ٣ وحدات. — ج: ٥ × ٣ = ١٥ وحدة مربعة.",
+              "س: اختر: مساحة مربع طول ضلعه ٦ سم: أ) ١٢ ب) ٢٤ ج) ٣٦ د) ٦ سم مربعة. — ج: ج) ٣٦ سم مربعة."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الضرب والهندسة والقياس»، فكرة 9 «المساحة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths3-4-10",
+          "title": "أبحث عن النمط",
+          "keywords": [
+            "أبحث",
+            "النمط",
+            "الضرب",
+            "وضرب",
+            "الأوجه",
+            "الرؤوس"
+          ],
+          "canonicalFacts": [
+            "٤٨؛ كل عدد ضعف الذي قبله",
+            "٥، ١٠، ١٥، ٢٠، ٢٥؛ العدد الخامس ٢٥"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٤٨؛ كل عدد ضعف الذي قبله. ٥، ١٠، ١٥، ٢٠، ٢٥؛ العدد الخامس ٢٥."
+            ],
+            "simplified": [
+              "٤٨؛ كل عدد ضعف الذي قبله."
+            ],
+            "qa": [
+              "س: أكمل النمط: ٣، ٦، ١٢، ٢٤، ........ — ج: ٤٨؛ كل عدد ضعف الذي قبله.",
+              "س: مسألة: نمط يبدأ ٥ ثم يزيد ٥ كل مرة، فما العدد الخامس؟ — ج: ٥، ١٠، ١٥، ٢٠، ٢٥؛ العدد الخامس ٢٥."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الضرب والهندسة والقياس»، فكرة 10 «أبحث عن النمط»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 32,
+  "canonicalFactsCount": 48
+}

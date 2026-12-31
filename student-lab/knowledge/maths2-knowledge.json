@@ -1,0 +1,1427 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "maths",
+  "subject_ar": "الرياضيات",
+  "grade": 2,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً بسكربت extract-primary.py من مصدرنا فقط: workspace/kuwait-solved-books/memos/maths-2-s1/data.json (4 فصول، 40 فكرة، 80 سؤالاً)؛ الحقائق من إجابات أسئلة كل فكرة بعد تنظيف، وإثراء كلمات مفتاحية فقط من bundle.json (terms) عند مطابقة عنوان الفكرة (8 محوراً). لا محتوى من خارج هذه الملفات.",
+  "rules": [
+    "الحقائق من إجابات مذكرتنا فقط، بأرقامها وصياغتها كما في المصدر بعد حذف HTML/SVG وبادئات الاختيار و«صح./خطأ.» وحذف التكرار؛ لا مصدر خارجي ولا اختلاق",
+    "حد أدنى 6 أحرف للحقيقة (مستوى ابتدائي مبسط قصير)؛ الفكرة بلا حقيقة صالحة تُحذف وتُعدّ في knownGaps والتقرير",
+    "variants.report فقرة مركبة من حقائق المحور نفسه، وvariants.simplified جملة قصيرة من أول حقيقة دون تغيير المعنى، وvariants.qa أزواج السؤال/الجواب الأصلية بعد تنظيف HTML فقط",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في مصدرنا فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وكل المراجع verified=false؛ لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة المذكرة النموذجية كما هي بعد تنظيف، لا نص كتاب حرفي؛ بعضها قصير أو جزء جملة لأنه إجابة سؤال امتحاني، ويحتاج مراجعة مختص قبل أي رفع عن draft",
+    "لا ادعاء اعتماد رسمي من الوزارة",
+    "حُذفت 8 فكرة لعدم وجود حقيقة صالحة (إجاباتها أقصر من 6 أحرف بعد التنظيف، كالأرقام والكلمات المفردة و«صحيحة.» المنفردة): الأنماط؛ الآحاد والعشرات؛ القيمة المكانية؛ الطرح إلى ٢٠؛ العلاقة بين الجمع والطرح؛ النصف؛ الثلث والربع؛ التقويم"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g2-common-maths-s1-1",
+      "lesson": "1",
+      "grade": 2,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الأعداد والأنماط",
+      "unit": "الوحدة التعليمية الأولى",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths2-1-1",
+          "title": "الموقع في الفراغ",
+          "keywords": [
+            "الموقع",
+            "الفراغ",
+            "يمين",
+            "وتحت",
+            "وقراءة",
+            "آحاد"
+          ],
+          "canonicalFacts": [
+            "داخل، على"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "داخل، على."
+            ],
+            "simplified": [
+              "داخل، على."
+            ],
+            "qa": [
+              "س: اختر: الكتاب على الطاولة، فالكتاب ........ الطاولة: أ) تحت ب) فوق ج) خلف د) داخل. — ج: ب) فوق.",
+              "س: أكمل: القلم في العلبة، فالقلم ........ العلبة، والصورة على الحائط فهي ........ الحائط. — ج: داخل، على."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد والأنماط»، فكرة 1 «الموقع في الفراغ»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-1-3",
+          "title": "التمثيلات البيانية",
+          "keywords": [
+            "التمثيلات",
+            "البيانية",
+            "يمين",
+            "وتحت",
+            "وقراءة",
+            "آحاد"
+          ],
+          "canonicalFacts": [
+            "التفاح",
+            "٦ + ٤ = ١٠ كرات"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "التفاح. ٦ + ٤ = ١٠ كرات."
+            ],
+            "simplified": [
+              "التفاح."
+            ],
+            "qa": [
+              "س: في تمثيل بياني: التفاح ٥ والموز ٣، اختر الأكثر: أ) الموز ب) التفاح ج) متساويان د) لا نعرف. — ج: ب) التفاح.",
+              "س: مسألة: في التمثيل: كرات حمراء ٦ وزرقاء ٤، كم كرة في الكل؟ — ج: ٦ + ٤ = ١٠ كرات."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد والأنماط»، فكرة 3 «التمثيلات البيانية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-1-6",
+          "title": "الاسم اللفظي والعدد ١٠٠",
+          "keywords": [
+            "الاسم",
+            "اللفظي",
+            "والعدد",
+            "الاسم اللفظي",
+            "الاسم اللفظي والعدد ١٠٠"
+          ],
+          "canonicalFacts": [
+            "اثنان وثلاثون، ٤",
+            "١٠ عشرات"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "اثنان وثلاثون، ٤. ١٠ عشرات."
+            ],
+            "simplified": [
+              "اثنان وثلاثون، ٤."
+            ],
+            "qa": [
+              "س: اكتب العدد ٣٢ بالكلمات، والعدد أربعة بالرمز. — ج: اثنان وثلاثون، ٤.",
+              "س: اختر: العدد ١٠٠ يساوي: أ) ١٠ آحاد ب) ١٠ عشرات ج) عشرة واحدة د) ١٠٠ عشرة. — ج: ب) ١٠ عشرات."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد والأنماط»، فكرة 6 «الاسم اللفظي والعدد ١٠٠»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-1-7",
+          "title": "العد التسلسلي",
+          "keywords": [
+            "العد",
+            "التسلسلي",
+            "العد التسلسلي",
+            "يمين",
+            "وتحت",
+            "وقراءة"
+          ],
+          "canonicalFacts": [
+            "٥٠، ٥١",
+            "٥٠، ٦٠"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٥٠، ٥١. ٥٠، ٦٠."
+            ],
+            "simplified": [
+              "٥٠، ٥١."
+            ],
+            "qa": [
+              "س: أكمل العد: ٤٨، ٤٩، ........، ........، ٥٢ — ج: ٥٠، ٥١.",
+              "س: أكمل العد بالعشرات: ٣٠، ٤٠، ........، ........، ٧٠ — ج: ٥٠، ٦٠."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد والأنماط»، فكرة 7 «العد التسلسلي»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-1-8",
+          "title": "مقارنة الأعداد",
+          "keywords": [
+            "مقارنة",
+            "الأعداد",
+            "يمين",
+            "وتحت",
+            "وقراءة",
+            "آحاد"
+          ],
+          "canonicalFacts": [
+            "٥٧ > ٥٥ ، ٩ < ٩٠"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٥٧ > ٥٥ ، ٩ < ٩٠."
+            ],
+            "simplified": [
+              "٥٧ > ٥٥ ، ٩ < ٩٠."
+            ],
+            "qa": [
+              "س: قارن بوضع < أو > أو = : ٥٧ ........ ٥٥ ، ٩ ........ ٩٠ — ج: ٥٧ > ٥٥ ، ٩ < ٩٠.",
+              "س: اختر: العدد الأكبر: أ) ٦٤ ب) ٤٦ ج) ٩٩ د) ١٩. — ج: ج) ٩٩."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد والأنماط»، فكرة 8 «مقارنة الأعداد»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-1-9",
+          "title": "ترتيب الأعداد",
+          "keywords": [
+            "ترتيب",
+            "الأعداد",
+            "يمين",
+            "وتحت",
+            "وقراءة",
+            "آحاد"
+          ],
+          "canonicalFacts": [
+            "٣١، ٤٦، ٨٣، ٩٤",
+            "٧٢، ٥٢، ٢٧، ٢٥"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٣١، ٤٦، ٨٣، ٩٤. ٧٢، ٥٢، ٢٧، ٢٥."
+            ],
+            "simplified": [
+              "٣١، ٤٦، ٨٣، ٩٤."
+            ],
+            "qa": [
+              "س: رتب تصاعدياً من الأصغر إلى الأكبر: ٤٦، ٩٤، ٣١، ٨٣. — ج: ٣١، ٤٦، ٨٣، ٩٤.",
+              "س: رتب تنازلياً من الأكبر إلى الأصغر: ٢٥، ٧٢، ٥٢، ٢٧. — ج: ٧٢، ٥٢، ٢٧، ٢٥."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد والأنماط»، فكرة 9 «ترتيب الأعداد»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-1-10",
+          "title": "التقدير والزوجي والفردي",
+          "keywords": [
+            "التقدير",
+            "والزوجي",
+            "والفردي",
+            "تقدير وزوجي وفردي"
+          ],
+          "canonicalFacts": [
+            "زوجي: ١٨ و٢٠. فردي: ٤١ و٧"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "زوجي: ١٨ و٢٠. فردي: ٤١ و٧."
+            ],
+            "simplified": [
+              "زوجي: ١٨ و٢٠."
+            ],
+            "qa": [
+              "س: اختر: تقدير عدد أقلام في علبة فيها نحو ٤٨ قلماً: أ) ٥ ب) ٥٠ ج) ٥٠٠ د) ١٠٠٠. — ج: ب) ٥٠.",
+              "س: صنف الأعداد ١٨ و٤١ و٢٠ و٧ إلى زوجي وفردي. — ج: زوجي: ١٨ و٢٠. فردي: ٤١ و٧."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد والأنماط»، فكرة 10 «التقدير والزوجي والفردي»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g2-common-maths-s1-2",
+      "lesson": "2",
+      "grade": 2,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الجمع",
+      "unit": "الوحدة التعليمية الثانية",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths2-2-1",
+          "title": "الجمع إلى ٢٠",
+          "keywords": [
+            "الجمع",
+            "جمع عمودي"
+          ],
+          "canonicalFacts": [
+            "١٥، ١٧"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١٥، ١٧."
+            ],
+            "simplified": [
+              "١٥، ١٧."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ١١ + ٤ = ........ و١٤ + ٣ = ........ — ج: ١٥، ١٧.",
+              "س: اختر: ٨ + ٥ = أ) ١٢ ب) ١٣ ج) ١٤ د) ٣. — ج: ب) ١٣."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع»، فكرة 1 «الجمع إلى ٢٠»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-2-2",
+          "title": "الجمع بتكوين العشرة",
+          "keywords": [
+            "الجمع",
+            "بتكوين",
+            "العشرة",
+            "تكوين العشرة",
+            "نكمل عشرة",
+            "جمع عمودي"
+          ],
+          "canonicalFacts": [
+            "٩ + ١ = ١٠، ثم ١٠ + ٦ = ١٦"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٩ + ١ = ١٠، ثم ١٠ + ٦ = ١٦."
+            ],
+            "simplified": [
+              "٩ + ١ = ١٠، ثم ١٠ + ٦ = ١٦."
+            ],
+            "qa": [
+              "س: أوجد الناتج بتكوين عشرة: ٩ + ٧ = ........ — ج: ٩ + ١ = ١٠، ثم ١٠ + ٦ = ١٦.",
+              "س: أكمل: ٨ + ٥ = ١٠ + ........ = ........ — ج: ٣، ١٣."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع»، فكرة 2 «الجمع بتكوين العشرة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-2-3",
+          "title": "الجمع على لوحة المئة",
+          "keywords": [
+            "الجمع",
+            "لوحة",
+            "المئة",
+            "لوحة المئة",
+            "جمع عمودي"
+          ],
+          "canonicalFacts": [
+            "٣٤ + ٢٠ + ٣ = ٥٧",
+            "٤٥ + ١٠ = ٥٥ ملصقاً"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٣٤ + ٢٠ + ٣ = ٥٧. ٤٥ + ١٠ = ٥٥ ملصقاً."
+            ],
+            "simplified": [
+              "٣٤ + ٢٠ + ٣ = ٥٧."
+            ],
+            "qa": [
+              "س: على لوحة المئة: ابدأ من ٣٤ واقفز عشرتين ثم ٣ آحاد، أين تصل؟ — ج: ٣٤ + ٢٠ + ٣ = ٥٧.",
+              "س: مسألة: مع سارة ٤٥ ملصقاً واشترت ١٠، كم ملصقاً معها؟ — ج: ٤٥ + ١٠ = ٥٥ ملصقاً."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع»، فكرة 3 «الجمع على لوحة المئة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-2-4",
+          "title": "جمع رقمين مع رقم دون إعادة تسمية",
+          "keywords": [
+            "جمع",
+            "رقمين",
+            "رقم",
+            "دون",
+            "إعادة",
+            "تسمية",
+            "دون إعادة تسمية",
+            "مع إعادة تسمية"
+          ],
+          "canonicalFacts": [
+            "٤٨، ٦٩"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٤٨، ٦٩."
+            ],
+            "simplified": [
+              "٤٨، ٦٩."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٤٣ + ٥ = ........ و٦٢ + ٧ = ........ — ج: ٤٨، ٦٩.",
+              "س: اختر: ٥٤ + ٣ = أ) ٥٧ ب) ٨٤ ج) ٥١ د) ٦٧. — ج: أ) ٥٧."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع»، فكرة 4 «جمع رقمين مع رقم دون إعادة تسمية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-2-5",
+          "title": "جمع رقمين مع رقم مع إعادة تسمية",
+          "keywords": [
+            "جمع",
+            "رقمين",
+            "رقم",
+            "إعادة",
+            "تسمية",
+            "دون إعادة تسمية",
+            "مع إعادة تسمية"
+          ],
+          "canonicalFacts": [
+            "٢٩ + ٤ = ٣٣ تلميذاً"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٢٩ + ٤ = ٣٣ تلميذاً."
+            ],
+            "simplified": [
+              "٢٩ + ٤ = ٣٣ تلميذاً."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٤٨ + ٦ = ........ — ج: ٥٤.",
+              "س: مسألة: في الصف ٢٩ تلميذاً وجاء ٤ جدد، كم تلميذاً صاروا؟ — ج: ٢٩ + ٤ = ٣٣ تلميذاً."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع»، فكرة 5 «جمع رقمين مع رقم مع إعادة تسمية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-2-6",
+          "title": "جمع رقمين دون إعادة تسمية",
+          "keywords": [
+            "جمع",
+            "رقمين",
+            "دون",
+            "إعادة",
+            "تسمية",
+            "دون إعادة تسمية",
+            "مع إعادة تسمية"
+          ],
+          "canonicalFacts": [
+            "٩٥، ٧٧"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٩٥، ٧٧."
+            ],
+            "simplified": [
+              "٩٥، ٧٧."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٤٣ + ٥٢ = ........ و٣٣ + ٤٤ = ........ — ج: ٩٥، ٧٧.",
+              "س: اختر: ناتج ٢٠ + ٤٩ = أ) ٦٠ ب) ٢٩ ج) ٦٩ د) ٧٠. — ج: ج) ٦٩."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع»، فكرة 6 «جمع رقمين دون إعادة تسمية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-2-7",
+          "title": "جمع رقمين مع إعادة تسمية",
+          "keywords": [
+            "جمع",
+            "رقمين",
+            "إعادة",
+            "تسمية",
+            "دون إعادة تسمية",
+            "مع إعادة تسمية"
+          ],
+          "canonicalFacts": [
+            "٦٣، ٥٨",
+            "٣٥ + ٢٢ = ٥٧ سيارة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٦٣، ٥٨. ٣٥ + ٢٢ = ٥٧ سيارة."
+            ],
+            "simplified": [
+              "٦٣، ٥٨."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٢٨ + ٣٥ = ........ و٣٩ + ١٩ = ........ — ج: ٦٣، ٥٨.",
+              "س: مسألة: أحضر مبارك ٣٥ سيارة لعبة وأحضر حمد ٢٢، كم سيارة في الكل؟ — ج: ٣٥ + ٢٢ = ٥٧ سيارة."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع»، فكرة 7 «جمع رقمين مع إعادة تسمية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-2-8",
+          "title": "جمع ثلاثة أعداد",
+          "keywords": [
+            "جمع",
+            "ثلاثة",
+            "أعداد",
+            "خط الأعداد",
+            "جمع عمودي"
+          ],
+          "canonicalFacts": [
+            "١٢، ١٥"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١٢، ١٥."
+            ],
+            "simplified": [
+              "١٢، ١٥."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٦ + ٤ + ٢ = ........ و٩ + ١ + ٥ = ........ — ج: ١٢، ١٥.",
+              "س: أوجد الناتج: ٧ + ٣ + ١ = ........ — ج: ١١."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع»، فكرة 8 «جمع ثلاثة أعداد»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-2-9",
+          "title": "جمع ثلاثة أعداد كبيرة",
+          "keywords": [
+            "جمع",
+            "ثلاثة",
+            "أعداد",
+            "كبيرة",
+            "خط الأعداد",
+            "جمع عمودي"
+          ],
+          "canonicalFacts": [
+            "٤٨ + ١١ + ٣٢ = ٩١ صدفة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٤٨ + ١١ + ٣٢ = ٩١ صدفة."
+            ],
+            "simplified": [
+              "٤٨ + ١١ + ٣٢ = ٩١ صدفة."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ١٩ + ٢٠ + ٣٥ = ........ — ج: ٧٤.",
+              "س: مسألة: جمعت مريم ٤٨ صدفة و١١ و٣٢، كم صدفة جمعت؟ — ج: ٤٨ + ١١ + ٣٢ = ٩١ صدفة."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع»، فكرة 9 «جمع ثلاثة أعداد كبيرة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-2-10",
+          "title": "مسائل الجمع",
+          "keywords": [
+            "مسائل",
+            "الجمع",
+            "جمع عمودي"
+          ],
+          "canonicalFacts": [
+            "٢٧ + ١٥ = ٤٢ صفحة",
+            "١٣ + ٣ = ١٦"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٢٧ + ١٥ = ٤٢ صفحة. ١٣ + ٣ = ١٦."
+            ],
+            "simplified": [
+              "٢٧ + ١٥ = ٤٢ صفحة."
+            ],
+            "qa": [
+              "س: مسألة: قرأ خالد ٢٧ صفحة وقرأت أخته ١٥، كم صفحة قرآ معاً؟ — ج: ٢٧ + ١٥ = ٤٢ صفحة.",
+              "س: صح أم خطأ: ١٣ + ٣ = ١٥. — ج: خطأ؛ ١٣ + ٣ = ١٦."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الجمع»، فكرة 10 «مسائل الجمع»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g2-common-maths-s1-3",
+      "lesson": "3",
+      "grade": 2,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الطرح",
+      "unit": "الوحدة التعليمية الثالثة",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths2-3-2",
+          "title": "الطرح بالإنقاص من عشرة",
+          "keywords": [
+            "الطرح",
+            "بالإنقاص",
+            "عشرة",
+            "الإنقاص من عشرة",
+            "ننقص من عشرة",
+            "لوحة العشرة"
+          ],
+          "canonicalFacts": [
+            "١٣ − ٣ = ١٠، ثم ١٠ − ٢ = ٨"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١٣ − ٣ = ١٠، ثم ١٠ − ٢ = ٨."
+            ],
+            "simplified": [
+              "١٣ − ٣ = ١٠، ثم ١٠ − ٢ = ٨."
+            ],
+            "qa": [
+              "س: أوجد الناتج بالإنقاص من عشرة: ١٣ − ٥ = ........ — ج: ١٣ − ٣ = ١٠، ثم ١٠ − ٢ = ٨.",
+              "س: أكمل: ١٦ − ٧ = ١٠ − ........ = ........ — ج: ١، ٩."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الطرح»، فكرة 2 «الطرح بالإنقاص من عشرة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-3-4",
+          "title": "قواعد الطرح",
+          "keywords": [
+            "قواعد",
+            "الطرح",
+            "طرح صفر والعدد نفسه"
+          ],
+          "canonicalFacts": [
+            "يعطي العدد نفسه"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "يعطي العدد نفسه."
+            ],
+            "simplified": [
+              "يعطي العدد نفسه."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٢٧ − ٠ = ........ و٢٧ − ٢٧ = ........ — ج: ٢٧، ٠.",
+              "س: صح أم خطأ: طرح صفر من أي عدد يعطي صفراً. — ج: خطأ؛ يعطي العدد نفسه."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الطرح»، فكرة 4 «قواعد الطرح»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-3-5",
+          "title": "الطرح على لوحة المئة",
+          "keywords": [
+            "الطرح",
+            "لوحة",
+            "المئة",
+            "لوحة المئة",
+            "لوحة العشرة",
+            "طرح صفر والعدد نفسه"
+          ],
+          "canonicalFacts": [
+            "٧٦ − ٢٠ − ٤ = ٥٢",
+            "٦٠ − ١٠ = ٥٠ ريالاً"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٧٦ − ٢٠ − ٤ = ٥٢. ٦٠ − ١٠ = ٥٠ ريالاً."
+            ],
+            "simplified": [
+              "٧٦ − ٢٠ − ٤ = ٥٢."
+            ],
+            "qa": [
+              "س: على لوحة المئة: ابدأ من ٧٦ وارجع عشرتين ثم ٤ آحاد، أين تصل؟ — ج: ٧٦ − ٢٠ − ٤ = ٥٢.",
+              "س: مسألة: مع علي ٦٠ ريالاً صرف ١٠، كم بقي معه؟ — ج: ٦٠ − ١٠ = ٥٠ ريالاً."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الطرح»، فكرة 5 «الطرح على لوحة المئة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-3-6",
+          "title": "طرح رقم من رقمين دون إعادة تسمية",
+          "keywords": [
+            "طرح",
+            "رقم",
+            "رقمين",
+            "دون",
+            "إعادة",
+            "تسمية",
+            "طرح صفر والعدد نفسه",
+            "دون ومع إعادة تسمية"
+          ],
+          "canonicalFacts": [
+            "٤٦، ٦٣"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٤٦، ٦٣."
+            ],
+            "simplified": [
+              "٤٦، ٦٣."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٤٩ − ٣ = ........ و٦٨ − ٥ = ........ — ج: ٤٦، ٦٣.",
+              "س: اختر: ٥٧ − ٤ = أ) ٥٣ ب) ١٧ ج) ٦١ د) ٥٠. — ج: أ) ٥٣."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الطرح»، فكرة 6 «طرح رقم من رقمين دون إعادة تسمية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-3-7",
+          "title": "طرح رقم من رقمين مع إعادة تسمية",
+          "keywords": [
+            "طرح",
+            "رقم",
+            "رقمين",
+            "إعادة",
+            "تسمية",
+            "طرح صفر والعدد نفسه",
+            "دون ومع إعادة تسمية"
+          ],
+          "canonicalFacts": [
+            "٤١ − ٦ = ٣٥ برتقالة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٤١ − ٦ = ٣٥ برتقالة."
+            ],
+            "simplified": [
+              "٤١ − ٦ = ٣٥ برتقالة."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٥٢ − ٨ = ........ — ج: ٤٤.",
+              "س: مسألة: في السلة ٤١ برتقالة أكلنا ٦، كم بقي؟ — ج: ٤١ − ٦ = ٣٥ برتقالة."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الطرح»، فكرة 7 «طرح رقم من رقمين مع إعادة تسمية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-3-8",
+          "title": "طرح رقمين دون إعادة تسمية",
+          "keywords": [
+            "طرح",
+            "رقمين",
+            "دون",
+            "إعادة",
+            "تسمية",
+            "طرح صفر والعدد نفسه",
+            "دون ومع إعادة تسمية"
+          ],
+          "canonicalFacts": [
+            "٤٣، ٦٢"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٤٣، ٦٢."
+            ],
+            "simplified": [
+              "٤٣، ٦٢."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٦٨ − ٢٥ = ........ و٩٤ − ٣٢ = ........ — ج: ٤٣، ٦٢.",
+              "س: اختر: ٧٥ − ٤٠ = أ) ٣٥ ب) ١١٥ ج) ٧١ د) ٢٥. — ج: أ) ٣٥."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الطرح»، فكرة 8 «طرح رقمين دون إعادة تسمية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-3-9",
+          "title": "طرح رقمين مع إعادة تسمية",
+          "keywords": [
+            "طرح",
+            "رقمين",
+            "إعادة",
+            "تسمية",
+            "طرح صفر والعدد نفسه",
+            "دون ومع إعادة تسمية"
+          ],
+          "canonicalFacts": [
+            "٨٠ − ٣٧ = ٤٣ سنتيمتراً"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٨٠ − ٣٧ = ٤٣ سنتيمتراً."
+            ],
+            "simplified": [
+              "٨٠ − ٣٧ = ٤٣ سنتيمتراً."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٦٣ − ٢٨ = ........ — ج: ٣٥.",
+              "س: مسألة: طول الحبل ٨٠ سنتيمتراً قصصنا ٣٧، كم بقي؟ — ج: ٨٠ − ٣٧ = ٤٣ سنتيمتراً."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الطرح»، فكرة 9 «طرح رقمين مع إعادة تسمية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-3-10",
+          "title": "اختيار العملية المناسبة",
+          "keywords": [
+            "اختيار",
+            "العملية",
+            "المناسبة",
+            "عملية عكسية",
+            "اختيار العملية المناسبة"
+          ],
+          "canonicalFacts": [
+            "نطرح: ٥٦ − ١٩ = ٣٧ قلماً",
+            "جمع؛ ٣٤ + ٢٨ = ٦٢"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "نطرح: ٥٦ − ١٩ = ٣٧ قلماً. جمع؛ ٣٤ + ٢٨ = ٦٢."
+            ],
+            "simplified": [
+              "نطرح: ٥٦ − ١٩ = ٣٧ قلماً."
+            ],
+            "qa": [
+              "س: مسألة: عند نورة ٥٦ قلماً أعطت أخاها ١٩، كم قلماً بقي؟ اختر العملية وحل. — ج: نطرح: ٥٦ − ١٩ = ٣٧ قلماً.",
+              "س: اختر العملية المناسبة: جمعت ٣٤ و٢٨ صدفة، كم في الكل؟ أ) جمع ب) طرح. — ج: أ) جمع؛ ٣٤ + ٢٨ = ٦٢."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الطرح»، فكرة 10 «اختيار العملية المناسبة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g2-common-maths-s1-4",
+      "lesson": "4",
+      "grade": 2,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الهندسة والكسور والوقت",
+      "unit": "الوحدة التعليمية الرابعة",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths2-4-1",
+          "title": "المجسمات",
+          "keywords": [
+            "المجسمات",
+            "المجسم",
+            "مكعب",
+            "مربع",
+            "الشكل",
+            "أجزاء"
+          ],
+          "canonicalFacts": [
+            "المكعب والكرة والأسطوانة والهرم"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "المكعب والكرة والأسطوانة والهرم."
+            ],
+            "simplified": [
+              "المكعب والكرة والأسطوانة والهرم."
+            ],
+            "qa": [
+              "س: اختر: مجسم يتدحرج بسهولة: أ) المكعب ب) الكرة ج) الهرم د) المنشور. — ج: ب) الكرة.",
+              "س: عدد مجسمين تعرفهما. — ج: المكعب والكرة والأسطوانة والهرم."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الهندسة والكسور والوقت»، فكرة 1 «المجسمات»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-4-2",
+          "title": "الأشكال المستوية",
+          "keywords": [
+            "الأشكال",
+            "المستوية",
+            "مكعب",
+            "مربع",
+            "الشكل",
+            "أجزاء"
+          ],
+          "canonicalFacts": [
+            "المربع والمثلث والمستطيل لها أضلاع، والدائرة ليس لها أضلاع"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "المربع والمثلث والمستطيل لها أضلاع، والدائرة ليس لها أضلاع."
+            ],
+            "simplified": [
+              "المربع والمثلث والمستطيل لها أضلاع، والدائرة ليس لها أضلاع."
+            ],
+            "qa": [
+              "س: صنف: مربع ودائرة ومثلث ومستطيل: أيها له أضلاع؟ — ج: المربع والمثلث والمستطيل لها أضلاع، والدائرة ليس لها أضلاع.",
+              "س: أكمل: المثلث له ........ أضلاع و........ رؤوس. — ج: ٣، ٣."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الهندسة والكسور والوقت»، فكرة 2 «الأشكال المستوية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-4-3",
+          "title": "أشكال متطابقة",
+          "keywords": [
+            "أشكال",
+            "متطابقة",
+            "مكعب",
+            "مربع",
+            "الشكل",
+            "أجزاء"
+          ],
+          "canonicalFacts": [
+            "الشكل نفسه والحجم نفسه",
+            "الحجم مختلف"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "الشكل نفسه والحجم نفسه. الحجم مختلف."
+            ],
+            "simplified": [
+              "الشكل نفسه والحجم نفسه."
+            ],
+            "qa": [
+              "س: اختر: الشكلان المتطابقان هما: أ) الشكل نفسه والحجم نفسه ب) لون واحد فقط ج) شكلان مختلفان د) دائرة ومربع. — ج: أ) الشكل نفسه والحجم نفسه.",
+              "س: صح أم خطأ: مربع كبير ومربع صغير متطابقان. — ج: خطأ؛ الحجم مختلف."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الهندسة والكسور والوقت»، فكرة 3 «أشكال متطابقة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-4-4",
+          "title": "الأجزاء المتطابقة",
+          "keywords": [
+            "الأجزاء",
+            "المتطابقة",
+            "الأجزاء المتطابقة",
+            "أجزاء متساوية"
+          ],
+          "canonicalFacts": [
+            "متطابقان",
+            "متساوية"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "متطابقان. متساوية."
+            ],
+            "simplified": [
+              "متطابقان."
+            ],
+            "qa": [
+              "س: اختر: قسمنا مستطيلاً إلى جزأين متساويين تماماً، فالجزآن: أ) متطابقان ب) مختلفان ج) كبيران د) صغيران. — ج: أ) متطابقان.",
+              "س: أكمل: الأجزاء المتطابقة أجزاء ........ في الشكل والحجم. — ج: متساوية."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الهندسة والكسور والوقت»، فكرة 4 «الأجزاء المتطابقة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-4-7",
+          "title": "الساعة الكاملة ونصف الساعة",
+          "keywords": [
+            "الساعة",
+            "الكاملة",
+            "ونصف",
+            "ساعة كاملة ونصف ساعة"
+          ],
+          "canonicalFacts": [
+            "الرابعة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "الرابعة."
+            ],
+            "simplified": [
+              "الرابعة."
+            ],
+            "qa": [
+              "س: اختر: العقرب القصير على ٤ والطويل على ١٢، فالوقت: أ) الرابعة ب) الثانية عشرة ج) الرابعة والنصف د) السادسة. — ج: أ) الرابعة.",
+              "س: أكمل: العقرب الطويل على ٦ يعني ........ ساعة. — ج: نصف."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الهندسة والكسور والوقت»، فكرة 7 «الساعة الكاملة ونصف الساعة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-4-8",
+          "title": "الدقيقة",
+          "keywords": [
+            "الدقيقة",
+            "مكعب",
+            "مربع",
+            "الشكل",
+            "أجزاء",
+            "تلوين"
+          ],
+          "canonicalFacts": [
+            "٦٠، ٣٠",
+            "غسل اليدين"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٦٠، ٣٠. غسل اليدين."
+            ],
+            "simplified": [
+              "٦٠، ٣٠."
+            ],
+            "qa": [
+              "س: أكمل: الساعة الواحدة فيها ........ دقيقة، ونصف الساعة ........ دقيقة. — ج: ٦٠، ٣٠.",
+              "س: اختر: نشاط يستغرق دقيقة واحدة تقريباً: أ) النوم ب) غسل اليدين ج) الذهاب للمدرسة د) قراءة كتاب. — ج: ب) غسل اليدين."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الهندسة والكسور والوقت»، فكرة 8 «الدقيقة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths2-4-9",
+          "title": "إيجاد المدة",
+          "keywords": [
+            "إيجاد",
+            "المدة",
+            "مدة النشاط"
+          ],
+          "canonicalFacts": [
+            "ساعة واحدة",
+            "ساعتان"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "ساعة واحدة. ساعتان."
+            ],
+            "simplified": [
+              "ساعة واحدة."
+            ],
+            "qa": [
+              "س: مسألة: بدأ الدرس الساعة ٨ وانتهى الساعة ٩، كم مدته؟ — ج: ساعة واحدة.",
+              "س: أوجد المدة: من الساعة ٣ إلى الساعة ٥. — ج: ساعتان."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الهندسة والكسور والوقت»، فكرة 9 «إيجاد المدة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 32,
+  "canonicalFactsCount": 45
+}

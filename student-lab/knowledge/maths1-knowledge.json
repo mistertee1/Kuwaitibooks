@@ -1,0 +1,1099 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "maths",
+  "subject_ar": "الرياضيات",
+  "grade": 1,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً بسكربت extract-primary.py من مصدرنا فقط: workspace/kuwait-solved-books/memos/maths-1-s1/data.json (4 فصول، 40 فكرة، 80 سؤالاً)؛ الحقائق من إجابات أسئلة كل فكرة بعد تنظيف، وإثراء كلمات مفتاحية فقط من bundle.json (terms) عند مطابقة عنوان الفكرة (7 محوراً). لا محتوى من خارج هذه الملفات.",
+  "rules": [
+    "الحقائق من إجابات مذكرتنا فقط، بأرقامها وصياغتها كما في المصدر بعد حذف HTML/SVG وبادئات الاختيار و«صح./خطأ.» وحذف التكرار؛ لا مصدر خارجي ولا اختلاق",
+    "حد أدنى 6 أحرف للحقيقة (مستوى ابتدائي مبسط قصير)؛ الفكرة بلا حقيقة صالحة تُحذف وتُعدّ في knownGaps والتقرير",
+    "variants.report فقرة مركبة من حقائق المحور نفسه، وvariants.simplified جملة قصيرة من أول حقيقة دون تغيير المعنى، وvariants.qa أزواج السؤال/الجواب الأصلية بعد تنظيف HTML فقط",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في مصدرنا فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وكل المراجع verified=false؛ لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة المذكرة النموذجية كما هي بعد تنظيف، لا نص كتاب حرفي؛ بعضها قصير أو جزء جملة لأنه إجابة سؤال امتحاني، ويحتاج مراجعة مختص قبل أي رفع عن draft",
+    "لا ادعاء اعتماد رسمي من الوزارة",
+    "حُذفت 15 فكرة لعدم وجود حقيقة صالحة (إجاباتها أقصر من 6 أحرف بعد التنظيف، كالأرقام والكلمات المفردة و«صحيحة.» المنفردة): العددان ٤ و٥؛ العددان ٦ و٧؛ العددان ٨ و٩؛ العدد صفر؛ العدد ١٠؛ التقويم والأشهر؛ عبارة الجمع؛ تكوين العددين ٢ و٣؛ تكوين العدد ٦؛ تكوين العدد ٧؛ تكوين العدد ٨؛ تكوين العدد ١٠؛ عبارة الطرح؛ الربط بين الجمع والطرح؛ الطرح من العددين ٤ و٥"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g1-common-maths-s1-1",
+      "lesson": "1",
+      "grade": 1,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الأعداد إلى ٥ والعلاقات المكانية",
+      "unit": "الوحدة التعليمية الأولى",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths1-1-1",
+          "title": "فوق وتحت",
+          "keywords": [
+            "فوق",
+            "تحت",
+            "فوق وتحت"
+          ],
+          "canonicalFacts": [
+            "تحت، فوق"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "تحت، فوق."
+            ],
+            "simplified": [
+              "تحت، فوق."
+            ],
+            "qa": [
+              "س: اختر: الكتاب على الطاولة، فالكتاب ........ الطاولة: أ) تحت ب) فوق ج) داخل. — ج: ب) فوق.",
+              "س: أكمل: الحذاء ........ السرير، والمصباح ........ الطاولة. — ج: تحت، فوق."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد إلى ٥ والعلاقات المكانية»، فكرة 1 «فوق وتحت»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-1-2",
+          "title": "يمين ويسار وأعلى وأسفل",
+          "keywords": [
+            "يمين",
+            "ويسار",
+            "وأعلى",
+            "وأسفل",
+            "وتحت",
+            "داخل"
+          ],
+          "canonicalFacts": [
+            "أسفل، تحت"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "أسفل، تحت."
+            ],
+            "simplified": [
+              "أسفل، تحت."
+            ],
+            "qa": [
+              "س: اختر: عكس كلمة يمين: أ) فوق ب) يسار ج) تحت. — ج: ب) يسار.",
+              "س: أكمل: عكس أعلى هو ........، وعكس فوق هو ........ — ج: أسفل، تحت."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد إلى ٥ والعلاقات المكانية»، فكرة 2 «يمين ويسار وأعلى وأسفل»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-1-3",
+          "title": "داخل وبين وخارج",
+          "keywords": [
+            "داخل",
+            "خارج",
+            "داخل وبين وخارج"
+          ],
+          "canonicalFacts": [
+            "الوسط، خارج"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "الوسط، خارج."
+            ],
+            "simplified": [
+              "الوسط، خارج."
+            ],
+            "qa": [
+              "س: اختر: القلم في العلبة، فالقلم ........ العلبة: أ) خارج ب) داخل ج) فوق. — ج: ب) داخل.",
+              "س: أكمل: الكرة بين الكرسيين، فهي في ........، والقط خارج البيت فهو ........ البيت. — ج: الوسط، خارج."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد إلى ٥ والعلاقات المكانية»، فكرة 3 «داخل وبين وخارج»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-1-4",
+          "title": "التصنيف",
+          "keywords": [
+            "التصنيف",
+            "وتحت",
+            "داخل",
+            "الأشياء",
+            "المجموعات",
+            "أكثر"
+          ],
+          "canonicalFacts": [
+            "فواكه: تفاحة وموزة. أدوات: قلم ومسطرة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "فواكه: تفاحة وموزة. أدوات: قلم ومسطرة."
+            ],
+            "simplified": [
+              "فواكه: تفاحة وموزة."
+            ],
+            "qa": [
+              "س: صنف: تفاحة ـ قلم ـ موزة ـ مسطرة إلى فواكه وأدوات. — ج: فواكه: تفاحة وموزة. أدوات: قلم ومسطرة.",
+              "س: اختر ما لا ينتمي للمجموعة: أ) برتقال ب) تفاح ج) كرسي. — ج: ج) كرسي."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد إلى ٥ والعلاقات المكانية»، فكرة 4 «التصنيف»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-1-5",
+          "title": "الأنماط",
+          "keywords": [
+            "الأنماط",
+            "وتحت",
+            "داخل",
+            "الأشياء",
+            "المجموعات",
+            "أكثر"
+          ],
+          "canonicalFacts": [
+            "دائرة، مربع"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "دائرة، مربع."
+            ],
+            "simplified": [
+              "دائرة، مربع."
+            ],
+            "qa": [
+              "س: أكمل النمط: دائرة، مربع، دائرة، مربع، ........، ........ — ج: دائرة، مربع.",
+              "س: أكمل النمط: أحمر، أحمر، أزرق، أحمر، أحمر، ........ — ج: أزرق."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد إلى ٥ والعلاقات المكانية»، فكرة 5 «الأنماط»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-1-6",
+          "title": "أكثر وأقل",
+          "keywords": [
+            "أكثر",
+            "أقل",
+            "أكثر وأقل"
+          ],
+          "canonicalFacts": [
+            "٢ قلم أقل من ٤ أقلام"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٢ قلم أقل من ٤ أقلام."
+            ],
+            "simplified": [
+              "٢ قلم أقل من ٤ أقلام."
+            ],
+            "qa": [
+              "س: اختر: مجموعة فيها ٥ كرات ومجموعة فيها ٣ كرات، الأكثر: أ) ٣ ب) ٥ ج) متساويتان. — ج: ب) ٥.",
+              "س: قارن: ٤ أقلام و٢ قلم، أيهما أقل؟ — ج: ٢ قلم أقل من ٤ أقلام."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد إلى ٥ والعلاقات المكانية»، فكرة 6 «أكثر وأقل»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-1-7",
+          "title": "يكافئ",
+          "keywords": [
+            "يكافئ",
+            "وتحت",
+            "داخل",
+            "الأشياء",
+            "المجموعات",
+            "أكثر"
+          ],
+          "canonicalFacts": [
+            "يكافئ بعضهما",
+            "٤ أقل من ٥"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "يكافئ بعضهما. ٤ أقل من ٥."
+            ],
+            "simplified": [
+              "يكافئ بعضهما."
+            ],
+            "qa": [
+              "س: اختر: ٣ تفاحات و٣ برتقالات: أ) التفاح أكثر ب) البرتقال أكثر ج) يكافئ بعضهما. — ج: ج) يكافئ بعضهما.",
+              "س: صح أم خطأ: ٤ كرات تكافئ ٥ كرات. — ج: خطأ؛ ٤ أقل من ٥."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد إلى ٥ والعلاقات المكانية»، فكرة 7 «يكافئ»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-1-8",
+          "title": "الأعداد ١ و٢ و٣",
+          "keywords": [
+            "الأعداد",
+            "أرتب الأعداد"
+          ],
+          "canonicalFacts": [
+            "١، ٢، ٣"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١، ٢، ٣."
+            ],
+            "simplified": [
+              "١، ٢، ٣."
+            ],
+            "qa": [
+              "س: اكتب رمز العدد: نجمة واحدة ........، ونجمتان ........، وثلاث نجوم ........ — ج: ١، ٢، ٣.",
+              "س: اختر: عدد الدوائر في: دائرة دائرة دائرة: أ) ٢ ب) ٣ ج) ٥. — ج: ب) ٣."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد إلى ٥ والعلاقات المكانية»، فكرة 8 «الأعداد ١ و٢ و٣»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-1-10",
+          "title": "مقارنة الأعداد إلى ٥",
+          "keywords": [
+            "مقارنة",
+            "الأعداد",
+            "أرتب الأعداد"
+          ],
+          "canonicalFacts": [
+            "٥ أكبر من ٣، و٢ أصغر من ٤"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٥ أكبر من ٣، و٢ أصغر من ٤."
+            ],
+            "simplified": [
+              "٥ أكبر من ٣، و٢ أصغر من ٤."
+            ],
+            "qa": [
+              "س: قارن بالكلمات: ٥ ........ ٣ ، ٢ ........ ٤ — ج: ٥ أكبر من ٣، و٢ أصغر من ٤.",
+              "س: اختر العدد الأكبر: أ) ١ ب) ٥ ج) ٣. — ج: ب) ٥."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الأعداد إلى ٥ والعلاقات المكانية»، فكرة 10 «مقارنة الأعداد إلى ٥»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g1-common-maths-s1-2",
+      "lesson": "2",
+      "grade": 1,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الأعداد إلى ١٢ والوقت",
+      "unit": "الوحدة التعليمية الثانية",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths1-2-5",
+          "title": "العددان ١١ و١٢",
+          "keywords": [
+            "العددان",
+            "عناصر",
+            "عشرة",
+            "الساعات",
+            "أيام"
+          ],
+          "canonicalFacts": [
+            "١١، ١٢"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "١١، ١٢."
+            ],
+            "simplified": [
+              "١١، ١٢."
+            ],
+            "qa": [
+              "س: أكمل: ١٠ وواحد يساوي ........، و١٠ واثنان يساوي ........ — ج: ١١، ١٢.",
+              "س: اختر العدد الأكبر: أ) ١٠ ب) ١١ ج) ١٢. — ج: ج) ١٢."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الأعداد إلى ١٢ والوقت»، فكرة 5 «العددان ١١ و١٢»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-2-6",
+          "title": "خط الأعداد والترتيب",
+          "keywords": [
+            "خط",
+            "الأعداد",
+            "والترتيب",
+            "خط الأعداد",
+            "عناصر",
+            "عشرة"
+          ],
+          "canonicalFacts": [
+            "٦، ٨، ٩، ١٢"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٦، ٨، ٩، ١٢."
+            ],
+            "simplified": [
+              "٦، ٨، ٩، ١٢."
+            ],
+            "qa": [
+              "س: أكمل على خط الأعداد: صفر، ١، ٢، ........، ٤، ........، ٦ — ج: ٣، ٥.",
+              "س: رتب من الأصغر إلى الأكبر: ٩، ٦، ١٢، ٨. — ج: ٦، ٨، ٩، ١٢."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الأعداد إلى ١٢ والوقت»، فكرة 6 «خط الأعداد والترتيب»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-2-7",
+          "title": "الساعات الكاملة",
+          "keywords": [
+            "الساعات",
+            "الكاملة",
+            "عشرة كاملة",
+            "الساعات الكاملة"
+          ],
+          "canonicalFacts": [
+            "الخامسة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "الخامسة."
+            ],
+            "simplified": [
+              "الخامسة."
+            ],
+            "qa": [
+              "س: اختر: العقرب القصير على ٥ والطويل على ١٢، فالوقت: أ) الخامسة ب) الثانية عشرة ج) السادسة. — ج: أ) الخامسة.",
+              "س: أكمل: العقرب الطويل على ١٢ يعني ساعة ........ — ج: كاملة."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الأعداد إلى ١٢ والوقت»، فكرة 7 «الساعات الكاملة»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-2-8",
+          "title": "قبل وبعد في الوقت",
+          "keywords": [
+            "الوقت",
+            "عناصر",
+            "عشرة",
+            "الساعات",
+            "أيام"
+          ],
+          "canonicalFacts": [
+            "قبل المدرسة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "قبل المدرسة."
+            ],
+            "simplified": [
+              "قبل المدرسة."
+            ],
+            "qa": [
+              "س: اختر: نستيقظ في الصباح ثم نذهب إلى المدرسة، الاستيقاظ يحدث: أ) قبل المدرسة ب) بعد المدرسة ج) في الليل. — ج: أ) قبل المدرسة.",
+              "س: أكمل: نتناول الغداء ........ اللعب في الحديقة مساءً. (قبل ـ بعد) — ج: قبل."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الأعداد إلى ١٢ والوقت»، فكرة 8 «قبل وبعد في الوقت»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-2-10",
+          "title": "أيام الأسبوع",
+          "keywords": [
+            "أيام",
+            "الأسبوع",
+            "أيام الأسبوع والأشهر"
+          ],
+          "canonicalFacts": [
+            "الأحد، الاثنين، الثلاثاء"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "الأحد، الاثنين، الثلاثاء."
+            ],
+            "simplified": [
+              "الأحد، الاثنين، الثلاثاء."
+            ],
+            "qa": [
+              "س: أكمل: الأسبوع فيه ........ أيام. — ج: ٧.",
+              "س: رتب: الاثنين ـ الأحد ـ الثلاثاء من الأول. — ج: الأحد، الاثنين، الثلاثاء."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الأعداد إلى ١٢ والوقت»، فكرة 10 «أيام الأسبوع»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g1-common-maths-s1-3",
+      "lesson": "3",
+      "grade": 1,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الجمع",
+      "unit": "الوحدة التعليمية الثالثة",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths1-3-1",
+          "title": "مفهوم الجمع",
+          "keywords": [
+            "مفهوم",
+            "الجمع",
+            "أكتب عبارة الجمع"
+          ],
+          "canonicalFacts": [
+            "٣ + ٢ = ٥ كرات"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٣ + ٢ = ٥ كرات."
+            ],
+            "simplified": [
+              "٣ + ٢ = ٥ كرات."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٢ + ٣ = ........ — ج: ٥.",
+              "س: مسألة: معي ٣ كرات وأعطاني أخي كرتين، كم كرة معي؟ — ج: ٣ + ٢ = ٥ كرات."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الجمع»، فكرة 1 «مفهوم الجمع»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-3-4",
+          "title": "تكوين العددين ٤ و٥",
+          "keywords": [
+            "تكوين",
+            "العددين",
+            "تكوين العدد",
+            "مجموعتين",
+            "عبارة",
+            "جزآن"
+          ],
+          "canonicalFacts": [
+            "٤ + ١ = ٥ تفاحات"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٤ + ١ = ٥ تفاحات."
+            ],
+            "simplified": [
+              "٤ + ١ = ٥ تفاحات."
+            ],
+            "qa": [
+              "س: أكمل: ٢ + ........ = ٤ ، و٣ + ........ = ٥ — ج: ٢، ٢.",
+              "س: مسألة: في السلة ٤ تفاحات أضفنا تفاحة، كم تفاحة صارت؟ — ج: ٤ + ١ = ٥ تفاحات."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الجمع»، فكرة 4 «تكوين العددين ٤ و٥»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-3-8",
+          "title": "تكوين العدد ٩",
+          "keywords": [
+            "تكوين",
+            "العدد",
+            "تكوين العدد",
+            "جزآن يكونان العدد"
+          ],
+          "canonicalFacts": [
+            "٧ + ٢ = ٩ أقلام"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٧ + ٢ = ٩ أقلام."
+            ],
+            "simplified": [
+              "٧ + ٢ = ٩ أقلام."
+            ],
+            "qa": [
+              "س: أكمل: ٦ + ........ = ٩ ، و٨ + ........ = ٩ — ج: ٣، ١.",
+              "س: مسألة: مع سارة ٧ أقلام اشترت قلمين، كم قلماً معها؟ — ج: ٧ + ٢ = ٩ أقلام."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الجمع»، فكرة 8 «تكوين العدد ٩»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-3-10",
+          "title": "الجمع بالشكل الرأسي",
+          "keywords": [
+            "الجمع",
+            "بالشكل",
+            "الرأسي",
+            "أكتب عبارة الجمع"
+          ],
+          "canonicalFacts": [
+            "٥ + ٤ = ٩ صفحات"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٥ + ٤ = ٩ صفحات."
+            ],
+            "simplified": [
+              "٥ + ٤ = ٩ صفحات."
+            ],
+            "qa": [
+              "س: أوجد الناتج رأسياً: ٦ فوق ٣ وتحتهما خط، الناتج ........ — ج: ٩.",
+              "س: مسألة: قرأ علي ٥ صفحات ثم ٤ صفحات، كم صفحة قرأ؟ — ج: ٥ + ٤ = ٩ صفحات."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الجمع»، فكرة 10 «الجمع بالشكل الرأسي»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g1-common-maths-s1-4",
+      "lesson": "4",
+      "grade": 1,
+      "track": "common",
+      "subject": "maths",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الطرح",
+      "unit": "الوحدة التعليمية الرابعة",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "maths1-4-1",
+          "title": "مفهوم الطرح",
+          "keywords": [
+            "مفهوم",
+            "الطرح",
+            "أكتب عبارة الطرح",
+            "الجمع عكس الطرح"
+          ],
+          "canonicalFacts": [
+            "٤ − ١ = ٣ كرات"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٤ − ١ = ٣ كرات."
+            ],
+            "simplified": [
+              "٤ − ١ = ٣ كرات."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٥ − ٢ = ........ — ج: ٣.",
+              "س: مسألة: معي ٤ كرات أعطيت أخي كرة، كم كرة بقيت؟ — ج: ٤ − ١ = ٣ كرات."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الطرح»، فكرة 1 «مفهوم الطرح»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-4-4",
+          "title": "طرح الصفر والكل",
+          "keywords": [
+            "طرح",
+            "الصفر",
+            "والكل",
+            "طرح الصفر",
+            "صفر",
+            "أكتب عبارة الطرح",
+            "الجمع عكس الطرح"
+          ],
+          "canonicalFacts": [
+            "٨، صفر",
+            "يعطي العدد نفسه"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٨، صفر. يعطي العدد نفسه."
+            ],
+            "simplified": [
+              "٨، صفر."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٨ − صفر = ........ و٨ − ٨ = ........ — ج: ٨، صفر.",
+              "س: صح أم خطأ: طرح صفر من عدد يعطي صفراً. — ج: خطأ؛ يعطي العدد نفسه."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الطرح»، فكرة 4 «طرح الصفر والكل»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-4-5",
+          "title": "الطرح من العددين ٢ و٣",
+          "keywords": [
+            "الطرح",
+            "العددين",
+            "أكتب عبارة الطرح",
+            "الجمع عكس الطرح"
+          ],
+          "canonicalFacts": [
+            "٢، صفر",
+            "٣ − ١ = ٢"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٢، صفر. ٣ − ١ = ٢."
+            ],
+            "simplified": [
+              "٢، صفر."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٣ − ١ = ........ و٢ − ٢ = ........ — ج: ٢، صفر.",
+              "س: مسألة: في الصحن ٣ برتقالات أكلنا واحدة، كم بقي؟ — ج: ٣ − ١ = ٢."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الطرح»، فكرة 5 «الطرح من العددين ٢ و٣»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-4-7",
+          "title": "الطرح من العددين ٦ و٧",
+          "keywords": [
+            "الطرح",
+            "العددين",
+            "أكتب عبارة الطرح",
+            "الجمع عكس الطرح"
+          ],
+          "canonicalFacts": [
+            "٦ − ٣ = ٣ ملصقات"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٦ − ٣ = ٣ ملصقات."
+            ],
+            "simplified": [
+              "٦ − ٣ = ٣ ملصقات."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٧ − ٤ = ........ و٦ − ٢ = ........ — ج: ٣، ٤.",
+              "س: مسألة: عند نورة ٦ ملصقات أعطت صديقتها ٣، كم بقي؟ — ج: ٦ − ٣ = ٣ ملصقات."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الطرح»، فكرة 7 «الطرح من العددين ٦ و٧»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-4-8",
+          "title": "الطرح من العدد ٨",
+          "keywords": [
+            "الطرح",
+            "العدد",
+            "أكتب عبارة الطرح",
+            "الجمع عكس الطرح"
+          ],
+          "canonicalFacts": [
+            "٣، صفر"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٣، صفر."
+            ],
+            "simplified": [
+              "٣، صفر."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٨ − ٥ = ........ و٨ − ٨ = ........ — ج: ٣، صفر.",
+              "س: اختر ناتج ٨ − ٣: أ) ٤ ب) ٥ ج) ١١. — ج: ب) ٥."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الطرح»، فكرة 8 «الطرح من العدد ٨»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-4-9",
+          "title": "الطرح من العدد ٩",
+          "keywords": [
+            "الطرح",
+            "العدد",
+            "أكتب عبارة الطرح",
+            "الجمع عكس الطرح"
+          ],
+          "canonicalFacts": [
+            "٩ − ٤ = ٥ عصافير"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "٩ − ٤ = ٥ عصافير."
+            ],
+            "simplified": [
+              "٩ − ٤ = ٥ عصافير."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ٩ − ٦ = ........ و٩ − ١ = ........ — ج: ٣، ٨.",
+              "س: مسألة: في الحديقة ٩ عصافير طار منها ٤، كم بقي؟ — ج: ٩ − ٤ = ٥ عصافير."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الطرح»، فكرة 9 «الطرح من العدد ٩»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "maths1-4-10",
+          "title": "الطرح من العدد ١٠ واختيار العملية",
+          "keywords": [
+            "الطرح",
+            "العدد",
+            "واختيار",
+            "العملية",
+            "أكتب عبارة الطرح",
+            "الجمع عكس الطرح"
+          ],
+          "canonicalFacts": [
+            "نطرح: ١٠ − ٦ = ٤ ريالات"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "نطرح: ١٠ − ٦ = ٤ ريالات."
+            ],
+            "simplified": [
+              "نطرح: ١٠ − ٦ = ٤ ريالات."
+            ],
+            "qa": [
+              "س: أوجد الناتج: ١٠ − ٧ = ........ و١٠ − ٣ = ........ — ج: ٣، ٧.",
+              "س: مسألة: مع خالد ١٠ ريالات صرف ٦، كم بقي؟ اختر العملية وحل. — ج: نطرح: ١٠ − ٦ = ٤ ريالات."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/maths-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الطرح»، فكرة 10 «الطرح من العدد ١٠ واختيار العملية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 25,
+  "canonicalFactsCount": 28
+}
