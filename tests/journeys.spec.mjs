@@ -148,7 +148,16 @@ test("analyst view and blocked routes", async ({ page }) => {
   await expect(page.locator("#sync")).toBeHidden();
   await expect(page.locator("input[type=file]")).toHaveCount(0);
   await page.locator("button.primary").click();
-  await expect(page.locator("#stats div")).toHaveCount(4);
+  const cards = page.locator("#stats > div");
+  await expect(cards).toHaveCount(5);
+  await expect(cards).toContainText([
+    "فتح كتاب أو مذكرة",
+    "استجابات بدء المعاينة",
+    "طلبات التنزيل",
+    "استجابات التنزيل",
+    "بدء القراءة من البحث",
+  ]);
+  await expect(cards.last().locator("strong")).toBeVisible();
   await check(page, "admin");
   for (const w of [320, 360, 390, 768, 1024, 1440])
     await snap(page, "admin", w);
