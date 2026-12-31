@@ -1,3 +1,5 @@
+import { searchEvent } from "./search-events.mjs";
+import { pairLink } from "./reviewed-pairs.mjs";
 import { website, studyTrail } from "./search-metadata.mjs";
 import { introduction } from "./study-pages.mjs";
 import { maybeAdLayout } from "./ad-layout.mjs";
@@ -114,9 +116,10 @@ function sectionPage(s) {
    .join("")}</div>`;
 }
 const reader = (
-  v,
+  v, pair,
 ) => `${crumbs([common, `<a id="go-back" href="/study/${v.key}/?grade=${v.grade}&amp;track=${v.track}&amp;subject=${v.subject}">${v.label}</a>`])}
  <div class="line"><div><h1>${studyTitle(v, subjects[v.subject])}</h1><p class="blurb">${gradeName(v.grade)} · ${v.grade >= 11 ? tracks[v.track] : "الفصل الأول"} · ${v.label} · ${editions[v.edition]}</p></div><div class="picks">${iconLink("/download/" + v.slug, "تنزيل", "download", "primary")}<button class="action" data-save-path="/study/${v.slug}/" aria-pressed="false">أضف للمفضلة</button></div></div>
+ ${pair}
  <p class="blurb" data-study-topics>${introduction(v, ar)}</p>
  <div class="read-bar"><button id="prev" disabled aria-label="الصفحة السابقة">${svg("chevron-right")}</button>
  <label>صفحة <input id="pn" type="number" min="1" value="1" inputmode="numeric" disabled></label><span id="total"></span>
@@ -138,6 +141,7 @@ import {feedback,reportControl,record,enabled as activityEnabled} from "./activi
 export default {
  async fetch(req,env={},ctx){
   const path=new URL(req.url).pathname;
+  if(path==="/api/v1/search-visit")return searchEvent(req,env).catch(()=>new Response(null,{status:503,headers:{"Cache-Control":"no-store"}}));
   if(path==="/api/v1/reports")return feedback(req,env).catch(()=>new Response(null,{status:503}));
   const r=await respond(req,env);
   if(activityEnabled(env)&&ctx?.waitUntil)ctx.waitUntil(record(req,env,r).catch(()=>{}));
@@ -218,7 +222,7 @@ async function respond(req,env){
         if (!p.endsWith("/")) return go(p + "/");
         if (s) return render(s.label + " للفصل الأول في الكويت", sectionPage(s), "/filters.js", studyTrail(s));
         const title = studyTitle(v, subjects[v.subject]);
-        return send(200, html(p, { title, description: title + ". " + introduction(v, ar), main: reader(v) + await reportControl(env) + '<p><a href="' + subjectPath(v) + '">جميع مذكرات المادة</a></p><p class="blurb">© 2026 شركة كويتي بوكس. جميع الحقوق محفوظة. يُمنع الاستخدام التجاري دون إذن كتابي.</p>', script: "/read.js", index: indexable, structured: indexable ? studyTrail(v, [title, p]) : [] }), "text/html; charset=utf-8", indexing);
+        return send(200, html(p, { title, description: title + ". " + introduction(v, ar), main: reader(v, await pairLink(v, env)) + await reportControl(env) + '<p><a href="' + subjectPath(v) + '">جميع مذكرات المادة</a> · <a href="/method/">كيف نراجع المذكرات؟</a> · <a href="/contact/">أبلغ عن خطأ</a></p><p class="blurb">© 2026 شركة كويتي بوكس. جميع الحقوق محفوظة. يُمنع الاستخدام التجاري دون إذن كتابي.</p>', script: "/read.js", index: indexable, structured: indexable ? studyTrail(v, [title, p]) : [] }), "text/html; charset=utf-8", indexing);
       }
       return send(404, html("/404/"));
     }

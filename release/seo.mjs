@@ -14,7 +14,7 @@ const label=r=>subjects[r.subject]+" "+gradeLabel(r);
 const link=(p,t)=>'<a href="'+esc(p)+'">'+esc(t)+'</a>';
 const breadcrumb=(r)=>[["الرئيسية","/"],["الصفوف","/grades"],["الصف "+grades[r.grade],"/grades/"+r.grade],[label(r),subjectPath(r)]];
 const enabled=(env,m)=>env.ENVIRONMENT==="production"&&env.SEO_PUBLIC==="true"&&!!m;
-const secure={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"};
+const secure={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"};
 export async function seoResponse(req,env){
  const u=new URL(req.url),p=u.pathname;
  if(!["/robots.txt","/sitemap.xml","/grades"].includes(p)&&!p.startsWith("/grades/")&&!p.startsWith("/pdf/"))return null;

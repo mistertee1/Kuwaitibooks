@@ -145,7 +145,12 @@ test("five updated policies have a date, common footer and truthful data disclos
     }
     assert.doesNotMatch(markup, /adsbygoogle|googlesyndication\.com/);
     if (paths.includes(path)) {
-      assert.match(markup, /آخر تحديث: <time datetime="2026-12-30">/);
+      if (path === "/privacy/" || path === "/cookies/") {
+        assert.match(markup, /آخر تحديث: <time datetime="2026-12-31">/);
+        assert.match(markup, /عبارة البحث/);
+      } else {
+        assert.match(markup, /آخر تحديث: <time datetime="2026-12-30">/);
+      }
       assert.doesNotMatch(markup, /\[(?:البريد|التاريخ|المدة|اسم الأداة)\]/);
     }
   }

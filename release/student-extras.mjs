@@ -1,3 +1,5 @@
+import { observeVisit } from "./search-visit.mjs";
+try { observeVisit(window); } catch {}
 const $=(s)=>document.getElementById(s);
 function read(key, fallback) {try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}}
 function save(key, value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}

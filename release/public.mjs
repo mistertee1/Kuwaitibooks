@@ -29,7 +29,7 @@ const pages = {
       ],
       [
         "التحليلات",
-        "تستخدم إدارة كويتي بوكس عدادات إحصائية مجمعة على الخادم عبر Cloudflare D1 لقياس طلبات الصفحات وفتح الملفات والقراءة والتنزيل وروابط QR. لا تحتاج هذه العدادات إلى ملفات ارتباط تحليلية أو معرّف زائر فردي."
+        "تستخدم إدارة كويتي بوكس عدادات إحصائية مجمعة على الخادم عبر Cloudflare D1 لقياس طلبات الصفحات وفتح الملفات والقراءة والتنزيل وروابط QR. لا تحتاج هذه العدادات إلى ملفات ارتباط تحليلية أو معرّف زائر فردي. عند الوصول من البحث نستخدم تخزينًا مؤقتًا في علامة التبويب لمدة ٣٠ دقيقة للحد من تكرار عدّ بدء القراءة، دون حفظ عبارة البحث أو عنوان الإحالة."
       ],
       [
         "الإعلانات وملفات الارتباط",
@@ -111,7 +111,7 @@ const pages = {
       ],
       [
         "تحليلات إدارة المنصة",
-        "تستخدم إدارة كويتي بوكس نظام إحصاءات داخليًا عبر Cloudflare D1 لعد طلبات الصفحات وفتح الملفات وبدء القراءة وطلبات التنزيل واستجاباتها، حسب اليوم والمادة والصف والمسار حيث ينطبق. تجمع إحصاءات QR الطلبات حسب اليوم والوجهة. لا تخزن هذه العدادات هوية الطالب أو عنوان IP أو معرفات جلسة أو ملفات ارتباط تحليلية، ولا تمثل عدد الأشخاص الفريدين."
+        "تستخدم إدارة كويتي بوكس نظام إحصاءات داخليًا عبر Cloudflare D1 لعد طلبات الصفحات وفتح الملفات وبدء القراءة وطلبات التنزيل واستجاباتها، حسب اليوم والمادة والصف والمسار حيث ينطبق. نقيس أيضًا عدد الزيارات الواردة من محركات البحث التي ظهرت فيها صفحة من المذكرة على الشاشة، بصورة مجمعة حسب يوم الوصول. لا نرسل عبارة البحث أو رابط الإحالة ضمن هذا القياس. تجمع إحصاءات QR الطلبات حسب اليوم والوجهة. لا تخزن هذه العدادات هوية الطالب أو عنوان IP أو معرفات جلسة أو ملفات ارتباط تحليلية، ولا تمثل عدد الأشخاص الفريدين."
       ],
       [
         "المراسلات والبلاغات",
@@ -170,7 +170,9 @@ const pages = {
   ],
 };
 const updatedPolicyPaths = new Set(["/privacy/", "/cookies/", "/terms/", "/rights/", "/about/"]);
-const policyUpdate = '<p class="policy-date">آخر تحديث: <time datetime="2026-12-30">30 ديسمبر 2026</time></p>';
+const policyUpdate = path => ["/privacy/", "/cookies/"].includes(path)
+  ? '<p class="policy-date">آخر تحديث: <time datetime="2026-12-31">31 ديسمبر 2026</time></p>'
+  : '<p class="policy-date">آخر تحديث: <time datetime="2026-12-30">30 ديسمبر 2026</time></p>';
 const cta =
   '<a class="cta" href="' +
   library +
@@ -207,7 +209,7 @@ export function html(path, view, allowIndex = false) {
 ${path === "/" ? '<meta name="google-adsense-account" content="ca-' + publisher + '">' : ""}<title>${attr(title)} | كويتي بوكس</title><meta name="robots" content="${(view?.index || (allowIndex && page)) ? "index, follow" : "noindex"}"><meta name="description" content="${attr(view?.description || metaDescription(path) || "مذكرات وملخصات ونماذج اختبارات للمنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.")}"><link rel="canonical" href="${attr(view?.canonical || root + path)}">${view?.structured ? view.structured.map(data => '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>").join("") : ""}<link rel="preload" as="font" type="font/woff2" href="/400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/700.woff2" crossorigin><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon"><link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png"><link rel="icon" href="/favicon.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/site.css"><script src="/theme.js"></script>${view ? '<link rel="stylesheet" href="/study.css"><script type="module" src="/student.js"></script>' : ""}${view?.script ? '<script type="module" src="' + view.script + '"></script>' : ""}</head>
 <body><a href="#main" class="skip">انتقل للمحتوى</a><header><div class="wrap bar top"><a class="logo" href="/"><img width="164" height="54" src="/brand/horizontal.svg" alt="كويتي بوكس"><img width="164" height="54" src="/brand/horizontal-reverse.svg" alt="كويتي بوكس"></a>
 <nav aria-label="القائمة الرئيسية">${view ? '<a href="/">الرئيسية</a><a href="/study/">المذكرات</a><a href="/favorites/">المفضلة</a>' : ""}<a href="/method/">طريقة المراجعة</a><a href="/contact/">تواصل معنا</a></nav><button id="theme" aria-label="الوضع الليلي" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button></div></header>
-<main id="main" class="wrap">${view ? view.main : path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${updatedPolicyPaths.has(path) ? policyUpdate : ""}${article}</article>`}</main>
+<main id="main" class="wrap">${view ? view.main : path === "/" ? home : `<article><a href="/">→ الرئيسية</a><h1>${title}</h1>${updatedPolicyPaths.has(path) ? policyUpdate(path) : ""}${article}</article>`}</main>
 <footer><div class="wrap bar"><span>كويتي بوكس | نحو تجربة تعليمية أذكى.</span><nav aria-label="روابط إضافية"><a href="/about/">عن المنصة</a><a href="/privacy/">الخصوصية</a><a href="/terms/">شروط الاستخدام</a><a href="/cookies/">التخزين</a><a href="/rights/">حقوق النشر</a><a href="/contact/">التواصل</a></nav></div></footer></body></html>`);
 }
 const mime = {
