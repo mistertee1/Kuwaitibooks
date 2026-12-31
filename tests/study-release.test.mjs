@@ -298,7 +298,12 @@ test("study routes retain navigation to all five policies and contact", async ()
       assert.equal((await get(href)).status, 200);
     }
     if (policyPaths.includes(path)) {
-      assert.match(markup, /آخر تحديث: <time datetime="2026-12-30">/);
+      if (path === "/privacy/" || path === "/cookies/") {
+        assert.match(markup, /آخر تحديث: <time datetime="2026-12-31">/);
+        assert.match(markup, /عبارة البحث/);
+      } else {
+        assert.match(markup, /آخر تحديث: <time datetime="2026-12-30">/);
+      }
     }
   }
 });

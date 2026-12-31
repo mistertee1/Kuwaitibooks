@@ -4,6 +4,21 @@ const url = $("source").href,
   input = $("pn"),
   stage = $("book-view"),
   status = $("reader-info");
+// Only successful, visible canvas frames count, including a restored page.
+let notified = false;
+function visibleFrame() {
+  if(notified || canvas.hidden || !canvas.width || !canvas.height) return;
+  const rect = canvas.getBoundingClientRect();
+  if(document.visibilityState !== "visible" || rect.bottom<=0 || rect.top>=innerHeight || rect.right<=0 || rect.left>=innerWidth) return;
+  notified=true;
+  window.dispatchEvent(new Event("kb:page-visible"));
+  observer?.disconnect();
+  document.removeEventListener("visibilitychange", checkFrame);
+}
+function checkFrame(){if(!notified)requestAnimationFrame(()=>requestAnimationFrame(visibleFrame));}
+const observer = typeof IntersectionObserver==="function" ? new IntersectionObserver(checkFrame) : null;
+observer?.observe(canvas);
+document.addEventListener("visibilitychange",checkFrame);
 const saved = "kb:read:" + location.pathname;
 const back = $("go-back");
 if (location.search || location.hash)
@@ -45,6 +60,7 @@ async function draw() {
     canvas.style.height = "auto";
     canvas.getContext("2d").drawImage(buffer, 0, 0);
     canvas.hidden = false;
+    checkFrame();
     input.disabled = false;
     input.value = String(at);
     $("prev").disabled = at === 1;

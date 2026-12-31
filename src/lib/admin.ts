@@ -8,6 +8,8 @@ const roleNames: Record<string, string> = {
   support: "الدعم",
 };
 const names: Record<string, string> = {
+  search_entry: "زيارات واردة من البحث",
+  search_visible_read: "زيارات بحث ظهرت فيها صفحة من المذكرة",
   page_view: "مشاهدات الصفحات",
   book_open: "فتح كتاب أو مذكرة",
   preview_started: "استجابات بدء المعاينة",
@@ -93,6 +95,36 @@ async function stats() {
         rows.find((r: { event: string }) => r.event === ev)?.current ??
           (result.unlinked ? "—" : 0),
       ),
+    );
+  }
+  // Search visits are site-wide. Do not display a site rate against a filtered denominator.
+  if (
+    !result.unlinked &&
+    !["grade", "subject", "track", "semester"].some((k) => p.has(k))
+  ) {
+    const count = (name: string) =>
+      Number(
+        rows.find((r: { event: string }) => r.event === name)?.current ?? 0,
+      );
+    const entries = count("search_entry");
+    const reads = count("search_visible_read");
+    const card = text(cards, "div", "بدء القراءة من البحث");
+    text(
+      card,
+      "strong",
+      entries > 0 && reads >= 0 && reads <= entries
+        ? (reads / entries).toLocaleString("ar-KW", {
+            style: "percent",
+            maximumFractionDigits: 1,
+          })
+        : "—",
+    );
+    text(
+      card,
+      "small",
+      entries
+        ? "ظهرت صفحة خلال ٣٠ دقيقة من الوصول"
+        : "لا توجد زيارات بحث مقاسة في الفترة",
     );
   }
   for (const r of rows) {
