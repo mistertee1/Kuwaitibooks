@@ -113,17 +113,45 @@ function sectionPage(s) {
    )
    .join("")}</div>`;
 }
+const tool = (id, title, icon, extra = "", text = "") =>
+  `<button type="button" id="${id}" aria-label="${title}" title="${title}" ${extra}>${svg(icon)}${text}</button>`;
+const readerPanel = () => `<section id="pdf-frame" aria-label="قارئ المذكرة" data-nosnippet>
+ <div class="pdf-tools">
+  <div class="pdf-group">
+   ${tool("find-toggle","بحث في الملف","search",'aria-expanded="false" aria-controls="find-bar" disabled')}
+   ${tool("index-toggle","الفهرس","list",'aria-expanded="false" aria-controls="pdf-index" disabled',"<span>الفهرس</span>")}
+  </div>
+  <div class="pdf-group pdf-nav">
+   ${tool("prev","الصفحة السابقة","arrow-up","disabled")}
+   ${tool("next","الصفحة التالية","arrow-down","disabled")}
+   <input id="pn" aria-label="رقم الصفحة" type="text" inputmode="numeric" value="١" dir="ltr" disabled><span id="total"></span>
+  </div>
+  <div class="pdf-group pdf-scale">
+   ${tool("minus","تصغير","minus","disabled")}${tool("plus","تكبير","plus","disabled")}
+   <select id="fit" aria-label="حجم العرض" disabled><option value="page">ملاءمة الصفحة</option><option value="width">ملاءمة العرض</option><option value="1">١٠٠٪</option><option value="1.25">١٢٥٪</option><option value="1.5">١٥٠٪</option><option value="2">٢٠٠٪</option><option value="custom" hidden>تخصيص</option></select>
+  </div>
+  ${tool("expand","ملء الشاشة","maximize",'aria-pressed="false"')}
+ </div>
+ <form id="find-bar" hidden role="search" aria-label="البحث في المذكرة">
+  <input id="find-input" aria-label="نص البحث" placeholder="ابحث في المذكرة" maxlength="100" autocomplete="off">
+  <button type="submit" aria-label="النتيجة التالية" title="النتيجة التالية">${svg("arrow-down")}</button>${tool("find-prev","النتيجة السابقة","arrow-up")}${tool("find-close","إغلاق البحث","x")}
+  <span id="find-result" role="status"></span>
+ </form>
+ <div class="pdf-stage">
+  <aside id="pdf-index" aria-label="فهرس المذكرة" hidden>
+   <div class="pdf-head"><strong>الفهرس</strong>${tool("index-close","إغلاق الفهرس","x")}</div>
+   <div id="outline"></div><div id="page-list"></div>
+  </aside>
+  <div id="book-view" tabindex="0" role="region" aria-label="الصفحات المتتابعة"><div id="pdf-pages"></div></div>
+ </div>
+</section>`;
 const reader = (
   v, pair,
 ) => `${crumbs([common, `<a id="go-back" href="/study/${v.key}/?grade=${v.grade}&amp;track=${v.track}&amp;subject=${v.subject}">${v.label}</a>`])}
  <div class="line"><div><div class="reader-title">${badge(svg(catalogue.find(s=>s.key===v.key).icon))}<h1>${studyTitle(v, subjects[v.subject])}</h1></div><p class="blurb">${gradeName(v.grade)} · ${v.grade >= 11 ? tracks[v.track] : "الفصل الأول"} · ${v.label} · ${editions[v.edition]}</p></div><div class="picks">${iconLink("/download/" + v.slug, "تنزيل", "download", "primary")}<button class="action" data-save-path="/study/${v.slug}/" aria-pressed="false">${svg("bookmark")}<span data-save-label>أضف للمفضلة</span></button></div></div>
  ${pair}
  <p class="blurb" data-study-topics>${introduction(v, ar)}</p>
- <div class="read-bar"><button id="prev" disabled aria-label="الصفحة السابقة">${svg("chevron-right")}</button>
- <label>صفحة <input id="pn" type="number" min="1" value="1" inputmode="numeric" disabled></label><span id="total"></span>
- <button id="next" disabled aria-label="الصفحة التالية">${svg("chevron-left")}</button>
- <button id="plus" aria-label="تكبير">${svg("zoom-in")}</button><button id="minus" aria-label="تصغير">${svg("zoom-out")}</button></div>
- <div id="book-view"><canvas id="sheet" aria-label="صفحة الملف" hidden></canvas></div>
+ ${readerPanel()}
  <p id="reader-info" role="status">جارٍ فتح الملف…</p><div class="line reader-links"><a class="action" id="source" href="/preview/${v.slug}">${svg("external-link")}فتح ملف PDF مباشرة</a><a class="action" id="return" href="/study/${v.key}/">${svg("arrow-left")}الرجوع إلى ${v.label}</a></div>`;
 const secure = {
   "Cache-Control": "no-store",
@@ -223,7 +251,7 @@ async function respond(req,env){
         if (!p.endsWith("/")) return go(p + "/");
         if (s) return render(s.label + " للفصل الأول في الكويت", sectionPage(s), "/filters.js", studyTrail(s));
         const title = studyTitle(v, subjects[v.subject]);
-        return send(200, html(p, { title, description: title + ". " + introduction(v, ar), main: reader(v, await pairLink(v, env)) + await reportControl(env) + '<div class="reader-links picks"><a href="' + subjectPath(v) + '">' + svg("library-big") + 'جميع مذكرات المادة</a><a href="/method/">' + svg("book-open-check") + 'كيف نراجع المذكرات؟</a><a href="/contact/">' + svg("mail") + 'أبلغ عن خطأ</a></div><p class="blurb">© 2026 شركة كويتي بوكس. جميع الحقوق محفوظة. يُمنع الاستخدام التجاري دون إذن كتابي.</p>', script: "/read.js", index: indexable, structured: indexable ? studyTrail(v, [title, p]) : [] }), "text/html; charset=utf-8", indexing);
+        return send(200, html(p, { title, description: title + ". " + introduction(v, ar), main: reader(v, await pairLink(v, env)) + await reportControl(env) + '<div class="reader-links picks"><a href="' + subjectPath(v) + '">' + svg("library-big") + 'جميع مذكرات المادة</a><a href="/method/">' + svg("book-open-check") + 'كيف نراجع المذكرات؟</a><a href="/contact/">' + svg("mail") + 'أبلغ عن خطأ</a></div><p class="blurb">© 2026 شركة كويتي بوكس. جميع الحقوق محفوظة. يُمنع الاستخدام التجاري دون إذن كتابي.</p>', script: "/continuous.js", index: indexable, structured: indexable ? studyTrail(v, [title, p]) : [] }), "text/html; charset=utf-8", indexing);
       }
       return send(404, html("/404/"));
     }
