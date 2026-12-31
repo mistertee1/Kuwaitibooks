@@ -19,6 +19,7 @@ export function observeVisit(win) {
   const doc = win.document;
   if (
     win.location.origin !== host ||
+    win.location.search === "?preview=layout" ||
     win.top !== win ||
     !/^\/(?:$|grades(?:\/|$)|study\/)/.test(win.location.pathname) ||
     win.navigator.globalPrivacyControl ||

@@ -23,18 +23,66 @@ test("Review styles are built for staging and ad demos require an explicit URL o
   assert.match(html, /id="kb-ad-dialog"/);
   assert.match(html, /name="robots" content="noindex/);
   assert.doesNotMatch(html, /adsbygoogle|googlesyndication/);
+  const quiet = [
+    "/privacy/",
+    "/contact/",
+    "/method/",
+    "/about/",
+    "/terms/",
+    "/cookies/",
+    "/rights/",
+    "/favorites/",
+    "/videos/",
+    "/videos/1/islamic/",
+    "/study/memo/12/science/biology/solved/",
+  ];
+  for (const p of quiet) {
+    const res = await request(p + "?preview=layout");
+    assert.equal(res.status, 200, p);
+    assert.match(res.headers.get("x-robots-tag"), /noindex/);
+    const doc = await res.text();
+    assert.deepEqual(
+      [...doc.matchAll(/data-ad-placement="([^"]+)"/g)].map((m) => m[1]),
+      ["bottom"],
+      p,
+    );
+    assert.doesNotMatch(
+      doc,
+      /adsbygoogle|googlesyndication|kb-ad-dialog|ad-layout-preview.js/,
+    );
+    assert.ok(
+      doc.indexOf('data-ad-placement="bottom"') >
+        doc.lastIndexOf("</a>", doc.indexOf("</main>")),
+      p,
+    );
+  }
   for (const p of [
     "/",
     "/study/",
     "/study/memo/",
-    "/books/?preview=layout",
-    "/privacy/?preview=layout",
-    "/videos/?preview=layout",
-    "/favorites/?preview=layout",
-    "/study/memo/12/science/biology/solved/?preview=layout",
+    "/grades",
+    "/grades/12",
+    ...quiet,
   ]) {
-    const live = await request(p);
-    assert.doesNotMatch(await live.text(), /data-ad-placement|kb-ad-dialog/);
+    const normal = await request(p);
+    const doc = await normal.text();
+    assert.equal((doc.match(/data-kb-slot="bottom"/g) || []).length, 1, p);
+    assert.doesNotMatch(
+      doc,
+      /data-ad-placement|kb-ad-dialog|ad-layout-preview.js|adsbygoogle|googlesyndication/,
+    );
+  }
+  for (const p of [
+    "/books/?preview=layout",
+    "/404/?preview=layout",
+    "/admin/?preview=layout",
+    "/study/?preview=layout&grade=12",
+    "/study/?preview=other",
+    "/api/v1/search-visit?preview=layout",
+    "/pdf/absent.pdf?preview=layout",
+  ]) {
+    const res = await request(p);
+    assert.doesNotMatch(await res.text(), /data-ad-placement|kb-ad-dialog/);
   }
 });
 
