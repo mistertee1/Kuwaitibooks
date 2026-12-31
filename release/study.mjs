@@ -1,3 +1,4 @@
+import {subjectIcon,badge,glyph as svg} from "./catalog-icons.mjs";
 import { searchEvent } from "./search-events.mjs";
 import { pairLink } from "./reviewed-pairs.mjs";
 import { website, studyTrail } from "./search-metadata.mjs";
@@ -19,10 +20,7 @@ import { videoView } from "./videos.mjs";
 import { seoResponse, curriculum } from "./seo.mjs";
 import { qrResponse } from "./qr-analytics.mjs";
 import { studyTitle, subjectPath } from "./seo-titles.mjs";
-const icons = STUDY_ICONS;
 const resources = STUDY_ASSETS;
-const svg = (id) =>
-  '<span class="glyph" aria-hidden="true">' + icons[id] + "</span>";
 const iconLink = (href, t, icon, cls = "") =>
   `<a class="action ${cls}" href="${href}">${svg(icon)}${t}</a>`;
 const gradeName = (g) => "الصف " + grades[g];
@@ -80,7 +78,7 @@ const tiles = () =>
     .join("")}</div>`;
 const home =
   () => `<section class="landing-hero"><div class="coast"><img src="/art/kuwait-book-480.webp" srcset="/art/kuwait-book-480.webp 480w, /art/kuwait-book-880.webp 880w" sizes="(max-width:620px) 200px, 430px" width="880" height="579" alt="" fetchpriority="high"></div><div class="intro-copy"><p class="hero-tag">المعرفة أقرب إليك</p><h1>كل مذكراتك في مكان واحد</h1><p>تصفّح المنهج الكويتي واقرأ مذكراتك بسهولة.</p><form class="book-search" action="/study/" role="search">${svg("book-open")}<input type="search" name="q" maxlength="65" placeholder="شنو اللي تدور عليه؟" aria-label="ابحث عن مذكرة أو مادة"><button type="submit">بحث</button></form><div class="picks hero-actions">${iconLink("/study/", "المذكرات", "graduation-cap", "primary")}${iconLink("/grades", "الصفوف والمواد", "book-open")}</div></div></section>
-<section id="resume" class="external" hidden><div><h2>آخر قراءة على هذا الجهاز</h2><strong id="resume-title"></strong><p id="resume-page"></p></div><div class="picks"><a class="action primary" id="resume-link" href="/">متابعة القراءة</a><button class="action" id="resume-hide">إخفاء</button></div></section><section id="grades" class="shelf" aria-labelledby="grades-heading"><div class="line"><h2 id="grades-heading">اختَر صفّك</h2><a href="/grades">جميع الصفوف ${svg("arrow-left")}</a></div><div class="stages">${[
+<section id="resume" class="external" hidden><div><h2>آخر قراءة على هذا الجهاز</h2><strong id="resume-title"></strong><p id="resume-page"></p></div><div class="picks"><a class="action primary" id="resume-link" href="/">${svg("book-open")}متابعة القراءة</a><button class="action" id="resume-hide">إخفاء</button></div></section><section id="grades" class="shelf" aria-labelledby="grades-heading"><div class="line"><h2 id="grades-heading">اختَر صفّك</h2><a href="/grades">جميع الصفوف ${svg("arrow-left")}</a></div><div class="stages">${[
     ["الابتدائي", "primary", [1, 2, 3, 4, 5]],
     ["المتوسط", "middle", [6, 7, 8, 9]],
     ["الثانوي", "secondary", [10, 11, 12]],
@@ -101,7 +99,7 @@ function sectionPage(s) {
      (
        row,
      ) => `<section class="course" data-grade="${row.grade}" data-track="${row.track}" data-subject="${row.subject}" data-model="${row.model}">
- <div class="course-head"><h2>${row.title}</h2><p>${gradeName(row.grade)} · ${row.grade >= 11 ? tracks[row.track] : "الفصل الأول"}</p></div>
+ <div class="course-head"><h2 class="subject-name">${subjectIcon(row.subject)}${row.title}</h2><p>${gradeName(row.grade)} · ${row.grade >= 11 ? tracks[row.track] : "الفصل الأول"}</p></div>
  ${row.choices
    .map(
      ({
@@ -118,15 +116,15 @@ function sectionPage(s) {
 const reader = (
   v, pair,
 ) => `${crumbs([common, `<a id="go-back" href="/study/${v.key}/?grade=${v.grade}&amp;track=${v.track}&amp;subject=${v.subject}">${v.label}</a>`])}
- <div class="line"><div><h1>${studyTitle(v, subjects[v.subject])}</h1><p class="blurb">${gradeName(v.grade)} · ${v.grade >= 11 ? tracks[v.track] : "الفصل الأول"} · ${v.label} · ${editions[v.edition]}</p></div><div class="picks">${iconLink("/download/" + v.slug, "تنزيل", "download", "primary")}<button class="action" data-save-path="/study/${v.slug}/" aria-pressed="false">أضف للمفضلة</button></div></div>
+ <div class="line"><div><div class="reader-title">${badge(svg(catalogue.find(s=>s.key===v.key).icon))}<h1>${studyTitle(v, subjects[v.subject])}</h1></div><p class="blurb">${gradeName(v.grade)} · ${v.grade >= 11 ? tracks[v.track] : "الفصل الأول"} · ${v.label} · ${editions[v.edition]}</p></div><div class="picks">${iconLink("/download/" + v.slug, "تنزيل", "download", "primary")}<button class="action" data-save-path="/study/${v.slug}/" aria-pressed="false">${svg("bookmark")}<span data-save-label>أضف للمفضلة</span></button></div></div>
  ${pair}
  <p class="blurb" data-study-topics>${introduction(v, ar)}</p>
  <div class="read-bar"><button id="prev" disabled aria-label="الصفحة السابقة">${svg("chevron-right")}</button>
  <label>صفحة <input id="pn" type="number" min="1" value="1" inputmode="numeric" disabled></label><span id="total"></span>
  <button id="next" disabled aria-label="الصفحة التالية">${svg("chevron-left")}</button>
- <button id="plus" aria-label="تكبير">+</button><button id="minus" aria-label="تصغير">−</button></div>
+ <button id="plus" aria-label="تكبير">${svg("zoom-in")}</button><button id="minus" aria-label="تصغير">${svg("zoom-out")}</button></div>
  <div id="book-view"><canvas id="sheet" aria-label="صفحة الملف" hidden></canvas></div>
- <p id="reader-info" role="status">جارٍ فتح الملف…</p><div class="line"><a id="source" href="/preview/${v.slug}">فتح ملف PDF مباشرة</a><a id="return" href="/study/${v.key}/">الرجوع إلى ${v.label}</a></div>`;
+ <p id="reader-info" role="status">جارٍ فتح الملف…</p><div class="line reader-links"><a class="action" id="source" href="/preview/${v.slug}">${svg("external-link")}فتح ملف PDF مباشرة</a><a class="action" id="return" href="/study/${v.key}/">${svg("arrow-left")}الرجوع إلى ${v.label}</a></div>`;
 const secure = {
   "Cache-Control": "no-store",
   "X-Frame-Options": "DENY",
@@ -222,7 +220,7 @@ async function respond(req,env){
         if (!p.endsWith("/")) return go(p + "/");
         if (s) return render(s.label + " للفصل الأول في الكويت", sectionPage(s), "/filters.js", studyTrail(s));
         const title = studyTitle(v, subjects[v.subject]);
-        return send(200, html(p, { title, description: title + ". " + introduction(v, ar), main: reader(v, await pairLink(v, env)) + await reportControl(env) + '<p><a href="' + subjectPath(v) + '">جميع مذكرات المادة</a> · <a href="/method/">كيف نراجع المذكرات؟</a> · <a href="/contact/">أبلغ عن خطأ</a></p><p class="blurb">© 2026 شركة كويتي بوكس. جميع الحقوق محفوظة. يُمنع الاستخدام التجاري دون إذن كتابي.</p>', script: "/read.js", index: indexable, structured: indexable ? studyTrail(v, [title, p]) : [] }), "text/html; charset=utf-8", indexing);
+        return send(200, html(p, { title, description: title + ". " + introduction(v, ar), main: reader(v, await pairLink(v, env)) + await reportControl(env) + '<div class="reader-links picks"><a href="' + subjectPath(v) + '">' + svg("library-big") + 'جميع مذكرات المادة</a><a href="/method/">' + svg("book-open-check") + 'كيف نراجع المذكرات؟</a><a href="/contact/">' + svg("mail") + 'أبلغ عن خطأ</a></div><p class="blurb">© 2026 شركة كويتي بوكس. جميع الحقوق محفوظة. يُمنع الاستخدام التجاري دون إذن كتابي.</p>', script: "/read.js", index: indexable, structured: indexable ? studyTrail(v, [title, p]) : [] }), "text/html; charset=utf-8", indexing);
       }
       return send(404, html("/404/"));
     }

@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { studyMatcher } from "../release/study-query.mjs";
 import { files } from "../release/study-model.mjs";
 import { studyBuild } from "../scripts/build-study.mjs";
+import { filename, subjectPath } from "../release/seo-titles.mjs";
 import { gradeDescription } from "../release/search-metadata.mjs";
 
 const items = [...files.values()];
@@ -109,6 +110,48 @@ test("public inventory has distinct titles, descriptions, canonical URLs and lin
       const trails = schema.filter((v) => v["@type"] === "BreadcrumbList");
       assert.equal(trails.length, 1, path);
       assert.equal(trails[0].itemListElement.at(-1).item, root + path);
+    }
+    if (path.startsWith("/grades")) {
+      const links = [
+        ...html.matchAll(/class="subject-tile" href="([^"]+)"/g),
+      ].map((m) => m[1]);
+      const grade = Number(path.split("/")[2]);
+      const targets = new Set(
+        items.filter((v) => !grade || v.grade === grade).map(subjectPath),
+      );
+      targets.delete(path);
+      assert.deepEqual(new Set(links), targets, path);
+      const cards = [
+        ...html.matchAll(
+          /<section class="course resource-card"[^>]*>([\s\S]*?)<\/section>/g,
+        ),
+      ].map((m) => m[1]);
+      const expected = items.filter((v) => subjectPath(v) === path);
+      assert.equal(cards.length, expected.length, path);
+      cards.forEach((card, i) => {
+        const v = expected[i];
+        assert.ok(card.includes('href="/study/' + v.slug + '/"'), path);
+        assert.ok(
+          card.includes('href="/pdf/' + filename(v) + '" download'),
+          path,
+        );
+        assert.equal(
+          (card.match(/data-google-vignette="false"/g) || []).length,
+          2,
+        );
+        assert.match(
+          card,
+          /class="badge"><span class="glyph" aria-hidden="true">.*?<svg/,
+        );
+        assert.match(card, /<\/span>معاينة<\/a>/);
+        assert.match(card, /<\/span>تنزيل<\/a>/);
+        assert.ok(!card.includes("undefined"));
+        assert.ok(
+          v.edition === "single"
+            ? !card.includes('class="edition ')
+            : card.includes('class="edition ' + v.edition + '"'),
+        );
+      });
     }
     if (path.includes("/geology")) assert.match(title, /الجيولوجيا/);
     if (path.startsWith("/study/language-functions/"))
