@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "english",
+  "subject_ar": "اللغة الإنجليزية",
+  "grade": 4,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً بسكربت extract-primary.py من مصدرنا فقط: workspace/kuwait-solved-books/memos/english-4-s1/data.json (4 فصول، 20 فكرة، 57 سؤالاً)؛ الحقائق من إجابات أسئلة كل فكرة بعد تنظيف، وإثراء كلمات مفتاحية فقط من bundle.json (terms) عند مطابقة عنوان الفكرة (0 محوراً). لا محتوى من خارج هذه الملفات.",
+  "rules": [
+    "الحقائق من إجابات مذكرتنا فقط، بأرقامها وصياغتها كما في المصدر بعد حذف HTML/SVG وبادئات الاختيار و«صح./خطأ.» وحذف التكرار؛ لا مصدر خارجي ولا اختلاق",
+    "حد أدنى 6 أحرف للحقيقة (مستوى ابتدائي مبسط قصير)؛ الفكرة بلا حقيقة صالحة تُحذف وتُعدّ في knownGaps والتقرير",
+    "variants.report فقرة مركبة من حقائق المحور نفسه، وvariants.simplified جملة قصيرة من أول حقيقة دون تغيير المعنى، وvariants.qa أزواج السؤال/الجواب الأصلية بعد تنظيف HTML فقط",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في مصدرنا فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وكل المراجع verified=false؛ لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة المذكرة النموذجية كما هي بعد تنظيف، لا نص كتاب حرفي؛ بعضها قصير أو جزء جملة لأنه إجابة سؤال امتحاني، ويحتاج مراجعة مختص قبل أي رفع عن draft",
+    "لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g4-common-english-s1-1",
+      "lesson": "1",
+      "grade": 4,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الأولى: أسلوب حياة صحي — Healthy Lifestyle",
+      "unit": "Healthy habits, the food pyramid, going to for future plans, writing about a healthy meal",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english4-1-1",
+          "title": "Vocabulary: healthy habits and food",
+          "keywords": [
+            "healthy",
+            "habits",
+            "food",
+            "Eat a healthy breakfast and drink water",
+            "Eat more healthy food, less sweets"
+          ],
+          "canonicalFacts": [
+            "stretch",
+            "vegetables",
+            "breakfast"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "stretch. vegetables. breakfast."
+            ],
+            "simplified": [
+              "stretch."
+            ],
+            "qa": [
+              "س: Choose the correct answer: Before exercise, I always ______ to warm up. a) stretch b) sleep c) shout — ج: a) stretch.",
+              "س: Fill in the blank: Drink ______ every day to stay hydrated. (water / sweets / crisps) — ج: water.",
+              "س: Choose the correct answer: Fruit and ______ help our bodies grow strong. a) vegetables b) cakes c) sweets — ج: a) vegetables.",
+              "س: Write the word: the meal we eat in the morning is ______. — ج: breakfast."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: أسلوب حياة صحي — Healthy Lifestyle»، فكرة 1 «Vocabulary: healthy habits and food»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-1-2",
+          "title": "Reading: a healthy lifestyle",
+          "keywords": [
+            "healthy",
+            "lifestyle",
+            "Eat a healthy breakfast and drink water",
+            "Eat more healthy food, less sweets"
+          ],
+          "canonicalFacts": [
+            "A healthy breakfast",
+            "Because she eats healthy food, stretches before exercise, drinks water and rests well",
+            "She stretches"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "A healthy breakfast. Because she eats healthy food, stretches before exercise, drinks water and rests well. She stretches."
+            ],
+            "simplified": [
+              "A healthy breakfast."
+            ],
+            "qa": [
+              "س: Read: 'Sara eats a healthy breakfast every day. She stretches before exercise, drinks water and rests well at night. Her body is strong and she feels happy.' What does Sara eat every day? — ج: A healthy breakfast.",
+              "س: Read the passage again: Why is Sara strong and happy? — ج: Because she eats healthy food, stretches before exercise, drinks water and rests well.",
+              "س: Read the passage again: What does Sara do before exercise? — ج: She stretches."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: أسلوب حياة صحي — Healthy Lifestyle»، فكرة 2 «Reading: a healthy lifestyle»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-1-3",
+          "title": "Grammar: present simple for habits",
+          "keywords": [
+            "present",
+            "simple",
+            "habits",
+            "Stretch",
+            "healthy",
+            "Fruit"
+          ],
+          "canonicalFacts": [
+            "stretches"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "stretches."
+            ],
+            "simplified": [
+              "stretches."
+            ],
+            "qa": [
+              "س: Choose the correct answer: He ______ a healthy breakfast every day. a) eat b) eats c) eating — ج: b) eats.",
+              "س: Choose the correct answer: They ______ football at the stadium on Fridays. a) plays b) play c) playing — ج: b) play.",
+              "س: Correct the verb: She (stretch) before exercise every morning. — ج: stretches."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: أسلوب حياة صحي — Healthy Lifestyle»، فكرة 3 «Grammar: present simple for habits»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-1-4",
+          "title": "Grammar: going to for future plans",
+          "keywords": [
+            "going",
+            "future",
+            "plans",
+            "I am going to play football tomorrow",
+            "We are going to visit the stadium"
+          ],
+          "canonicalFacts": [
+            "Tomorrow, I am going to play football with my friends and eat a healthy meal"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Tomorrow, I am going to play football with my friends and eat a healthy meal."
+            ],
+            "simplified": [
+              "Tomorrow, I am going to play football with my friends and eat a healthy meal."
+            ],
+            "qa": [
+              "س: Choose the correct answer: Tomorrow, I ______ going to visit the stadium. a) am b) is c) are — ج: a) am.",
+              "س: Complete: We are going to ______ a healthy meal tonight. (cook / cooks / cooked) — ج: cook.",
+              "س: Write a sentence about your plan for tomorrow using 'going to'. — ج: Tomorrow, I am going to play football with my friends and eat a healthy meal."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: أسلوب حياة صحي — Healthy Lifestyle»، فكرة 4 «Grammar: going to for future plans»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-1-5",
+          "title": "Writing: a healthy meal and my lifestyle",
+          "keywords": [
+            "healthy",
+            "meal",
+            "lifestyle",
+            "Eat a healthy breakfast and drink water",
+            "Eat more healthy food, less sweets"
+          ],
+          "canonicalFacts": [
+            "My healthy meal is rice and chicken with salad. I drink water with my meal. Fruit is my favourite dessert. Healthy food makes my body strong",
+            "I eat a healthy breakfast every day. I stretch before exercise and play with my friends. I drink water and rest well at night. Healthy habits make a strong body"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "My healthy meal is rice and chicken with salad. I drink water with my meal. Fruit is my favourite dessert. Healthy food makes my body strong. I eat a healthy breakfast every day. I stretch before exercise and play with my friends. I drink water and rest well at night. Healthy habits make a strong body."
+            ],
+            "simplified": [
+              "My healthy meal is rice and chicken with salad."
+            ],
+            "qa": [
+              "س: Fill in the organizer, then write a paragraph of 4 sentences about a healthy meal. Guide words: rice, chicken, salad, water. — ج: My healthy meal is rice and chicken with salad. I drink water with my meal. Fruit is my favourite dessert. Healthy food makes my body strong.",
+              "س: Write a paragraph of 4 sentences about your healthy lifestyle. — ج: I eat a healthy breakfast every day. I stretch before exercise and play with my friends. I drink water and rest well at night. Healthy habits make a strong body."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: أسلوب حياة صحي — Healthy Lifestyle»، فكرة 5 «Writing: a healthy meal and my lifestyle»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g4-common-english-s1-2",
+      "lesson": "2",
+      "grade": 4,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثانية: احتفالات — Celebrations",
+      "unit": "Qurqean, Hajj, Kuwait National Day, past simple with ago, writing about celebrations",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english4-2-1",
+          "title": "Vocabulary: celebrations",
+          "keywords": [
+            "celebrations",
+            "Children",
+            "They",
+            "Muslims",
+            "February",
+            "Kuwait"
+          ],
+          "canonicalFacts": [
+            "sweets",
+            "February",
+            "traditional"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "sweets. February. traditional."
+            ],
+            "simplified": [
+              "sweets."
+            ],
+            "qa": [
+              "س: Choose the correct answer: On Qurqean, children collect ______ and nuts. a) sweets b) books c) pencils — ج: a) sweets.",
+              "س: Fill in the blank: Kuwait's National Day is on the twenty-fifth of ______. (February / March / April) — ج: February.",
+              "س: Choose the correct answer: We waved ______ proudly and watched the fireworks. a) flags b) bags c) hats — ج: a) flags.",
+              "س: Write the word: clothes from our grandparents' time are ______ clothes. — ج: traditional."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: احتفالات — Celebrations»، فكرة 1 «Vocabulary: celebrations»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-2-2",
+          "title": "Reading: Kuwait National Day",
+          "keywords": [
+            "Kuwait",
+            "National",
+            "Day",
+            "Kuwait Towers with my family",
+            "Write a paragraph about National Day or Qurqean"
+          ],
+          "canonicalFacts": [
+            "To Kuwait Towers with his family",
+            "He wore traditional clothes. They watched the fireworks",
+            "On the twenty-fifth of February"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "To Kuwait Towers with his family. He wore traditional clothes. They watched the fireworks. On the twenty-fifth of February."
+            ],
+            "simplified": [
+              "To Kuwait Towers with his family."
+            ],
+            "qa": [
+              "س: Read: 'On Kuwait's National Day, Ali went to Kuwait Towers with his family. He wore traditional clothes. They waved flags proudly and watched the fireworks.' Where did Ali go? — ج: To Kuwait Towers with his family.",
+              "س: Read the passage again: What did Ali wear? What did they watch? — ج: He wore traditional clothes. They watched the fireworks.",
+              "س: Read the passage again: When is Kuwait's National Day? — ج: On the twenty-fifth of February."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: احتفالات — Celebrations»، فكرة 2 «Reading: Kuwait National Day»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-2-3",
+          "title": "Grammar: past simple with ago",
+          "keywords": [
+            "past",
+            "simple",
+            "ago",
+            "Past simple: went, wore, waved, ago"
+          ],
+          "canonicalFacts": [
+            "celebrated"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "celebrated."
+            ],
+            "simplified": [
+              "celebrated."
+            ],
+            "qa": [
+              "س: Choose the correct answer: Two weeks ago, we ______ Qurqean with our cousins. a) celebrate b) celebrated c) celebrates — ج: b) celebrated.",
+              "س: Correct the verb: Last February, I (go) to Kuwait Towers. — ج: went.",
+              "س: Choose the correct answer: She ______ traditional clothes yesterday. a) wear b) wore c) wears — ج: b) wore."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: احتفالات — Celebrations»، فكرة 3 «Grammar: past simple with ago»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-2-4",
+          "title": "Grammar: going to for celebration plans",
+          "keywords": [
+            "going",
+            "celebration",
+            "plans",
+            "Children",
+            "They",
+            "Muslims"
+          ],
+          "canonicalFacts": [
+            "wave flags and watch the fireworks with my family"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "wave flags and watch the fireworks with my family."
+            ],
+            "simplified": [
+              "wave flags and watch the fireworks with my family."
+            ],
+            "qa": [
+              "س: Choose the correct answer: Next Qurqean, we ______ going to sing with our friends. a) am b) is c) are — ج: c) are.",
+              "س: Complete the dialogue: What are you going to do on National Day? I am going to ______. — ج: wave flags and watch the fireworks with my family."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: احتفالات — Celebrations»، فكرة 4 «Grammar: going to for celebration plans»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-2-5",
+          "title": "Writing: National Day and Qurqean",
+          "keywords": [
+            "National",
+            "Day",
+            "Qurqean",
+            "Write a paragraph about National Day or Qurqean"
+          ],
+          "canonicalFacts": [
+            "Kuwait's National Day is on the twenty-fifth of February. I went to Kuwait Towers with my family. We waved flags proudly and watched the fireworks. I wore traditional clothes",
+            "Qurqean is a happy celebration in Ramadan. Children wear traditional clothes and sing songs. We visit our neighbours and collect sweets and nuts. I love Qurqean very much"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Kuwait's National Day is on the twenty-fifth of February. I went to Kuwait Towers with my family. We waved flags proudly and watched the fireworks. I wore traditional clothes. Qurqean is a happy celebration in Ramadan. Children wear traditional clothes and sing songs. We visit our neighbours and collect sweets and nuts. I love Qurqean very much."
+            ],
+            "simplified": [
+              "Kuwait's National Day is on the twenty-fifth of February."
+            ],
+            "qa": [
+              "س: Write a paragraph of 4 sentences about Kuwait's National Day. Guide words: 25th February, Kuwait Towers, flags, fireworks. — ج: Kuwait's National Day is on the twenty-fifth of February. I went to Kuwait Towers with my family. We waved flags proudly and watched the fireworks. I wore traditional clothes.",
+              "س: Write a paragraph of 4 sentences about Qurqean. — ج: Qurqean is a happy celebration in Ramadan. Children wear traditional clothes and sing songs. We visit our neighbours and collect sweets and nuts. I love Qurqean very much."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: احتفالات — Celebrations»، فكرة 5 «Writing: National Day and Qurqean»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g4-common-english-s1-3",
+      "lesson": "3",
+      "grade": 4,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثالثة: حيوانات مدهشة — Amazing Animals",
+      "unit": "The octopus, the flamingo, comparatives and superlatives, writing about a favourite animal",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english4-3-1",
+          "title": "Vocabulary: animals",
+          "keywords": [
+            "animals",
+            "than for comparing two animals"
+          ],
+          "canonicalFacts": [
+            "feathers"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "feathers."
+            ],
+            "simplified": [
+              "feathers."
+            ],
+            "qa": [
+              "س: Choose the correct answer: The octopus has eight ______. a) arms b) wings c) legs — ج: a) arms.",
+              "س: Fill in the blank: The flamingo has pink ______ and long legs. (feathers / fur / scales) — ج: feathers.",
+              "س: Choose the correct answer: A ______ animal lives in nature, not at home. a) wild b) pet c) tame — ج: a) wild.",
+              "س: Write the word: a long thin animal with no legs is a ______. — ج: snake."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: حيوانات مدهشة — Amazing Animals»، فكرة 1 «Vocabulary: animals»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-3-2",
+          "title": "Reading: the octopus and the flamingo",
+          "keywords": [
+            "octopus",
+            "flamingo",
+            "Paragraph about the octopus or the gazelle"
+          ],
+          "canonicalFacts": [
+            "In the sea",
+            "It can change colour",
+            "It is pink with long legs, and it stands on one leg in shallow water"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "In the sea. It can change colour. It is pink with long legs, and it stands on one leg in shallow water."
+            ],
+            "simplified": [
+              "In the sea."
+            ],
+            "qa": [
+              "س: Read: 'The octopus lives in the sea. It has eight arms and can change colour to hide from big fish. The flamingo is pink with long legs. It stands on one leg in shallow water.' Where does the octopus live? — ج: In the sea.",
+              "س: Read the passage again: How does the octopus hide? — ج: It can change colour.",
+              "س: Read the passage again: Describe the flamingo. — ج: It is pink with long legs, and it stands on one leg in shallow water."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: حيوانات مدهشة — Amazing Animals»، فكرة 2 «Reading: the octopus and the flamingo»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-3-3",
+          "title": "Grammar: comparatives with than",
+          "keywords": [
+            "comparatives",
+            "than",
+            "than for comparing two animals"
+          ],
+          "canonicalFacts": [
+            "faster",
+            "longer",
+            "The octopus is cleverer than many sea animals, and the gazelle is faster than the turtle"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "faster. longer. The octopus is cleverer than many sea animals, and the gazelle is faster than the turtle."
+            ],
+            "simplified": [
+              "faster."
+            ],
+            "qa": [
+              "س: Choose the correct answer: The gazelle is ______ than the turtle. a) fast b) faster c) fastest — ج: b) faster.",
+              "س: Correct the adjective: The flamingo's legs are (long) than the duck's legs. — ج: longer.",
+              "س: Write a sentence comparing two animals using 'than'. — ج: The octopus is cleverer than many sea animals, and the gazelle is faster than the turtle."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: حيوانات مدهشة — Amazing Animals»، فكرة 3 «Grammar: comparatives with than»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-3-4",
+          "title": "Grammar: superlatives",
+          "keywords": [
+            "superlatives",
+            "Eight",
+            "change",
+            "Pink",
+            "stands",
+            "longer"
+          ],
+          "canonicalFacts": [
+            "tallest",
+            "fastest"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "tallest. fastest."
+            ],
+            "simplified": [
+              "tallest."
+            ],
+            "qa": [
+              "س: Choose the correct answer: The giraffe is the ______ animal in the zoo. a) tall b) taller c) tallest — ج: c) tallest.",
+              "س: Complete: The cheetah is the ______ animal on land. (fast / faster / fastest) — ج: fastest."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: حيوانات مدهشة — Amazing Animals»، فكرة 4 «Grammar: superlatives»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-3-5",
+          "title": "Writing: my favourite animal",
+          "keywords": [
+            "favourite",
+            "animal",
+            "Eight",
+            "change",
+            "Pink",
+            "stands"
+          ],
+          "canonicalFacts": [
+            "The octopus is my favourite animal. It lives in the sea and has eight arms. It can change colour to hide from big fish. The octopus is clever and amazing",
+            "The gazelle is a beautiful wild animal. It has long legs and runs very fast. It eats grass and leaves. I like the gazelle because it is gentle and quick"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "The octopus is my favourite animal. It lives in the sea and has eight arms. It can change colour to hide from big fish. The octopus is clever and amazing. The gazelle is a beautiful wild animal. It has long legs and runs very fast. It eats grass and leaves. I like the gazelle because it is gentle and quick."
+            ],
+            "simplified": [
+              "The octopus is my favourite animal."
+            ],
+            "qa": [
+              "س: Fill in the fact file, then write a paragraph of 4 sentences about the octopus. Guide words: sea, eight arms, change colour, clever. — ج: The octopus is my favourite animal. It lives in the sea and has eight arms. It can change colour to hide from big fish. The octopus is clever and amazing.",
+              "س: Write a paragraph of 4 sentences about the gazelle. — ج: The gazelle is a beautiful wild animal. It has long legs and runs very fast. It eats grass and leaves. I like the gazelle because it is gentle and quick."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: حيوانات مدهشة — Amazing Animals»، فكرة 5 «Writing: my favourite animal»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g4-common-english-s1-4",
+      "lesson": "4",
+      "grade": 4,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الرابعة: الكويت والسفر — Kuwait and Travel",
+      "unit": "Facts about Kuwait, an e-mail about Kuwait, past continuous, writing about a country I visited",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english4-4-1",
+          "title": "Vocabulary: Kuwait and travel",
+          "keywords": [
+            "Kuwait",
+            "travel",
+            "Kuwait Towers, the sea and the desert",
+            "Dear friend, come and visit Kuwait"
+          ],
+          "canonicalFacts": [
+            "anthem",
+            "loudly",
+            "passport"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "anthem. loudly. passport."
+            ],
+            "simplified": [
+              "anthem."
+            ],
+            "qa": [
+              "س: Choose the correct answer: We sing the national ______ at school in the morning. a) anthem b) story c) song book — ج: a) anthem.",
+              "س: Fill in the blank: Kuwait Towers stand by the ______. (sea / desert / mountain) — ج: sea.",
+              "س: Choose the correct answer: My grandfather told us stories ______ last night. a) loudly b) quiet c) happy — ج: a) loudly.",
+              "س: Write the word: a paper that shows who you are when you travel is a ______. — ج: passport."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: الكويت والسفر — Kuwait and Travel»، فكرة 1 «Vocabulary: Kuwait and travel»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-4-2",
+          "title": "Reading: facts about Kuwait",
+          "keywords": [
+            "facts",
+            "about",
+            "Kuwait",
+            "Kuwait Towers, the sea and the desert",
+            "Dear friend, come and visit Kuwait"
+          ],
+          "canonicalFacts": [
+            "By the sea",
+            "Kuwait Towers",
+            "With flags and fireworks in February"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "By the sea. Kuwait Towers. With flags and fireworks in February."
+            ],
+            "simplified": [
+              "By the sea."
+            ],
+            "qa": [
+              "س: Read: 'Kuwait is a small country by the sea. Kuwait Towers are its famous symbol. People sing the national anthem proudly. In February, they celebrate National Day with flags and fireworks.' Where is Kuwait? — ج: By the sea.",
+              "س: Read the passage again: What is Kuwait's famous symbol? — ج: Kuwait Towers.",
+              "س: Read the passage again: How do people celebrate National Day? — ج: With flags and fireworks in February."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: الكويت والسفر — Kuwait and Travel»، فكرة 2 «Reading: facts about Kuwait»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-4-3",
+          "title": "Grammar: past continuous",
+          "keywords": [
+            "past",
+            "continuous",
+            "Kuwait",
+            "anthem",
+            "Dear",
+            "Punctuation"
+          ],
+          "canonicalFacts": [
+            "was writing"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "was writing."
+            ],
+            "simplified": [
+              "was writing."
+            ],
+            "qa": [
+              "س: Choose the correct answer: I ______ reading when my grandfather came. a) was b) were c) am — ج: a) was.",
+              "س: Choose the correct answer: They ______ playing in the garden yesterday afternoon. a) was b) were c) is — ج: b) were.",
+              "س: Correct the verb: She (write) an e-mail about Kuwait last night. — ج: was writing."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: الكويت والسفر — Kuwait and Travel»، فكرة 3 «Grammar: past continuous»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-4-4",
+          "title": "Grammar: past simple review",
+          "keywords": [
+            "past",
+            "simple",
+            "review",
+            "Kuwait",
+            "anthem",
+            "Dear"
+          ],
+          "canonicalFacts": [
+            "visited"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "visited."
+            ],
+            "simplified": [
+              "visited."
+            ],
+            "qa": [
+              "س: Choose the correct answer: The bell ______ loudly at school yesterday. a) ring b) rang c) rings — ج: b) rang.",
+              "س: Correct the verb: Last month, we (visit) a beautiful country with my family. — ج: visited."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: الكويت والسفر — Kuwait and Travel»، فكرة 4 «Grammar: past simple review»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english4-4-5",
+          "title": "Writing: e-mail and a country I visited",
+          "keywords": [
+            "e-mail",
+            "country",
+            "visited",
+            "Kuwait",
+            "anthem",
+            "Dear"
+          ],
+          "canonicalFacts": [
+            "Dear friend, Kuwait is a beautiful country by the sea. Kuwait Towers are tall and famous. We celebrate National Day in February with flags and fireworks. Please come and visit Kuwait soon. Yours, Ali",
+            "Last month, I visited a beautiful country with my family. We went shopping in big markets. I saw tall buildings and green parks. I was very happy on my trip"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Dear friend, Kuwait is a beautiful country by the sea. Kuwait Towers are tall and famous. We celebrate National Day in February with flags and fireworks. Please come and visit Kuwait soon. Yours, Ali. Last month, I visited a beautiful country with my family. We went shopping in big markets. I saw tall buildings and green parks. I was very happy on my trip."
+            ],
+            "simplified": [
+              "Dear friend, Kuwait is a beautiful country by the sea."
+            ],
+            "qa": [
+              "س: Write an e-mail of 4 sentences about Kuwait to your friend. Guide words: dear, Kuwait Towers, sea, visit. — ج: Dear friend, Kuwait is a beautiful country by the sea. Kuwait Towers are tall and famous. We celebrate National Day in February with flags and fireworks. Please come and visit Kuwait soon. Yours, Ali.",
+              "س: Write a paragraph of 4 sentences about a country you visited. Guide words: last month, family, shopping, happy. — ج: Last month, I visited a beautiful country with my family. We went shopping in big markets. I saw tall buildings and green parks. I was very happy on my trip."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-4-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: الكويت والسفر — Kuwait and Travel»، فكرة 5 «Writing: e-mail and a country I visited»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 20,
+  "canonicalFactsCount": 41
+}

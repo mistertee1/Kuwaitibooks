@@ -1,0 +1,1672 @@
+{
+ "schemaVersion": 1,
+ "generated": "2026-12-31",
+ "subject": "english",
+ "subject_ar": "اللغة الإنجليزية",
+ "grade": 10,
+ "track": "common",
+ "semester": 1,
+ "academicYear": "2026-2027",
+ "provenance": "مستخرج آلياً بسكربت knowledge/extract-secondary.py من مصدرنا فقط: workspace/kuwait-solved-books/memos/english-10-s1/data.json (5 فصلاً، 34 فكرة، 81 سؤالاً)؛ كل فصل درس وكل فكرة محور، والحقائق من إجابات أسئلة الفكرة بعد التنظيف. كلمات مفتاحية مُثراة من bundle.json terms عند مطابقة المصطلح لعنوان الفكرة أو حقائقها (18 محوراً)؛ لم يُستخدم quick لأن فقرة التقرير مركبة من الحقائق نفسها. لا محتوى من خارج هذه الملفات.",
+ "rules": [
+  "الحقائق من إجابات أسئلة ملخصنا فقط، بأرقامها كما في المصدر؛ لا مصدر خارجي ولا اختلاق",
+  "أرقام صفحات الكتاب المطبوعة غير موجودة في مصدرنا فتُركت bookPrintedPages فارغة ولم تُخمن",
+  "كل المحاور draft وverified=false؛ لا مطابقة بالكتاب صفحة بصفحة في هذه الدفعة",
+  "لا ادعاء اعتماد رسمي من الوزارة"
+ ],
+ "knownGaps": [
+  "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages وprintedPages فارغة ولم تُخمن",
+  "كل المحاور draft وverified=false: لم تُطابق بالكتاب صفحة بصفحة في هذه الدفعة، ولا ادعاء اعتماد رسمي من الوزارة",
+  "variants detailed/simplified/examples/applications/projectIdeas فارغة؛ المتاح report وqa فقط",
+  "حُذفت 1 إجابة من canonicalFacts لقصرها عن 12 حرفاً أو كونها حكماً منفرداً (صح./خطأ.)، وبقيت في variants.qa بسياق سؤالها"
+ ],
+ "lessons": [
+  {
+   "lessonId": "kw-g10-common-english-s1-1",
+   "lesson": "1",
+   "grade": 10,
+   "track": "common",
+   "subject": "english",
+   "semester": 1,
+   "academicYear": "2026-2027",
+   "title": "الورقة الأولى: التعبير والترجمة — Paper One",
+   "unit": "مخطط ومقال وترجمة حوار",
+   "bookPrintedPages": [],
+   "concepts": [
+    {
+     "id": "english10-1-1",
+     "title": "مخطط المقال وهيكله — Essay Outline",
+     "keywords": [
+      "مخطط المقال وهيكله",
+      "Essay Outline",
+      "heritage",
+      "ancestor",
+      "outline"
+     ],
+     "canonicalFacts": [
+      "Introduction: mindful eating means paying attention to food. Body 1: physical benefits — better digestion and healthy weight. Body 2: mental benefits — concentration and less stress. Conclusion: a simple habit with great results.",
+      "Paragraph 1: Heritage connects us with our ancestors and shows our identity. Paragraph 2: We can preserve it by documenting old crafts and teaching them to young people."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Introduction: mindful eating means paying attention to food. Body 1: physical benefits — better digestion and healthy weight. Body 2: mental benefits — concentration and less stress. Conclusion: a simple habit with great results. Paragraph 1: Heritage connects us with our ancestors and shows our identity. Paragraph 2: We can preserve it by documenting old crafts and teaching them to young people."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Plan an essay about mindful eating: write the four parts of the outline.",
+        "a": "Introduction: mindful eating means paying attention to food. Body 1: physical benefits — better digestion and healthy weight. Body 2: mental benefits — concentration and less stress. Conclusion: a simple habit with great results."
+       },
+       {
+        "q": "Write two topic sentences for an essay about preserving heritage.",
+        "a": "Paragraph 1: Heritage connects us with our ancestors and shows our identity. Paragraph 2: We can preserve it by documenting old crafts and teaching them to young people."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One»، فكرة «مخطط المقال وهيكله — Essay Outline»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-1-2",
+     "title": "مقال: الأكل الواعي — Mindful Eating",
+     "keywords": [
+      "مقال",
+      "الأكل الواعي",
+      "Mindful Eating"
+     ],
+     "canonicalFacts": [
+      "Many students eat quickly while using their phones, so they do not enjoy their food. Mindful eating means paying full attention to the taste, smell and texture of food, and it has many benefits.",
+      "It improves digestion, helps control weight, and increases concentration during study."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Many students eat quickly while using their phones, so they do not enjoy their food. Mindful eating means paying full attention to the taste, smell and texture of food, and it has many benefits. It improves digestion, helps control weight, and increases concentration during study."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Write the introduction of an essay about mindful eating.",
+        "a": "Many students eat quickly while using their phones, so they do not enjoy their food. Mindful eating means paying full attention to the taste, smell and texture of food, and it has many benefits."
+       },
+       {
+        "q": "Give three benefits of mindful eating.",
+        "a": "It improves digestion, helps control weight, and increases concentration during study."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One»، فكرة «مقال: الأكل الواعي — Mindful Eating»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-1-3",
+     "title": "مقال: أسلوب حياة صديق للبيئة — Eco-friendly Lifestyle",
+     "keywords": [
+      "مقال",
+      "أسلوب حياة صديق للبيئة",
+      "Eco",
+      "friendly Lifestyle",
+      "reusable",
+      "emission"
+     ],
+     "canonicalFacts": [
+      "We can save energy by switching off lights, recycle plastic and paper, and use reusable bags. Small daily habits protect the environment for future generations.",
+      "It never runs out, and it produces clean power without harmful emissions."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "We can save energy by switching off lights, recycle plastic and paper, and use reusable bags. Small daily habits protect the environment for future generations. It never runs out, and it produces clean power without harmful emissions."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Write a paragraph about habits for a better world.",
+        "a": "We can save energy by switching off lights, recycle plastic and paper, and use reusable bags. Small daily habits protect the environment for future generations."
+       },
+       {
+        "q": "Give two advantages of renewable energy.",
+        "a": "It never runs out, and it produces clean power without harmful emissions."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One»، فكرة «مقال: أسلوب حياة صديق للبيئة — Eco-friendly Lifestyle»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-1-4",
+     "title": "مقال: الحفاظ على التراث — Preserving Heritage",
+     "keywords": [
+      "مقال",
+      "الحفاظ على التراث",
+      "Preserving Heritage",
+      "heritage",
+      "ancestor"
+     ],
+     "canonicalFacts": [
+      "Heritage tells the story of our ancestors and strengthens our identity. Old crafts like Sadu weaving show the creativity of Kuwaiti people. If we lose our heritage, we lose part of who we are.",
+      "Technology can document old buildings and crafts with photos and videos, and share them with the whole world online."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Heritage tells the story of our ancestors and strengthens our identity. Old crafts like Sadu weaving show the creativity of Kuwaiti people. If we lose our heritage, we lose part of who we are. Technology can document old buildings and crafts with photos and videos, and share them with the whole world online."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Why is it important to preserve our heritage? Write three sentences.",
+        "a": "Heritage tells the story of our ancestors and strengthens our identity. Old crafts like Sadu weaving show the creativity of Kuwaiti people. If we lose our heritage, we lose part of who we are."
+       },
+       {
+        "q": "How can technology help preserve heritage?",
+        "a": "Technology can document old buildings and crafts with photos and videos, and share them with the whole world online."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One»، فكرة «مقال: الحفاظ على التراث — Preserving Heritage»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-1-5",
+     "title": "مقال: الواجب الوطني والمواطنة — National Duty",
+     "keywords": [
+      "مقال",
+      "الواجب الوطني والمواطنة",
+      "National Duty"
+     ],
+     "canonicalFacts": [
+      "A good citizen respects the law, protects public property and helps others. He also keeps his country clean and works hard to serve it in the future.",
+      "It means treating others the way we would like them to treat us."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "A good citizen respects the law, protects public property and helps others. He also keeps his country clean and works hard to serve it in the future. It means treating others the way we would like them to treat us."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Write a paragraph about the duties of a good citizen.",
+        "a": "A good citizen respects the law, protects public property and helps others. He also keeps his country clean and works hard to serve it in the future."
+       },
+       {
+        "q": "What does the Golden Rule mean?",
+        "a": "It means treating others the way we would like them to treat us."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One»، فكرة «مقال: الواجب الوطني والمواطنة — National Duty»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-1-6",
+     "title": "ترجمة إلى العربية",
+     "keywords": [
+      "ترجمة إلى العربية"
+     ],
+     "canonicalFacts": [
+      "الطاقة المتجددة تحمي البيئة ولا تنفد أبداً.",
+      "المواطن الصالح يحترم القانون ويساعد مجتمعه."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "الطاقة المتجددة تحمي البيئة ولا تنفد أبداً. المواطن الصالح يحترم القانون ويساعد مجتمعه."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "ترجم إلى العربية: «Renewable energy protects the environment and never runs out.»",
+        "a": "الطاقة المتجددة تحمي البيئة ولا تنفد أبداً."
+       },
+       {
+        "q": "ترجم إلى العربية: «A good citizen respects the law and helps his community.»",
+        "a": "المواطن الصالح يحترم القانون ويساعد مجتمعه."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One»، فكرة «ترجمة إلى العربية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-1-7",
+     "title": "ترجمة إلى الإنجليزية",
+     "keywords": [
+      "ترجمة إلى الإنجليزية",
+      "heritage"
+     ],
+     "canonicalFacts": [
+      "Preserving heritage is a duty for every citizen.",
+      "Healthy food helps students concentrate on their studies."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Preserving heritage is a duty for every citizen. Healthy food helps students concentrate on their studies."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "ترجم إلى الإنجليزية: «الحفاظ على التراث واجب على كل مواطن.»",
+        "a": "Preserving heritage is a duty for every citizen."
+       },
+       {
+        "q": "ترجم إلى الإنجليزية: «الأكل الصحي يساعد الطلاب على التركيز في الدراسة.»",
+        "a": "Healthy food helps students concentrate on their studies."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One»، فكرة «ترجمة إلى الإنجليزية»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    }
+   ]
+  },
+  {
+   "lessonId": "kw-g10-common-english-s1-2",
+   "lesson": "2",
+   "grade": 10,
+   "track": "common",
+   "subject": "english",
+   "semester": 1,
+   "academicYear": "2026-2027",
+   "title": "الورقة الثانية: المفردات — Vocabulary",
+   "unit": "مفردات الوحدات الأربع: اختيار وملء فراغات",
+   "bookPrintedPages": [],
+   "concepts": [
+    {
+     "id": "english10-2-1",
+     "title": "مفردات التغذية — Unit 1 Vocabulary",
+     "keywords": [
+      "مفردات التغذية",
+      "Unit 1 Vocabulary",
+      "nutritious",
+      "portion",
+      "swap"
+     ],
+     "canonicalFacts": [
+      "nutritious — مغذٍّ.",
+      "portion — حصة/كمية.",
+      "swap — نستبدل."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "nutritious — مغذٍّ. portion — حصة/كمية. swap — نستبدل."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: Lentil soup is cheap, warm and very .......... a) mechanical b) reusable c) vacant d) nutritious",
+        "a": "nutritious — مغذٍّ."
+       },
+       {
+        "q": "Choose: Take a small .......... of rice so you do not waste food. a) portion b) aroma c) decade d) pledge",
+        "a": "portion — حصة/كمية."
+       },
+       {
+        "q": "Choose: We should .......... sugary drinks for water. a) consume b) swap c) soak d) urge",
+        "a": "swap — نستبدل."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Vocabulary»، فكرة «مفردات التغذية — Unit 1 Vocabulary»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-2-2",
+     "title": "مفردات البيئة والطاقة — Unit 2 Vocabulary",
+     "keywords": [
+      "مفردات البيئة والطاقة",
+      "Unit 2 Vocabulary",
+      "landfill",
+      "alternative",
+      "ecosystem"
+     ],
+     "canonicalFacts": [
+      "ecosystem — النظام البيئي.",
+      "alternative — بديل.",
+      "landfill — مكب النفايات."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "ecosystem — النظام البيئي. alternative — بديل. landfill — مكب النفايات."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: Oil spills damage the .......... of the Gulf. a) ecosystem b) skyline c) portion d) aroma",
+        "a": "ecosystem — النظام البيئي."
+       },
+       {
+        "q": "Choose: Solar power is a clean .......... to fossil fuels. a) landfill b) alternative c) hurdle d) tablet",
+        "a": "alternative — بديل."
+       },
+       {
+        "q": "Choose: Do not throw plastic in the ..........; recycle it. a) grid b) landfill c) decade d) aroma",
+        "a": "landfill — مكب النفايات."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Vocabulary»، فكرة «مفردات البيئة والطاقة — Unit 2 Vocabulary»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-2-3",
+     "title": "مفردات التراث — Unit 3 Vocabulary",
+     "keywords": [
+      "مفردات التراث",
+      "Unit 3 Vocabulary",
+      "artefact",
+      "evidence",
+      "creator"
+     ],
+     "canonicalFacts": [
+      "artefact — قطعة أثرية.",
+      "evidence — دليل.",
+      "creator — المبتكر/المنشئ."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "artefact — قطعة أثرية. evidence — دليل. creator — المبتكر/المنشئ."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: The museum displays an ancient .......... from Failaka Island. a) artefact b) emission c) portion d) pledge",
+        "a": "artefact — قطعة أثرية."
+       },
+       {
+        "q": "Choose: Old photographs are .......... of how people lived. a) evidence b) aroma c) landfill d) swap",
+        "a": "evidence — دليل."
+       },
+       {
+        "q": "Choose: Mohammad Al-Sharekh was the .......... of Arabic software. a) creator b) walker c) monument d) contract",
+        "a": "creator — المبتكر/المنشئ."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Vocabulary»، فكرة «مفردات التراث — Unit 3 Vocabulary»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-2-4",
+     "title": "مفردات المواطنة — Unit 4 Vocabulary",
+     "keywords": [
+      "مفردات المواطنة",
+      "Unit 4 Vocabulary",
+      "loyal",
+      "comply",
+      "safeguard"
+     ],
+     "canonicalFacts": [
+      "loyal — مخلص/وفي.",
+      "comply — يلتزم بـ.",
+      "safeguard — تحمي/تصون."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "loyal — مخلص/وفي. comply — يلتزم بـ. safeguard — تحمي/تصون."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: A .......... citizen serves his country honestly. a) loyal b) vacant c) mechanical d) densely",
+        "a": "loyal — مخلص/وفي."
+       },
+       {
+        "q": "Choose: Students must .......... with school rules. a) comply b) bury c) soak d) dye",
+        "a": "comply — يلتزم بـ."
+       },
+       {
+        "q": "Choose: Laws .......... the rights of all people. a) safeguard b) incinerate c) tuck away d) break down",
+        "a": "safeguard — تحمي/تصون."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Vocabulary»، فكرة «مفردات المواطنة — Unit 4 Vocabulary»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-2-5",
+     "title": "ملء الفراغات من قائمة — Filling from a List",
+     "keywords": [
+      "ملء الفراغات من قائمة",
+      "Filling from a List",
+      "reusable",
+      "decorative"
+     ],
+     "canonicalFacts": [
+      "reusable — قابلة لإعادة الاستخدام.",
+      "decorative — زخرفي.",
+      "manufacture — تصنّع."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "reusable — قابلة لإعادة الاستخدام. decorative — زخرفي. manufacture — تصنّع."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Fill in from the list (reusable / ambitious / regulate / decorative / involvement / manufacture): Use a .......... bag instead of plastic ones.",
+        "a": "reusable — قابلة لإعادة الاستخدام."
+       },
+       {
+        "q": "Fill in: The Sadu pattern is .......... and full of beautiful colours. (from the list above)",
+        "a": "decorative — زخرفي."
+       },
+       {
+        "q": "Fill in: Factories .......... cars and machines. (from the list above)",
+        "a": "manufacture — تصنّع."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Vocabulary»، فكرة «ملء الفراغات من قائمة — Filling from a List»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-2-6",
+     "title": "معاني الكلمات في سياقها — Words in Context",
+     "keywords": [
+      "معاني الكلمات في سياقها",
+      "Words in Context",
+      "aroma",
+      "affordable"
+     ],
+     "canonicalFacts": [
+      "aroma — الرائحة.",
+      "affordable — في متناول اليد/رخيصة.",
+      "waste — نهدر. (Any suitable verb is accepted.)"
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "aroma — الرائحة. affordable — في متناول اليد/رخيصة. waste — نهدر. (Any suitable verb is accepted.)"
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Complete: The food smells wonderful; I love its ...........",
+        "a": "aroma — الرائحة."
+       },
+       {
+        "q": "Complete: Dates are .......... in Kuwait; you can find them everywhere at a low price.",
+        "a": "affordable — في متناول اليد/رخيصة."
+       },
+       {
+        "q": "Complete: We must not .......... water; every drop counts.",
+        "a": "waste — نهدر. (Any suitable verb is accepted.)"
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Vocabulary»، فكرة «معاني الكلمات في سياقها — Words in Context»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    }
+   ]
+  },
+  {
+   "lessonId": "kw-g10-common-english-s1-3",
+   "lesson": "3",
+   "grade": 10,
+   "track": "common",
+   "subject": "english",
+   "semester": 1,
+   "academicYear": "2026-2027",
+   "title": "الورقة الثانية: القواعد — Grammar",
+   "unit": "قواعد الوحدات الأربع",
+   "bookPrintedPages": [],
+   "concepts": [
+    {
+     "id": "english10-3-1",
+     "title": "المضارع البسيط وظروف التكرار — Present Simple",
+     "keywords": [
+      "المضارع البسيط وظروف التكرار",
+      "Present Simple",
+      "ظروف التكرار",
+      "routinely"
+     ],
+     "canonicalFacts": [
+      "drinks — مع المفرد نضيف s.",
+      "He doesn't usually eat breakfast.",
+      "Athletes routinely check their weight and diet."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "drinks — مع المفرد نضيف s. He doesn't usually eat breakfast. Athletes routinely check their weight and diet."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: My sister always .......... a glass of milk before bed. a) drink b) drinks c) drinking d) drunk",
+        "a": "drinks — مع المفرد نضيف s."
+       },
+       {
+        "q": "Correct: He don't usually eat breakfast. (Correct the verb)",
+        "a": "He doesn't usually eat breakfast."
+       },
+       {
+        "q": "Make a sentence with 'routinely' in the present simple.",
+        "a": "Athletes routinely check their weight and diet."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Grammar»، فكرة «المضارع البسيط وظروف التكرار — Present Simple»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-3-2",
+     "title": "المضارع المستمر وترتيب الصفات — Present Continuous & Adjectives",
+     "keywords": [
+      "المضارع المستمر وترتيب الصفات",
+      "Present Continuous & Adjectives",
+      "ترتيب الصفات"
+     ],
+     "canonicalFacts": [
+      "is cooking — حدث يحدث الآن.",
+      "a beautiful old Kuwaiti house — رأي ثم عمر ثم أصل."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "is cooking — حدث يحدث الآن. a beautiful old Kuwaiti house — رأي ثم عمر ثم أصل."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: Look! The chef .......... a healthy meal now. a) cooks b) is cooking c) cook d) cooked",
+        "a": "is cooking — حدث يحدث الآن."
+       },
+       {
+        "q": "Choose the correct order: a) a Kuwaiti old beautiful house b) a beautiful old Kuwaiti house c) an old beautiful Kuwaiti house d) a Kuwaiti beautiful old house",
+        "a": "a beautiful old Kuwaiti house — رأي ثم عمر ثم أصل."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Grammar»، فكرة «المضارع المستمر وترتيب الصفات — Present Continuous & Adjectives»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-3-3",
+     "title": "المضارع التام البسيط — Present Perfect Simple",
+     "keywords": [
+      "المضارع التام البسيط",
+      "Present Perfect Simple"
+     ],
+     "canonicalFacts": [
+      "have — have + past participle.",
+      "She has gone to the museum.",
+      "since — منذ نقطة زمنية محددة."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "have — have + past participle. She has gone to the museum. since — منذ نقطة زمنية محددة."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: We .......... just finished our project. a) have b) has c) are d) did",
+        "a": "have — have + past participle."
+       },
+       {
+        "q": "Correct: She has went to the museum. (Correct the verb)",
+        "a": "She has gone to the museum."
+       },
+       {
+        "q": "Complete with since/for: I have lived in Kuwait .......... 2015.",
+        "a": "since — منذ نقطة زمنية محددة."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Grammar»، فكرة «المضارع التام البسيط — Present Perfect Simple»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-3-4",
+     "title": "الشرط الأول والأفعال الناقصة — First Conditional & Modals",
+     "keywords": [
+      "الشرط الأول والأفعال الناقصة",
+      "First Conditional & Modals",
+      "الأفعال الناقصة"
+     ],
+     "canonicalFacts": [
+      "will produce — If + present, will + verb.",
+      "should — نصيحة.",
+      "respect — بعد must فعل مجرد."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "will produce — If + present, will + verb. should — نصيحة. respect — بعد must فعل مجرد."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: If we recycle more, we .......... less waste. a) produce b) will produce c) produced d) produces",
+        "a": "will produce — If + present, will + verb."
+       },
+       {
+        "q": "Choose: You .......... switch off lights to save energy. a) should b) yesterday c) hardly d) seldom",
+        "a": "should — نصيحة."
+       },
+       {
+        "q": "Complete: Students must .......... (respect) school rules.",
+        "a": "respect — بعد must فعل مجرد."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Grammar»، فكرة «الشرط الأول والأفعال الناقصة — First Conditional & Modals»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-3-5",
+     "title": "الجمل الوصفية غير المحددة — Non-defining Relative Clauses",
+     "keywords": [
+      "الجمل الوصفية غير المحددة",
+      "Non",
+      "defining Relative Clauses",
+      "relative clause"
+     ],
+     "canonicalFacts": [
+      "whose — للملكية.",
+      "Kuwait, which is in the Gulf, is very hot in summer.",
+      "My friend, who lives near me, is funny. (لا نستخدم that هنا)"
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "whose — للملكية. Kuwait, which is in the Gulf, is very hot in summer. My friend, who lives near me, is funny. (لا نستخدم that هنا)"
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: Mohammad Al-Sharekh, .......... company made Arabic software, was born in Kuwait. a) who b) whose c) which d) where",
+        "a": "whose — للملكية."
+       },
+       {
+        "q": "Join: Kuwait is in the Gulf. It is very hot in summer. (Use which)",
+        "a": "Kuwait, which is in the Gulf, is very hot in summer."
+       },
+       {
+        "q": "Correct: My friend, that lives near me, is funny.",
+        "a": "My friend, who lives near me, is funny. (لا نستخدم that هنا)"
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Grammar»، فكرة «الجمل الوصفية غير المحددة — Non-defining Relative Clauses»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-3-6",
+     "title": "الماضي البسيط والمستمر — Past Simple & Continuous",
+     "keywords": [
+      "الماضي البسيط والمستمر",
+      "Past Simple & Continuous"
+     ],
+     "canonicalFacts": [
+      "were fishing — حدث طويل قطعه حدث قصير.",
+      "was studying.",
+      "We saw a film when he came. / While we were watching a film, he came."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "were fishing — حدث طويل قطعه حدث قصير. was studying. We saw a film when he came. / While we were watching a film, he came."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: While we .......... by the lake, we saw a falling star. a) fish b) were fishing c) fishes d) have fished",
+        "a": "were fishing — حدث طويل قطعه حدث قصير."
+       },
+       {
+        "q": "Complete: When the phone rang, I .......... (study).",
+        "a": "was studying."
+       },
+       {
+        "q": "Correct: We were seeing a film when he came. (Use past simple for the short action)",
+        "a": "We saw a film when he came. / While we were watching a film, he came."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Grammar»، فكرة «الماضي البسيط والمستمر — Past Simple & Continuous»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-3-7",
+     "title": "الكلام المنقول — Reported Speech",
+     "keywords": [
+      "الكلام المنقول",
+      "Reported Speech"
+     ],
+     "canonicalFacts": [
+      "Sara said that she was proud of her country.",
+      "The teacher said that they would visit the museum the next day.",
+      "He asked me if I liked Sadu weaving."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Sara said that she was proud of her country. The teacher said that they would visit the museum the next day. He asked me if I liked Sadu weaving."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Report: 'I am proud of my country,' said Sara.",
+        "a": "Sara said that she was proud of her country."
+       },
+       {
+        "q": "Report: 'We will visit the museum tomorrow,' said the teacher.",
+        "a": "The teacher said that they would visit the museum the next day."
+       },
+       {
+        "q": "Report the question: 'Do you like Sadu weaving?' he asked me.",
+        "a": "He asked me if I liked Sadu weaving."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Grammar»، فكرة «الكلام المنقول — Reported Speech»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-3-8",
+     "title": "المستقبل والمعدود وغير المعدود — Future & Countable Nouns",
+     "keywords": [
+      "المستقبل والمعدود وغير المعدود",
+      "Future & Countable Nouns",
+      "معدود وغير معدود",
+      "countable noun"
+     ],
+     "canonicalFacts": [
+      "are going to — تنبؤ بدليل حاضر.",
+      "much — الماء غير معدود.",
+      "few — التمر معدود."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "are going to — تنبؤ بدليل حاضر. much — الماء غير معدود. few — التمر معدود."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: Watch out! You .......... drop the glass. a) are going to b) will to c) goes d) gone",
+        "a": "are going to — تنبؤ بدليل حاضر."
+       },
+       {
+        "q": "Choose: How .......... water do you drink daily? a) many b) much c) few d) are",
+        "a": "much — الماء غير معدود."
+       },
+       {
+        "q": "Complete: There are a .......... (few/little) dates left in the box.",
+        "a": "few — التمر معدود."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Grammar»، فكرة «المستقبل والمعدود وغير المعدود — Future & Countable Nouns»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    }
+   ]
+  },
+  {
+   "lessonId": "kw-g10-common-english-s1-4",
+   "lesson": "4",
+   "grade": 10,
+   "track": "common",
+   "subject": "english",
+   "semester": 1,
+   "academicYear": "2026-2027",
+   "title": "الورقة الثانية: أسئلة الكتاب المقرر — Set Book",
+   "unit": "موضوعات الوحدات الأربع",
+   "bookPrintedPages": [],
+   "concepts": [
+    {
+     "id": "english10-4-1",
+     "title": "تطور الغذاء الكويتي — The Evolution of the Kuwaiti Diet",
+     "keywords": [
+      "تطور الغذاء الكويتي",
+      "The Evolution of the Kuwaiti Diet"
+     ],
+     "canonicalFacts": [
+      "In the past, Kuwaitis ate simple food like fish, rice and dates. Today, fast food and imported products are common, so people must choose healthier options.",
+      "It gives them energy, helps them concentrate and protects them from diseases."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "In the past, Kuwaitis ate simple food like fish, rice and dates. Today, fast food and imported products are common, so people must choose healthier options. It gives them energy, helps them concentrate and protects them from diseases."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "How has the Kuwaiti diet changed over time?",
+        "a": "In the past, Kuwaitis ate simple food like fish, rice and dates. Today, fast food and imported products are common, so people must choose healthier options."
+       },
+       {
+        "q": "Why is a balanced diet important for students?",
+        "a": "It gives them energy, helps them concentrate and protects them from diseases."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Set Book»، فكرة «تطور الغذاء الكويتي — The Evolution of the Kuwaiti Diet»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-4-2",
+     "title": "التغذية الشخصية والأكل الواعي — Personalised Nutrition",
+     "keywords": [
+      "التغذية الشخصية والأكل الواعي",
+      "Personalised Nutrition",
+      "swap"
+     ],
+     "canonicalFacts": [
+      "It is choosing food according to each person's body, age and health needs.",
+      "They can swap crisps for fruit, sugary drinks for water, and chocolate for nuts."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "It is choosing food according to each person's body, age and health needs. They can swap crisps for fruit, sugary drinks for water, and chocolate for nuts."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "What is personalised nutrition?",
+        "a": "It is choosing food according to each person's body, age and health needs."
+       },
+       {
+        "q": "How can students make smart swaps in the canteen?",
+        "a": "They can swap crisps for fruit, sugary drinks for water, and chocolate for nuts."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Set Book»، فكرة «التغذية الشخصية والأكل الواعي — Personalised Nutrition»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-4-3",
+     "title": "مجمع الشقايا للطاقة المتجددة — Shagaya Renewable Energy Park",
+     "keywords": [
+      "مجمع الشقايا للطاقة المتجددة",
+      "Shagaya Renewable Energy Park",
+      "الشقايا"
+     ],
+     "canonicalFacts": [
+      "It is a large project in Kuwait that produces clean electricity from solar and wind energy.",
+      "To protect the environment, save oil for the future and diversify its sources of energy."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "It is a large project in Kuwait that produces clean electricity from solar and wind energy. To protect the environment, save oil for the future and diversify its sources of energy."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "What is the Shagaya Renewable Energy Park?",
+        "a": "It is a large project in Kuwait that produces clean electricity from solar and wind energy."
+       },
+       {
+        "q": "Why does Kuwait invest in renewable energy?",
+        "a": "To protect the environment, save oil for the future and diversify its sources of energy."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Set Book»، فكرة «مجمع الشقايا للطاقة المتجددة — Shagaya Renewable Energy Park»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-4-4",
+     "title": "فكر قبل أن ترمي — Think Before You Throw",
+     "keywords": [
+      "فكر قبل أن ترمي",
+      "Think Before You Throw",
+      "upcycling",
+      "composting"
+     ],
+     "canonicalFacts": [
+      "By reusing bags and bottles, recycling paper and plastic, and composting food waste.",
+      "Upcycling is turning old things into new useful products, such as making a bag from old clothes."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "By reusing bags and bottles, recycling paper and plastic, and composting food waste. Upcycling is turning old things into new useful products, such as making a bag from old clothes."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "How can we reduce waste at home?",
+        "a": "By reusing bags and bottles, recycling paper and plastic, and composting food waste."
+       },
+       {
+        "q": "What is upcycling? Give an example.",
+        "a": "Upcycling is turning old things into new useful products, such as making a bag from old clothes."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Set Book»، فكرة «فكر قبل أن ترمي — Think Before You Throw»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-4-5",
+     "title": "سفراء الثقافة والتراث — Cultural Ambassadors",
+     "keywords": [
+      "سفراء الثقافة والتراث",
+      "Cultural Ambassadors",
+      "سفراء الثقافة"
+     ],
+     "canonicalFacts": [
+      "By introducing Kuwaiti traditions, food and crafts to visitors and on social media with pride and respect.",
+      "Old stamps show Kuwait's history, leaders, landmarks and important events in small pictures."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "By introducing Kuwaiti traditions, food and crafts to visitors and on social media with pride and respect. Old stamps show Kuwait's history, leaders, landmarks and important events in small pictures."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "How can young Kuwaitis act as cultural ambassadors?",
+        "a": "By introducing Kuwaiti traditions, food and crafts to visitors and on social media with pride and respect."
+       },
+       {
+        "q": "Why are stamps described as telling our story?",
+        "a": "Old stamps show Kuwait's history, leaders, landmarks and important events in small pictures."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Set Book»، فكرة «سفراء الثقافة والتراث — Cultural Ambassadors»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-4-6",
+     "title": "السدو والحرف التراثية — Sadu Weaving",
+     "keywords": [
+      "السدو والحرف التراثية",
+      "Sadu Weaving",
+      "السدو"
+     ],
+     "canonicalFacts": [
+      "It is a traditional Bedouin craft of weaving wool into colourful patterns for tents and carpets.",
+      "By teaching them to young people, supporting craftsmen and displaying their products in exhibitions."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "It is a traditional Bedouin craft of weaving wool into colourful patterns for tents and carpets. By teaching them to young people, supporting craftsmen and displaying their products in exhibitions."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "What is Sadu weaving?",
+        "a": "It is a traditional Bedouin craft of weaving wool into colourful patterns for tents and carpets."
+       },
+       {
+        "q": "How can we keep traditional crafts alive?",
+        "a": "By teaching them to young people, supporting craftsmen and displaying their products in exhibitions."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Set Book»، فكرة «السدو والحرف التراثية — Sadu Weaving»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-4-7",
+     "title": "القاعدة الذهبية والمواطنة — The Golden Rule & Citizenship",
+     "keywords": [
+      "القاعدة الذهبية والمواطنة",
+      "The Golden Rule & Citizenship",
+      "القاعدة الذهبية",
+      "equality",
+      "citizenship"
+     ],
+     "canonicalFacts": [
+      "A good citizen respects the law, helps others, protects public property and loves his country.",
+      "The law guarantees equality, freedom and safety, and it punishes those who harm others."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "A good citizen respects the law, helps others, protects public property and loves his country. The law guarantees equality, freedom and safety, and it punishes those who harm others."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "What makes a good citizen?",
+        "a": "A good citizen respects the law, helps others, protects public property and loves his country."
+       },
+       {
+        "q": "How does the law protect citizens?",
+        "a": "The law guarantees equality, freedom and safety, and it punishes those who harm others."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Set Book»، فكرة «القاعدة الذهبية والمواطنة — The Golden Rule & Citizenship»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-4-8",
+     "title": "الديوانية الرقمية والواجب الوطني — Digital Diwan & National Duty",
+     "keywords": [
+      "الديوانية الرقمية والواجب الوطني",
+      "Digital Diwan & National Duty"
+     ],
+     "canonicalFacts": [
+      "It is using modern technology and social media to discuss community matters, like the traditional Diwaniya but online.",
+      "To study hard to serve their country in the future, and to respect national symbols and public property."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "It is using modern technology and social media to discuss community matters, like the traditional Diwaniya but online. To study hard to serve their country in the future, and to respect national symbols and public property."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "What is the Digital Diwan?",
+        "a": "It is using modern technology and social media to discuss community matters, like the traditional Diwaniya but online."
+       },
+       {
+        "q": "Mention two national duties of students.",
+        "a": "To study hard to serve their country in the future, and to respect national symbols and public property."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Set Book»، فكرة «الديوانية الرقمية والواجب الوطني — Digital Diwan & National Duty»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    }
+   ]
+  },
+  {
+   "lessonId": "kw-g10-common-english-s1-5",
+   "lesson": "5",
+   "grade": 10,
+   "track": "common",
+   "subject": "english",
+   "semester": 1,
+   "academicYear": "2026-2027",
+   "title": "الورقة الثانية: الاستيعاب والتلخيص — Reading & Summary",
+   "unit": "قراءة نصوص جديدة وتلخيص بأربع جمل",
+   "bookPrintedPages": [],
+   "concepts": [
+    {
+     "id": "english10-5-1",
+     "title": "الفكرة الرئيسة والعنوان — Main Idea",
+     "keywords": [
+      "الفكرة الرئيسة والعنوان",
+      "Main Idea"
+     ],
+     "canonicalFacts": [
+      "Solar panels at schools save money and teach students about renewable energy.",
+      "From Bottles to Clothes."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Solar panels at schools save money and teach students about renewable energy. From Bottles to Clothes."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Read: 'Solar panels on school roofs can cut electricity bills and teach students about clean energy.' What is the main idea?",
+        "a": "Solar panels at schools save money and teach students about renewable energy."
+       },
+       {
+        "q": "Choose the best title for a passage about recycling plastic bottles into clothes. a) Fast Food b) From Bottles to Clothes c) Old Stamps d) Sea Life",
+        "a": "From Bottles to Clothes."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 5 «الورقة الثانية: الاستيعاب والتلخيص — Reading & Summary»، فكرة «الفكرة الرئيسة والعنوان — Main Idea»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-5-2",
+     "title": "الاستنتاج ومعنى الكلمة — Inference & Word Meaning",
+     "keywords": [
+      "الاستنتاج ومعنى الكلمة",
+      "Inference & Word Meaning",
+      "فكرة رئيسة واستنتاج ومعنى كلمة",
+      "inference"
+     ],
+     "canonicalFacts": [
+      "Ali cares about the environment and tries to reduce waste."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Ali cares about the environment and tries to reduce waste."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Read: 'Ali always carries a reusable bottle and refuses plastic bags.' What can we infer about Ali?",
+        "a": "Ali cares about the environment and tries to reduce waste."
+       },
+       {
+        "q": "The word 'ancient' in 'an ancient artefact' means: a) new b) very old c) expensive d) small",
+        "a": "very old."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 5 «الورقة الثانية: الاستيعاب والتلخيص — Reading & Summary»، فكرة «الاستنتاج ومعنى الكلمة — Inference & Word Meaning»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-5-3",
+     "title": "الإشارة والضمائر — Reference",
+     "keywords": [
+      "الإشارة والضمائر",
+      "Reference"
+     ],
+     "canonicalFacts": [
+      "The park (the renewable energy park).",
+      "The craftsmen."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "The park (the renewable energy park). The craftsmen."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Read: 'The park produces clean energy. It supplies thousands of homes.' What does 'It' refer to?",
+        "a": "The park (the renewable energy park)."
+       },
+       {
+        "q": "Read: 'Craftsmen teach weaving to students because they want to keep it alive.' What does 'they' refer to?",
+        "a": "The craftsmen."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 5 «الورقة الثانية: الاستيعاب والتلخيص — Reading & Summary»، فكرة «الإشارة والضمائر — Reference»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-5-4",
+     "title": "التلخيص بأربع جمل — Summary Writing",
+     "keywords": [
+      "التلخيص بأربع جمل",
+      "Summary Writing",
+      "أربع جمل بأسلوبك",
+      "summary"
+     ],
+     "canonicalFacts": [
+      "Mindful eating benefits both the body and the mind in many ways.",
+      "Recycling turns waste into useful products and protects nature."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Mindful eating benefits both the body and the mind in many ways. Recycling turns waste into useful products and protects nature."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Summarise in one sentence: 'Mindful eating improves digestion, controls weight, increases concentration and reduces stress.'",
+        "a": "Mindful eating benefits both the body and the mind in many ways."
+       },
+       {
+        "q": "Write a summary sentence about recycling using your own words.",
+        "a": "Recycling turns waste into useful products and protects nature."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 5 «الورقة الثانية: الاستيعاب والتلخيص — Reading & Summary»، فكرة «التلخيص بأربع جمل — Summary Writing»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english10-5-5",
+     "title": "أسئلة الاستيعاب المفتوحة — Open Reading Questions",
+     "keywords": [
+      "أسئلة الاستيعاب المفتوحة",
+      "Open Reading Questions"
+     ],
+     "canonicalFacts": [
+      "Because they preserve old manuscripts and help researchers use them.",
+      "Researchers (and readers in general)."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Because they preserve old manuscripts and help researchers use them. Researchers (and readers in general)."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Read: 'Libraries preserve old manuscripts and make them available to researchers.' Why are libraries important?",
+        "a": "Because they preserve old manuscripts and help researchers use them."
+       },
+       {
+        "q": "According to the passage above, who benefits from libraries?",
+        "a": "Researchers (and readers in general)."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-10-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-10-s1/data.json — الفصل 5 «الورقة الثانية: الاستيعاب والتلخيص — Reading & Summary»، فكرة «أسئلة الاستيعاب المفتوحة — Open Reading Questions»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    }
+   ]
+  }
+ ],
+ "lessonsCount": 5,
+ "conceptsCount": 34,
+ "canonicalFactsCount": 80
+}

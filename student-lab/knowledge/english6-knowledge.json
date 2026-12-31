@@ -1,0 +1,923 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "english",
+  "subject_ar": "اللغة الإنجليزية",
+  "grade": 6,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً من ملخصنا: workspace/kuwait-solved-books/memos/english-6-s1/data.json (4 فصول، 21 فكرة، 42 سؤالاً بإجاباته)؛ كل فصل درس وكل فكرة محور وحقائقها من إجابات أسئلتها بعد التنظيف، مع 6 تعريف مصطلح مطابق من bundle.json (terms). لا مصدر خارجي.",
+  "rules": [
+    "الحقائق بصياغة إجابات ملخصنا كما هي دون تبسيط مخل؛ لا مصدر خارجي ولا اختلاق",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في المصدر فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وverified=false: الاستخراج آلي من ملخصنا ولم تُجرَ مطابقة للكتاب صفحة بصفحة",
+    "لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة ملخصنا كما هي؛ بعضها حلول أمثلة أو إجابات نموذجية لا قواعد عامة، وتحتاج مراجعة مختص قبل أي رفع عن draft",
+    "فقرات variants.report مركبة آلياً من حقائق المحور بترتيبها دون إضافة خارجية؛ تحتاج تنقيح أسلوب قبل العرض النهائي",
+    "bundle.quick لم يُستخدم: أجسامه في حزم عدة تجميع لإجابات الأفكار أو شظايا لا تطابق فكرتها؛ الإثراء من terms المطابقة فقط",
+    "3 فكرة حُذفت لعدم بقاء حقائق صالحة بعد التنظيف: Present Simple and preference verbs؛ First Conditional؛ Relative Pronouns",
+    "18 إجابة حُذفت من الحقائق لقصرها عن 12 حرفاً أو خلوها من حروف (بقيت في variants.qa كما هي منظفة)"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g6-common-english-s1-1",
+      "lesson": "1",
+      "grade": 6,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الأولى: الفن والتعبير — Art and Expression",
+      "unit": "Pearl of the Gulf, past simple, used to, traditional crafts, Kuwait TV then and now",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english6-1-1",
+          "title": "Vocabulary: Pearl of the Gulf and crafts",
+          "keywords": [
+            "Vocabulary",
+            "Pearl of the Gulf and crafts",
+            "Broadcasting then and now",
+            "Crafts, pearl diving and dhows",
+            "Describe crafts",
+            "Plan, write and check"
+          ],
+          "canonicalFacts": [
+            "craft: حرفة يدوية"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "craft: حرفة يدوية."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: People work hard to.......... money and help their families. a) remind b) connect c) attend d) earn",
+                "a": "d) earn."
+              },
+              {
+                "q": "Fill in with a word from the list (honest / harm / crowded / impress / reuse): Some students.......... teachers with their hard work.",
+                "a": "impress."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 1: الوحدة الأولى: الفن والتعبير — Art and Expression، الفكرة: Vocabulary: Pearl of the Gulf and crafts",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-1-2",
+          "title": "Past Simple Tense",
+          "keywords": [
+            "Past Simple Tense",
+            "الوحدة الأولى: الفن والتعبير — Art and Expression"
+          ],
+          "canonicalFacts": [
+            "While we were having our coffee, it started to rain."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "While we were having our coffee, it started to rain."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: My sister.......... the piano at the school concert yesterday. a) plays b) play c) played d) playing",
+                "a": "c) played."
+              },
+              {
+                "q": "Correct the verb: While we were having our coffee, it (start) to rain.",
+                "a": "While we were having our coffee, it started to rain."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 1: الوحدة الأولى: الفن والتعبير — Art and Expression، الفكرة: Past Simple Tense",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-1-3",
+          "title": "Used to for past habits",
+          "keywords": [
+            "Used to for past habits",
+            "used to for past habits",
+            "Talk about the past"
+          ],
+          "canonicalFacts": [
+            "People didn't use to live in modern houses.",
+            "used to travel."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "People didn't use to live in modern houses. used to travel."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Make negative: People used to live in modern houses.",
+                "a": "People didn't use to live in modern houses."
+              },
+              {
+                "q": "Choose the correct answer: In old Kuwait, people.......... by dhow to dive for pearls. a) used to travel b) use to travel c) travels d) travelling",
+                "a": "a) used to travel."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 1: الوحدة الأولى: الفن والتعبير — Art and Expression، الفكرة: Used to for past habits",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-1-4",
+          "title": "Reading: Life in Old Kuwait",
+          "keywords": [
+            "Reading",
+            "Life in Old Kuwait",
+            "Life in old Kuwait",
+            "A paragraph describing life in old Kuwait"
+          ],
+          "canonicalFacts": [
+            "They built houses of clay and palm leaves. Art helped them express feelings, share stories and keep traditions alive.",
+            "Life in Old Kuwait."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "They built houses of clay and palm leaves. Art helped them express feelings, share stories and keep traditions alive. Life in Old Kuwait."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Read and answer: In old Kuwait, fishermen and pearl divers worked by the sea. Houses were made of clay and palm leaves, and women made crafts at home. Art helped people express feelings, share stories and keep traditions alive. What did people use to build their houses? How did art help them?",
+                "a": "They built houses of clay and palm leaves. Art helped them express feelings, share stories and keep traditions alive."
+              },
+              {
+                "q": "Choose the best title for the passage above: a) Modern Buildings b) Life in Old Kuwait c) A Trip to the Zoo d) School Subjects",
+                "a": "b) Life in Old Kuwait."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 1: الوحدة الأولى: الفن والتعبير — Art and Expression، الفكرة: Reading: Life in Old Kuwait",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-1-5",
+          "title": "Writing: Life in Old Kuwait",
+          "keywords": [
+            "Writing",
+            "Life in Old Kuwait",
+            "Life in old Kuwait",
+            "A paragraph describing life in old Kuwait"
+          ],
+          "canonicalFacts": [
+            "Topic sentence: Life in old Kuwait was simple and hard. Ideas: people worked as pearl divers, fishermen and traders; houses were made of clay and palm leaves; families gathered in the diwaniya and kept their traditions.",
+            "Life in old Kuwait was simple but full of hard work. People lived near the sea in houses made of clay and palm leaves. Men worked as pearl divers, fishermen and traders, and they travelled by wooden dhows. Women stayed at home, cooked food and made beautiful crafts."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Topic sentence: Life in old Kuwait was simple and hard. Ideas: people worked as pearl divers, fishermen and traders; houses were made of clay and palm leaves; families gathered in the diwaniya and kept their traditions. Life in old Kuwait was simple but full of hard work. People lived near the sea in houses made of clay and palm leaves. Men worked as pearl divers, fishermen and traders, and they travelled by wooden dhows. Women stayed at home, cooked food and made beautiful crafts."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Plan a paragraph describing life in old Kuwait: write a topic sentence and three supporting ideas.",
+                "a": "Topic sentence: Life in old Kuwait was simple and hard. Ideas: people worked as pearl divers, fishermen and traders; houses were made of clay and palm leaves; families gathered in the diwaniya and kept their traditions."
+              },
+              {
+                "q": "Write a paragraph of not less than 8 sentences describing life in old Kuwait.",
+                "a": "Life in old Kuwait was simple but full of hard work. People lived near the sea in houses made of clay and palm leaves. Men worked as pearl divers, fishermen and traders, and they travelled by wooden dhows. Women stayed at home, cooked food and made beautiful crafts. Children played traditional games in the narrow streets. In the evening, families gathered in the diwaniya to share stories. People helped each other and respected their elders. I admire their patience, honesty and strong traditions."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 1: الوحدة الأولى: الفن والتعبير — Art and Expression، الفكرة: Writing: Life in Old Kuwait",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g6-common-english-s1-2",
+      "lesson": "2",
+      "grade": 6,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثانية: المعالم والسياحة — Landmarks and Tourism",
+      "unit": "A World of Attractions, present simple and preference verbs, holiday adventures, first conditional",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english6-2-1",
+          "title": "Vocabulary: attractions and tourism",
+          "keywords": [
+            "Vocabulary",
+            "attractions and tourism",
+            "Cruise, guide and souvenirs",
+            "Galleries and tours",
+            "Landmarks and exhibitions",
+            "Plans and results"
+          ],
+          "canonicalFacts": [
+            "attraction: معلم سياحي جاذب"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "attraction: معلم سياحي جاذب."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: The team had another.......... to score a goal in the match. a) chance b) routine c) cruise d) generation",
+                "a": "a) chance."
+              },
+              {
+                "q": "Fill in with a word from the list (honest / harm / crowded / impress / reuse): During weekends, streets are usually...........",
+                "a": "crowded."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 2: الوحدة الثانية: المعالم والسياحة — Landmarks and Tourism، الفكرة: Vocabulary: attractions and tourism",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-2-4",
+          "title": "Reading: Travelling and tourism",
+          "keywords": [
+            "Reading",
+            "Travelling and tourism",
+            "Cruise, guide and souvenirs",
+            "Galleries and tours",
+            "Landmarks and exhibitions",
+            "Plans and results"
+          ],
+          "canonicalFacts": [
+            "People learn how to respect different cultures, traditions and ways of life, and to be friendly to others.",
+            "The Benefits of Travelling — a) same."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "People learn how to respect different cultures, traditions and ways of life, and to be friendly to others. The Benefits of Travelling — a) same."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Read and answer: Travelling is a wonderful way to discover the world and learn new things. People travel for many reasons, such as having fun, visiting new places, and spending time with family and friends. Travelling also gives people a chance to learn about different cultures, traditions, and ways of life. What do people learn when they travel?",
+                "a": "People learn how to respect different cultures, traditions and ways of life, and to be friendly to others."
+              },
+              {
+                "q": "Choose the best title for the passage: a) Taking photos b) Visiting Museums c) Wonderful Memories d) The Benefits of Travelling. The opposite of 'different' is: a) same b) small c) high d) quiet.",
+                "a": "d) The Benefits of Travelling — a) same."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 2: الوحدة الثانية: المعالم والسياحة — Landmarks and Tourism، الفكرة: Reading: Travelling and tourism",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-2-5",
+          "title": "Writing: a place to visit in Kuwait",
+          "keywords": [
+            "Writing",
+            "a place to visit in Kuwait",
+            "Descriptive paragraph about a place"
+          ],
+          "canonicalFacts": [
+            "Place: Kuwait Towers. Ideas: famous landmark by the sea; visitors enjoy the view of the city and the Gulf; a symbol of modern Kuwait and a favourite place for families and tourists.",
+            "Kuwait Towers are the most famous landmark in Kuwait. They stand by the sea and look beautiful in the day and at night. Visitors go up to enjoy a wonderful view of the city and the Arabian Gulf. Families take photos and spend happy time together there. Tourists from many countries visit the towers every year."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Place: Kuwait Towers. Ideas: famous landmark by the sea; visitors enjoy the view of the city and the Gulf; a symbol of modern Kuwait and a favourite place for families and tourists. Kuwait Towers are the most famous landmark in Kuwait. They stand by the sea and look beautiful in the day and at night. Visitors go up to enjoy a wonderful view of the city and the Arabian Gulf. Families take photos and spend happy time together there. Tourists from many countries visit the towers every year."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Plan a descriptive paragraph about a place to visit in Kuwait.",
+                "a": "Place: Kuwait Towers. Ideas: famous landmark by the sea; visitors enjoy the view of the city and the Gulf; a symbol of modern Kuwait and a favourite place for families and tourists."
+              },
+              {
+                "q": "Write a descriptive paragraph of not less than 8 sentences about a place to visit in Kuwait.",
+                "a": "Kuwait Towers are the most famous landmark in Kuwait. They stand by the sea and look beautiful in the day and at night. Visitors go up to enjoy a wonderful view of the city and the Arabian Gulf. Families take photos and spend happy time together there. Tourists from many countries visit the towers every year. Near the towers, people can walk by the sea and eat in nice restaurants. The towers are a symbol of modern Kuwait. I recommend visiting them to learn about my country."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 2: الوحدة الثانية: المعالم والسياحة — Landmarks and Tourism، الفكرة: Writing: a place to visit in Kuwait",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g6-common-english-s1-3",
+      "lesson": "3",
+      "grade": 6,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثالثة: بيئتنا اختيارنا — Our Environment, Our Choice",
+      "unit": "Our Environment in Danger, present continuous, future simple, protecting the Earth",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english6-3-1",
+          "title": "Vocabulary: environment in danger",
+          "keywords": [
+            "Vocabulary",
+            "environment in danger"
+          ],
+          "canonicalFacts": [
+            "environment: البيئة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "environment: البيئة."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: We should protect the.......... animals by keeping their places safe. a) worried b) metal c) endangered d) heroic",
+                "a": "c) endangered."
+              },
+              {
+                "q": "Choose the correct answer: We should use water and electricity.......... to save our environment. a) nervously b) wisely c) uniquely d) carelessly",
+                "a": "b) wisely."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 3: الوحدة الثالثة: بيئتنا اختيارنا — Our Environment, Our Choice، الفكرة: Vocabulary: environment in danger",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-3-2",
+          "title": "Fill in: honest, reuse and environment words",
+          "keywords": [
+            "Fill in",
+            "honest, reuse and environment words",
+            "Campaigns and recycling",
+            "Climate, pollution and forests",
+            "Describe problems and solutions",
+            "Explain causes and results"
+          ],
+          "canonicalFacts": [
+            "honest — reuse.",
+            "environment: البيئة",
+            "reuse: يعيد الاستخدام"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "honest — reuse. environment: البيئة. reuse: يعيد الاستخدام."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Fill in with words from the list (honest / harm / crowded / impress / reuse): My friend is........... He never plays tricks on his parents. It's better to.......... the glass bottles to reduce waste.",
+                "a": "honest — reuse."
+              },
+              {
+                "q": "Choose the correct answer: Plastic waste can.......... sea animals. a) harm b) admire c) attend d) earn",
+                "a": "a) harm."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 3: الوحدة الثالثة: بيئتنا اختيارنا — Our Environment, Our Choice، الفكرة: Fill in: honest, reuse and environment words",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-3-3",
+          "title": "Present Continuous",
+          "keywords": [
+            "Present Continuous",
+            "الوحدة الثالثة: بيئتنا اختيارنا — Our Environment, Our Choice"
+          ],
+          "canonicalFacts": [
+            "are cleaning."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "are cleaning."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: The boys.......... their bikes in the park right now. a) riding b) are riding c) were riding d) ride",
+                "a": "b) are riding."
+              },
+              {
+                "q": "Choose the correct answer: Look! Students.......... the beach today. a) cleans b) clean yesterday c) are cleaning d) cleaned",
+                "a": "c) are cleaning."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 3: الوحدة الثالثة: بيئتنا اختيارنا — Our Environment, Our Choice، الفكرة: Present Continuous",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-3-4",
+          "title": "Future Simple: will and won't",
+          "keywords": [
+            "Future Simple",
+            "will and won't",
+            "will / won't + verb",
+            "Campaigns and recycling",
+            "Climate, pollution and forests",
+            "Describe problems and solutions"
+          ],
+          "canonicalFacts": [
+            "I won't throw litter in the street."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "I won't throw litter in the street."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: We.......... plant trees in our school next week. a) will b) are yesterday c) planted d) plants",
+                "a": "a) will."
+              },
+              {
+                "q": "Make a promise: I.......... (not throw) litter in the street.",
+                "a": "I won't throw litter in the street."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 3: الوحدة الثالثة: بيئتنا اختيارنا — Our Environment, Our Choice، الفكرة: Future Simple: will and won't",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-3-5",
+          "title": "Reading: protecting the Earth",
+          "keywords": [
+            "Reading",
+            "protecting the Earth"
+          ],
+          "canonicalFacts": [
+            "Because of pollution, cutting forests and wasting water. Students can clean beaches, plant trees and recycle plastic.",
+            "small actions can save the Earth."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Because of pollution, cutting forests and wasting water. Students can clean beaches, plant trees and recycle plastic. small actions can save the Earth."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Read and answer: Our environment is in danger because of pollution, cutting forests and wasting water. Students around the world run campaigns to clean beaches, plant trees and recycle plastic. Small actions can make a big change if everyone helps. Why is our environment in danger? What can students do?",
+                "a": "Because of pollution, cutting forests and wasting water. Students can clean beaches, plant trees and recycle plastic."
+              },
+              {
+                "q": "Choose the correct answer: The main idea of the passage is: a) small actions can save the Earth b) forests are not important c) wasting water is good d) campaigns are useless.",
+                "a": "a) small actions can save the Earth."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 3: الوحدة الثالثة: بيئتنا اختيارنا — Our Environment, Our Choice، الفكرة: Reading: protecting the Earth",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-3-6",
+          "title": "Writing: How to Protect the Earth",
+          "keywords": [
+            "Writing",
+            "How to Protect the Earth"
+          ],
+          "canonicalFacts": [
+            "Problem: pollution and waste harm the Earth. Solutions: reduce, reuse and recycle; save water and electricity; plant trees; keep beaches and streets clean.",
+            "Our Earth is our home, and we must protect it. First, we should reduce waste and reuse bottles and bags instead of throwing them away. We can also recycle plastic, paper and metal. Second, we must save water and electricity and use them wisely. Planting trees helps clean the air and gives homes to animals."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Problem: pollution and waste harm the Earth. Solutions: reduce, reuse and recycle; save water and electricity; plant trees; keep beaches and streets clean. Our Earth is our home, and we must protect it. First, we should reduce waste and reuse bottles and bags instead of throwing them away. We can also recycle plastic, paper and metal. Second, we must save water and electricity and use them wisely. Planting trees helps clean the air and gives homes to animals."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Plan an expository paragraph: How to Protect the Earth.",
+                "a": "Problem: pollution and waste harm the Earth. Solutions: reduce, reuse and recycle; save water and electricity; plant trees; keep beaches and streets clean."
+              },
+              {
+                "q": "Write a paragraph of not less than 8 sentences: How to Protect the Earth.",
+                "a": "Our Earth is our home, and we must protect it. First, we should reduce waste and reuse bottles and bags instead of throwing them away. We can also recycle plastic, paper and metal. Second, we must save water and electricity and use them wisely. Planting trees helps clean the air and gives homes to animals. We should keep beaches and streets clean and never harm endangered animals. Students can join campaigns at school to spread good habits. If everyone makes small actions, we will save our planet for the future."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 3: الوحدة الثالثة: بيئتنا اختيارنا — Our Environment, Our Choice، الفكرة: Writing: How to Protect the Earth",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g6-common-english-s1-4",
+      "lesson": "4",
+      "grade": 6,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الرابعة: ماذا تعلمنا القصص — What Stories Teach Us",
+      "unit": "Stories that Connect Us, relative pronouns, The Honest Woodcutter, past continuous",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english6-4-1",
+          "title": "Vocabulary: stories and honesty",
+          "keywords": [
+            "Vocabulary",
+            "stories and honesty",
+            "Axe, river and iron",
+            "Characters and generations",
+            "Characters, events and lesson",
+            "Describe people and actions"
+          ],
+          "canonicalFacts": [
+            "honest: صادق / أمين"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "honest: صادق / أمين."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: The woodcutter was.......... , so he told the truth about his axe. a) honest b) crowded c) endangered d) careless",
+                "a": "a) honest."
+              },
+              {
+                "q": "Choose the correct answer: A good story can.......... people of different generations. a) connect b) harm c) earn d) reuse",
+                "a": "a) connect."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 4: الوحدة الرابعة: ماذا تعلمنا القصص — What Stories Teach Us، الفكرة: Vocabulary: stories and honesty",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-4-3",
+          "title": "Past Continuous with when and while",
+          "keywords": [
+            "Past Continuous with when and while",
+            "Axe, river and iron",
+            "Characters and generations",
+            "Characters, events and lesson",
+            "Describe people and actions",
+            "Honesty and reward"
+          ],
+          "canonicalFacts": [
+            "While we were having our coffee, it started to rain.",
+            "was working."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "While we were having our coffee, it started to rain. was working."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Correct the verb: While we were having our coffee, it (start) to rain.",
+                "a": "While we were having our coffee, it started to rain."
+              },
+              {
+                "q": "Choose the correct answer: While the woodcutter.......... by the river, his axe fell into the water. a) works b) was working c) work d) working now",
+                "a": "b) was working."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 4: الوحدة الرابعة: ماذا تعلمنا القصص — What Stories Teach Us، الفكرة: Past Continuous with when and while",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-4-4",
+          "title": "Reading: The Honest Woodcutter",
+          "keywords": [
+            "Reading",
+            "The Honest Woodcutter"
+          ],
+          "canonicalFacts": [
+            "He was rewarded because he was honest and told the truth. The story teaches us that honesty is the best policy.",
+            "people — d) plan their journey and choose places to visit."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "He was rewarded because he was honest and told the truth. The story teaches us that honesty is the best policy. people — d) plan their journey and choose places to visit."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Read and answer: An honest woodcutter lost his iron axe in the river. A kind man showed him a gold axe and a silver axe, but the woodcutter said they were not his. Because he was honest, he was rewarded. Why was the woodcutter rewarded? What lesson does the story teach?",
+                "a": "He was rewarded because he was honest and told the truth. The story teaches us that honesty is the best policy."
+              },
+              {
+                "q": "Choose the correct answer: The underlined word 'They' in a passage about travellers refers to: a) parks b) museums c) people d) buildings. Before a trip, people usually: a) try different kinds of food b) see famous places c) visit natural places d) plan their journey and choose places to visit.",
+                "a": "c) people — d) plan their journey and choose places to visit."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 4: الوحدة الرابعة: ماذا تعلمنا القصص — What Stories Teach Us، الفكرة: Reading: The Honest Woodcutter",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english6-4-5",
+          "title": "Writing: My Favourite Story",
+          "keywords": [
+            "Writing",
+            "My Favourite Story"
+          ],
+          "canonicalFacts": [
+            "Story: The Honest Woodcutter. Characters: the honest woodcutter. Events: he lost his axe, refused the gold and silver axes, and was rewarded. Lesson: honesty brings reward.",
+            "My favourite story is The Honest Woodcutter. It is about a poor but honest man who worked near a river. One day, his iron axe fell into the water and he felt very sad. A kind man showed him a gold axe and asked if it was his. The woodcutter said no, because it was not his axe."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Story: The Honest Woodcutter. Characters: the honest woodcutter. Events: he lost his axe, refused the gold and silver axes, and was rewarded. Lesson: honesty brings reward. My favourite story is The Honest Woodcutter. It is about a poor but honest man who worked near a river. One day, his iron axe fell into the water and he felt very sad. A kind man showed him a gold axe and asked if it was his. The woodcutter said no, because it was not his axe."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Plan a descriptive paragraph about your favourite story.",
+                "a": "Story: The Honest Woodcutter. Characters: the honest woodcutter. Events: he lost his axe, refused the gold and silver axes, and was rewarded. Lesson: honesty brings reward."
+              },
+              {
+                "q": "Write a paragraph of not less than 8 sentences about your favourite story.",
+                "a": "My favourite story is The Honest Woodcutter. It is about a poor but honest man who worked near a river. One day, his iron axe fell into the water and he felt very sad. A kind man showed him a gold axe and asked if it was his. The woodcutter said no, because it was not his axe. He also refused a silver axe and told the truth. Because he was honest, he was rewarded with all the axes. This story teaches us that honesty is very important in life. I love it because its lesson is useful for everyone."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-6-s1/data.json — الفصل 4: الوحدة الرابعة: ماذا تعلمنا القصص — What Stories Teach Us، الفكرة: Writing: My Favourite Story",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 18,
+  "canonicalFactsCount": 30
+}

@@ -1,0 +1,1053 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "english",
+  "subject_ar": "اللغة الإنجليزية",
+  "grade": 1,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً بسكربت extract-primary.py من مصدرنا فقط: workspace/kuwait-solved-books/memos/english-1-s1/data.json (4 فصول، 24 فكرة، 48 سؤالاً)؛ الحقائق من إجابات أسئلة كل فكرة بعد تنظيف، وإثراء كلمات مفتاحية فقط من bundle.json (terms) عند مطابقة عنوان الفكرة (4 محوراً). لا محتوى من خارج هذه الملفات.",
+  "rules": [
+    "الحقائق من إجابات مذكرتنا فقط، بأرقامها وصياغتها كما في المصدر بعد حذف HTML/SVG وبادئات الاختيار و«صح./خطأ.» وحذف التكرار؛ لا مصدر خارجي ولا اختلاق",
+    "حد أدنى 6 أحرف للحقيقة (مستوى ابتدائي مبسط قصير)؛ الفكرة بلا حقيقة صالحة تُحذف وتُعدّ في knownGaps والتقرير",
+    "variants.report فقرة مركبة من حقائق المحور نفسه، وvariants.simplified جملة قصيرة من أول حقيقة دون تغيير المعنى، وvariants.qa أزواج السؤال/الجواب الأصلية بعد تنظيف HTML فقط",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في مصدرنا فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وكل المراجع verified=false؛ لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة المذكرة النموذجية كما هي بعد تنظيف، لا نص كتاب حرفي؛ بعضها قصير أو جزء جملة لأنه إجابة سؤال امتحاني، ويحتاج مراجعة مختص قبل أي رفع عن draft",
+    "لا ادعاء اعتماد رسمي من الوزارة",
+    "حُذفت 1 فكرة لعدم وجود حقيقة صالحة (إجاباتها أقصر من 6 أحرف بعد التنظيف، كالأرقام والكلمات المفردة و«صحيحة.» المنفردة): Letters W and I"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g1-common-english-s1-1",
+      "lesson": "1",
+      "grade": 1,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الأولى: كل شيء عني — All About Myself",
+      "unit": "Letters A, C, E, H, L, T; numbers 1 to 3; body parts and colours; my / your, I have, This is",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english1-1-1",
+          "title": "Hello! My name is...",
+          "keywords": [
+            "Hello",
+            "name",
+            "Hello! My name is Sara. What's your name?"
+          ],
+          "canonicalFacts": [
+            "Hello! My name is Sara. What's your name? (Write your own name.)"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Hello! My name is Sara. What's your name? (Write your own name.)."
+            ],
+            "simplified": [
+              "Hello!."
+            ],
+            "qa": [
+              "س: Complete: Hello! My name is ........ What's your ........? — ج: Hello! My name is Sara. What's your name? (Write your own name.)",
+              "س: Read and answer: My balloon is blue. Your balloon is black. What colour is my balloon? — ج: Blue."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كل شيء عني — All About Myself»، فكرة 1 «Hello! My name is...»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-1-2",
+          "title": "Letters A and C",
+          "keywords": [
+            "Letters",
+            "Hello",
+            "balloon",
+            "angry",
+            "elbow",
+            "hand"
+          ],
+          "canonicalFacts": [
+            "ant — arm — cat — cap"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "ant — arm — cat — cap."
+            ],
+            "simplified": [
+              "ant — arm — cat — cap."
+            ],
+            "qa": [
+              "س: Circle the correct word: 🐜 ant / car / hat. — ج: ant.",
+              "س: Write the missing first letter: __nt — __rm — __at — __ap. — ج: ant — arm — cat — cap."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كل شيء عني — All About Myself»، فكرة 2 «Letters A and C»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-1-3",
+          "title": "Letters E and H",
+          "keywords": [
+            "Letters",
+            "Hello",
+            "balloon",
+            "angry",
+            "elbow",
+            "hand"
+          ],
+          "canonicalFacts": [
+            "E — egg. H — hat",
+            "This is an elephant"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "E — egg. H — hat. This is an elephant."
+            ],
+            "simplified": [
+              "E — egg."
+            ],
+            "qa": [
+              "س: Match the letter to the word: E — hat; H — egg. Write it correctly. — ج: E — egg. H — hat.",
+              "س: Complete: This is an ........ (elephant — ant — cat) — ج: This is an elephant."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كل شيء عني — All About Myself»، فكرة 3 «Letters E and H»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-1-4",
+          "title": "Letters L and T",
+          "keywords": [
+            "Letters",
+            "Hello",
+            "balloon",
+            "angry",
+            "elbow",
+            "hand"
+          ],
+          "canonicalFacts": [
+            "lamb, lemon, lion",
+            "cat, hat"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "lamb, lemon, lion. cat, hat."
+            ],
+            "simplified": [
+              "lamb, lemon, lion."
+            ],
+            "qa": [
+              "س: Circle the words that begin with L: lamb, tiger, lemon, toy, lion. — ج: lamb, lemon, lion.",
+              "س: Blend and write: c-a-t = ........ h-a-t = ........ — ج: cat, hat."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كل شيء عني — All About Myself»، فكرة 4 «Letters L and T»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-1-5",
+          "title": "Numbers 1 to 3 and my body",
+          "keywords": [
+            "Numbers",
+            "body",
+            "Hello",
+            "balloon",
+            "angry",
+            "elbow"
+          ],
+          "canonicalFacts": [
+            "I can see 2 cars. I can see 3 cats",
+            "I have 2 ears and 2 legs"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "I can see 2 cars. I can see 3 cats. I have 2 ears and 2 legs."
+            ],
+            "simplified": [
+              "I can see 2 cars."
+            ],
+            "qa": [
+              "س: Count and complete: I can see ........ cars. (picture: 🚗🚗) I can see ........ cats. (picture: 🐱🐱🐱) — ج: I can see 2 cars. I can see 3 cats.",
+              "س: Complete: I have 2 ........ and 2 ........ (ears — legs — nose) — ج: I have 2 ears and 2 legs."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كل شيء عني — All About Myself»، فكرة 5 «Numbers 1 to 3 and my body»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-1-6",
+          "title": "My and your",
+          "keywords": [
+            "Hello",
+            "balloon",
+            "angry",
+            "elbow",
+            "hand",
+            "lamb"
+          ],
+          "canonicalFacts": [
+            "This is my teacher. This is your toy",
+            "I have a hat"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "This is my teacher. This is your toy. I have a hat."
+            ],
+            "simplified": [
+              "This is my teacher."
+            ],
+            "qa": [
+              "س: Choose: This is ........ teacher. (my — your) This is ........ toy. (my — your) [Pointing to your friend's toy.] — ج: This is my teacher. This is your toy.",
+              "س: Copy the sentence: I have a hat. — ج: I have a hat."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كل شيء عني — All About Myself»، فكرة 6 «My and your»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g1-common-english-s1-2",
+      "lesson": "2",
+      "grade": 1,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثانية: تعرّف على عائلتي — Meet My Family",
+      "unit": "Letters F, M, B, O, X, U; numbers 4 to 6; family members; my / his / her; -at words",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english1-2-1",
+          "title": "My family",
+          "keywords": [
+            "family",
+            "father",
+            "This",
+            "frog",
+            "open",
+            "x-ray"
+          ],
+          "canonicalFacts": [
+            "This is my father. This is my mother. (Model answer.)",
+            "First ✓, second ✗"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "This is my father. This is my mother. (Model answer.). First ✓, second ✗."
+            ],
+            "simplified": [
+              "This is my father."
+            ],
+            "qa": [
+              "س: Talk about your family. Complete: This is my ........ This is my ........ — ج: This is my father. This is my mother. (Model answer.)",
+              "س: Read and tick (✓) or cross (✗): A sister is a girl in my family. A frog is my brother. — ج: First ✓, second ✗."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: تعرّف على عائلتي — Meet My Family»، فكرة 1 «My family»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-2-2",
+          "title": "Letters F and M",
+          "keywords": [
+            "Letters",
+            "father",
+            "This",
+            "frog",
+            "open",
+            "x-ray"
+          ],
+          "canonicalFacts": [
+            "frog — fan — mat — box"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "frog — fan — mat — box."
+            ],
+            "simplified": [
+              "frog — fan — mat — box."
+            ],
+            "qa": [
+              "س: Circle the correct word: 🐸 frog / mug / box. — ج: frog.",
+              "س: Write the missing first letter: __rog — __an — __at — __ox. — ج: frog — fan — mat — box."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: تعرّف على عائلتي — Meet My Family»، فكرة 2 «Letters F and M»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-2-3",
+          "title": "Letters B and O",
+          "keywords": [
+            "Letters",
+            "father",
+            "This",
+            "frog",
+            "open",
+            "x-ray"
+          ],
+          "canonicalFacts": [
+            "B — bag. O — oven",
+            "Open the door! The fan is orange"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "B — bag. O — oven. Open the door! The fan is orange."
+            ],
+            "simplified": [
+              "B — bag."
+            ],
+            "qa": [
+              "س: Match: B — oven; O — bag. Write it correctly. — ج: B — bag. O — oven.",
+              "س: Complete: ........ the door! The fan is ........ (Open — orange) — ج: Open the door! The fan is orange."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: تعرّف على عائلتي — Meet My Family»، فكرة 3 «Letters B and O»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-2-4",
+          "title": "Letters X and U",
+          "keywords": [
+            "Letters",
+            "father",
+            "This",
+            "frog",
+            "open",
+            "x-ray"
+          ],
+          "canonicalFacts": [
+            "cat. (The others end with x.)"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "cat. (The others end with x.)."
+            ],
+            "simplified": [
+              "cat. (The others end with x.)."
+            ],
+            "qa": [
+              "س: Circle the odd word: fox, box, cat, mix. — ج: cat. (The others end with x.)",
+              "س: Complete: The cat is ........ the table. (under — up — on) — ج: under."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: تعرّف على عائلتي — Meet My Family»، فكرة 4 «Letters X and U»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-2-5",
+          "title": "Numbers 4 to 6",
+          "keywords": [
+            "Numbers",
+            "father",
+            "This",
+            "frog",
+            "open",
+            "x-ray"
+          ],
+          "canonicalFacts": [
+            "There are 5 cookies",
+            "6 fish"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "There are 5 cookies. 6 fish."
+            ],
+            "simplified": [
+              "There are 5 cookies."
+            ],
+            "qa": [
+              "س: Count and complete: There are ........ cookies. (picture: 🍪🍪🍪🍪🍪) — ج: There are 5 cookies.",
+              "س: Complete: 4 frogs and ........ fish. (picture: 🐟🐟🐟🐟🐟🐟) — ج: 6 fish."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: تعرّف على عائلتي — Meet My Family»، فكرة 5 «Numbers 4 to 6»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-2-6",
+          "title": "-at words and every day",
+          "keywords": [
+            "words",
+            "every",
+            "day",
+            "-at words",
+            "every day",
+            "father"
+          ],
+          "canonicalFacts": [
+            "hat — mat — bat — cat",
+            "I play football every day. We read every day"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "hat — mat — bat — cat. I play football every day. We read every day."
+            ],
+            "simplified": [
+              "hat — mat — bat — cat."
+            ],
+            "qa": [
+              "س: Write the -at words: h__t — m__t — b__t — c__t. — ج: hat — mat — bat — cat.",
+              "س: Complete: I ........ football every day. We ........ every day. (play — read) — ج: I play football every day. We read every day."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: تعرّف على عائلتي — Meet My Family»، فكرة 6 «-at words and every day»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g1-common-english-s1-3",
+      "lesson": "3",
+      "grade": 1,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثالثة: بيتي — My House",
+      "unit": "Letters D, K, W, I, G, Y, Q; numbers 7 and 8; house items; in / on / under; Where is...?",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english1-3-1",
+          "title": "My house",
+          "keywords": [
+            "house",
+            "house, bedroom, chair, computer, table, desk"
+          ],
+          "canonicalFacts": [
+            "This is my bedroom. It is clean and neat. (Model answer.)",
+            "On the bed"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "This is my bedroom. It is clean and neat. (Model answer.). On the bed."
+            ],
+            "simplified": [
+              "This is my bedroom."
+            ],
+            "qa": [
+              "س: Talk about your bedroom. Complete: This is my ........ It is clean and ........ — ج: This is my bedroom. It is clean and neat. (Model answer.)",
+              "س: Read and answer: The doll is on the bed. Where is the doll? — ج: On the bed."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: بيتي — My House»، فكرة 1 «My house»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-3-2",
+          "title": "Letters D and K",
+          "keywords": [
+            "Letters",
+            "house",
+            "This",
+            "duck",
+            "kick",
+            "walk"
+          ],
+          "canonicalFacts": [
+            "doll — key — kite — door"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "doll — key — kite — door."
+            ],
+            "simplified": [
+              "doll — key — kite — door."
+            ],
+            "qa": [
+              "س: Circle the correct word: 🦆 duck / kite / goat. — ج: duck.",
+              "س: Write the missing first letter: __oll — __ey — __ite — __oor. — ج: doll — key — kite — door."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: بيتي — My House»، فكرة 2 «Letters D and K»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-3-4",
+          "title": "Letters G and Y",
+          "keywords": [
+            "Letters",
+            "house",
+            "This",
+            "duck",
+            "kick",
+            "walk"
+          ],
+          "canonicalFacts": [
+            "girl, goat, gloves"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "girl, goat, gloves."
+            ],
+            "simplified": [
+              "girl, goat, gloves."
+            ],
+            "qa": [
+              "س: Circle the words that begin with G: girl, yoyo, goat, yarn, gloves. — ج: girl, goat, gloves.",
+              "س: Complete: Her kite is ........ (green — yellow — quiet) — ج: green."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: بيتي — My House»، فكرة 4 «Letters G and Y»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-3-5",
+          "title": "Letter Q and numbers 7 and 8",
+          "keywords": [
+            "Letter",
+            "numbers",
+            "numbers 7 and 8",
+            "house",
+            "This",
+            "duck"
+          ],
+          "canonicalFacts": [
+            "queen — Quran — quilt",
+            "7 ducks. 8 keys"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "queen — Quran — quilt. 7 ducks. 8 keys."
+            ],
+            "simplified": [
+              "queen — Quran — quilt."
+            ],
+            "qa": [
+              "س: Write the missing first letter: __ueen — __uran — __uilt. — ج: queen — Quran — quilt.",
+              "س: Count and complete: ........ ducks. (picture: 🦆🦆🦆🦆🦆🦆🦆) ........ keys. (picture: 🔑🔑🔑🔑🔑🔑🔑🔑) — ج: 7 ducks. 8 keys."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: بيتي — My House»، فكرة 5 «Letter Q and numbers 7 and 8»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-3-6",
+          "title": "Where is...?",
+          "keywords": [
+            "Where",
+            "Where is...?",
+            "house",
+            "This",
+            "duck",
+            "kick"
+          ],
+          "canonicalFacts": [
+            "Where is the cat? It is under the table",
+            "The doll is on the bed"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Where is the cat? It is under the table. The doll is on the bed."
+            ],
+            "simplified": [
+              "Where is the cat? It is under the table."
+            ],
+            "qa": [
+              "س: Ask and answer: Where is the cat? (under the table) — ج: Where is the cat? It is under the table.",
+              "س: Copy the sentence: The doll is on the bed. — ج: The doll is on the bed."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: بيتي — My House»، فكرة 6 «Where is...?»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g1-common-english-s1-4",
+      "lesson": "4",
+      "grade": 1,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الرابعة: مدرستي — My School",
+      "unit": "Letters S, R, J, P, N, V, Z; numbers 9 and 10; school items and actions; Can I have... please?",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english1-4-1",
+          "title": "At school",
+          "keywords": [
+            "school",
+            "pen, pencil, book, ruler, eraser, school bag"
+          ],
+          "canonicalFacts": [
+            "She is reading. She is writing",
+            "Both ✓"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "She is reading. She is writing. Both ✓."
+            ],
+            "simplified": [
+              "She is reading."
+            ],
+            "qa": [
+              "س: Look and say: She is ........ (picture: a girl reading) She is ........ (picture: a girl writing) — ج: She is reading. She is writing.",
+              "س: Read and tick (✓) or cross (✗): He is eating. (picture: a boy eating) It is a red pen. — ج: Both ✓."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: مدرستي — My School»، فكرة 1 «At school»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-4-2",
+          "title": "Letters S and R",
+          "keywords": [
+            "Letters",
+            "praying",
+            "pencil",
+            "star",
+            "ruler",
+            "jelly"
+          ],
+          "canonicalFacts": [
+            "star — ruler — robot — six"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "star — ruler — robot — six."
+            ],
+            "simplified": [
+              "star — ruler — robot — six."
+            ],
+            "qa": [
+              "س: Circle the correct word: ☀️ sun / run / jam. — ج: sun.",
+              "س: Write the missing first letter: __tar — __uler — __obot — __ix. — ج: star — ruler — robot — six."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: مدرستي — My School»، فكرة 2 «Letters S and R»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-4-3",
+          "title": "Letters J and P",
+          "keywords": [
+            "Letters",
+            "praying",
+            "pencil",
+            "star",
+            "ruler",
+            "jelly"
+          ],
+          "canonicalFacts": [
+            "J — jam. P — plane",
+            "pencil, are, you"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "J — jam. P — plane. pencil, are, you."
+            ],
+            "simplified": [
+              "J — jam."
+            ],
+            "qa": [
+              "س: Match: J — plane; P — jam. Write it correctly. — ج: J — jam. P — plane.",
+              "س: Complete the polite request: Can I have a ........, please? — Here you ........ — Thank ........ — ج: pencil, are, you."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: مدرستي — My School»، فكرة 3 «Letters J and P»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-4-4",
+          "title": "Letters N and V",
+          "keywords": [
+            "Letters",
+            "praying",
+            "pencil",
+            "star",
+            "ruler",
+            "jelly"
+          ],
+          "canonicalFacts": [
+            "net, nap, nest",
+            "The vet drives a van"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "net, nap, nest. The vet drives a van."
+            ],
+            "simplified": [
+              "net, nap, nest."
+            ],
+            "qa": [
+              "س: Circle the words that begin with N: net, van, nap, vet, nest. — ج: net, nap, nest.",
+              "س: Complete: The ........ drives a ........ (vet — van — zebra) — ج: The vet drives a van."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: مدرستي — My School»، فكرة 4 «Letters N and V»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-4-5",
+          "title": "Letter Z and numbers 9 and 10",
+          "keywords": [
+            "Letter",
+            "numbers",
+            "numbers 9 and 10",
+            "praying",
+            "pencil",
+            "star"
+          ],
+          "canonicalFacts": [
+            "zebra — zero — zoo",
+            "9 doughnuts. 10 pandas"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "zebra — zero — zoo. 9 doughnuts. 10 pandas."
+            ],
+            "simplified": [
+              "zebra — zero — zoo."
+            ],
+            "qa": [
+              "س: Write the missing first letter: __ebra — __ero — __oo. — ج: zebra — zero — zoo.",
+              "س: Count and complete: ........ doughnuts. (picture: 🍩🍩🍩🍩🍩🍩🍩🍩🍩) ........ pandas. (picture: 🐼🐼🐼🐼🐼🐼🐼🐼🐼🐼) — ج: 9 doughnuts. 10 pandas."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: مدرستي — My School»، فكرة 5 «Letter Z and numbers 9 and 10»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english1-4-6",
+          "title": "My school bag",
+          "keywords": [
+            "school",
+            "bag",
+            "pen, pencil, book, ruler, eraser, school bag"
+          ],
+          "canonicalFacts": [
+            "bag, pencil",
+            "Can I have your book, please?"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "bag, pencil. Can I have your book, please?."
+            ],
+            "simplified": [
+              "bag, pencil."
+            ],
+            "qa": [
+              "س: Complete: This is my school ........ I have a pen, a ........ and a book. (bag — pencil) — ج: bag, pencil.",
+              "س: Copy the sentence: Can I have your book, please? — ج: Can I have your book, please?"
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-1-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: مدرستي — My School»، فكرة 6 «My school bag»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 23,
+  "canonicalFactsCount": 39
+}

@@ -1,0 +1,2560 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "english",
+  "subject_ar": "اللغة الإنجليزية",
+  "grade": 12,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "Lessons and concepts from our english-12-s1 bundle summary (Paper 1 writing/translation; Paper 2 vocabulary, grammar, set-book questions, reading and summary, plus appendix). Content is in English (LTR); canonicalFacts are split from the summary's model answers in our own wording.",
+  "rules": [
+    "No claim of official Ministry approval; the summary is a study aid and the textbook is the reference",
+    "All concepts are draft: facts come from our summary's model answers, not verbatim textbook matching, so no source_checked and no approved"
+  ],
+  "knownGaps": [
+    "Appendix ideas (successful diplomat, common grammar traps, extra vocabulary) were distributed into their lessons, not kept as a separate lesson",
+    "Vocabulary/grammar facts are word- and rule-level items from exam-style questions; they need specialist review before any status above draft",
+    "Set-book answers are the summary's model answers, not verbatim textbook text"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g12-common-english-s1-1-1",
+      "lesson": "1-1",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Essay Structure and Linking Words",
+      "unit": "Paper 1: Writing & Translation",
+      "concepts": [
+        {
+          "id": "english12-1-1-a01",
+          "title": "Expository Essay Outline: The Four Parts",
+          "keywords": [
+            "Expository",
+            "Essay",
+            "Outline",
+            "The",
+            "Four",
+            "Parts"
+          ],
+          "canonicalFacts": [
+            "Introduction: present the topic in your own words.",
+            "Body paragraph 1: the first main idea with supporting details.",
+            "Body paragraph 2: the second main idea with supporting details.",
+            "Conclusion: restate the main point and give a final recommendation."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Introduction: present the topic in your own words. Body paragraph 1: the first main idea with supporting details. Body paragraph 2: the second main idea with supporting details. Conclusion: restate the main point and give a final recommendation."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Plan an expository essay: write the four parts of the outline in order, and say what each part must contain. — Model answer: Introduction: present the topic in your own words. Body paragraph 1: the first main idea with supporting details. Body paragraph 2: the second main idea with supporting details. Conclusion: restate the main point and give a final recommendation."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «مخطط المقال التحليلي وهيكله — Expository Outline» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-1-1-a02",
+          "title": "Topic Sentences and the Concluding Sentence",
+          "keywords": [
+            "Topic",
+            "Sentences",
+            "Concluding",
+            "Sentence"
+          ],
+          "canonicalFacts": [
+            "Paragraph 1: Water is essential for drinking, farming and industry, so wasting it threatens our future.",
+            "Paragraph 2: We can reduce water use at home and in farming by fixing leaks and using modern irrigation.",
+            "In conclusion, protecting the environment is a shared duty, and small daily habits can make a real difference for coming generations."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Paragraph 1: Water is essential for drinking, farming and industry, so wasting it threatens our future. Paragraph 2: We can reduce water use at home and in farming by fixing leaks and using modern irrigation. In conclusion, protecting the environment is a shared duty, and small daily habits can make a real difference for coming generations."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Your outline ideas must appear in the essay itself. Write two topic sentences for a body about saving water, one for each paragraph. — Model answer: Paragraph 1: Water is essential for drinking, farming and industry, so wasting it threatens our future. Paragraph 2: We can reduce water use at home and in farming by fixing leaks and using modern irrigation."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «مخطط المقال التحليلي وهيكله — Expository Outline» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-1-1-a03",
+          "title": "Linking Words for Essays and Summaries",
+          "keywords": [
+            "Linking",
+            "Words",
+            "for",
+            "Essays",
+            "Summaries"
+          ],
+          "canonicalFacts": [
+            "Firstly / First, recycling saves resources.",
+            "In addition / Moreover, it reduces pollution.",
+            "Finally, it creates jobs.",
+            "In conclusion, everyone should recycle.",
+            "Solar energy is clean; however, it is still expensive in some countries.",
+            "(Also: Although solar energy is clean, it is still expensive in some countries.)."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Firstly / First, recycling saves resources. In addition / Moreover, it reduces pollution. Finally, it creates jobs. In conclusion, everyone should recycle. Solar energy is clean; however, it is still expensive in some countries. (Also: Although solar energy is clean, it is still expensive in some countries.)."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Complete with suitable linking words: ______, recycling saves resources. ______, it reduces pollution. ______, it creates jobs. ______, everyone should recycle. — Model answer: Firstly / First, recycling saves resources. In addition / Moreover, it reduces pollution. Finally, it creates jobs. In conclusion, everyone should recycle."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «روابط المقال والتلخيص — Linking Words»"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-1-2",
+      "lesson": "1-2",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Essay Topics: Environment and Water",
+      "unit": "Paper 1: Writing & Translation",
+      "concepts": [
+        {
+          "id": "english12-1-2-a01",
+          "title": "Water",
+          "keywords": [
+            "Water"
+          ],
+          "canonicalFacts": [
+            "Introduction: water is the source of life.",
+            "Paragraph 1: drinking and health • farming and food • industry and cleaning.",
+            "Paragraph 2: fix leaks and turn off taps • short showers and full loads • modern irrigation and awareness campaigns.",
+            "Conclusion: preserving water preserves life.",
+            "Without water, people, animals and plants cannot survive, and farms cannot produce food.",
+            "Therefore, we should repair leaking pipes and avoid leaving taps running while we brush our teeth."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Introduction: water is the source of life. Paragraph 1: drinking and health • farming and food • industry and cleaning. Paragraph 2: fix leaks and turn off taps • short showers and full loads • modern irrigation and awareness campaigns. Conclusion: preserving water preserves life. Without water, people, animals and plants cannot survive, and farms cannot produce food. Therefore, we should repair leaking pipes and avoid leaving taps running while we brush our teeth."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Write an outline for an essay explaining the importance of water and suggesting ways to reduce its use. — Model answer: Introduction: water is the source of life. Paragraph 1: drinking and health • farming and food • industry and cleaning. Paragraph 2: fix leaks and turn off taps • short showers and full loads • modern irrigation and awareness campaigns. Conclusion: preserving water preserves life."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «موضوع الماء: أهميته وتقليل استهلاكه — Water» (وردت في الامتحان 2 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-1-2-a02",
+          "title": "Endangered Species",
+          "keywords": [
+            "Endangered",
+            "Species"
+          ],
+          "canonicalFacts": [
+            "Introduction: many species are close to extinction because of human activities.",
+            "Paragraph 1: hunting and illegal trade • loss of natural habitats • pollution and climate change.",
+            "Paragraph 2: nature reserves • strict laws and punishments • awareness and planting trees.",
+            "Conclusion: protecting species protects the balance of nature.",
+            "Illegal hunting and the destruction of forests have pushed many animals towards extinction.",
+            "Governments can protect them by creating nature reserves and enforcing laws against hunting."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Introduction: many species are close to extinction because of human activities. Paragraph 1: hunting and illegal trade • loss of natural habitats • pollution and climate change. Paragraph 2: nature reserves • strict laws and punishments • awareness and planting trees. Conclusion: protecting species protects the balance of nature. Illegal hunting and the destruction of forests have pushed many animals towards extinction. Governments can protect them by creating nature reserves and enforcing laws against hunting."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Write an outline discussing the dangers facing endangered species and how to protect them. — Model answer: Introduction: many species are close to extinction because of human activities. Paragraph 1: hunting and illegal trade • loss of natural habitats • pollution and climate change. Paragraph 2: nature reserves • strict laws and punishments • awareness and planting trees. Conclusion: protecting species protects the balance of nature."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «الأنواع المهددة بالانقراض وحمايتها — Endangered Species» (وردت في الامتحان 1 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-1-2-a03",
+          "title": "Man's Damage to Earth",
+          "keywords": [
+            "Man's",
+            "Damage",
+            "Earth"
+          ],
+          "canonicalFacts": [
+            "Introduction: Earth gives us everything we need, yet human greed is harming it.",
+            "Paragraph 1: air and water pollution • cutting down forests • wasting resources and burning waste.",
+            "Paragraph 2: recycling and saving energy • planting trees • using clean energy and public transport.",
+            "Conclusion: we must repair the damage before it is too late.",
+            "Factories and cars release harmful gases, so the air becomes polluted and the climate changes.",
+            "Cutting down trees also destroys animals' homes and increases desertification."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Introduction: Earth gives us everything we need, yet human greed is harming it. Paragraph 1: air and water pollution • cutting down forests • wasting resources and burning waste. Paragraph 2: recycling and saving energy • planting trees • using clean energy and public transport. Conclusion: we must repair the damage before it is too late. Factories and cars release harmful gases, so the air becomes polluted and the climate changes. Cutting down trees also destroys animals' homes and increases desertification."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Write an outline explaining the damage Man has caused to Earth and suggesting ways to reduce it. — Model answer: Introduction: Earth gives us everything we need, yet human greed is harming it. Paragraph 1: air and water pollution • cutting down forests • wasting resources and burning waste. Paragraph 2: recycling and saving energy • planting trees • using clean energy and public transport. Conclusion: we must repair the damage before it is too late."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «ضرر الإنسان للأرض وتقليله — Man's Damage to Earth» (وردت في الامتحان 1 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-1-2-a04",
+          "title": "Recycling",
+          "keywords": [
+            "Recycling"
+          ],
+          "canonicalFacts": [
+            "Introduction: recycling turns waste into useful new products.",
+            "Paragraph 1: paper and cardboard • plastic and glass • metals and old clothes.",
+            "Paragraph 2: saves raw materials and energy • reduces pollution and burning • keeps streets and seas clean.",
+            "Conclusion: recycling should become a daily habit in every home.",
+            "Paper, plastic, glass and metals can all be recycled instead of being thrown away.",
+            "Recycling saves natural resources and reduces the pollution caused by burning waste."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Introduction: recycling turns waste into useful new products. Paragraph 1: paper and cardboard • plastic and glass • metals and old clothes. Paragraph 2: saves raw materials and energy • reduces pollution and burning • keeps streets and seas clean. Conclusion: recycling should become a daily habit in every home. Paper, plastic, glass and metals can all be recycled instead of being thrown away. Recycling saves natural resources and reduces the pollution caused by burning waste."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Write an outline explaining what can be recycled and how recycling protects the environment. — Model answer: Introduction: recycling turns waste into useful new products. Paragraph 1: paper and cardboard • plastic and glass • metals and old clothes. Paragraph 2: saves raw materials and energy • reduces pollution and burning • keeps streets and seas clean. Conclusion: recycling should become a daily habit in every home."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «إعادة التدوير وحماية البيئة — Recycling» (وردت في الامتحان 1 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-1-2-a05",
+          "title": "Natural Habitats",
+          "keywords": [
+            "Natural",
+            "Habitats"
+          ],
+          "canonicalFacts": [
+            "Introduction: people disagree about using forests and deserts.",
+            "Paragraph 1 (for protection): habitats save plants and animals • they keep the balance of nature.",
+            "Paragraph 2 (for human needs): land is needed for farming, housing and industry • it creates jobs.",
+            "Conclusion: my position is to protect habitats while using land wisely and moderately.",
+            "Supporters of protection argue that forests are home to countless species that would disappear without them.",
+            "Others believe that growing populations need more land for homes, farms and factories."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Introduction: people disagree about using forests and deserts. Paragraph 1 (for protection): habitats save plants and animals • they keep the balance of nature. Paragraph 2 (for human needs): land is needed for farming, housing and industry • it creates jobs. Conclusion: my position is to protect habitats while using land wisely and moderately. Supporters of protection argue that forests are home to countless species that would disappear without them. Others believe that growing populations need more land for homes, farms and factories."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Write an outline presenting both views on protecting natural habitats, then state your own position. — Model answer: Introduction: people disagree about using forests and deserts. Paragraph 1 (for protection): habitats save plants and animals • they keep the balance of nature. Paragraph 2 (for human needs): land is needed for farming, housing and industry • it creates jobs. Conclusion: my position is to protect habitats while using land wisely and moderately."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «حماية المواطن الطبيعية: وجهتا نظر — Natural Habitats» (وردت في الامتحان 1 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-1-3",
+      "lesson": "1-3",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Essay Topics: Law, Migration and Values",
+      "unit": "Paper 1: Writing & Translation",
+      "concepts": [
+        {
+          "id": "english12-1-3-a01",
+          "title": "Essay Outline: The Importance of Law",
+          "keywords": [
+            "Essay",
+            "Outline",
+            "The",
+            "Importance",
+            "Law"
+          ],
+          "canonicalFacts": [
+            "Introduction: no society can live safely without laws.",
+            "Paragraph 1: laws protect rights and property • they prevent crimes and punish criminals.",
+            "Paragraph 2: laws organise traffic, work and daily life • they ensure justice and equality.",
+            "Conclusion: respecting the law is every citizen's duty."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Introduction: no society can live safely without laws. Paragraph 1: laws protect rights and property • they prevent crimes and punish criminals. Paragraph 2: laws organise traffic, work and daily life • they ensure justice and equality. Conclusion: respecting the law is every citizen's duty."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Write an outline for an essay about the importance of law in society. — Model answer: Introduction: no society can live safely without laws. Paragraph 1: laws protect rights and property • they prevent crimes and punish criminals. Paragraph 2: laws organise traffic, work and daily life • they ensure justice and equality. Conclusion: respecting the law is every citizen's duty."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «موضوعات القانون والهجرة والقيم — Law, Migration & Values»"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-1-3-a02",
+          "title": "Essay Outline: Migration and Its Problems",
+          "keywords": [
+            "Essay",
+            "Outline",
+            "Migration",
+            "Its",
+            "Problems"
+          ],
+          "canonicalFacts": [
+            "Introduction: migration is a worldwide phenomenon.",
+            "Paragraph 1: escaping war and disasters • searching for jobs and education.",
+            "Paragraph 2: homesickness and cultural differences • pressure on services in host countries.",
+            "Conclusion: migrants need support and fair treatment."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Introduction: migration is a worldwide phenomenon. Paragraph 1: escaping war and disasters • searching for jobs and education. Paragraph 2: homesickness and cultural differences • pressure on services in host countries. Conclusion: migrants need support and fair treatment."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Write an outline for an essay about why people migrate and the problems they may face. — Model answer: Introduction: migration is a worldwide phenomenon. Paragraph 1: escaping war and disasters • searching for jobs and education. Paragraph 2: homesickness and cultural differences • pressure on services in host countries. Conclusion: migrants need support and fair treatment."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «موضوعات القانون والهجرة والقيم — Law, Migration & Values»"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-1-3-a03",
+          "title": "Voluntary Work in Society",
+          "keywords": [
+            "Voluntary",
+            "Work",
+            "Society"
+          ],
+          "canonicalFacts": [
+            "Voluntary work helps people in hardship and strengthens solidarity in society.",
+            "It also gives young people experience",
+            "confidence and a sense of responsibility."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Voluntary work helps people in hardship and strengthens solidarity in society. It also gives young people experience. confidence and a sense of responsibility."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Write two sentences about the importance of voluntary work in society. — Model answer: Voluntary work helps people in hardship and strengthens solidarity in society. It also gives young people experience, confidence and a sense of responsibility."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «موضوعات القانون والهجرة والقيم — Law, Migration & Values»"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-1-4",
+      "lesson": "1-4",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Translation: Short Dialogues",
+      "unit": "Paper 1: Writing & Translation",
+      "concepts": [
+        {
+          "id": "english12-1-4-a01",
+          "title": "Translation Format: A Two-Line Dialogue",
+          "keywords": [
+            "Translation",
+            "Format",
+            "Two-Line",
+            "Dialogue"
+          ],
+          "canonicalFacts": [
+            "Salem: We must protect the environment from pollution.",
+            "Hamad: That's right.",
+            "Pollution harms the health of humans and animals.",
+            "Noura: Do you think voluntary work is important? Sarah: Yes, because it helps the needy and strengthens society."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Salem: We must protect the environment from pollution. Hamad: That's right. Pollution harms the health of humans and animals. Noura: Do you think voluntary work is important? Sarah: Yes, because it helps the needy and strengthens society."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: ترجم إلى الإنجليزية: سالم: يجب علينا حماية البيئة من التلوث. حمد: صحيح، فالتلوث يضر بصحة الإنسان والحيوان. — Model answer: Salem: We must protect the environment from pollution. Hamad: That's right. Pollution harms the health of humans and animals."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «ترجمة الحوار القصير — Translation Format» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-1-4-a02",
+          "title": "Translating Values, Freedom and Charity",
+          "keywords": [
+            "Translating",
+            "Values,",
+            "Freedom",
+            "Charity"
+          ],
+          "canonicalFacts": [
+            "Ahmad: Most societies share human values such as tolerance and compassion.",
+            "Khalid: That's right.",
+            "These values make people live in peace.",
+            "Rashid: Charitable societies help people who live in difficult conditions.",
+            "Salem: Yes, they provide them with food and health care.",
+            "Hamad: Freedom does not mean that a person does everything he wants. Hassan: That's right. Freedom is a balance between the rights of the individual and the needs of society."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Ahmad: Most societies share human values such as tolerance and compassion. Khalid: That's right. These values make people live in peace. Rashid: Charitable societies help people who live in difficult conditions. Salem: Yes, they provide them with food and health care. Hamad: Freedom does not mean that a person does everything he wants. Hassan: That's right. Freedom is a balance between the rights of the individual and the needs of society."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: ترجم إلى الإنجليزية: أحمد: تتشارك معظم المجتمعات قيماً إنسانية مثل التسامح والتعاطف. خالد: صحيح، فهذه القيم تجعل الناس يعيشون بسلام. — Model answer: Ahmad: Most societies share human values such as tolerance and compassion. Khalid: That's right. These values make people live in peace."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «ترجمة القيم والحرية والعمل الخيري — Values & Freedom» (وردت في الامتحان 4 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-1-4-a03",
+          "title": "Translating Environment, Water and Extinction",
+          "keywords": [
+            "Translating",
+            "Environment,",
+            "Water",
+            "Extinction"
+          ],
+          "canonicalFacts": [
+            "Salem: Many animals face the danger of extinction because of hunting.",
+            "Hamad: That is why governments are establishing nature reserves to protect them.",
+            "Rashid: Water is considered one of the most important natural resources in the world.",
+            "Ahmad: True.",
+            "Water is used for drinking, agriculture and industry."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Salem: Many animals face the danger of extinction because of hunting. Hamad: That is why governments are establishing nature reserves to protect them. Rashid: Water is considered one of the most important natural resources in the world. Ahmad: True. Water is used for drinking, agriculture and industry."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: ترجم إلى الإنجليزية: سالم: تواجه الكثير من الحيوانات خطر الانقراض بسبب الصيد. حمد: لذلك تنشئ الحكومات محميات طبيعية لحمايتها. — Model answer: Salem: Many animals face the danger of extinction because of hunting. Hamad: That is why governments are establishing nature reserves to protect them."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 1، فكرة «ترجمة البيئة والماء والانقراض — Environment & Water» (وردت في الامتحان 2 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-2-1",
+      "lesson": "2-1",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Vocabulary: Law, Migration and Human Values",
+      "unit": "Paper 2: Vocabulary",
+      "concepts": [
+        {
+          "id": "english12-2-1-a01",
+          "title": "Law Words",
+          "keywords": [
+            "Law",
+            "Words"
+          ],
+          "canonicalFacts": [
+            "penalty — a punishment, often money paid for breaking a rule.",
+            "offence — an illegal act; a crime against the law.",
+            "jury / innocent — the jury judges the case; innocent means not guilty."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "penalty — a punishment, often money paid for breaking a rule. offence — an illegal act; a crime against the law. jury / innocent — the jury judges the case; innocent means not guilty."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: Anyone who breaks the law may have to pay a heavy .......... . a. penalty b. famine c. scarcity d. hurdle — Model answer: a. penalty — a punishment, often money paid for breaking a rule."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 2، فكرة «مفردات القانون — Law Words» (وردت في الامتحان 4 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-2-1-a02",
+          "title": "Migration Words",
+          "keywords": [
+            "Migration",
+            "Words"
+          ],
+          "canonicalFacts": [
+            "reside — to live in a place.",
+            "foreign — belonging to another country.",
+            "emigrate / diversity — emigrate: leave your country to live elsewhere; diversity: variety of cultures."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "reside — to live in a place. foreign — belonging to another country. emigrate / diversity — emigrate: leave your country to live elsewhere; diversity: variety of cultures."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: Many families .......... in small villages near the coast. a. reside b. avert c. curtail d. prove — Model answer: a. reside — to live in a place."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 2، فكرة «مفردات الهجرة — Migration Words» (وردت في الامتحان 3 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-2-1-a03",
+          "title": "Human Values Words",
+          "keywords": [
+            "Human",
+            "Values",
+            "Words"
+          ],
+          "canonicalFacts": [
+            "humanitarian — concerned with helping people and reducing suffering.",
+            "charitable — giving help or money to people in need.",
+            "empathy / voluntary."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "humanitarian — concerned with helping people and reducing suffering. charitable — giving help or money to people in need. empathy / voluntary."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: My sister joined a .......... campaign to collect food for poor families. a. frigid b. humanitarian c. reticent d. humid — Model answer: b. humanitarian — concerned with helping people and reducing suffering."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 2، فكرة «مفردات القيم الإنسانية — Human Values Words» (وردت في الامتحان 4 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-2-2",
+      "lesson": "2-2",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Vocabulary: Earth, Recycling and Nature Under Threat",
+      "unit": "Paper 2: Vocabulary",
+      "concepts": [
+        {
+          "id": "english12-2-2-a01",
+          "title": "Earth and Water Words",
+          "keywords": [
+            "Earth",
+            "Water",
+            "Words"
+          ],
+          "canonicalFacts": [
+            "atmosphere — the layer of gases around the Earth.",
+            "humid — warm and wet air.",
+            "damp / scarcity — damp: slightly wet; scarcity: shortage."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "atmosphere — the layer of gases around the Earth. humid — warm and wet air. damp / scarcity — damp: slightly wet; scarcity: shortage."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: Scientists study changes in the Earth's .......... to understand the climate. a. atmosphere b. consultation c. litigation d. bench — Model answer: a. atmosphere — the layer of gases around the Earth."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 2، فكرة «مفردات الأرض والماء — Earth & Water Words» (وردت في الامتحان 3 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-2-2-a02",
+          "title": "Recycling Words",
+          "keywords": [
+            "Recycling",
+            "Words"
+          ],
+          "canonicalFacts": [
+            "material — a substance used for making things.",
+            "utilised — used something in a practical way.",
+            "compost / packaging."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "material — a substance used for making things. utilised — used something in a practical way. compost / packaging."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: Plastic is a .......... commonly used to make bottles and toys. a. penalty b. famine c. hurdle d. material — Model answer: d. material — a substance used for making things."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 2، فكرة «مفردات إعادة التدوير — Recycling Words» (وردت في الامتحان 3 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-2-2-a03",
+          "title": "Under Threat Words",
+          "keywords": [
+            "Under",
+            "Threat",
+            "Words"
+          ],
+          "canonicalFacts": [
+            "acute — very strong and sensitive (hearing, pain).",
+            "reclaim — to make land usable again, e.g.",
+            "from the sea or desert.",
+            "hibernate / extinction."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "acute — very strong and sensitive (hearing, pain). reclaim — to make land usable again, e.g. from the sea or desert. hibernate / extinction."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: Many animals have .......... hearing and can escape from danger quickly. a. acute b. charitable c. permanent d. foreign — Model answer: a. acute — very strong and sensitive (hearing, pain)."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 2، فكرة «مفردات التهديد والطبيعة — Under Threat Words» (وردت في الامتحان 2 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-2-3",
+      "lesson": "2-3",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Vocabulary in Use: Collocations, Phrasal Verbs and Idioms",
+      "unit": "Paper 2: Vocabulary",
+      "concepts": [
+        {
+          "id": "english12-2-3-a01",
+          "title": "Fixed Adverbs: prohibitively / regardless",
+          "keywords": [
+            "Fixed",
+            "Adverbs",
+            "prohibitively",
+            "regardless"
+          ],
+          "canonicalFacts": [
+            "prohibitively — so expensive that it prevents you from buying.",
+            "regardless — regardless of = without being affected by something.",
+            "regardless / prohibitively."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "prohibitively — so expensive that it prevents you from buying. regardless — regardless of = without being affected by something. regardless / prohibitively."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: The car was .......... expensive, so my brother could not buy it. a. compassionately b. prohibitively c. regardless d. vociferously — Model answer: b. prohibitively — so expensive that it prevents you from buying."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 2، فكرة «ظروف ثابتة: prohibitively / regardless» (وردت في الامتحان 4 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-2-3-a02",
+          "title": "Frequently Tested Words: deteriorate / consultation",
+          "keywords": [
+            "Frequently",
+            "Tested",
+            "Words",
+            "deteriorate",
+            "consultation"
+          ],
+          "canonicalFacts": [
+            "Deteriorate means to become worse",
+            "Eyesight may deteriorate gradually after the age of forty",
+            "A consultation is a meeting to get advice, for example with a doctor to plan a healthier diet"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Deteriorate means to become worse. Eyesight may deteriorate gradually after the age of forty. A consultation is a meeting to get advice, for example with a doctor to plan a healthier diet."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: After the age of forty, your eyesight may start to .......... gradually. a. afford b. prosecute c. impose d. deteriorate — Model answer: d. deteriorate — to become worse."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 2، فكرة «كلمات متقاربة الورود: deteriorate / consultation» (وردت في الامتحان 3 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-2-3-a03",
+          "title": "Phrasal Verbs",
+          "keywords": [
+            "Phrasal",
+            "Verbs"
+          ],
+          "canonicalFacts": [
+            "run out of — to finish a supply so that none is left.",
+            "cut down on — to reduce the amount of something.",
+            "come up against — to face a problem or opponent."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "run out of — to finish a supply so that none is left. cut down on — to reduce the amount of something. come up against — to face a problem or opponent."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: We are about to .......... printer paper, so we must order more. a. trespass on b. come up against c. run out of d. prevail over — Model answer: c. run out of — to finish a supply so that none is left."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 2، فكرة «الأفعال المركبة — Phrasal Verbs» (وردت في الامتحان 1 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-2-3-a04",
+          "title": "Word Formation: Prefixes and Suffixes",
+          "keywords": [
+            "Word",
+            "Formation",
+            "Prefixes",
+            "Suffixes"
+          ],
+          "canonicalFacts": [
+            "uncomfortable / impatient / unfit / unhappy.",
+            "government / employment / decision / pollution.",
+            "commitment — a noun is needed after 'Her'."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "uncomfortable / impatient / unfit / unhappy. government / employment / decision / pollution. commitment — a noun is needed after 'Her'."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Form the opposite with a prefix: comfortable → .......... ; patient → .......... ; fit → .......... ; happy → .......... — Model answer: uncomfortable / impatient / unfit / unhappy."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 2، فكرة «تكوين الكلمات: البادئات واللواحق — Word Formation»"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-2-3-a05",
+          "title": "Colour Idioms",
+          "keywords": [
+            "Colour",
+            "Idioms"
+          ],
+          "canonicalFacts": [
+            "blue — once in a blue moon = very rarely.",
+            "red — to see red = to become very angry.",
+            "herring — a red herring = something that distracts from the real issue."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "blue — once in a blue moon = very rarely. red — to see red = to become very angry. herring — a red herring = something that distracts from the real issue."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Complete: He visits his old school once in a .......... moon. a. red b. blue c. green d. black — Model answer: b. blue — once in a blue moon = very rarely."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 2، فكرة «تعبيرات الألوان — Colour Idioms»"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-2-3-a06",
+          "title": "Extra Vocabulary for Revision",
+          "keywords": [
+            "Extra",
+            "Vocabulary",
+            "for",
+            "Revision"
+          ],
+          "canonicalFacts": [
+            "Implement means to put a plan or rule into action",
+            "Example from the summary: the new law will implement safety rules in all factories",
+            "It is an extra vocabulary item kept for revision in the summary appendix"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Implement means to put a plan or rule into action. Example from the summary: the new law will implement safety rules in all factories. It is an extra vocabulary item kept for revision in the summary appendix."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: The new law will .......... safety rules in all factories. a. implement b. hibernate c. graze d. sue — Model answer: a. implement — to put a plan or rule into action."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — ملحق أفكار إضافية، فكرة «مفردات إضافية للمراجعة — Extra Vocabulary»"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-3-1",
+      "lesson": "3-1",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Linkers, Relative Clauses and Prepositions",
+      "unit": "Paper 2: Grammar",
+      "concepts": [
+        {
+          "id": "english12-3-1-a01",
+          "title": "Contrast Linkers",
+          "keywords": [
+            "Contrast",
+            "Linkers"
+          ],
+          "canonicalFacts": [
+            "Whereas — whereas + clause contrasts two facts in one sentence.",
+            "In comparison with — followed by a noun phrase, not a full clause.",
+            "instead of — instead of + noun / verb-ing."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Whereas — whereas + clause contrasts two facts in one sentence. In comparison with — followed by a noun phrase, not a full clause. instead of — instead of + noun / verb-ing."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: .......... some people enjoy outdoor activities, others spend all their time indoors. a. Instead of b. Whereas c. On the other hand d. In comparison with — Model answer: b. Whereas — whereas + clause contrasts two facts in one sentence."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «روابط التباين والمقارنة — Contrast Linkers» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-3-1-a02",
+          "title": "Purpose, Reason and Result Linkers",
+          "keywords": [
+            "Purpose,",
+            "Reason",
+            "Result",
+            "Linkers"
+          ],
+          "canonicalFacts": [
+            "My father labels the bags so that he can find them — so that + subject + can/could + verb.",
+            "in order to — in order to + verb shows purpose.",
+            "because — because + clause gives the reason.",
+            "They saved money so that they could go on vacation — use could after a past main verb."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "My father labels the bags so that he can find them — so that + subject + can/could + verb. in order to — in order to + verb shows purpose. because — because + clause gives the reason. They saved money so that they could go on vacation — use could after a past main verb."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Join using so that: My father labels the bags. He can find them easily. a. So that my father labels the bags, he can find them. b. My father labels the bags so that he can find them. c. My father labels so that the bags, he can find them. — Model answer: b. My father labels the bags so that he can find them — so that + subject + can/could + verb."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «روابط الغرض والسبب والنتيجة — Purpose, Reason & Result» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-3-1-a03",
+          "title": "Relative Clauses",
+          "keywords": [
+            "Relative",
+            "Clauses"
+          ],
+          "canonicalFacts": [
+            "whose — whose shows possession.",
+            "which — which refers to things.",
+            "when — when refers to time."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "whose — whose shows possession. which — which refers to things. when — when refers to time."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: These are the students .......... project received the highest grade. a. who b. when c. whose d. which — Model answer: c. whose — whose shows possession."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «ضمائر وجمل الوصل — Relative Clauses» (وردت في الامتحان 3 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-3-1-a04",
+          "title": "Preposition Collocations",
+          "keywords": [
+            "Preposition",
+            "Collocations"
+          ],
+          "canonicalFacts": [
+            "on — depend on.",
+            "of — full of.",
+            "with — provide somebody with something.",
+            "for — famous for."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "on — depend on. of — full of. with — provide somebody with something. for — famous for."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: Children always depend .......... their parents for advice. a. with b. of c. in d. on — Model answer: d. on — depend on."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «حروف الجر الثابتة — Preposition Collocations» (وردت في الامتحان 4 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-3-2",
+      "lesson": "3-2",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Conditionals, Wish and Modals",
+      "unit": "Paper 2: Grammar",
+      "concepts": [
+        {
+          "id": "english12-3-2-a01",
+          "title": "Conditionals",
+          "keywords": [
+            "Conditionals"
+          ],
+          "canonicalFacts": [
+            "would visit — second conditional: If + past simple, would + verb.",
+            "will get — first conditional: If + present simple, will + verb.",
+            "would have cost — third conditional: If + had + past participle, would have + past participle.",
+            "melts — zero conditional for facts: If + present, present.",
+            "(Unless = if not.)."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "would visit — second conditional: If + past simple, would + verb. will get — first conditional: If + present simple, will + verb. would have cost — third conditional: If + had + past participle, would have + past participle. melts — zero conditional for facts: If + present, present. (Unless = if not.)."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: If we were in Dubai, we .......... Burj Khalifa. a. visited b. visit c. would visit d. would have visited — Model answer: c. would visit — second conditional: If + past simple, would + verb."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «جمل الشرط بأنواعها — Conditionals» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-3-2-a02",
+          "title": "Wish / If Only",
+          "keywords": [
+            "Wish",
+            "Only"
+          ],
+          "canonicalFacts": [
+            "I wish they would drive responsibly — wish + would criticises other people's behaviour.",
+            "I wish it offered evening classes — wish + past simple for a present wish.",
+            "had tried — wish + past perfect expresses regret about the past."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "I wish they would drive responsibly — wish + would criticises other people's behaviour. I wish it offered evening classes — wish + past simple for a present wish. had tried — wish + past perfect expresses regret about the past."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Use wish: Careless people drive too fast in residential areas. a. I wish they are driving responsibly. b. I wish they drive responsibly. c. I wish they would drive responsibly. — Model answer: c. I wish they would drive responsibly — wish + would criticises other people's behaviour."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «التمني والندم — Wish / If Only» (وردت في الامتحان 5 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-3-2-a03",
+          "title": "Modals and Modal Perfect",
+          "keywords": [
+            "Modals",
+            "Modal",
+            "Perfect"
+          ],
+          "canonicalFacts": [
+            "The buyer shouldn't have accepted the seller's offer — should have + past participle criticises a past action.",
+            "can't — can't be = it is certainly not true; must be = it is certainly true.",
+            "needn't — needn't have + past participle = it was not necessary, but it happened."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "The buyer shouldn't have accepted the seller's offer — should have + past participle criticises a past action. can't — can't be = it is certainly not true; must be = it is certainly true. needn't — needn't have + past participle = it was not necessary, but it happened."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Make negative: The buyer should have accepted the seller's offer. — Model answer: The buyer shouldn't have accepted the seller's offer — should have + past participle criticises a past action."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «الأفعال الناقصة وتامة الماضي — Modals & Modal Perfect» (وردت في الامتحان 1 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-3-3",
+      "lesson": "3-3",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "The Passive and Perfect Tenses",
+      "unit": "Paper 2: Grammar",
+      "concepts": [
+        {
+          "id": "english12-3-3-a01",
+          "title": "The Passive",
+          "keywords": [
+            "The",
+            "Passive"
+          ],
+          "canonicalFacts": [
+            "English is spoken all over the world — present simple passive: is/are + past participle.",
+            "The results are usually announced at the end of the competition.",
+            "A new shelter is being built for the poor (by the government) — present continuous passive: is being + past participle.",
+            "All my questions were answered patiently (by the secretary) — past simple passive."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "English is spoken all over the world — present simple passive: is/are + past participle. The results are usually announced at the end of the competition. A new shelter is being built for the poor (by the government) — present continuous passive: is being + past participle. All my questions were answered patiently (by the secretary) — past simple passive."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Make passive: People speak English all over the world. a. English is spoken all over the world. b. English is being spoken all over the world. c. English has been spoken all over the world. — Model answer: a. English is spoken all over the world — present simple passive: is/are + past participle."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «المبني للمجهول — The Passive» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-3-3-a02",
+          "title": "Present Perfect Simple and Continuous",
+          "keywords": [
+            "Present",
+            "Perfect",
+            "Simple",
+            "Continuous"
+          ],
+          "canonicalFacts": [
+            "has improved — since + a point in time takes the present perfect.",
+            "have been looking — present perfect continuous for an activity continuing until now.",
+            "How long have you lived in Kuwait? — How long + present perfect; since + year, for + period."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "has improved — since + a point in time takes the present perfect. have been looking — present perfect continuous for an activity continuing until now. How long have you lived in Kuwait? — How long + present perfect; since + year, for + period."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Correct the verb: The weather (improve) since last week. a. improves b. has improved c. will improve — Model answer: b. has improved — since + a point in time takes the present perfect."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «المضارع التام البسيط والمستمر — Present Perfect» (وردت في الامتحان 3 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-3-3-a03",
+          "title": "Past Perfect",
+          "keywords": [
+            "Past",
+            "Perfect"
+          ],
+          "canonicalFacts": [
+            "had discussed — the earlier of two past actions takes had + past participle.",
+            "had ended — after + past perfect, then past simple.",
+            "had finished."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "had discussed — the earlier of two past actions takes had + past participle. had ended — after + past perfect, then past simple. had finished."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: The manager .......... the project with the team before the meeting began. a. had discussed b. discusses c. is discussing d. has discussed — Model answer: a. had discussed — the earlier of two past actions takes had + past participle."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «الماضي التام — Past Perfect» (وردت في الامتحان 3 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-3-4",
+      "lesson": "3-4",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Question Tags, Adverbs and Common Traps",
+      "unit": "Paper 2: Grammar",
+      "concepts": [
+        {
+          "id": "english12-3-4-a01",
+          "title": "Question Tags",
+          "keywords": [
+            "Question",
+            "Tags"
+          ],
+          "canonicalFacts": [
+            "haven't you — positive statement, negative tag with the same auxiliary.",
+            "have you — negative statement, positive tag.",
+            "isn't she? — copy the verb 'is' and reverse positive to negative."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "haven't you — positive statement, negative tag with the same auxiliary. have you — negative statement, positive tag. isn't she? — copy the verb 'is' and reverse positive to negative."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Add a tag: You have completed the online course, ..........? a. don't you b. didn't you c. haven't you — Model answer: c. haven't you — positive statement, negative tag with the same auxiliary."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «السؤال الذيلي — Question Tags» (وردت في الامتحان 3 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-3-4-a02",
+          "title": "Adverbs and Inversion with Hardly",
+          "keywords": [
+            "Adverbs",
+            "Inversion",
+            "with",
+            "Hardly"
+          ],
+          "canonicalFacts": [
+            "badly — an adverb (usually verb + -ly) describes how an action is done.",
+            "aggressively.",
+            "Hardly had we arrived when the match started.",
+            "— Hardly/Scarcely + had + subject + past participle + when."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "badly — an adverb (usually verb + -ly) describes how an action is done. aggressively. Hardly had we arrived when the match started. — Hardly/Scarcely + had + subject + past participle + when."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: The child was behaving very .......... in the library. a. bad b. badly c. worse d. badness — Model answer: b. badly — an adverb (usually verb + -ly) describes how an action is done."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 3، فكرة «ظروف الكيفية وقلب hardly — Adverbs & Inversion»"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-3-4-a03",
+          "title": "Common Grammar Traps",
+          "keywords": [
+            "Common",
+            "Grammar",
+            "Traps"
+          ],
+          "canonicalFacts": [
+            "since — since + a point in time; for + a period (for five years).",
+            "If I had money, I would travel.",
+            "— Never use would in the if-clause of the second conditional.",
+            "was — 'news' is uncountable and takes a singular verb."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "since — since + a point in time; for + a period (for five years). If I had money, I would travel. — Never use would in the if-clause of the second conditional. was — 'news' is uncountable and takes a singular verb."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Choose: She has lived here .......... 2020. a. for b. since c. from d. at — Model answer: b. since — since + a point in time; for + a period (for five years)."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — ملحق أفكار إضافية، فكرة «أخطاء شائعة في القواعد — Common Grammar Traps»"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-4-1",
+      "lesson": "4-1",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Set Book: Law",
+      "unit": "Paper 2: Set Book Questions",
+      "concepts": [
+        {
+          "id": "english12-4-1-a01",
+          "title": "Importance of Law in Society",
+          "keywords": [
+            "Importance",
+            "Law",
+            "Society"
+          ],
+          "canonicalFacts": [
+            "Laws are important because they keep order and prevent people from committing crimes.",
+            "They also protect the rights of citizens and ensure justice and equality for everyone.",
+            "Without laws, there would be chaos, and societies would suffer from many crimes and injustice."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Laws are important because they keep order and prevent people from committing crimes. They also protect the rights of citizens and ensure justice and equality for everyone. Without laws, there would be chaos, and societies would suffer from many crimes and injustice."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Why are laws important for any society? Give two reasons. — Model answer: Laws are important because they keep order and prevent people from committing crimes. They also protect the rights of citizens and ensure justice and equality for everyone."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «أهمية القانون في المجتمع — Importance of Law» (وردت في الامتحان 5 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-4-1-a02",
+          "title": "Kuwaiti Law and Islamic Values",
+          "keywords": [
+            "Kuwaiti",
+            "Law",
+            "Islamic",
+            "Values"
+          ],
+          "canonicalFacts": [
+            "Kuwaiti law is drawn from the teachings of the Holy Qur'an and the Prophet Muhammad (peace be upon him).",
+            "They protect the rights of all people",
+            "whatever their religion, and they encourage justice, tolerance and compassion in society."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Kuwaiti law is drawn from the teachings of the Holy Qur'an and the Prophet Muhammad (peace be upon him). They protect the rights of all people. whatever their religion, and they encourage justice, tolerance and compassion in society."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Where is Kuwaiti law drawn from? — Model answer: Kuwaiti law is drawn from the teachings of the Holy Qur'an and the Prophet Muhammad (peace be upon him)."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «مصدر القانون الكويتي والقيم الإسلامية — Kuwaiti Law» (وردت في الامتحان 1 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-4-1-a03",
+          "title": "Culture of Blame and Petty Cases",
+          "keywords": [
+            "Culture",
+            "Blame",
+            "Petty",
+            "Cases"
+          ],
+          "canonicalFacts": [
+            "A culture of blame means people always search for someone to blame for accidents and problems",
+            "It means not taking responsibility for one's own mistakes",
+            "Petty cases clog up the courts and delay serious crimes, so minor issues should be settled away from the courts"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "A culture of blame means people always search for someone to blame for accidents and problems. It means not taking responsibility for one's own mistakes. Petty cases clog up the courts and delay serious crimes, so minor issues should be settled away from the courts."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: What is meant by a 'culture of blame'? — Model answer: It means that people always search for someone to blame for accidents and problems instead of taking responsibility for their own mistakes."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «ثقافة اللوم والقضايا التافهة — Culture of Blame»"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-4-2",
+      "lesson": "4-2",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Set Book: Migration and Human Values",
+      "unit": "Paper 2: Set Book Questions",
+      "concepts": [
+        {
+          "id": "english12-4-2-a01",
+          "title": "Migration: Reasons and Benefits",
+          "keywords": [
+            "Migration",
+            "Reasons",
+            "Benefits"
+          ],
+          "canonicalFacts": [
+            "People usually migrate to escape wars, conflicts, famine and natural disasters.",
+            "Others migrate to find better job opportunities, education and a better life.",
+            "They may get higher salaries, better living conditions and better education, and host countries gain skilled workers and cultural diversity.",
+            "Most migrants were skilled workers who helped transform Kuwait into a modern state."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "People usually migrate to escape wars, conflicts, famine and natural disasters. Others migrate to find better job opportunities, education and a better life. They may get higher salaries, better living conditions and better education, and host countries gain skilled workers and cultural diversity. Most migrants were skilled workers who helped transform Kuwait into a modern state."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Why do people usually migrate? Give two reasons. — Model answer: People usually migrate to escape wars, conflicts, famine and natural disasters. Others migrate to find better job opportunities, education and a better life."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «أسباب الهجرة وفوائدها — Migration: Reasons & Benefits» (وردت في الامتحان 5 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-4-2-a02",
+          "title": "Migration Problems",
+          "keywords": [
+            "Migration",
+            "Problems"
+          ],
+          "canonicalFacts": [
+            "A migrant might suffer from homesickness",
+            "cultural differences and losing his identity, and he lives away from his family and friends.",
+            "They may suffer from overpopulation, crowded roads and increased pressure on public services such as health and education."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "A migrant might suffer from homesickness. cultural differences and losing his identity, and he lives away from his family and friends. They may suffer from overpopulation, crowded roads and increased pressure on public services such as health and education."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: What problems might a migrant face in a foreign country? — Model answer: A migrant might suffer from homesickness, cultural differences and losing his identity, and he lives away from his family and friends."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «مشكلات المهاجر والدول المضيفة — Migration Problems»"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-4-2-a03",
+          "title": "Human Values in Islam",
+          "keywords": [
+            "Human",
+            "Values",
+            "Islam"
+          ],
+          "canonicalFacts": [
+            "Respect, tolerance, compassion, honesty, forgiveness, justice and freedom are especially important in Islam.",
+            "(Any two.).",
+            "Most societies share empathy, compassion, respect, justice, freedom and forgiveness."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Respect, tolerance, compassion, honesty, forgiveness, justice and freedom are especially important in Islam. (Any two.). Most societies share empathy, compassion, respect, justice, freedom and forgiveness."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Which human values are especially important in Islam? Mention two. — Model answer: Respect, tolerance, compassion, honesty, forgiveness, justice and freedom are especially important in Islam. (Any two.)"
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «القيم الإنسانية في الإسلام — Human Values in Islam» (وردت في الامتحان 1 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-4-2-a04",
+          "title": "Compassion, Volunteering and the Red Crescent",
+          "keywords": [
+            "Compassion,",
+            "Volunteering",
+            "Red",
+            "Crescent"
+          ],
+          "canonicalFacts": [
+            "It means caring for those who are worse off than ourselves, such as the hungry, the poor, the elderly and the very young, and helping them.",
+            "They join to protect and assist people in hardship and to provide them with basic needs such as health care, water and food.",
+            "They volunteer for self-satisfaction and to provide services to old people, hospital patients, disaster victims and anyone else in need."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "It means caring for those who are worse off than ourselves, such as the hungry, the poor, the elderly and the very young, and helping them. They join to protect and assist people in hardship and to provide them with basic needs such as health care, water and food. They volunteer for self-satisfaction and to provide services to old people, hospital patients, disaster victims and anyone else in need."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: What does compassion, as a human value, mean to you? — Model answer: It means caring for those who are worse off than ourselves, such as the hungry, the poor, the elderly and the very young, and helping them."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «التعاطف والعمل التطوعي والهلال الأحمر — Compassion & Volunteering» (وردت في الامتحان 3 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-4-2-a05",
+          "title": "The Successful Diplomat",
+          "keywords": [
+            "The",
+            "Successful",
+            "Diplomat"
+          ],
+          "canonicalFacts": [
+            "A successful diplomat needs good communication skills",
+            "knowledge of foreign languages and cultures",
+            "patience and the ability to negotiate and solve problems peacefully."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "A successful diplomat needs good communication skills. knowledge of foreign languages and cultures. patience and the ability to negotiate and solve problems peacefully."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: What does it take to become a successful diplomat? — Model answer: A successful diplomat needs good communication skills, knowledge of foreign languages and cultures, patience and the ability to negotiate and solve problems peacefully."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — ملحق أفكار إضافية، فكرة «الدبلوماسي الناجح — The Successful Diplomat» (وردت في الامتحان 1 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-4-3",
+      "lesson": "4-3",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Set Book: Earth, Water and Recycling",
+      "unit": "Paper 2: Set Book Questions",
+      "concepts": [
+        {
+          "id": "english12-4-3-a01",
+          "title": "Causes of Desertification",
+          "keywords": [
+            "Causes",
+            "Desertification"
+          ],
+          "canonicalFacts": [
+            "Desertification is caused by overgrazing, overcultivation, cutting down trees, lack of rain and harsh climate changes.",
+            "(Any two.).",
+            "Farmers overcultivate the land, so the soil becomes poor and unproductive, and overgrazing permanently kills off grass and other plants until productive land turns into desert."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Desertification is caused by overgrazing, overcultivation, cutting down trees, lack of rain and harsh climate changes. (Any two.). Farmers overcultivate the land, so the soil becomes poor and unproductive, and overgrazing permanently kills off grass and other plants until productive land turns into desert."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: What are the major causes of desertification? Mention two. — Model answer: Desertification is caused by overgrazing, overcultivation, cutting down trees, lack of rain and harsh climate changes. (Any two.)"
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «أسباب التصحر — Causes of Desertification» (وردت في الامتحان 5 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-4-3-a02",
+          "title": "Water Scarcity and Kuwait",
+          "keywords": [
+            "Water",
+            "Scarcity",
+            "Kuwait"
+          ],
+          "canonicalFacts": [
+            "Kuwait has built desalination plants, launched water reservation campaigns to raise awareness, and developed modern irrigation systems.",
+            "Because of population growth, excessive consumption, people's ignorance and climate change.",
+            "We can raise people's awareness, use modern irrigation, fix leaks and use water wisely at home and in public places."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Kuwait has built desalination plants, launched water reservation campaigns to raise awareness, and developed modern irrigation systems. Because of population growth, excessive consumption, people's ignorance and climate change. We can raise people's awareness, use modern irrigation, fix leaks and use water wisely at home and in public places."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: What has Kuwait done to overcome the scarcity of fresh water? — Model answer: Kuwait has built desalination plants, launched water reservation campaigns to raise awareness, and developed modern irrigation systems."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «ندرة الماء وجهود الكويت — Water Scarcity & Kuwait» (وردت في الامتحان 2 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-4-3-a03",
+          "title": "Importance of Recycling",
+          "keywords": [
+            "Importance",
+            "Recycling"
+          ],
+          "canonicalFacts": [
+            "We should start recycling because it protects the environment, reduces pollution, and we are running out of places to bury waste and of natural resources.",
+            "It reduces waste and pollution, preserves precious natural resources and saves money and energy.",
+            "Burning waste pollutes the air and harms humans, animals and plants."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "We should start recycling because it protects the environment, reduces pollution, and we are running out of places to bury waste and of natural resources. It reduces waste and pollution, preserves precious natural resources and saves money and energy. Burning waste pollutes the air and harms humans, animals and plants."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Why should we start recycling in our society? — Model answer: We should start recycling because it protects the environment, reduces pollution, and we are running out of places to bury waste and of natural resources."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «أهمية إعادة التدوير — Importance of Recycling» (وردت في الامتحان 5 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-4-3-a04",
+          "title": "Plants and Endangered Species",
+          "keywords": [
+            "Plants",
+            "Endangered",
+            "Species"
+          ],
+          "canonicalFacts": [
+            "Plants provide us with food, medicines, oils, perfumes and fuel.",
+            "They also enrich the soil, protect it from erosion and produce the oxygen we breathe.",
+            "(Any two.).",
+            "They can set up nature reserves, enforce laws against illegal hunting and punish people who hunt rare animals.",
+            "The disappearance of their natural habitats, the increasing use of land for farming and building, and human actions such as hunting."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Plants provide us with food, medicines, oils, perfumes and fuel. They also enrich the soil, protect it from erosion and produce the oxygen we breathe. (Any two.). They can set up nature reserves, enforce laws against illegal hunting and punish people who hunt rare animals. The disappearance of their natural habitats, the increasing use of land for farming and building, and human actions such as hunting."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: How useful are plants to us? Mention two uses. — Model answer: Plants provide us with food, medicines, oils, perfumes and fuel. They also enrich the soil, protect it from erosion and produce the oxygen we breathe. (Any two.)"
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «فائدة النباتات وحماية الأنواع المهددة — Plants & Endangered Species» (وردت في الامتحان 2 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-4-3-a05",
+          "title": "Al-Arfaj and Land Reclamation",
+          "keywords": [
+            "Al-Arfaj",
+            "Land",
+            "Reclamation"
+          ],
+          "canonicalFacts": [
+            "The Arfaj is endangered because of human actions and environmental degradation.",
+            "Kuwait chose it as its national flower because of its historic significance.",
+            "For: reclaimed land can be used for farming, housing and resorts.",
+            "Against: it disrupts sea life and badly affects rare migratory birds.",
+            "(Either position with reasons is accepted.)."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "The Arfaj is endangered because of human actions and environmental degradation. Kuwait chose it as its national flower because of its historic significance. For: reclaimed land can be used for farming, housing and resorts. Against: it disrupts sea life and badly affects rare migratory birds. (Either position with reasons is accepted.)."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Why is the Arfaj endangered, and why did Kuwait choose it as its national flower? — Model answer: The Arfaj is endangered because of human actions and environmental degradation. Kuwait chose it as its national flower because of its historic significance."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 4، فكرة «العرفج واستصلاح الأراضي — Al-Arfaj & Land Reclamation»"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-5-1",
+      "lesson": "5-1",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Reading Comprehension Skills",
+      "unit": "Paper 2: Reading & Summary",
+      "concepts": [
+        {
+          "id": "english12-5-1-a01",
+          "title": "Best Title & Main Idea",
+          "keywords": [
+            "Best",
+            "Title",
+            "Main",
+            "Idea"
+          ],
+          "canonicalFacts": [
+            "The Benefits of Recycling — the title must cover the whole text",
+            "not one detail.",
+            "Volunteers serve society in many ways."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "The Benefits of Recycling — the title must cover the whole text. not one detail. Volunteers serve society in many ways."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Read: 'Recycling saves raw materials, reduces pollution and creates jobs. For these reasons, many cities now separate waste at home.' The best title would be: a. Jobs in Cities b. The Benefits of Recycling c. How to Build a House d. Waste in the Sea — Model answer: b. The Benefits of Recycling — the title must cover the whole text, not one detail."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 5، فكرة «أفضل عنوان وفكرة رئيسة — Best Title & Main Idea» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-5-1-a02",
+          "title": "Word Meaning",
+          "keywords": [
+            "Word",
+            "Meaning"
+          ],
+          "canonicalFacts": [
+            "hard — use the context: stone and wood are hard",
+            "not soft.",
+            "disadvantages."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "hard — use the context: stone and wood are hard. not soft. disadvantages."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Read: 'The first pillows were stiff objects made of stone and wood.' The word 'stiff' means: a. light b. hard c. clean d. affordable — Model answer: b. hard — use the context: stone and wood are hard, not soft."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 5، فكرة «معنى الكلمة من السياق — Word Meaning» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-5-1-a03",
+          "title": "Pronoun Reference",
+          "keywords": [
+            "Pronoun",
+            "Reference"
+          ],
+          "canonicalFacts": [
+            "A pronoun refers back to the nearest suitable noun",
+            "In the summary example, 'them' refers to pillows, the nearest suitable plural noun",
+            "In the summary example, 'it' refers to a small camera, not to the cash machine"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "A pronoun refers back to the nearest suitable noun. In the summary example, 'them' refers to pillows, the nearest suitable plural noun. In the summary example, 'it' refers to a small camera, not to the cash machine."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Read: 'Factories mass-produced pillows and made them affordable for everyone.' The word 'them' refers to: a. pillows b. families c. factories d. homes — Model answer: a. pillows — the pronoun refers back to the nearest suitable plural noun."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 5، فكرة «مرجع الضمير — Pronoun Reference» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-5-1-a04",
+          "title": "Details & TRUE / EXCEPT",
+          "keywords": [
+            "Details",
+            "TRUE",
+            "EXCEPT"
+          ],
+          "canonicalFacts": [
+            "In the summary text, feathers were light and warm",
+            "Every option must be checked against the text; three options contradict it",
+            "EXCEPT questions ask for the one thing NOT mentioned in the text"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "In the summary text, feathers were light and warm. Every option must be checked against the text; three options contradict it. EXCEPT questions ask for the one thing NOT mentioned in the text."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Read: 'Feather fillings were popular because they were light and warm. Later, wool and cotton joined the list.' According to the text, ONE sentence is TRUE: a. Feathers were popular because they were heavy. b. Wool was used before feathers. c. Feathers were light and warm. d. Cotton is warmer than feathers. — Model answer: c. Feathers were light and warm — check every option against the text; three contradict it."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 5، فكرة «تفاصيل النص والجملة الصحيحة — Details & TRUE / EXCEPT» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-5-1-a05",
+          "title": "Open Wh-Questions",
+          "keywords": [
+            "Open",
+            "Wh-Questions"
+          ],
+          "canonicalFacts": [
+            "Fabric covers kept the filling clean and made the pillow feel nicer to touch.",
+            "— Answer in a full sentence using the text's ideas.",
+            "European pillows were luxurious and colourful, whereas Asian pillows were simpler and more practical.",
+            "They used wagons to carry heavy materials."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Fabric covers kept the filling clean and made the pillow feel nicer to touch. — Answer in a full sentence using the text's ideas. European pillows were luxurious and colourful, whereas Asian pillows were simpler and more practical. They used wagons to carry heavy materials."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Read: 'Fabric covers kept the filling clean and made the pillow feel nicer to touch.' What are the benefits of using fabric covers? — Model answer: Fabric covers kept the filling clean and made the pillow feel nicer to touch. — Answer in a full sentence using the text's ideas."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 5، فكرة «الأسئلة المفتوحة من النص — Open Wh-Questions» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g12-common-english-s1-5-2",
+      "lesson": "5-2",
+      "grade": 12,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "Summary Writing",
+      "unit": "Paper 2: Reading & Summary",
+      "concepts": [
+        {
+          "id": "english12-5-2-a01",
+          "title": "Summary Format: Four Sentences Only",
+          "keywords": [
+            "Summary",
+            "Format",
+            "Four",
+            "Sentences",
+            "Only"
+          ],
+          "canonicalFacts": [
+            "Many people live near volcanoes because nearby cities offer them jobs.",
+            "The land there is also fertile, so it is good for farming.",
+            "In addition, volcanic steam can be used to generate electricity.",
+            "Finally, tourists visit these areas and bring income to local people.",
+            "— Four sentences, four ideas, your own words.",
+            "Exceeding four sentences loses marks (one extra sentence, then more), and copying the whole paragraph receives zero."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Many people live near volcanoes because nearby cities offer them jobs. The land there is also fertile, so it is good for farming. In addition, volcanic steam can be used to generate electricity. Finally, tourists visit these areas and bring income to local people. — Four sentences, four ideas, your own words. Exceeding four sentences loses marks (one extra sentence, then more), and copying the whole paragraph receives zero."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Summarise in FOUR sentences only, answering: Why do people like to live near volcanoes? Ideas: jobs in nearby cities • fertile land for farming • steam for electricity • tourism income. — Model answer: Many people live near volcanoes because nearby cities offer them jobs. The land there is also fertile, so it is good for farming. In addition, volcanic steam can be used to generate electricity. Finally, tourists visit these areas and bring income to local people. — Four sentences, four ideas, your own words."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 5، فكرة «هيكل التلخيص: أربع جمل فقط — Summary Format» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-5-2-a02",
+          "title": "Paraphrasing in a Summary",
+          "keywords": [
+            "Paraphrasing",
+            "Summary"
+          ],
+          "canonicalFacts": [
+            "Young people should, above all, protect their personal information and not share it with strangers.",
+            "— Change the structure and use synonyms; keep the meaning.",
+            "Doing exercise regularly supports the brain in forming new cells."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Young people should, above all, protect their personal information and not share it with strangers. — Change the structure and use synonyms; keep the meaning. Doing exercise regularly supports the brain in forming new cells."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Paraphrase: 'Keeping their information private is the most important advice for young people.' — Model answer: Young people should, above all, protect their personal information and not share it with strangers. — Change the structure and use synonyms; keep the meaning."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 5، فكرة «إعادة الصياغة في التلخيص — Paraphrasing» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english12-5-2-a03",
+          "title": "Selecting Summary Ideas",
+          "keywords": [
+            "Selecting",
+            "Summary",
+            "Ideas"
+          ],
+          "canonicalFacts": [
+            "Leave out 'it can cause anxiety' because it is a disadvantage, not a health benefit.",
+            "The summary must answer the set question only.",
+            "To travel in an environmentally friendly way, we should switch off electronic devices before leaving home.",
+            "We can also use public transport instead of hiring a car.",
+            "In hotels, reusing towels saves water and energy.",
+            "Finally, buying food from local people supports the local economy."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Leave out 'it can cause anxiety' because it is a disadvantage, not a health benefit. The summary must answer the set question only. To travel in an environmentally friendly way, we should switch off electronic devices before leaving home. We can also use public transport instead of hiring a car. In hotels, reusing towels saves water and energy. Finally, buying food from local people supports the local economy."
+            ],
+            "simplified": [],
+            "qa": [],
+            "examples": [
+              "Example: Text ideas: matcha is rich in antioxidants • it gives calm energy • it may support focus • it helps weight control • it can cause anxiety. The question is: What are the health benefits of matcha? Which idea must you leave out, and why? — Model answer: Leave out 'it can cause anxiety' because it is a disadvantage, not a health benefit. The summary must answer the set question only."
+            ],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "kw-memo-english-12-s1",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "Our bundle summary: workspace/kuwait-solved-books/memos/english-12-s1/memo-solved-editorial.pdf (text extracted in /tmp/lab12; concepts taken from its source data.json, same content) — الفصل 5، فكرة «اختيار أفكار التلخيص بحسب السؤال — Selecting Summary Ideas» (وردت في الامتحان 6 مرات كما في المذكرة)"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 16,
+  "conceptsCount": 60,
+  "canonicalFactsCount": 227
+}

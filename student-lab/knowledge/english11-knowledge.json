@@ -1,0 +1,2018 @@
+{
+ "schemaVersion": 1,
+ "generated": "2026-12-31",
+ "subject": "english",
+ "subject_ar": "اللغة الإنجليزية",
+ "grade": 11,
+ "track": "common",
+ "semester": 1,
+ "academicYear": "2026-2027",
+ "provenance": "مستخرج آلياً بسكربت knowledge/extract-secondary.py من مصدرنا فقط: workspace/kuwait-solved-books/memos/english-11-s1/data.json (5 فصلاً، 40 فكرة، 106 سؤالاً)؛ كل فصل درس وكل فكرة محور، والحقائق من إجابات أسئلة الفكرة بعد التنظيف. كلمات مفتاحية مُثراة من bundle.json terms عند مطابقة المصطلح لعنوان الفكرة أو حقائقها (23 محوراً)؛ لم يُستخدم quick لأن فقرة التقرير مركبة من الحقائق نفسها. لا محتوى من خارج هذه الملفات.",
+ "rules": [
+  "الحقائق من إجابات أسئلة ملخصنا فقط، بأرقامها كما في المصدر؛ لا مصدر خارجي ولا اختلاق",
+  "أرقام صفحات الكتاب المطبوعة غير موجودة في مصدرنا فتُركت bookPrintedPages فارغة ولم تُخمن",
+  "كل المحاور draft وverified=false؛ لا مطابقة بالكتاب صفحة بصفحة في هذه الدفعة",
+  "لا ادعاء اعتماد رسمي من الوزارة"
+ ],
+ "knownGaps": [
+  "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages وprintedPages فارغة ولم تُخمن",
+  "كل المحاور draft وverified=false: لم تُطابق بالكتاب صفحة بصفحة في هذه الدفعة، ولا ادعاء اعتماد رسمي من الوزارة",
+  "variants detailed/simplified/examples/applications/projectIdeas فارغة؛ المتاح report وqa فقط",
+  "حُذفت 5 إجابة من canonicalFacts لقصرها عن 12 حرفاً أو كونها حكماً منفرداً (صح./خطأ.)، وبقيت في variants.qa بسياق سؤالها"
+ ],
+ "lessons": [
+  {
+   "lessonId": "kw-g11-common-english-s1-1",
+   "lesson": "1",
+   "grade": 11,
+   "track": "common",
+   "subject": "english",
+   "semester": 1,
+   "academicYear": "2026-2027",
+   "title": "الورقة الأولى: التعبير والترجمة — Paper One: Writing & Translation",
+   "unit": "مخطط ومقال وصفي وتحليلي وترجمة حوار",
+   "bookPrintedPages": [],
+   "concepts": [
+    {
+     "id": "english11-1-1",
+     "title": "مخطط المقال وهيكله — Essay Outline",
+     "keywords": [
+      "مخطط المقال وهيكله",
+      "Essay Outline",
+      "festival",
+      "celebration",
+      "patriotic",
+      "gather",
+      "import"
+     ],
+     "canonicalFacts": [
+      "Introduction: Hala February is Kuwait's national festival. Body 1: activities — parades, concerts, fireworks and decorated streets. Body 2: importance — it shows love of the country and attracts visitors. Conclusion: it is a joyful patriotic event for all Kuwaitis.",
+      "Paragraph 1: My favourite meeting place is the Diwaniya, where friends and relatives gather every evening. Paragraph 2: There we drink Arabic coffee, exchange news and discuss important matters in a friendly atmosphere.",
+      "In conclusion, family celebrations keep our bonds strong and create memories that we cherish for the rest of our lives."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Introduction: Hala February is Kuwait's national festival. Body 1: activities — parades, concerts, fireworks and decorated streets. Body 2: importance — it shows love of the country and attracts visitors. Conclusion: it is a joyful patriotic event for all Kuwaitis. Paragraph 1: My favourite meeting place is the Diwaniya, where friends and relatives gather every evening. Paragraph 2: There we drink Arabic coffee, exchange news and discuss important matters in a friendly atmosphere. In conclusion, family celebrations keep our bonds strong and create memories that we cherish for the rest of our lives."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Plan an essay about Hala February: write the four parts of the outline in order.",
+        "a": "Introduction: Hala February is Kuwait's national festival. Body 1: activities — parades, concerts, fireworks and decorated streets. Body 2: importance — it shows love of the country and attracts visitors. Conclusion: it is a joyful patriotic event for all Kuwaitis."
+       },
+       {
+        "q": "Write two topic sentences for a body about your favourite meeting place, one for each paragraph.",
+        "a": "Paragraph 1: My favourite meeting place is the Diwaniya, where friends and relatives gather every evening. Paragraph 2: There we drink Arabic coffee, exchange news and discuss important matters in a friendly atmosphere."
+       },
+       {
+        "q": "Write a strong concluding sentence for an essay about a family celebration.",
+        "a": "In conclusion, family celebrations keep our bonds strong and create memories that we cherish for the rest of our lives."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One: Writing & Translation»، فكرة «مخطط المقال وهيكله — Essay Outline»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-1-2",
+     "title": "المقال الوصفي: مهرجان في الكويت — A Festival in Kuwait",
+     "keywords": [
+      "المقال الوصفي",
+      "مهرجان في الكويت",
+      "A Festival in Kuwait",
+      "festival"
+     ],
+     "canonicalFacts": [
+      "Kuwait is famous for its colourful festivals, and Hala February is the most popular of them all. Every year, people of all ages look forward to this joyful national event.",
+      "Streets and buildings are decorated with lights and flags. There are parades, concerts and fireworks shows in the evening. Shops also offer big discounts, so families enjoy shopping together."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Kuwait is famous for its colourful festivals, and Hala February is the most popular of them all. Every year, people of all ages look forward to this joyful national event. Streets and buildings are decorated with lights and flags. There are parades, concerts and fireworks shows in the evening. Shops also offer big discounts, so families enjoy shopping together."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Write the introduction of a descriptive essay about a festival in Kuwait.",
+        "a": "Kuwait is famous for its colourful festivals, and Hala February is the most popular of them all. Every year, people of all ages look forward to this joyful national event."
+       },
+       {
+        "q": "Describe the activities people enjoy during Hala February. Write three sentences.",
+        "a": "Streets and buildings are decorated with lights and flags. There are parades, concerts and fireworks shows in the evening. Shops also offer big discounts, so families enjoy shopping together."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One: Writing & Translation»، فكرة «المقال الوصفي: مهرجان في الكويت — A Festival in Kuwait»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-1-3",
+     "title": "المقال الوصفي: مكان اللقاء المفضل — Favourite Meeting Place",
+     "keywords": [
+      "المقال الوصفي",
+      "مكان اللقاء المفضل",
+      "Favourite Meeting Place",
+      "cardamom"
+     ],
+     "canonicalFacts": [
+      "My favourite meeting place is a small coffee house near the sea. I meet my friends there at weekends to drink Arabic coffee with cardamom and enjoy the view. The place is quiet and comfortable, so we can talk and relax away from noise.",
+      "The Diwaniya as a traditional meeting place; coffee houses where young people meet friends; parks and malls where families spend their free time."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "My favourite meeting place is a small coffee house near the sea. I meet my friends there at weekends to drink Arabic coffee with cardamom and enjoy the view. The place is quiet and comfortable, so we can talk and relax away from noise. The Diwaniya as a traditional meeting place; coffee houses where young people meet friends; parks and malls where families spend their free time."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Write a paragraph describing your favourite meeting place and why you like it.",
+        "a": "My favourite meeting place is a small coffee house near the sea. I meet my friends there at weekends to drink Arabic coffee with cardamom and enjoy the view. The place is quiet and comfortable, so we can talk and relax away from noise."
+       },
+       {
+        "q": "Give three ideas for an essay about meeting places in Kuwait.",
+        "a": "The Diwaniya as a traditional meeting place; coffee houses where young people meet friends; parks and malls where families spend their free time."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One: Writing & Translation»، فكرة «المقال الوصفي: مكان اللقاء المفضل — Favourite Meeting Place»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-1-4",
+     "title": "المقال التحليلي: الهواتف المحمولة — Mobile Phones",
+     "keywords": [
+      "المقال التحليلي",
+      "الهواتف المحمولة",
+      "Mobile Phones",
+      "communication",
+      "mobile phone"
+     ],
+     "canonicalFacts": [
+      "Advantages: they help us communicate quickly and get information anywhere. Disadvantages: they waste time, disturb sleep and weaken face-to-face communication if used too much.",
+      "Students should use mobile phones for learning, such as searching for information and watching useful lessons. They must limit their screen time, switch phones off during study and sleep, and spend more time with family and friends."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Advantages: they help us communicate quickly and get information anywhere. Disadvantages: they waste time, disturb sleep and weaken face-to-face communication if used too much. Students should use mobile phones for learning, such as searching for information and watching useful lessons. They must limit their screen time, switch phones off during study and sleep, and spend more time with family and friends."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Write two advantages and two disadvantages of mobile phones.",
+        "a": "Advantages: they help us communicate quickly and get information anywhere. Disadvantages: they waste time, disturb sleep and weaken face-to-face communication if used too much."
+       },
+       {
+        "q": "Write a paragraph about how students can use mobile phones wisely.",
+        "a": "Students should use mobile phones for learning, such as searching for information and watching useful lessons. They must limit their screen time, switch phones off during study and sleep, and spend more time with family and friends."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One: Writing & Translation»، فكرة «المقال التحليلي: الهواتف المحمولة — Mobile Phones»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-1-5",
+     "title": "المقال التحليلي: أهمية الكتابة والتواصل — Writing & Communication",
+     "keywords": [
+      "المقال التحليلي",
+      "أهمية الكتابة والتواصل",
+      "Writing & Communication",
+      "communication",
+      "writing"
+     ],
+     "canonicalFacts": [
+      "Writing records knowledge and history for future generations. It helps people communicate across distance and time, and it is essential for education, work and official documents.",
+      "We should listen carefully without interrupting and speak clearly and politely. We must also respect other people's feelings and use suitable body language."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Writing records knowledge and history for future generations. It helps people communicate across distance and time, and it is essential for education, work and official documents. We should listen carefully without interrupting and speak clearly and politely. We must also respect other people's feelings and use suitable body language."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Write three reasons why writing is important in the modern world.",
+        "a": "Writing records knowledge and history for future generations. It helps people communicate across distance and time, and it is essential for education, work and official documents."
+       },
+       {
+        "q": "How can we communicate effectively with others? Write three sentences.",
+        "a": "We should listen carefully without interrupting and speak clearly and politely. We must also respect other people's feelings and use suitable body language."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One: Writing & Translation»، فكرة «المقال التحليلي: أهمية الكتابة والتواصل — Writing & Communication»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-1-6",
+     "title": "ترجمة الحوار إلى العربية — Translation into Arabic",
+     "keywords": [
+      "ترجمة الحوار إلى العربية",
+      "Translation into Arabic"
+     ],
+     "canonicalFacts": [
+      "المهرجانات تجمع الناس وتقوّي حبهم لوطنهم.",
+      "الاستماع الجيد هو مفتاح التواصل الفعّال."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "المهرجانات تجمع الناس وتقوّي حبهم لوطنهم. الاستماع الجيد هو مفتاح التواصل الفعّال."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "ترجم إلى العربية: «Festivals bring people together and strengthen their love for their country.»",
+        "a": "المهرجانات تجمع الناس وتقوّي حبهم لوطنهم."
+       },
+       {
+        "q": "ترجم إلى العربية: «Good listening is the key to effective communication.»",
+        "a": "الاستماع الجيد هو مفتاح التواصل الفعّال."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One: Writing & Translation»، فكرة «ترجمة الحوار إلى العربية — Translation into Arabic»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-1-7",
+     "title": "ترجمة الحوار إلى الإنجليزية — Translation into English",
+     "keywords": [
+      "ترجمة الحوار إلى الإنجليزية",
+      "Translation into English",
+      "mobile phone"
+     ],
+     "canonicalFacts": [
+      "The Diwaniya is a place where relatives and friends meet to exchange news.",
+      "Mobile phones have become an essential part of our daily life."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "The Diwaniya is a place where relatives and friends meet to exchange news. Mobile phones have become an essential part of our daily life."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "ترجم إلى الإنجليزية: «الديوانية مكان يجتمع فيه الأقارب والأصدقاء لتبادل الأخبار.»",
+        "a": "The Diwaniya is a place where relatives and friends meet to exchange news."
+       },
+       {
+        "q": "ترجم إلى الإنجليزية: «أصبحت الهواتف المحمولة جزءاً أساسياً من حياتنا اليومية.»",
+        "a": "Mobile phones have become an essential part of our daily life."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 1 «الورقة الأولى: التعبير والترجمة — Paper One: Writing & Translation»، فكرة «ترجمة الحوار إلى الإنجليزية — Translation into English»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    }
+   ]
+  },
+  {
+   "lessonId": "kw-g11-common-english-s1-2",
+   "lesson": "2",
+   "grade": 11,
+   "track": "common",
+   "subject": "english",
+   "semester": 1,
+   "academicYear": "2026-2027",
+   "title": "الورقة الثانية: المفردات — Paper Two: Vocabulary",
+   "unit": "مفردات الوحدات الست بصيغتي الاختيار وملء الفراغات",
+   "bookPrintedPages": [],
+   "concepts": [
+    {
+     "id": "english11-2-1",
+     "title": "صيغة الاختيار من متعدد — Choosing the Suitable Word",
+     "keywords": [
+      "صيغة الاختيار من متعدد",
+      "Choosing the Suitable Word",
+      "milestone",
+      "publish",
+      "notify"
+     ],
+     "canonicalFacts": [
+      "publish — ينشر.",
+      "milestone — علامة فارقة/إنجاز مهم.",
+      "notify — يُعلم/يُخطر."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "publish — ينشر. milestone — علامة فارقة/إنجاز مهم. notify — يُعلم/يُخطر."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: Our teacher promised to .......... the best essay on the school website. a) desert b) hike c) converse d) publish",
+        "a": "publish — ينشر."
+       },
+       {
+        "q": "Choose: Graduating from college is a significant .......... in one's life. a) literacy b) milestone c) fragrance d) notepad",
+        "a": "milestone — علامة فارقة/إنجاز مهم."
+       },
+       {
+        "q": "Choose: The airline will .......... passengers if their flights are delayed. a) deem b) notify c) enclose d) hike",
+        "a": "notify — يُعلم/يُخطر."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Paper Two: Vocabulary»، فكرة «صيغة الاختيار من متعدد — Choosing the Suitable Word»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-2-2",
+     "title": "صيغة ملء الفراغات من قائمة — Filling from a List",
+     "keywords": [
+      "صيغة ملء الفراغات من قائمة",
+      "Filling from a List",
+      "non-verbal",
+      "literacy",
+      "well-deserved"
+     ],
+     "canonicalFacts": [
+      "non-verbal — غير لفظية.",
+      "literacy — معرفة القراءة والكتابة.",
+      "well-deserved — مستحقة عن جدارة."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "non-verbal — غير لفظية. literacy — معرفة القراءة والكتابة. well-deserved — مستحقة عن جدارة."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Fill in from the list (canopy / recognise / non-verbal / literacy / well-deserved / import): Signals and .......... messages can say more than words.",
+        "a": "non-verbal — غير لفظية."
+       },
+       {
+        "q": "Fill in from the same list: Kuwait has a high .......... rate; nearly all adults can read and write.",
+        "a": "literacy — معرفة القراءة والكتابة."
+       },
+       {
+        "q": "Fill in from the same list: After winning the race, the team needed a .......... break.",
+        "a": "well-deserved — مستحقة عن جدارة."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Paper Two: Vocabulary»، فكرة «صيغة ملء الفراغات من قائمة — Filling from a List»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-2-3",
+     "title": "مفردات المهرجانات والاحتفالات — Festivals & Celebrations",
+     "keywords": [
+      "مفردات المهرجانات والاحتفالات",
+      "Festivals & Celebrations",
+      "festival",
+      "celebration",
+      "commemorate",
+      "patriotic",
+      "dazzling",
+      "bagpipes"
+     ],
+     "canonicalFacts": [
+      "bagpipes — مزمار القربة.",
+      "dazzling — مبهرة/ساطعة.",
+      "Kuwaitis commemorate National Day in Hala February with patriotic songs and parades."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "bagpipes — مزمار القربة. dazzling — مبهرة/ساطعة. Kuwaitis commemorate National Day in Hala February with patriotic songs and parades."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: The sound of the .......... is heard in the traditional festivals of Scotland. a) adjustments b) autographs c) bagpipes d) ballpoints",
+        "a": "bagpipes — مزمار القربة."
+       },
+       {
+        "q": "Choose: The .......... fireworks lit up the night sky. a) dazzling b) disposable c) cardiac d) lonesome",
+        "a": "dazzling — مبهرة/ساطعة."
+       },
+       {
+        "q": "Use 'commemorate' and 'patriotic' in one sentence about Hala February.",
+        "a": "Kuwaitis commemorate National Day in Hala February with patriotic songs and parades."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Paper Two: Vocabulary»، فكرة «مفردات المهرجانات والاحتفالات — Festivals & Celebrations»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-2-4",
+     "title": "مفردات أماكن اللقاء والقهوة — Meeting Places & Coffee",
+     "keywords": [
+      "مفردات أماكن اللقاء والقهوة",
+      "Meeting Places & Coffee",
+      "cordially",
+      "hospitality",
+      "cardamom",
+      "fragrance"
+     ],
+     "canonicalFacts": [
+      "cardamom — الهيل.",
+      "cordially — بحفاوة وود.",
+      "Arab hospitality is famous, and guests are welcomed with the fragrance of Arabic coffee and incense."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "cardamom — الهيل. cordially — بحفاوة وود. Arab hospitality is famous, and guests are welcomed with the fragrance of Arabic coffee and incense."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: Arabic coffee is famous for its flavour as it is spiced with ........... a) stream b) cardamom c) insult d) wordsmith",
+        "a": "cardamom — الهيل."
+       },
+       {
+        "q": "Choose: My aunt .......... welcomed the guests with a warm smile. a) cordially b) harshly c) originally d) meticulously",
+        "a": "cordially — بحفاوة وود."
+       },
+       {
+        "q": "Use 'hospitality' and 'fragrance' in one sentence.",
+        "a": "Arab hospitality is famous, and guests are welcomed with the fragrance of Arabic coffee and incense."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Paper Two: Vocabulary»، فكرة «مفردات أماكن اللقاء والقهوة — Meeting Places & Coffee»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-2-5",
+     "title": "مفردات التواصل — Communication",
+     "keywords": [
+      "مفردات التواصل",
+      "Communication",
+      "empathy",
+      "distraction",
+      "converse",
+      "interlocutor"
+     ],
+     "canonicalFacts": [
+      "empathy — التعاطف وتفهّم المشاعر.",
+      "distraction — مصدر تشتيت.",
+      "When you converse with someone, listen to your interlocutor without interrupting."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "empathy — التعاطف وتفهّم المشاعر. distraction — مصدر تشتيت. When you converse with someone, listen to your interlocutor without interrupting."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: A good listener shows .......... and understands other people's feelings. a) distraction b) empathy c) capacity d) empire",
+        "a": "empathy — التعاطف وتفهّم المشاعر."
+       },
+       {
+        "q": "Choose: Noise is a .......... that blocks effective communication. a) reminder b) milestone c) distraction d) canopy",
+        "a": "distraction — مصدر تشتيت."
+       },
+       {
+        "q": "Use 'converse' and 'interlocutor' in one sentence.",
+        "a": "When you converse with someone, listen to your interlocutor without interrupting."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Paper Two: Vocabulary»، فكرة «مفردات التواصل — Communication»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-2-6",
+     "title": "مفردات الكتابة والنشر — Writing & Publishing",
+     "keywords": [
+      "مفردات الكتابة والنشر",
+      "Writing & Publishing",
+      "writing",
+      "literacy",
+      "publish",
+      "meticulously",
+      "annual"
+     ],
+     "canonicalFacts": [
+      "meticulously — بدقة وعناية شديدة.",
+      "publishes — تنشر.",
+      "The annual literacy campaign aims to teach reading and writing to adults in all areas."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "meticulously — بدقة وعناية شديدة. publishes — تنشر. The annual literacy campaign aims to teach reading and writing to adults in all areas."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: Formal letters should be well-written and .......... revised before sending. a) harshly b) lately c) meticulously d) originally",
+        "a": "meticulously — بدقة وعناية شديدة."
+       },
+       {
+        "q": "Choose: The Ministry of Culture .......... many local magazines. a) imports b) publishes c) winds up d) blocks out",
+        "a": "publishes — تنشر."
+       },
+       {
+        "q": "Use 'literacy' and 'annual' in one sentence.",
+        "a": "The annual literacy campaign aims to teach reading and writing to adults in all areas."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Paper Two: Vocabulary»، فكرة «مفردات الكتابة والنشر — Writing & Publishing»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-2-7",
+     "title": "مفردات الهواتف والتقنية — Mobile Phones & Technology",
+     "keywords": [
+      "مفردات الهواتف والتقنية",
+      "Mobile Phones & Technology",
+      "mobile phone",
+      "modem",
+      "launch",
+      "impact",
+      "disposable"
+     ],
+     "canonicalFacts": [
+      "modem — جهاز الاتصال بالإنترنت.",
+      "disposable — تُستعمل مرة واحدة.",
+      "The company will launch a new phone that will have a great impact on the market."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "modem — جهاز الاتصال بالإنترنت. disposable — تُستعمل مرة واحدة. The company will launch a new phone that will have a great impact on the market."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: A powerful .......... is essential to connect to the internet. a) modem b) canopy c) vendor d) bagpipe",
+        "a": "modem — جهاز الاتصال بالإنترنت."
+       },
+       {
+        "q": "Choose: It is better to use .......... cups and plates when camping. a) precious b) disposable c) formal d) mountainous",
+        "a": "disposable — تُستعمل مرة واحدة."
+       },
+       {
+        "q": "Use 'launch' and 'impact' in one sentence.",
+        "a": "The company will launch a new phone that will have a great impact on the market."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Paper Two: Vocabulary»، فكرة «مفردات الهواتف والتقنية — Mobile Phones & Technology»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-2-8",
+     "title": "الأفعال المركبة — Phrasal Verbs: go / get / wind up",
+     "keywords": [
+      "الأفعال المركبة",
+      "Phrasal Verbs",
+      "get",
+      "wind up"
+     ],
+     "canonicalFacts": [
+      "up — ارتفعت.",
+      "wind up — تملأ/تدير الساعة.",
+      "blocks out — يحجب."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "up — ارتفعت. wind up — تملأ/تدير الساعة. blocks out — يحجب."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: Gold prices have gone .......... recently. a) out b) up c) without d) away",
+        "a": "up — ارتفعت."
+       },
+       {
+        "q": "Choose: You need to .......... old clocks, otherwise they stop. a) block out b) log on c) wind up d) rely on",
+        "a": "wind up — تملأ/تدير الساعة."
+       },
+       {
+        "q": "Complete with a phrasal verb: The skyscraper .......... my view of the sea.",
+        "a": "blocks out — يحجب."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Paper Two: Vocabulary»، فكرة «الأفعال المركبة — Phrasal Verbs: go / get / wind up»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-2-9",
+     "title": "المشتقات وتكوين الكلمات — Derivatives & Word Formation",
+     "keywords": [
+      "المشتقات وتكوين الكلمات",
+      "Derivatives & Word Formation",
+      "celebration",
+      "communication",
+      "writing"
+     ],
+     "canonicalFacts": [
+      "celebration — communication — writing / writer.",
+      "festive — traditional — careful.",
+      "celebration."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "celebration — communication — writing / writer. festive — traditional — careful. celebration."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Give the noun form: celebrate → .......... ; communicate → .......... ; write → ..........",
+        "a": "celebration — communication — writing / writer."
+       },
+       {
+        "q": "Give the adjective form: festival → .......... ; tradition → .......... ; care → ..........",
+        "a": "festive — traditional — careful."
+       },
+       {
+        "q": "Complete: The .......... (celebrate) was full of joy and music.",
+        "a": "celebration."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 2 «الورقة الثانية: المفردات — Paper Two: Vocabulary»، فكرة «المشتقات وتكوين الكلمات — Derivatives & Word Formation»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    }
+   ]
+  },
+  {
+   "lessonId": "kw-g11-common-english-s1-3",
+   "lesson": "3",
+   "grade": 11,
+   "track": "common",
+   "subject": "english",
+   "semester": 1,
+   "academicYear": "2026-2027",
+   "title": "الورقة الثانية: القواعد — Paper Two: Grammar",
+   "unit": "قواعد الوحدات الست بصيغتي الاختيار والصياغة المطلوبة",
+   "bookPrintedPages": [],
+   "concepts": [
+    {
+     "id": "english11-3-1",
+     "title": "الشرط الثالث — Third Conditional",
+     "keywords": [
+      "الشرط الثالث",
+      "Third Conditional"
+     ],
+     "canonicalFacts": [
+      "wouldn't have made — If + had + p.p. → would have + p.p.",
+      "would have missed.",
+      "If he had studied hard, he wouldn't have failed the exam."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "wouldn't have made — If + had + p.p. → would have + p.p. would have missed. If he had studied hard, he wouldn't have failed the exam."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Complete: If he had listened carefully, he .......... any mistakes. a) doesn't make b) won't have made c) wouldn't have made",
+        "a": "wouldn't have made — If + had + p.p. → would have + p.p."
+       },
+       {
+        "q": "Choose: If my mother hadn't woken me up, I .......... my flight. a) miss b) would have missed c) will miss d) would be missed",
+        "a": "would have missed."
+       },
+       {
+        "q": "Rewrite using If: He didn't study hard, so he failed the exam.",
+        "a": "If he had studied hard, he wouldn't have failed the exam."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «الشرط الثالث — Third Conditional»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-3-2",
+     "title": "الماضي التام — Past Perfect",
+     "keywords": [
+      "الماضي التام",
+      "Past Perfect"
+     ],
+     "canonicalFacts": [
+      "left — الماضي التام للحدث الأسبق، والماضي البسيط للحدث اللاحق.",
+      "After we had collected the money, we bought a chalet."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "left — الماضي التام للحدث الأسبق، والماضي البسيط للحدث اللاحق. After we had collected the money, we bought a chalet."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Correct the verb: The family had packed their bags before they (leave) for the airport.",
+        "a": "left — الماضي التام للحدث الأسبق، والماضي البسيط للحدث اللاحق."
+       },
+       {
+        "q": "Choose: By the time we arrived at the airport, the plane ........... a) will leave b) had left c) has left d) should leave",
+        "a": "had left."
+       },
+       {
+        "q": "Join with After: We collected the money. Then we bought a chalet.",
+        "a": "After we had collected the money, we bought a chalet."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «الماضي التام — Past Perfect»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-3-3",
+     "title": "المضارع التام مع since / for — Present Perfect",
+     "keywords": [
+      "المضارع التام مع since",
+      "for",
+      "Present Perfect"
+     ],
+     "canonicalFacts": [
+      "since — مع نقطة زمنية محددة.",
+      "has been working — مضارع تام مستمر مع since."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "since — مع نقطة زمنية محددة. has been working — مضارع تام مستمر مع since."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: My family has lived in this house .......... 1995. a) yet b) for c) since d) just",
+        "a": "since — مع نقطة زمنية محددة."
+       },
+       {
+        "q": "Choose: People have been using paper .......... the 2nd century. a) yet b) since c) just d) for",
+        "a": "since."
+       },
+       {
+        "q": "Correct the verb: My brother (work) on the project since last Sunday.",
+        "a": "has been working — مضارع تام مستمر مع since."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «المضارع التام مع since / for — Present Perfect»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-3-4",
+     "title": "الأسئلة الذيلية — Question Tags",
+     "keywords": [
+      "الأسئلة الذيلية",
+      "Question Tags"
+     ],
+     "canonicalFacts": [
+      "are we? — جملة منفية ← ذيل مثبت.",
+      "shall we? — بعد Let's دائماً shall we."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "are we? — جملة منفية ← ذيل مثبت. shall we? — بعد Let's دائماً shall we."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Add a question tag: We aren't allowed to use mobile phones in class, .......... ?",
+        "a": "are we? — جملة منفية ← ذيل مثبت."
+       },
+       {
+        "q": "Add a question tag: Let's go to the park, .......... ?",
+        "a": "shall we? — بعد Let's دائماً shall we."
+       },
+       {
+        "q": "Add a question tag: Building new roads solves the traffic problem, .......... ?",
+        "a": "doesn't it?"
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «الأسئلة الذيلية — Question Tags»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-3-5",
+     "title": "روابط التباين — although / in spite of",
+     "keywords": [
+      "روابط التباين",
+      "although",
+      "in spite of"
+     ],
+     "canonicalFacts": [
+      "Although the girl was a little nervous, she gave a great speech.",
+      "In spite of being nervous, the student gave an excellent presentation.",
+      "In spite of — يليها اسم أو verb-ing."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Although the girl was a little nervous, she gave a great speech. In spite of being nervous, the student gave an excellent presentation. In spite of — يليها اسم أو verb-ing."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Join using although: The girl was nervous. She gave a great speech.",
+        "a": "Although the girl was a little nervous, she gave a great speech."
+       },
+       {
+        "q": "Join using in spite of: The student was nervous, but he gave an excellent presentation.",
+        "a": "In spite of being nervous, the student gave an excellent presentation."
+       },
+       {
+        "q": "Choose: .......... her old age, my grandmother cooks traditional dishes. a) Although b) However c) In spite of d) But",
+        "a": "In spite of — يليها اسم أو verb-ing."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «روابط التباين — although / in spite of»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-3-6",
+     "title": "أدوات التعريف والتنكير — Articles a / an / the",
+     "keywords": [
+      "أدوات التعريف والتنكير",
+      "Articles a",
+      "the"
+     ],
+     "canonicalFacts": [
+      "the — الشمس فريدة.",
+      "a — قبل صوت ساكن.",
+      "the — مطبخ معروف محدد."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "the — الشمس فريدة. a — قبل صوت ساكن. the — مطبخ معروف محدد."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: It was cool though .......... sun was shining. a) the b) a c) an d) no article",
+        "a": "the — الشمس فريدة."
+       },
+       {
+        "q": "Choose: It is .......... nice habit to send greetings to relatives. a) a b) an c) the d) no article",
+        "a": "a — قبل صوت ساكن."
+       },
+       {
+        "q": "Choose: My mother is in .......... kitchen preparing lunch. a) a b) an c) the d) no article",
+        "a": "the — مطبخ معروف محدد."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «أدوات التعريف والتنكير — Articles a / an / the»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-3-7",
+     "title": "الأفعال الناقصة — Modal Verbs: can / could",
+     "keywords": [
+      "الأفعال الناقصة",
+      "Modal Verbs",
+      "can",
+      "could"
+     ],
+     "canonicalFacts": [
+      "could — قدرة في الماضي.",
+      "My brother can't speak five languages."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "could — قدرة في الماضي. My brother can't speak five languages."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: My friend .......... swim easily when he was in primary school. a) can b) could c) able to d) managed",
+        "a": "could — قدرة في الماضي."
+       },
+       {
+        "q": "Make negative: My brother can speak five languages.",
+        "a": "My brother can't speak five languages."
+       },
+       {
+        "q": "Choose: Although he tried as hard as he .........., he didn't pass. a) can b) could c) is able to d) managed to",
+        "a": "could."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «الأفعال الناقصة — Modal Verbs: can / could»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-3-8",
+     "title": "روابط الازدواج — both / either / neither...nor",
+     "keywords": [
+      "روابط الازدواج",
+      "both",
+      "either",
+      "neither...nor"
+     ],
+     "canonicalFacts": [
+      "both ... and.",
+      "Neither Jaber nor Bader watches scary movies.",
+      "My cousin neither called nor sent a text message."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "both ... and. Neither Jaber nor Bader watches scary movies. My cousin neither called nor sent a text message."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: This book is suitable for .......... children and adults. a) both b) either c) neither d) or",
+        "a": "both ... and."
+       },
+       {
+        "q": "Join using Neither...nor: Jaber doesn't watch scary movies. Bader doesn't watch scary movies.",
+        "a": "Neither Jaber nor Bader watches scary movies."
+       },
+       {
+        "q": "Join using neither...nor: My cousin did not call. He did not send a text message.",
+        "a": "My cousin neither called nor sent a text message."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «روابط الازدواج — both / either / neither...nor»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-3-9",
+     "title": "hardly / no sooner — الانقلاب بعد النفي",
+     "keywords": [
+      "hardly",
+      "no sooner",
+      "الانقلاب بعد النفي"
+     ],
+     "canonicalFacts": [
+      "went off — hardly...when + ماضٍ بسيط.",
+      "rang — no sooner...than + ماضٍ بسيط.",
+      "No sooner had we left the house than it started to rain."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "went off — hardly...when + ماضٍ بسيط. rang — no sooner...than + ماضٍ بسيط. No sooner had we left the house than it started to rain."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Correct the verb: Hardly had I closed my eyes when the alarm (go off).",
+        "a": "went off — hardly...when + ماضٍ بسيط."
+       },
+       {
+        "q": "Correct the verb: No sooner had the teacher arrived than the bell (ring).",
+        "a": "rang — no sooner...than + ماضٍ بسيط."
+       },
+       {
+        "q": "Use No sooner...than: After we had left the house, it started to rain.",
+        "a": "No sooner had we left the house than it started to rain."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «hardly / no sooner — الانقلاب بعد النفي»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-3-10",
+     "title": "الأمر والنفي وكلمات الكمية — Imperatives & Quantity",
+     "keywords": [
+      "الأمر والنفي وكلمات الكمية",
+      "Imperatives & Quantity"
+     ],
+     "canonicalFacts": [
+      "forget — بعد Don't فعل مجرد.",
+      "Many — مع المعدود الجمع.",
+      "much information — many messages."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "forget — بعد Don't فعل مجرد. Many — مع المعدود الجمع. much information — many messages."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Choose: Don't .......... to drink enough water. a) forgets b) forget c) forgetting d) forgot",
+        "a": "forget — بعد Don't فعل مجرد."
+       },
+       {
+        "q": "Choose: .......... football teams will take part in the World Cup. a) An b) A c) Many d) Much",
+        "a": "Many — مع المعدود الجمع."
+       },
+       {
+        "q": "Complete with much / many: How .......... information do you need? How .......... messages did you receive?",
+        "a": "much information — many messages."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «الأمر والنفي وكلمات الكمية — Imperatives & Quantity»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-3-11",
+     "title": "جمل الوصل والضمائر — Relative Clauses",
+     "keywords": [
+      "جمل الوصل والضمائر",
+      "Relative Clauses"
+     ],
+     "canonicalFacts": [
+      "The man who works as a teacher is my uncle.",
+      "I bought a new phone which has an excellent camera."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "The man who works as a teacher is my uncle. I bought a new phone which has an excellent camera."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Join with who / which: The man is my uncle. He works as a teacher.",
+        "a": "The man who works as a teacher is my uncle."
+       },
+       {
+        "q": "Join with which: I bought a new phone. It has an excellent camera.",
+        "a": "I bought a new phone which has an excellent camera."
+       },
+       {
+        "q": "Complete: The Diwaniya is a place .......... men meet to discuss important matters.",
+        "a": "where."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «جمل الوصل والضمائر — Relative Clauses»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-3-12",
+     "title": "الكلام المنقول — Reported Speech",
+     "keywords": [
+      "الكلام المنقول",
+      "Reported Speech",
+      "festival"
+     ],
+     "canonicalFacts": [
+      "He said that he was busy that day.",
+      "They said that they would visit the festival the next day.",
+      "She asked me where I lived."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "He said that he was busy that day. They said that they would visit the festival the next day. She asked me where I lived."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Report: \"I am busy today,\" he said.",
+        "a": "He said that he was busy that day."
+       },
+       {
+        "q": "Report: \"We will visit the festival tomorrow,\" they said.",
+        "a": "They said that they would visit the festival the next day."
+       },
+       {
+        "q": "Report the question: \"Where do you live?\" she asked me.",
+        "a": "She asked me where I lived."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 3 «الورقة الثانية: القواعد — Paper Two: Grammar»، فكرة «الكلام المنقول — Reported Speech»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    }
+   ]
+  },
+  {
+   "lessonId": "kw-g11-common-english-s1-4",
+   "lesson": "4",
+   "grade": 11,
+   "track": "common",
+   "subject": "english",
+   "semester": 1,
+   "academicYear": "2026-2027",
+   "title": "الورقة الثانية: أسئلة الكتاب المقرر — Paper Two: Set Book",
+   "unit": "أجب عن أربعة فقط من خمسة أسئلة (٤ × ١٫٥ = ٦ درجات)",
+   "bookPrintedPages": [],
+   "concepts": [
+    {
+     "id": "english11-4-1",
+     "title": "أهمية الكتابة — Importance of Writing",
+     "keywords": [
+      "أهمية الكتابة",
+      "Importance of Writing",
+      "writing",
+      "import"
+     ],
+     "canonicalFacts": [
+      "Writing records knowledge, history and laws for future generations. It helps people communicate across distance and time and is essential for education and work.",
+      "People use writing to record information, communicate with others, express ideas and feelings, and organise official and business matters."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Writing records knowledge, history and laws for future generations. It helps people communicate across distance and time and is essential for education and work. People use writing to record information, communicate with others, express ideas and feelings, and organise official and business matters."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Why is writing so important to people?",
+        "a": "Writing records knowledge, history and laws for future generations. It helps people communicate across distance and time and is essential for education and work."
+       },
+       {
+        "q": "What are the different purposes of using writing?",
+        "a": "People use writing to record information, communicate with others, express ideas and feelings, and organise official and business matters."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Paper Two: Set Book»، فكرة «أهمية الكتابة — Importance of Writing»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-4-2",
+     "title": "الاستماع الجيد وعوائق التواصل — Listening & Barriers",
+     "keywords": [
+      "الاستماع الجيد وعوائق التواصل",
+      "Listening & Barriers",
+      "communication",
+      "listener",
+      "empathy",
+      "barrier",
+      "distraction"
+     ],
+     "canonicalFacts": [
+      "A good listener pays full attention, does not interrupt, shows empathy and asks questions to make sure he understands the speaker.",
+      "Noise, distractions, poor listening, different languages and negative feelings can block effective communication between people.",
+      "Good listening helps us understand others correctly, avoid misunderstanding and build strong and respectful relationships."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "A good listener pays full attention, does not interrupt, shows empathy and asks questions to make sure he understands the speaker. Noise, distractions, poor listening, different languages and negative feelings can block effective communication between people. Good listening helps us understand others correctly, avoid misunderstanding and build strong and respectful relationships."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "What are the characteristics of a good listener?",
+        "a": "A good listener pays full attention, does not interrupt, shows empathy and asks questions to make sure he understands the speaker."
+       },
+       {
+        "q": "What are the barriers to effective communication?",
+        "a": "Noise, distractions, poor listening, different languages and negative feelings can block effective communication between people."
+       },
+       {
+        "q": "Why should people be good listeners when they communicate?",
+        "a": "Good listening helps us understand others correctly, avoid misunderstanding and build strong and respectful relationships."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Paper Two: Set Book»، فكرة «الاستماع الجيد وعوائق التواصل — Listening & Barriers»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-4-3",
+     "title": "الديوانية — The Diwaniya",
+     "keywords": [
+      "الديوانية",
+      "The Diwaniya",
+      "gather",
+      "hospitality"
+     ],
+     "canonicalFacts": [
+      "The Diwaniya is a traditional meeting place where men gather to exchange news, discuss social and political matters and strengthen social bonds.",
+      "They preserve Kuwaiti traditions and hospitality, keep relatives and neighbours close, and help solve community problems through discussion."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "The Diwaniya is a traditional meeting place where men gather to exchange news, discuss social and political matters and strengthen social bonds. They preserve Kuwaiti traditions and hospitality, keep relatives and neighbours close, and help solve community problems through discussion."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "What role does the Diwaniya play in Kuwaiti society?",
+        "a": "The Diwaniya is a traditional meeting place where men gather to exchange news, discuss social and political matters and strengthen social bonds."
+       },
+       {
+        "q": "How important are Diwaniyas to Kuwaiti people?",
+        "a": "They preserve Kuwaiti traditions and hospitality, keep relatives and neighbours close, and help solve community problems through discussion."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Paper Two: Set Book»، فكرة «الديوانية — The Diwaniya»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-4-4",
+     "title": "الاحتفالات العائلية — Family Celebrations",
+     "keywords": [
+      "الاحتفالات العائلية",
+      "Family Celebrations",
+      "celebration"
+     ],
+     "canonicalFacts": [
+      "My family gets together on Eid, weddings, graduations, the birth of a baby and other happy family occasions.",
+      "By preparing delicious food, decorating the house, inviting all relatives and taking photos to keep the happy memories."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "My family gets together on Eid, weddings, graduations, the birth of a baby and other happy family occasions. By preparing delicious food, decorating the house, inviting all relatives and taking photos to keep the happy memories."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "On which occasions do members of your family get together?",
+        "a": "My family gets together on Eid, weddings, graduations, the birth of a baby and other happy family occasions."
+       },
+       {
+        "q": "How can you make a family celebration a memorable one?",
+        "a": "By preparing delicious food, decorating the house, inviting all relatives and taking photos to keep the happy memories."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Paper Two: Set Book»، فكرة «الاحتفالات العائلية — Family Celebrations»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-4-5",
+     "title": "المهرجانات وهلا فبراير — Festivals & Hala February",
+     "keywords": [
+      "المهرجانات وهلا فبراير",
+      "Festivals & Hala February",
+      "festival"
+     ],
+     "canonicalFacts": [
+      "Festivals bring people together, preserve traditions and culture, attract tourists and strengthen people's love for their country.",
+      "Because it celebrates Kuwait's National and Liberation Days, with flags, parades and songs that show love and loyalty to the country."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Festivals bring people together, preserve traditions and culture, attract tourists and strengthen people's love for their country. Because it celebrates Kuwait's National and Liberation Days, with flags, parades and songs that show love and loyalty to the country."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "How are festivals important for any country?",
+        "a": "Festivals bring people together, preserve traditions and culture, attract tourists and strengthen people's love for their country."
+       },
+       {
+        "q": "Why is Hala February Festival considered a patriotic event?",
+        "a": "Because it celebrates Kuwait's National and Liberation Days, with flags, parades and songs that show love and loyalty to the country."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Paper Two: Set Book»، فكرة «المهرجانات وهلا فبراير — Festivals & Hala February»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-4-6",
+     "title": "القهوة والمقاهي — Coffee & Coffee Houses",
+     "keywords": [
+      "القهوة والمقاهي",
+      "Coffee & Coffee Houses",
+      "hospitality"
+     ],
+     "canonicalFacts": [
+      "Because it is a symbol of hospitality, it keeps people awake and active, and serving it to guests is an old Arab tradition.",
+      "People go to coffee houses to meet friends, relax, drink coffee, exchange news and spend their free time in a friendly atmosphere."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Because it is a symbol of hospitality, it keeps people awake and active, and serving it to guests is an old Arab tradition. People go to coffee houses to meet friends, relax, drink coffee, exchange news and spend their free time in a friendly atmosphere."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Why has coffee become popular in the Arab countries?",
+        "a": "Because it is a symbol of hospitality, it keeps people awake and active, and serving it to guests is an old Arab tradition."
+       },
+       {
+        "q": "Why do people go to coffee houses?",
+        "a": "People go to coffee houses to meet friends, relax, drink coffee, exchange news and spend their free time in a friendly atmosphere."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Paper Two: Set Book»، فكرة «القهوة والمقاهي — Coffee & Coffee Houses»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-4-7",
+     "title": "استخدامات الهواتف المحمولة — Mobile Phones",
+     "keywords": [
+      "استخدامات الهواتف المحمولة",
+      "Mobile Phones",
+      "communication",
+      "mobile phone"
+     ],
+     "canonicalFacts": [
+      "People use mobile phones to call and message others, browse the internet, take photos, study, work and entertain themselves.",
+      "They make communication fast and easy anywhere, help us get information quickly and keep us in touch with family and friends."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "People use mobile phones to call and message others, browse the internet, take photos, study, work and entertain themselves. They make communication fast and easy anywhere, help us get information quickly and keep us in touch with family and friends."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "What are the common uses of mobile phones?",
+        "a": "People use mobile phones to call and message others, browse the internet, take photos, study, work and entertain themselves."
+       },
+       {
+        "q": "What are the advantages of using mobile phones?",
+        "a": "They make communication fast and easy anywhere, help us get information quickly and keep us in touch with family and friends."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Paper Two: Set Book»، فكرة «استخدامات الهواتف المحمولة — Mobile Phones»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-4-8",
+     "title": "تاريخ الكتابة وأدواتها — History of Writing",
+     "keywords": [
+      "تاريخ الكتابة وأدواتها",
+      "History of Writing",
+      "writing"
+     ],
+     "canonicalFacts": [
+      "They drew pictures on cave walls and used signs and symbols to record events and ideas.",
+      "Arabic is written from right to left and its letters change shape according to their position in the word, while Roman letters are written from left to right."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "They drew pictures on cave walls and used signs and symbols to record events and ideas. Arabic is written from right to left and its letters change shape according to their position in the word, while Roman letters are written from left to right."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "How did people record information before writing was invented?",
+        "a": "They drew pictures on cave walls and used signs and symbols to record events and ideas."
+       },
+       {
+        "q": "In what way is the Arabic alphabet different from the Roman alphabet?",
+        "a": "Arabic is written from right to left and its letters change shape according to their position in the word, while Roman letters are written from left to right."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 4 «الورقة الثانية: أسئلة الكتاب المقرر — Paper Two: Set Book»، فكرة «تاريخ الكتابة وأدواتها — History of Writing»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    }
+   ]
+  },
+  {
+   "lessonId": "kw-g11-common-english-s1-5",
+   "lesson": "5",
+   "grade": 11,
+   "track": "common",
+   "subject": "english",
+   "semester": 1,
+   "academicYear": "2026-2027",
+   "title": "الورقة الثانية: الاستيعاب والتلخيص — Reading & Summary",
+   "unit": "استيعاب مقروء ١١ درجة وتلخيص في أربع جمل فقط ١٠ درجات",
+   "bookPrintedPages": [],
+   "concepts": [
+    {
+     "id": "english11-5-1",
+     "title": "مهارات الاختيار في الاستيعاب — Reading MCQ Skills",
+     "keywords": [
+      "مهارات الاختيار في الاستيعاب",
+      "Reading MCQ Skills"
+     ],
+     "canonicalFacts": [
+      "Food and Culture — العنوان يغطي النص كله.",
+      "smell — استنتج من السياق.",
+      "food — ارجع لأقرب اسم مناسب قبل الضمير."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Food and Culture — العنوان يغطي النص كله. smell — استنتج من السياق. food — ارجع لأقرب اسم مناسب قبل الضمير."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Read: \"Food is a window into culture and identity. Every country has dishes that tell a story about its people.\" Choose the best title: a) Food and Culture b) Cooking at Home c) Avoiding Strange Food d) Dishes from Europe",
+        "a": "Food and Culture — العنوان يغطي النص كله."
+       },
+       {
+        "q": "The word \"aroma\" in \"the strong aroma fills the air\" means: a) look b) taste c) smell d) touch",
+        "a": "smell — استنتج من السياق."
+       },
+       {
+        "q": "\"Countries near the sea rely on fish. It is linked to survival.\" The word \"it\" refers to: a) food b) sea c) climate d) warmth",
+        "a": "food — ارجع لأقرب اسم مناسب قبل الضمير."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 5 «الورقة الثانية: الاستيعاب والتلخيص — Reading & Summary»، فكرة «مهارات الاختيار في الاستيعاب — Reading MCQ Skills»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-5-2",
+     "title": "الأسئلة المفتوحة في الاستيعاب — Open Reading Questions",
+     "keywords": [
+      "الأسئلة المفتوحة في الاستيعاب",
+      "Open Reading Questions"
+     ],
+     "canonicalFacts": [
+      "To get warmth and energy in cold weather.",
+      "Because it is refreshing and healthy, and it is part of Korean tradition eaten daily with almost every meal.",
+      "We learn about the traditions, family values and culture of its people."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "To get warmth and energy in cold weather. Because it is refreshing and healthy, and it is part of Korean tradition eaten daily with almost every meal. We learn about the traditions, family values and culture of its people."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Read: \"In cold areas, heavy soups and stews provide people with warmth and energy.\" Why do people in cold areas eat heavy soups?",
+        "a": "To get warmth and energy in cold weather."
+       },
+       {
+        "q": "Read: \"Kimchi is refreshing, healthy, and eaten daily with almost every meal as part of Korean tradition.\" Why is kimchi important in Korean meals?",
+        "a": "Because it is refreshing and healthy, and it is part of Korean tradition eaten daily with almost every meal."
+       },
+       {
+        "q": "What do we learn when we try food from another country? (Answer from the text in the first question.)",
+        "a": "We learn about the traditions, family values and culture of its people."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 5 «الورقة الثانية: الاستيعاب والتلخيص — Reading & Summary»، فكرة «الأسئلة المفتوحة في الاستيعاب — Open Reading Questions»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-5-3",
+     "title": "التلخيص في أربع جمل — Summary in Four Sentences",
+     "keywords": [
+      "التلخيص في أربع جمل",
+      "Summary in Four Sentences"
+     ],
+     "canonicalFacts": [
+      "First, choose a sunny place with enough space for the plants to grow. Then clean the area from weeds and stones that may harm them. Next, select plants or seeds suitable for the season and climate. Finally, plant them carefully and water them regularly until the garden becomes green and beautiful.",
+      "Learning a second language improves our thinking skills and memory. It also creates more job opportunities in many fields. Moreover, it helps us understand other cultures and communicate with people around the world. Finally, it makes travelling easier and more enjoyable."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "First, choose a sunny place with enough space for the plants to grow. Then clean the area from weeds and stones that may harm them. Next, select plants or seeds suitable for the season and climate. Finally, plant them carefully and water them regularly until the garden becomes green and beautiful. Learning a second language improves our thinking skills and memory. It also creates more job opportunities in many fields. Moreover, it helps us understand other cultures and communicate with people around the world. Finally, it makes travelling easier and more enjoyable."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "Summarise in FOUR sentences only: How can we make a small garden at home? (choose a sunny place — clean the area — select suitable plants — plant and water regularly)",
+        "a": "First, choose a sunny place with enough space for the plants to grow. Then clean the area from weeds and stones that may harm them. Next, select plants or seeds suitable for the season and climate. Finally, plant them carefully and water them regularly until the garden becomes green and beautiful."
+       },
+       {
+        "q": "Summarise in FOUR sentences only: What are the benefits of learning a second language? (thinking skills — job opportunities — understanding cultures — easier travelling)",
+        "a": "Learning a second language improves our thinking skills and memory. It also creates more job opportunities in many fields. Moreover, it helps us understand other cultures and communicate with people around the world. Finally, it makes travelling easier and more enjoyable."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 5 «الورقة الثانية: الاستيعاب والتلخيص — Reading & Summary»، فكرة «التلخيص في أربع جمل — Summary in Four Sentences»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    },
+    {
+     "id": "english11-5-4",
+     "title": "قواعد التلخيص والدرجات — Summary Rules",
+     "keywords": [
+      "قواعد التلخيص والدرجات",
+      "Summary Rules"
+     ],
+     "canonicalFacts": [
+      "Copying the whole paragraph receives zero. You must paraphrase the ideas in your own words.",
+      "Four sentences only. One extra sentence loses one mark, and two or more extra sentences lose two marks.",
+      "Only the benefits mentioned in the text; I leave out challenges and unrelated details."
+     ],
+     "variants": {
+      "detailed": [],
+      "report": [
+       "Copying the whole paragraph receives zero. You must paraphrase the ideas in your own words. Four sentences only. One extra sentence loses one mark, and two or more extra sentences lose two marks. Only the benefits mentioned in the text; I leave out challenges and unrelated details."
+      ],
+      "simplified": [],
+      "qa": [
+       {
+        "q": "What happens if you copy the whole paragraph in summary making?",
+        "a": "Copying the whole paragraph receives zero. You must paraphrase the ideas in your own words."
+       },
+       {
+        "q": "How many sentences must the summary contain, and what is the penalty for exceeding?",
+        "a": "Four sentences only. One extra sentence loses one mark, and two or more extra sentences lose two marks."
+       },
+       {
+        "q": "Which ideas do you include when the question asks about benefits only?",
+        "a": "Only the benefits mentioned in the text; I leave out challenges and unrelated details."
+       }
+      ],
+      "examples": [],
+      "applications": [],
+      "projectIdeas": []
+     },
+     "visualIds": [],
+     "references": [
+      {
+       "sourceId": "workspace/kuwait-solved-books/memos/english-11-s1/data.json",
+       "printedPages": [],
+       "pdfPages": [],
+       "verified": false,
+       "note": "مصدرنا: workspace/kuwait-solved-books/memos/english-11-s1/data.json — الفصل 5 «الورقة الثانية: الاستيعاب والتلخيص — Reading & Summary»، فكرة «قواعد التلخيص والدرجات — Summary Rules»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن، ولم تُطابق المحاور بالكتاب صفحة بصفحة في هذه الدفعة"
+      }
+     ],
+     "reviewStatus": "draft"
+    }
+   ]
+  }
+ ],
+ "lessonsCount": 5,
+ "conceptsCount": 40,
+ "canonicalFactsCount": 101
+}

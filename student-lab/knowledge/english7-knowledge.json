@@ -1,0 +1,1226 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "english",
+  "subject_ar": "اللغة الإنجليزية",
+  "grade": 7,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً من ملخصنا: workspace/kuwait-solved-books/memos/english-7-s1/data.json (4 فصول، 25 فكرة، 75 سؤالاً بإجاباته)؛ كل فصل درس وكل فكرة محور وحقائقها من إجابات أسئلتها بعد التنظيف، مع 16 تعريف مصطلح مطابق من bundle.json (terms). لا مصدر خارجي.",
+  "rules": [
+    "الحقائق بصياغة إجابات ملخصنا كما هي دون تبسيط مخل؛ لا مصدر خارجي ولا اختلاق",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في المصدر فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وverified=false: الاستخراج آلي من ملخصنا ولم تُجرَ مطابقة للكتاب صفحة بصفحة",
+    "لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة ملخصنا كما هي؛ بعضها حلول أمثلة أو إجابات نموذجية لا قواعد عامة، وتحتاج مراجعة مختص قبل أي رفع عن draft",
+    "فقرات variants.report مركبة آلياً من حقائق المحور بترتيبها دون إضافة خارجية؛ تحتاج تنقيح أسلوب قبل العرض النهائي",
+    "bundle.quick لم يُستخدم: أجسامه في حزم عدة تجميع لإجابات الأفكار أو شظايا لا تطابق فكرتها؛ الإثراء من terms المطابقة فقط",
+    "2 فكرة حُذفت لعدم بقاء حقائق صالحة بعد التنظيف: الأفعال الناقصة — Modal Verbs؛ المعدود وغير المعدود — Countable and Uncountable",
+    "34 إجابة حُذفت من الحقائق لقصرها عن 12 حرفاً أو خلوها من حروف (بقيت في variants.qa كما هي منظفة)"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g7-common-english-s1-1",
+      "lesson": "1",
+      "grade": 7,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الأولى: الكتابة — Paper One: Writing",
+      "unit": "تقرير من فقرتين: مخطط وجمل موضوعية وتفاصيل وخاتمة",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english7-1-1",
+          "title": "مخطط التقرير وهيكله — Report Plan",
+          "keywords": [
+            "مخطط التقرير وهيكله",
+            "Report Plan",
+            "مخطط درجتان وموضوع ثلاث عشرة درجة"
+          ],
+          "canonicalFacts": [
+            "Paragraph 1: The house and its rooms — a spacious living room, a courtyard and a garden. Paragraph 2: Family life in it — gathering, hospitality and happiness.",
+            "Two marks for the plan and thirteen marks for a report of two paragraphs.",
+            "A topic sentence, supporting details and a concluding sentence."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Paragraph 1: The house and its rooms — a spacious living room, a courtyard and a garden. Paragraph 2: Family life in it — gathering, hospitality and happiness. Two marks for the plan and thirteen marks for a report of two paragraphs. A topic sentence, supporting details and a concluding sentence."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Plan a report about your dream home: write the plan for two paragraphs.",
+                "a": "Paragraph 1: The house and its rooms — a spacious living room, a courtyard and a garden. Paragraph 2: Family life in it — gathering, hospitality and happiness."
+              },
+              {
+                "q": "How many marks are given for the plan and for the report?",
+                "a": "Two marks for the plan and thirteen marks for a report of two paragraphs."
+              },
+              {
+                "q": "What does each paragraph need?",
+                "a": "A topic sentence, supporting details and a concluding sentence."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: مخطط التقرير وهيكله — Report Plan",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-1-2",
+          "title": "بيت الأحلام — My Dream Home",
+          "keywords": [
+            "بيت الأحلام",
+            "My Dream Home",
+            "بيت الأحلام والمسؤوليات"
+          ],
+          "canonicalFacts": [
+            "My dream home is a spacious house with a sunny courtyard where my family can gather happily. It has a large living room, a kitchen and bedrooms for everyone. We welcome guests with hospitality, and the elders share their wisdom with us.",
+            "My dream home is a spacious and comfortable house where my family lives happily together.",
+            "It has a sunny courtyard for family gatherings, and a large living room for welcoming guests."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "My dream home is a spacious house with a sunny courtyard where my family can gather happily. It has a large living room, a kitchen and bedrooms for everyone. We welcome guests with hospitality, and the elders share their wisdom with us. My dream home is a spacious and comfortable house where my family lives happily together. It has a sunny courtyard for family gatherings, and a large living room for welcoming guests."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Write a report of two paragraphs about your dream home.",
+                "a": "My dream home is a spacious house with a sunny courtyard where my family can gather happily. It has a large living room, a kitchen and bedrooms for everyone. We welcome guests with hospitality, and the elders share their wisdom with us. In this home, our bond grows stronger every day, and we live united in love and respect."
+              },
+              {
+                "q": "Write a topic sentence for a paragraph about a dream home.",
+                "a": "My dream home is a spacious and comfortable house where my family lives happily together."
+              },
+              {
+                "q": "Give two supporting details about a dream home.",
+                "a": "It has a sunny courtyard for family gatherings, and a large living room for welcoming guests."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: بيت الأحلام — My Dream Home",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-1-3",
+          "title": "مسؤولياتي في المدرسة — My Responsibilities at School",
+          "keywords": [
+            "مسؤولياتي في المدرسة",
+            "My Responsibilities at School"
+          ],
+          "canonicalFacts": [
+            "At school, I have to arrive on time, do my homework and respect my teachers. I must keep my classroom clean and help my classmates. I should be organised, polite and responsible in every lesson. When we work together positively, our school becomes a happy place for learning.",
+            "We should keep public places clean and be polite to others. We should not litter or make a lot of noise.",
+            "In conclusion, being responsible at school helps us learn well and become good citizens."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "At school, I have to arrive on time, do my homework and respect my teachers. I must keep my classroom clean and help my classmates. I should be organised, polite and responsible in every lesson. When we work together positively, our school becomes a happy place for learning. We should keep public places clean and be polite to others. We should not litter or make a lot of noise. In conclusion, being responsible at school helps us learn well and become good citizens."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Write a report of two paragraphs about your responsibilities at school.",
+                "a": "At school, I have to arrive on time, do my homework and respect my teachers. I must keep my classroom clean and help my classmates. I should be organised, polite and responsible in every lesson. When we work together positively, our school becomes a happy place for learning."
+              },
+              {
+                "q": "Write two things you should and should not do in public places.",
+                "a": "We should keep public places clean and be polite to others. We should not litter or make a lot of noise."
+              },
+              {
+                "q": "Write a concluding sentence for a report about responsibilities.",
+                "a": "In conclusion, being responsible at school helps us learn well and become good citizens."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: مسؤولياتي في المدرسة — My Responsibilities at School",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-1-4",
+          "title": "تعليمات السلامة — Safety Instructions",
+          "keywords": [
+            "تعليمات السلامة",
+            "Safety Instructions",
+            "تعليمات السلامة والاحتفال"
+          ],
+          "canonicalFacts": [
+            "Safety instructions help us stay safe at school, at home and on the road. First, we must listen to announcements and follow signs. Pedestrians should cross the street carefully in order to avoid danger. When we camp, we pack a first-aid kit and stay hydrated.",
+            "First, listen to the announcement. Next, follow the signs carefully. Finally, stay with your group.",
+            "Following safety instructions protects us from danger everywhere."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Safety instructions help us stay safe at school, at home and on the road. First, we must listen to announcements and follow signs. Pedestrians should cross the street carefully in order to avoid danger. When we camp, we pack a first-aid kit and stay hydrated. First, listen to the announcement. Next, follow the signs carefully. Finally, stay with your group. Following safety instructions protects us from danger everywhere."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Write a report of two paragraphs about safety instructions.",
+                "a": "Safety instructions help us stay safe at school, at home and on the road. First, we must listen to announcements and follow signs. Pedestrians should cross the street carefully in order to avoid danger. When we camp, we pack a first-aid kit and stay hydrated. Finally, following instructions keeps everyone safe and happy."
+              },
+              {
+                "q": "Use sequence words to write three safety instructions.",
+                "a": "First, listen to the announcement. Next, follow the signs carefully. Finally, stay with your group."
+              },
+              {
+                "q": "Write a topic sentence for a paragraph about staying safe.",
+                "a": "Following safety instructions protects us from danger everywhere."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: تعليمات السلامة — Safety Instructions",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-1-5",
+          "title": "احتفال أحبه — A Celebration I Like",
+          "keywords": [
+            "احتفال أحبه",
+            "A Celebration I Like"
+          ],
+          "canonicalFacts": [
+            "Before Ramadan, families in Kuwait prepare their homes and buy food for iftar. People exchange greetings warmly and show generosity to the poor. During the celebration, families gather together, share meals and feel gratitude and harmony. Celebrations strengthen our community and bring joy to everyone.",
+            "Wasting food is a negative behaviour; we should share extra food with others. Making noise late at night disturbs neighbours, so we should celebrate respectfully.",
+            "Families gather for iftar, and people collect donations to help the poor."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Before Ramadan, families in Kuwait prepare their homes and buy food for iftar. People exchange greetings warmly and show generosity to the poor. During the celebration, families gather together, share meals and feel gratitude and harmony. Celebrations strengthen our community and bring joy to everyone. Wasting food is a negative behaviour; we should share extra food with others. Making noise late at night disturbs neighbours, so we should celebrate respectfully. Families gather for iftar, and people collect donations to help the poor."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Write a report of two paragraphs about the preparations and activities of a celebration.",
+                "a": "Before Ramadan, families in Kuwait prepare their homes and buy food for iftar. People exchange greetings warmly and show generosity to the poor. During the celebration, families gather together, share meals and feel gratitude and harmony. Celebrations strengthen our community and bring joy to everyone."
+              },
+              {
+                "q": "Write two negative behaviours during celebrations and their solutions.",
+                "a": "Wasting food is a negative behaviour; we should share extra food with others. Making noise late at night disturbs neighbours, so we should celebrate respectfully."
+              },
+              {
+                "q": "Give two supporting details about celebrating Ramadan in Kuwait.",
+                "a": "Families gather for iftar, and people collect donations to help the poor."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: احتفال أحبه — A Celebration I Like",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-1-6",
+          "title": "جمل موضوعية وخاتمة — Topic and Concluding Sentences",
+          "keywords": [
+            "جمل موضوعية وخاتمة",
+            "Topic and Concluding Sentences",
+            "فقرتان وثماني جمل على الأقل"
+          ],
+          "canonicalFacts": [
+            "Family life in Kuwait is built on love, respect and strong bonds between generations.",
+            "In conclusion, celebrations bring people together and strengthen the values of generosity and tolerance.",
+            "Ramadan is a special month of worship and generosity."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Family life in Kuwait is built on love, respect and strong bonds between generations. In conclusion, celebrations bring people together and strengthen the values of generosity and tolerance. Ramadan is a special month of worship and generosity."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Write a topic sentence about family life in Kuwait.",
+                "a": "Family life in Kuwait is built on love, respect and strong bonds between generations."
+              },
+              {
+                "q": "Write a concluding sentence for a report about celebrations.",
+                "a": "In conclusion, celebrations bring people together and strengthen the values of generosity and tolerance."
+              },
+              {
+                "q": "Which sentence is a topic sentence? a) We ate dates and soup. b) Ramadan is a special month of worship and generosity.",
+                "a": "b) Ramadan is a special month of worship and generosity."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: جمل موضوعية وخاتمة — Topic and Concluding Sentences",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g7-common-english-s1-2",
+      "lesson": "2",
+      "grade": 7,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الثانية: المفردات — Vocabulary",
+      "unit": "مفردات الوحدات الأربع: اختيار وملء فراغات",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english7-2-1",
+          "title": "مفردات الوحدة الأولى — Family and Home",
+          "keywords": [
+            "مفردات الوحدة الأولى",
+            "Family and Home"
+          ],
+          "canonicalFacts": [
+            "courtyard: فناء داخلي",
+            "elder: كبير السن",
+            "hospitality: كرم الضيافة"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "courtyard: فناء داخلي. elder: كبير السن. hospitality: كرم الضيافة."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct word: We sit in the (courtyard / destination) of our house in the evening.",
+                "a": "courtyard"
+              },
+              {
+                "q": "Fill in the blank: My grandfather is an.......... who shares his wisdom with us. (elder / litter)",
+                "a": "elder"
+              },
+              {
+                "q": "Choose the correct word: Kuwaitis are famous for their (hospitality / delay) towards guests.",
+                "a": "hospitality"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الوحدة الأولى — Family and Home",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-2-2",
+          "title": "مفردات الوحدة الأولى: تراث وتقاليد",
+          "keywords": [
+            "مفردات الوحدة الأولى",
+            "تراث وتقاليد"
+          ],
+          "canonicalFacts": [
+            "gather: يجتمع",
+            "spacious: واسع",
+            "heritage: تراث"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "gather: يجتمع. spacious: واسع. heritage: تراث."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Fill in the blank: Our.......... and traditions are part of our culture. (heritage / campsite)",
+                "a": "heritage"
+              },
+              {
+                "q": "Choose the correct word: The living room is (spacious / nervous) and comfortable for guests.",
+                "a": "spacious"
+              },
+              {
+                "q": "Fill in the blank: Families.......... together every week. (gather / avoid)",
+                "a": "gather"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الوحدة الأولى: تراث وتقاليد",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-2-3",
+          "title": "مفردات الوحدة الثانية — School and Responsibility",
+          "keywords": [
+            "مفردات الوحدة الثانية",
+            "School and Responsibility"
+          ],
+          "canonicalFacts": [
+            "organised: منظم",
+            "respectful: محترم",
+            "responsible: مسؤول"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "organised: منظم. respectful: محترم. responsible: مسؤول."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct word: She is (organised / festive) and always finishes her homework on time.",
+                "a": "organised"
+              },
+              {
+                "q": "Fill in the blank: A.......... student does his duties without being asked. (responsible / hydrated)",
+                "a": "responsible"
+              },
+              {
+                "q": "Choose the correct word: We must be (respectful / essential) to our teachers.",
+                "a": "respectful"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الوحدة الثانية — School and Responsibility",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-2-4",
+          "title": "مفردات الوحدة الثانية: جهد وقيم",
+          "keywords": [
+            "مفردات الوحدة الثانية",
+            "جهد وقيم"
+          ],
+          "canonicalFacts": [
+            "confident: واثق"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "confident: واثق."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Fill in the blank: Success needs hard work and.......... every day. (effort / harmony)",
+                "a": "effort"
+              },
+              {
+                "q": "Choose the correct word: He felt (confident / public) before the school discussion.",
+                "a": "confident"
+              },
+              {
+                "q": "Fill in the blank: Kindness is a great.......... in our school. (value / destination)",
+                "a": "value"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الوحدة الثانية: جهد وقيم",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-2-5",
+          "title": "مفردات الوحدة الثالثة — Safety and Instructions",
+          "keywords": [
+            "مفردات الوحدة الثالثة",
+            "Safety and Instructions"
+          ],
+          "canonicalFacts": [
+            "delay: تأخير",
+            "pedestrian: ماشٍ / عابر",
+            "avoid: يتجنب"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "delay: تأخير. pedestrian: ماشٍ / عابر. avoid: يتجنب."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct word: A (pedestrian / elder) must cross the street carefully.",
+                "a": "pedestrian"
+              },
+              {
+                "q": "Fill in the blank: We follow signs to.......... danger. (avoid / exchange)",
+                "a": "avoid"
+              },
+              {
+                "q": "Choose the correct word: The announcement told us about the flight (delay / bond).",
+                "a": "delay"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الوحدة الثالثة — Safety and Instructions",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-2-6",
+          "title": "مفردات الوحدة الرابعة — Celebrations",
+          "keywords": [
+            "مفردات الوحدة الرابعة",
+            "Celebrations"
+          ],
+          "canonicalFacts": [
+            "harmony: انسجام",
+            "generosity: كرم",
+            "gratitude: امتنان"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "harmony: انسجام. generosity: كرم. gratitude: امتنان."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Fill in the blank: People show.......... by giving food to the poor in Ramadan. (generosity / litter)",
+                "a": "generosity"
+              },
+              {
+                "q": "Choose the correct word: Celebrations bring (harmony / delay) and togetherness to the community.",
+                "a": "harmony"
+              },
+              {
+                "q": "Fill in the blank: We feel.......... for all the blessings we have. (gratitude / wisdom)",
+                "a": "gratitude"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الوحدة الرابعة — Celebrations",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g7-common-english-s1-3",
+      "lesson": "3",
+      "grade": 7,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الثانية: القواعد — Grammar",
+      "unit": "مضارع بسيط ومستمر و have got و have to وأفعال ناقصة وروابط غرض ومعدود وغير معدود ومبني للمجهول",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english7-3-1",
+          "title": "المضارع البسيط — Present Simple",
+          "keywords": [
+            "المضارع البسيط",
+            "Present Simple"
+          ],
+          "canonicalFacts": [
+            "She goes to school by bus every day.",
+            "When do they play football?"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "She goes to school by bus every day. When do they play football?."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: My father (work / works) in a hospital.",
+                "a": "works"
+              },
+              {
+                "q": "Correct the verb: She go to school by bus every day.",
+                "a": "She goes to school by bus every day."
+              },
+              {
+                "q": "Make a question: They play football on Fridays. (When)",
+                "a": "When do they play football?"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المضارع البسيط — Present Simple",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-3-2",
+          "title": "have got / has got",
+          "keywords": [
+            "have got",
+            "has got"
+          ],
+          "canonicalFacts": [
+            "She has got a spacious room.",
+            "He has not got a bicycle. / He hasn't got a bicycle."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "She has got a spacious room. He has not got a bicycle. / He hasn't got a bicycle."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: I (have got / has got) a big family.",
+                "a": "have got"
+              },
+              {
+                "q": "Correct the sentence: She have got a spacious room.",
+                "a": "She has got a spacious room."
+              },
+              {
+                "q": "Make a negative sentence: He has got a bicycle.",
+                "a": "He has not got a bicycle. / He hasn't got a bicycle."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: have got / has got",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-3-3",
+          "title": "have to / don't have to",
+          "keywords": [
+            "have to",
+            "don't have to"
+          ],
+          "canonicalFacts": [
+            "don't have to"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "don't have to."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: Students (have to / has to) wear the school uniform.",
+                "a": "have to"
+              },
+              {
+                "q": "Complete: She.......... to do her homework every day. (has / have)",
+                "a": "has"
+              },
+              {
+                "q": "Choose the correct answer: We (don't have to / mustn't) come early tomorrow; it is a holiday.",
+                "a": "don't have to"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: have to / don't have to",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-3-5",
+          "title": "روابط الغرض — Purpose Connectors",
+          "keywords": [
+            "روابط الغرض",
+            "Purpose Connectors"
+          ],
+          "canonicalFacts": [
+            "He saves money so that he can buy a bicycle."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "He saves money so that he can buy a bicycle."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: We study hard (to / for) succeed in our exams.",
+                "a": "to"
+              },
+              {
+                "q": "Join using so that: He saves money. He wants to buy a bicycle.",
+                "a": "He saves money so that he can buy a bicycle."
+              },
+              {
+                "q": "Choose the correct answer: This bag is (for / to) carrying books.",
+                "a": "for"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: روابط الغرض — Purpose Connectors",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-3-6",
+          "title": "المضارع المستمر — Present Continuous",
+          "keywords": [
+            "المضارع المستمر",
+            "Present Continuous"
+          ],
+          "canonicalFacts": [
+            "We are preparing for the celebration today.",
+            "I am visiting my grandparents tomorrow."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "We are preparing for the celebration today. I am visiting my grandparents tomorrow."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: Look! The children (play / are playing) in the courtyard now.",
+                "a": "are playing"
+              },
+              {
+                "q": "Correct the verb: We is preparing for the celebration today.",
+                "a": "We are preparing for the celebration today."
+              },
+              {
+                "q": "Write about a future plan using the present continuous: I / visit / my grandparents / tomorrow.",
+                "a": "I am visiting my grandparents tomorrow."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المضارع المستمر — Present Continuous",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-3-8",
+          "title": "المبني للمجهول — Passive Voice",
+          "keywords": [
+            "المبني للمجهول",
+            "Passive Voice"
+          ],
+          "canonicalFacts": [
+            "Gifts are exchanged during celebrations."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Gifts are exchanged during celebrations."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct answer: Food (is prepared / prepares) by my mother every day.",
+                "a": "is prepared"
+              },
+              {
+                "q": "Change into the passive: People exchange gifts during celebrations.",
+                "a": "Gifts are exchanged during celebrations."
+              },
+              {
+                "q": "Choose the correct answer: The classroom must (be cleaned / clean) every day.",
+                "a": "be cleaned"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المبني للمجهول — Passive Voice",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g7-common-english-s1-4",
+      "lesson": "4",
+      "grade": 7,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الثانية: الاستيعاب المقروء — Reading Comprehension",
+      "unit": "عنوان ومعنى كلمة وضمير وتفاصيل وغرض الكاتب",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english7-4-1",
+          "title": "الفكرة الرئيسة والعنوان — Main Idea and Title",
+          "keywords": [
+            "الفكرة الرئيسة والعنوان",
+            "Main Idea and Title"
+          ],
+          "canonicalFacts": [
+            "Family gatherings strengthen bonds and values.",
+            "Generations Together",
+            "Following safety signs prevents accidents and saves lives."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Family gatherings strengthen bonds and values. Generations Together. Following safety signs prevents accidents and saves lives."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Read: In Kuwait, families gather every week in the diwaniya. Elders share stories and wisdom, and children learn respect and hospitality. What is the main idea? a) Children like stories. b) Family gatherings strengthen bonds and values.",
+                "a": "b) Family gatherings strengthen bonds and values."
+              },
+              {
+                "q": "Give a suitable title for the passage above.",
+                "a": "Generations Together"
+              },
+              {
+                "q": "Read: Safety signs protect pedestrians and drivers on the road. Following them prevents accidents and saves lives. What is the main idea?",
+                "a": "Following safety signs prevents accidents and saves lives."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: الفكرة الرئيسة والعنوان — Main Idea and Title",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-4-2",
+          "title": "معنى الكلمة من السياق — Word Meaning",
+          "keywords": [
+            "معنى الكلمة من السياق",
+            "Word Meaning",
+            "معنى كلمة وعودة ضمير"
+          ],
+          "canonicalFacts": [
+            "having enough water",
+            "giving kindly"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "having enough water. giving kindly."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Read: Our house has a spacious living room where many guests can sit comfortably. The word spacious means: a) small b) large c) dark",
+                "a": "b) large"
+              },
+              {
+                "q": "Read: We must stay hydrated when we camp in the desert, so we drink water regularly. The word hydrated means: a) thirsty b) having enough water c) tired",
+                "a": "b) having enough water"
+              },
+              {
+                "q": "Read: People show generosity in Ramadan by giving food and money to the poor. The word generosity means: a) giving kindly b) wasting food c) making noise",
+                "a": "a) giving kindly"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: معنى الكلمة من السياق — Word Meaning",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-4-3",
+          "title": "عودة الضمير — Pronoun Reference",
+          "keywords": [
+            "عودة الضمير",
+            "Pronoun Reference"
+          ],
+          "canonicalFacts": [
+            "my grandfather",
+            "the students",
+            "a first-aid kit"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "my grandfather. the students. a first-aid kit."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Read: My grandfather tells us stories about old Kuwait. He shares his wisdom with the family. The pronoun He refers to: a) Kuwait b) my grandfather c) the family",
+                "a": "b) my grandfather"
+              },
+              {
+                "q": "Read: The students prepared their project carefully. They presented it confidently. The pronoun They refers to: a) the project b) the students c) the teachers",
+                "a": "b) the students"
+              },
+              {
+                "q": "Read: We packed a first-aid kit because it is essential for camping. The pronoun it refers to: a) camping b) a first-aid kit c) the desert",
+                "a": "b) a first-aid kit"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: عودة الضمير — Pronoun Reference",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-4-4",
+          "title": "أسئلة التفاصيل — Detail Questions",
+          "keywords": [
+            "أسئلة التفاصيل",
+            "Detail Questions"
+          ],
+          "canonicalFacts": [
+            "The family went on a kashta to Al-Mutlaa.",
+            "They packed food, water and a first-aid kit.",
+            "Arriving on time and doing homework (or respecting teachers)."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "The family went on a kashta to Al-Mutlaa. They packed food, water and a first-aid kit. Arriving on time and doing homework (or respecting teachers)."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Read: Last weekend, our family went on a kashta to Al-Mutlaa. We packed food, water and a first-aid kit. At the campsite, we made a campfire and watched the stars. Where did the family go?",
+                "a": "The family went on a kashta to Al-Mutlaa."
+              },
+              {
+                "q": "From the passage above, what did the family pack?",
+                "a": "They packed food, water and a first-aid kit."
+              },
+              {
+                "q": "Read: A responsible student arrives on time, does his homework and respects his teachers. Mention two duties of a responsible student.",
+                "a": "Arriving on time and doing homework (or respecting teachers)."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: أسئلة التفاصيل — Detail Questions",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english7-4-5",
+          "title": "غرض الكاتب والقيمة — Writer's Purpose",
+          "keywords": [
+            "غرض الكاتب والقيمة",
+            "Writer's Purpose",
+            "غرض الكاتب وقيمة مستفادة"
+          ],
+          "canonicalFacts": [
+            "To show that celebrations strengthen togetherness and cultural values.",
+            "Respecting and caring for elders, and learning from their wisdom.",
+            "To give safety instructions in order."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "To show that celebrations strengthen togetherness and cultural values. Respecting and caring for elders, and learning from their wisdom. To give safety instructions in order."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Read: Celebrations around the world bring people together. They teach us tolerance, gratitude and respect for other cultures. What is the writer's purpose?",
+                "a": "To show that celebrations strengthen togetherness and cultural values."
+              },
+              {
+                "q": "What value can we learn from a passage about helping elders at home?",
+                "a": "Respecting and caring for elders, and learning from their wisdom."
+              },
+              {
+                "q": "Read: First, listen to the announcement. Next, follow the signs. Finally, stay with your group. What is the writer's purpose?",
+                "a": "To give safety instructions in order."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-7-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: غرض الكاتب والقيمة — Writer's Purpose",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 23,
+  "canonicalFactsCount": 57
+}

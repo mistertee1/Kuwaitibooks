@@ -1,0 +1,1302 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "english",
+  "subject_ar": "اللغة الإنجليزية",
+  "grade": 8,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً من ملخصنا: workspace/kuwait-solved-books/memos/english-8-s1/data.json (4 فصول، 25 فكرة، 75 سؤالاً بإجاباته)؛ كل فصل درس وكل فكرة محور وحقائقها من إجابات أسئلتها بعد التنظيف، مع 11 تعريف مصطلح مطابق من bundle.json (terms). لا مصدر خارجي.",
+  "rules": [
+    "الحقائق بصياغة إجابات ملخصنا كما هي دون تبسيط مخل؛ لا مصدر خارجي ولا اختلاق",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في المصدر فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وverified=false: الاستخراج آلي من ملخصنا ولم تُجرَ مطابقة للكتاب صفحة بصفحة",
+    "لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة ملخصنا كما هي؛ بعضها حلول أمثلة أو إجابات نموذجية لا قواعد عامة، وتحتاج مراجعة مختص قبل أي رفع عن draft",
+    "فقرات variants.report مركبة آلياً من حقائق المحور بترتيبها دون إضافة خارجية؛ تحتاج تنقيح أسلوب قبل العرض النهائي",
+    "bundle.quick لم يُستخدم: أجسامه في حزم عدة تجميع لإجابات الأفكار أو شظايا لا تطابق فكرتها؛ الإثراء من terms المطابقة فقط",
+    "25 إجابة حُذفت من الحقائق لقصرها عن 12 حرفاً أو خلوها من حروف (بقيت في variants.qa كما هي منظفة)"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g8-common-english-s1-1",
+      "lesson": "1",
+      "grade": 8,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الأولى: الكتابة — Paper One: Writing",
+      "unit": "تقرير من فقرتين: مخطط وجمل موضوعية وتفاصيل وخاتمة",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english8-1-1",
+          "title": "مخطط التقرير وهيكله — Report Plan",
+          "keywords": [
+            "مخطط التقرير وهيكله",
+            "Report Plan"
+          ],
+          "canonicalFacts": [
+            "Paragraph 1: Life in old Kuwait — pearl diving, mud houses and simple transport. Paragraph 2: Life nowadays — modern buildings, technology and fast transport.",
+            "Two marks for the plan and thirteen marks for a report of two paragraphs.",
+            "A topic sentence, supporting details and a concluding sentence."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Paragraph 1: Life in old Kuwait — pearl diving, mud houses and simple transport. Paragraph 2: Life nowadays — modern buildings, technology and fast transport. Two marks for the plan and thirteen marks for a report of two paragraphs. A topic sentence, supporting details and a concluding sentence."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Plan a report comparing life in Kuwait in the past and nowadays: write the plan for two paragraphs.",
+                "a": "Paragraph 1: Life in old Kuwait — pearl diving, mud houses and simple transport. Paragraph 2: Life nowadays — modern buildings, technology and fast transport."
+              },
+              {
+                "q": "How many marks are given for the plan and for the report?",
+                "a": "Two marks for the plan and thirteen marks for a report of two paragraphs."
+              },
+              {
+                "q": "What does each paragraph need?",
+                "a": "A topic sentence, supporting details and a concluding sentence."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: مخطط التقرير وهيكله — Report Plan",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-1-2",
+          "title": "الكتابة عن الكويت قديماً وحديثاً",
+          "keywords": [
+            "الكتابة عن الكويت قديماً وحديثاً",
+            "الكويت قديماً وحديثاً وابتكارات"
+          ],
+          "canonicalFacts": [
+            "Kuwait has changed greatly, and today it has modern landmarks, museums and smart services.",
+            "In the past, whereas nowadays; also, in addition, in conclusion.",
+            "In conclusion, smart apps make daily life easier, but we must use them safely and wisely."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Kuwait has changed greatly, and today it has modern landmarks, museums and smart services. In the past, whereas nowadays; also, in addition, in conclusion. In conclusion, smart apps make daily life easier, but we must use them safely and wisely."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Write the topic sentence for a paragraph about the new Kuwait.",
+                "a": "Kuwait has changed greatly, and today it has modern landmarks, museums and smart services."
+              },
+              {
+                "q": "Give two linking words for comparing past and present.",
+                "a": "In the past, whereas nowadays; also, in addition, in conclusion."
+              },
+              {
+                "q": "Write a concluding sentence for a report about smart apps.",
+                "a": "In conclusion, smart apps make daily life easier, but we must use them safely and wisely."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: الكتابة عن الكويت قديماً وحديثاً",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-1-3",
+          "title": "الكتابة عن الابتكارات والأجهزة الذكية",
+          "keywords": [
+            "الكتابة عن الابتكارات والأجهزة الذكية",
+            "الورقة الأولى: الكتابة — Paper One: Writing"
+          ],
+          "canonicalFacts": [
+            "Paragraph 1: Advantages — fast communication, learning and useful apps. Paragraph 2: Disadvantages — wasting time, weak eyes and less family time.",
+            "The smartphone changed people's lives because it made communication fast and easy everywhere.",
+            "Students in the Kuwait Robotics Contest design robots that can solve real problems."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Paragraph 1: Advantages — fast communication, learning and useful apps. Paragraph 2: Disadvantages — wasting time, weak eyes and less family time. The smartphone changed people's lives because it made communication fast and easy everywhere. Students in the Kuwait Robotics Contest design robots that can solve real problems."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Plan a report about the advantages and disadvantages of smart devices.",
+                "a": "Paragraph 1: Advantages — fast communication, learning and useful apps. Paragraph 2: Disadvantages — wasting time, weak eyes and less family time."
+              },
+              {
+                "q": "Write a sentence about a famous invention and how it changed people's lives.",
+                "a": "The smartphone changed people's lives because it made communication fast and easy everywhere."
+              },
+              {
+                "q": "Give a supporting detail about robotics in Kuwait.",
+                "a": "Students in the Kuwait Robotics Contest design robots that can solve real problems."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: الكتابة عن الابتكارات والأجهزة الذكية",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-1-4",
+          "title": "الكتابة عن الصحة والنوم",
+          "keywords": [
+            "الكتابة عن الصحة والنوم",
+            "الورقة الأولى: الكتابة — Paper One: Writing"
+          ],
+          "canonicalFacts": [
+            "Paragraph 1: Healthy food, exercise and drinking water. Paragraph 2: Risks of junk food, little sleep and too much screen time.",
+            "Good sleep helps students concentrate, remember lessons and feel active at school.",
+            "Go to bed early and switch off devices before sleeping."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Paragraph 1: Healthy food, exercise and drinking water. Paragraph 2: Risks of junk food, little sleep and too much screen time. Good sleep helps students concentrate, remember lessons and feel active at school. Go to bed early and switch off devices before sleeping."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Plan a report about ways to lead a healthy lifestyle.",
+                "a": "Paragraph 1: Healthy food, exercise and drinking water. Paragraph 2: Risks of junk food, little sleep and too much screen time."
+              },
+              {
+                "q": "Write a topic sentence about better sleep.",
+                "a": "Good sleep helps students concentrate, remember lessons and feel active at school."
+              },
+              {
+                "q": "Give two tips for better sleep.",
+                "a": "Go to bed early and switch off devices before sleeping."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: الكتابة عن الصحة والنوم",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-1-5",
+          "title": "الكتابة عن وظيفة الأحلام",
+          "keywords": [
+            "الكتابة عن وظيفة الأحلام",
+            "الورقة الأولى: الكتابة — Paper One: Writing"
+          ],
+          "canonicalFacts": [
+            "Paragraph 1: My dream job and why I like it. Paragraph 2: Skills and subjects I need to succeed in it.",
+            "Firefighters face danger to protect people and save lives in our society.",
+            "In conclusion, choosing a job we love and preparing for it well leads to success."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Paragraph 1: My dream job and why I like it. Paragraph 2: Skills and subjects I need to succeed in it. Firefighters face danger to protect people and save lives in our society. In conclusion, choosing a job we love and preparing for it well leads to success."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Plan a report describing your dream job and the skills you need.",
+                "a": "Paragraph 1: My dream job and why I like it. Paragraph 2: Skills and subjects I need to succeed in it."
+              },
+              {
+                "q": "Write a sentence describing a dangerous job and its importance.",
+                "a": "Firefighters face danger to protect people and save lives in our society."
+              },
+              {
+                "q": "Give a concluding sentence for a report about future jobs.",
+                "a": "In conclusion, choosing a job we love and preparing for it well leads to success."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: الكتابة عن وظيفة الأحلام",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-1-6",
+          "title": "روابط التقرير وعلامات الترقيم",
+          "keywords": [
+            "روابط التقرير وعلامات الترقيم",
+            "الورقة الأولى: الكتابة — Paper One: Writing"
+          ],
+          "canonicalFacts": [
+            "Kuwait is a beautiful country.",
+            "First, also, in addition, however, in conclusion."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Kuwait is a beautiful country. First, also, in addition, however, in conclusion."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct linker: Smart devices are useful..........., they can waste our time. a) However b) Because c) First",
+                "a": "a) However."
+              },
+              {
+                "q": "Rewrite with correct punctuation: kuwait is a beautiful country",
+                "a": "Kuwait is a beautiful country."
+              },
+              {
+                "q": "Give three linking words for a two-paragraph report.",
+                "a": "First, also, in addition, however, in conclusion."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: روابط التقرير وعلامات الترقيم",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g8-common-english-s1-2",
+      "lesson": "2",
+      "grade": 8,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الثانية: المفردات — Vocabulary",
+      "unit": "مفردات الوحدات الأربع: اختيار وملء فراغات",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english8-2-1",
+          "title": "مفردات الوحدة الأولى: الكويت والتطبيقات الذكية",
+          "keywords": [
+            "مفردات الوحدة الأولى",
+            "الكويت والتطبيقات الذكية"
+          ],
+          "canonicalFacts": [
+            "landmark: معلم بارز",
+            "receive: يستلم"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "landmark: معلم بارز. receive: يستلم."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: After school, I like to.......... with my mother about our plans. a) chat b) affect c) protect d) require",
+                "a": "a) chat."
+              },
+              {
+                "q": "Fill in: The Scientific Centre is a famous.......... in Kuwait. (landmark / tutorial / brochure)",
+                "a": "landmark."
+              },
+              {
+                "q": "Choose: Smart apps help us.......... messages instantly. a) receive b) retire c) launch d) track",
+                "a": "a) receive."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الوحدة الأولى: الكويت والتطبيقات الذكية",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-2-2",
+          "title": "مفردات الوحدة الثانية: الابتكار والإبداع",
+          "keywords": [
+            "مفردات الوحدة الثانية",
+            "الابتكار والإبداع"
+          ],
+          "canonicalFacts": [
+            "achievement.",
+            "successfully."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "achievement. successfully."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: Winning the race was a great.......... for my cousin. a) achievement b) brochure c) machine d) fair",
+                "a": "a) achievement."
+              },
+              {
+                "q": "Fill in: My sister.......... completed a report about saving water. (successfully / planet / enough)",
+                "a": "successfully."
+              },
+              {
+                "q": "Choose: A.......... is a doctor who performs operations. a) surgeon b) inventor c) designer d) expert",
+                "a": "a) surgeon."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الوحدة الثانية: الابتكار والإبداع",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-2-3",
+          "title": "مفردات الوحدة الثالثة: الصحة",
+          "keywords": [
+            "مفردات الوحدة الثالثة",
+            "الصحة"
+          ],
+          "canonicalFacts": [
+            "junk food: طعام غير صحي",
+            "enough: كافٍ",
+            "expert: خبير"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "junk food: طعام غير صحي. enough: كافٍ. expert: خبير."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: A weather.......... on TV said it would reach 50 degrees today. a) scholarship b) expert c) patience d) rainforest",
+                "a": "b) expert."
+              },
+              {
+                "q": "Fill in: We have.......... food and drinks for everyone at the picnic. (enough / career / planet)",
+                "a": "enough."
+              },
+              {
+                "q": "Choose: Eating too much.......... is bad for your health. a) whole grain b) junk food c) memory d) device",
+                "a": "b) junk food."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الوحدة الثالثة: الصحة",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-2-4",
+          "title": "مفردات الوحدة الرابعة: الوظائف",
+          "keywords": [
+            "مفردات الوحدة الرابعة",
+            "الوظائف"
+          ],
+          "canonicalFacts": [
+            "career: مهنة / مسار وظيفي",
+            "planet: كوكب",
+            "retired: متقاعد"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "career: مهنة / مسار وظيفي. planet: كوكب. retired: متقاعد."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: My grandfather is now.......... and no longer goes to work. a) physical b) regular c) retired d) junior",
+                "a": "c) retired."
+              },
+              {
+                "q": "Fill in: Learning computer skills can prepare you for a.......... in technology. (career / surgeon / planet)",
+                "a": "career."
+              },
+              {
+                "q": "Fill in: Space scientists took pictures of our.......... Earth. (planet / enough / successfully)",
+                "a": "planet."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الوحدة الرابعة: الوظائف",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-2-5",
+          "title": "ملء الفراغات من قائمة كلمات",
+          "keywords": [
+            "ملء الفراغات من قائمة كلمات",
+            "الورقة الثانية: المفردات — Vocabulary"
+          ],
+          "canonicalFacts": [
+            "brochure: كتيب تعريفي",
+            "surgeon: جراح",
+            "launch: يطلق"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "brochure: كتيب تعريفي. surgeon: جراح. launch: يطلق."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Fill in from (planet / successfully / enough / career / surgeon): The.......... saved the patient's life.",
+                "a": "surgeon."
+              },
+              {
+                "q": "Fill in from (brochure / discovery / enough): The museum gave us a.......... about the exhibition.",
+                "a": "brochure."
+              },
+              {
+                "q": "Fill in from (launch / protect / require): The company will.......... its new app next month.",
+                "a": "launch."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: ملء الفراغات من قائمة كلمات",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            },
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/bundle.json — terms (تعريف مصطلح مطابق لعنوان الفكرة)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "إثراء من مصطلحات ملخصنا؛ صفحات الكتاب غير مسجلة في هذا المصدر"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-2-6",
+          "title": "معاني الكلمات في السياق",
+          "keywords": [
+            "معاني الكلمات في السياق",
+            "الورقة الثانية: المفردات — Vocabulary"
+          ],
+          "canonicalFacts": [
+            "No longer working because of age.",
+            "Winning a scholarship was her greatest achievement."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "No longer working because of age. Winning a scholarship was her greatest achievement."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "What does 'various' mean in: The internet helps students in various ways? a) different b) poor c) hard d) little",
+                "a": "a) different."
+              },
+              {
+                "q": "What does 'retired' mean?",
+                "a": "No longer working because of age."
+              },
+              {
+                "q": "Use 'achievement' in a sentence.",
+                "a": "Winning a scholarship was her greatest achievement."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: معاني الكلمات في السياق",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g8-common-english-s1-3",
+      "lesson": "3",
+      "grade": 8,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الثانية: القواعد — Grammar",
+      "unit": "أزمنة ومقارنة وصفات ومبني للمجهول وأسئلة ذيلية",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english8-3-1",
+          "title": "المضارع البسيط — Present Simple",
+          "keywords": [
+            "المضارع البسيط",
+            "Present Simple"
+          ],
+          "canonicalFacts": [
+            "He does not like junk food.",
+            "Do they visit the museum every month?"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "He does not like junk food. Do they visit the museum every month?."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: She.......... to school by bus every day. a) go b) goes c) going d) gone",
+                "a": "b) goes."
+              },
+              {
+                "q": "Correct the verb: He (not like) junk food.",
+                "a": "He does not like junk food."
+              },
+              {
+                "q": "Make a question: They visit the museum every month.",
+                "a": "Do they visit the museum every month?"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المضارع البسيط — Present Simple",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-3-2",
+          "title": "المضارع المستمر — Present Continuous",
+          "keywords": [
+            "المضارع المستمر",
+            "Present Continuous"
+          ],
+          "canonicalFacts": [
+            "are playing.",
+            "Look! The robot is moving towards us."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "are playing. Look! The robot is moving towards us."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: At the moment, the boys.......... football in the park. a) are playing b) were playing c) playing d) played",
+                "a": "a) are playing."
+              },
+              {
+                "q": "Correct the verb: Look! The robot (move) towards us.",
+                "a": "Look! The robot is moving towards us."
+              },
+              {
+                "q": "Choose: She is studying now,..........? a) isn't she b) doesn't she c) wasn't she",
+                "a": "a) isn't she."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المضارع المستمر — Present Continuous",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-3-3",
+          "title": "المضارع التام — Present Perfect",
+          "keywords": [
+            "المضارع التام",
+            "Present Perfect"
+          ],
+          "canonicalFacts": [
+            "I have visited the Scientific Centre twice."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "I have visited the Scientific Centre twice."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: We.......... in this area since 2020. a) lived b) live c) were living d) have lived",
+                "a": "d) have lived."
+              },
+              {
+                "q": "Correct the verb: I (visit) the Scientific Centre twice.",
+                "a": "I have visited the Scientific Centre twice."
+              },
+              {
+                "q": "Choose: Have you.......... tried robotics? a) ever b) yesterday c) ago",
+                "a": "a) ever."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المضارع التام — Present Perfect",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-3-4",
+          "title": "الأسئلة الذيلية — Question Tags",
+          "keywords": [
+            "الأسئلة الذيلية",
+            "Question Tags"
+          ],
+          "canonicalFacts": [
+            "aren't they?"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "aren't they?."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: You didn't forget your keys,..........? a) were you b) did you c) weren't you d) won't you",
+                "a": "b) did you."
+              },
+              {
+                "q": "Add a question tag: She won the contest,..........?",
+                "a": "didn't she?"
+              },
+              {
+                "q": "Add a question tag: They are talented,..........?",
+                "a": "aren't they?"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: الأسئلة الذيلية — Question Tags",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-3-5",
+          "title": "المقارنة والتفضيل — Comparatives and Superlatives",
+          "keywords": [
+            "المقارنة والتفضيل",
+            "Comparatives and Superlatives",
+            "routines and now",
+            "since and for",
+            "than and the most"
+          ],
+          "canonicalFacts": [
+            "the tallest.",
+            "most interesting."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "the tallest. most interesting."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: Al Hamra Tower is.......... building in Kuwait. a) tallest b) tall c) the tallest d) taller than",
+                "a": "c) the tallest."
+              },
+              {
+                "q": "Complete: Sleeping early is.......... (good) than staying up late.",
+                "a": "better."
+              },
+              {
+                "q": "Complete: This is the.......... (interesting) museum in the city.",
+                "a": "most interesting."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المقارنة والتفضيل — Comparatives and Superlatives",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-3-6",
+          "title": "ترتيب الصفات — Order of Adjectives",
+          "keywords": [
+            "ترتيب الصفات",
+            "Order of Adjectives"
+          ],
+          "canonicalFacts": [
+            "beautiful long red.",
+            "a small old wooden box.",
+            "new fast red. (opinion, age, colour)"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "beautiful long red. a small old wooden box. new fast red. (opinion, age, colour)."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose the correct order: She wore a.......... dress. a) red long beautiful b) beautiful long red c) long red beautiful",
+                "a": "b) beautiful long red."
+              },
+              {
+                "q": "Put in order: a (small / old / wooden) box.",
+                "a": "a small old wooden box."
+              },
+              {
+                "q": "Choose: He bought a.......... car. a) new fast red b) fast new red c) red new fast",
+                "a": "a) new fast red. (opinion, age, colour)"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: ترتيب الصفات — Order of Adjectives",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-3-7",
+          "title": "الماضي المستمر — Past Continuous",
+          "keywords": [
+            "الماضي المستمر",
+            "Past Continuous"
+          ],
+          "canonicalFacts": [
+            "I was walking home when it started to rain.",
+            "were talking.",
+            "She was cooking when the phone rang."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "I was walking home when it started to rain. were talking. She was cooking when the phone rang."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Correct the verb: I (walk) home when it started to rain.",
+                "a": "I was walking home when it started to rain."
+              },
+              {
+                "q": "Choose: While we.........., the teacher entered. a) were talking b) talk c) talks",
+                "a": "a) were talking."
+              },
+              {
+                "q": "Join with when: She was cooking. The phone rang.",
+                "a": "She was cooking when the phone rang."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: الماضي المستمر — Past Continuous",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-3-8",
+          "title": "المبني للمجهول في الماضي — Passive Voice (Past Simple)",
+          "keywords": [
+            "المبني للمجهول في الماضي",
+            "Passive Voice (Past Simple)"
+          ],
+          "canonicalFacts": [
+            "My car was repaired by the mechanic last week.",
+            "The app was launched in 2025."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "My car was repaired by the mechanic last week. The app was launched in 2025."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Change into passive: The mechanic repaired my car last week.",
+                "a": "My car was repaired by the mechanic last week."
+              },
+              {
+                "q": "Change into passive: They launched the app in 2025.",
+                "a": "The app was launched in 2025."
+              },
+              {
+                "q": "Choose: The museum.......... in 2016. a) opened b) was opened c) opens",
+                "a": "b) was opened."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المبني للمجهول في الماضي — Passive Voice (Past Simple)",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g8-common-english-s1-4",
+      "lesson": "4",
+      "grade": 8,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الثانية: الاستيعاب المقروء — Reading Comprehension",
+      "unit": "عنوان ومعنى كلمة وضمير وتفاصيل وغرض الكاتب",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english8-4-1",
+          "title": "العنوان الأفضل وغرض الكاتب",
+          "keywords": [
+            "العنوان الأفضل وغرض الكاتب",
+            "الورقة الثانية: الاستيعاب المقروء — Reading Comprehension"
+          ],
+          "canonicalFacts": [
+            "Life Before and After the Internet.",
+            "explain how the internet changed communication and schoolwork.",
+            "It must cover the main idea of the whole passage, not one detail."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Life Before and After the Internet. explain how the internet changed communication and schoolwork. It must cover the main idea of the whole passage, not one detail."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "A passage compares communication and schoolwork before and after the internet. The best title is: a) How to Write a Letter b) Life Before and After the Internet c) Borrowing Books",
+                "a": "b) Life Before and After the Internet."
+              },
+              {
+                "q": "The purpose of such a passage is to: a) entertain with a story b) explain how the internet changed communication and schoolwork c) sell smartphones",
+                "a": "b) explain how the internet changed communication and schoolwork."
+              },
+              {
+                "q": "How do you choose the best title?",
+                "a": "It must cover the main idea of the whole passage, not one detail."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: العنوان الأفضل وغرض الكاتب",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-4-2",
+          "title": "معنى الكلمة والضمير في النص",
+          "keywords": [
+            "معنى الكلمة والضمير في النص",
+            "الورقة الثانية: الاستيعاب المقروء — Reading Comprehension"
+          ],
+          "canonicalFacts": [
+            "From the context: the words and ideas around it."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "From the context: the words and ideas around it."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "The underlined word 'various' means: a) different b) poor c) hard d) little",
+                "a": "a) different."
+              },
+              {
+                "q": "In 'Students found facts in books. They used dictionaries.' The word 'They' refers to: a) facts b) books c) students",
+                "a": "c) students."
+              },
+              {
+                "q": "How do you find the meaning of a new word in a passage?",
+                "a": "From the context: the words and ideas around it."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: معنى الكلمة والضمير في النص",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-4-3",
+          "title": "أسئلة التفاصيل من النص",
+          "keywords": [
+            "أسئلة التفاصيل من النص",
+            "الورقة الثانية: الاستيعاب المقروء — Reading Comprehension"
+          ],
+          "canonicalFacts": [
+            "writing letters on paper.",
+            "show pictures.",
+            "That information is correct, and they must not copy answers without understanding them."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "writing letters on paper. show pictures. That information is correct, and they must not copy answers without understanding them."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "In the past, people communicated by: a) using websites b) using smartphones c) writing letters on paper",
+                "a": "c) writing letters on paper."
+              },
+              {
+                "q": "Students learn about difficult topics through online videos that: a) copy answers b) show pictures c) make phone calls",
+                "a": "b) show pictures."
+              },
+              {
+                "q": "What must students check when using the internet for schoolwork?",
+                "a": "That information is correct, and they must not copy answers without understanding them."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: أسئلة التفاصيل من النص",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-4-4",
+          "title": "الإجابة بالرجوع إلى النص",
+          "keywords": [
+            "الإجابة بالرجوع إلى النص",
+            "الورقة الثانية: الاستيعاب المقروء — Reading Comprehension"
+          ],
+          "canonicalFacts": [
+            "Video calls help them see and talk to relatives who live far away.",
+            "They visited libraries, asked librarians for help, wrote notes by hand and borrowed books to read at home.",
+            "They find information on websites, check words in online dictionaries, watch explanatory videos and share notes online. (Any two)"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Video calls help them see and talk to relatives who live far away. They visited libraries, asked librarians for help, wrote notes by hand and borrowed books to read at home. They find information on websites, check words in online dictionaries, watch explanatory videos and share notes online. (Any two)."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "How does the internet help people communicate with relatives who live far away?",
+                "a": "Video calls help them see and talk to relatives who live far away."
+              },
+              {
+                "q": "What did students do in the past when they needed to complete a school project?",
+                "a": "They visited libraries, asked librarians for help, wrote notes by hand and borrowed books to read at home."
+              },
+              {
+                "q": "Give two ways the internet helps students nowadays.",
+                "a": "They find information on websites, check words in online dictionaries, watch explanatory videos and share notes online. (Any two)"
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: الإجابة بالرجوع إلى النص",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english8-4-5",
+          "title": "الاستنتاج من النص",
+          "keywords": [
+            "الاستنتاج من النص",
+            "الورقة الثانية: الاستيعاب المقروء — Reading Comprehension"
+          ],
+          "canonicalFacts": [
+            "Because they travelled by post and took days or weeks to arrive.",
+            "They let students practise, answer questions and check their answers.",
+            "Students may copy answers without understanding them if they do not check information."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Because they travelled by post and took days or weeks to arrive. They let students practise, answer questions and check their answers. Students may copy answers without understanding them if they do not check information."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Why did letters take a long time in the past?",
+                "a": "Because they travelled by post and took days or weeks to arrive."
+              },
+              {
+                "q": "Why can online quizzes help students?",
+                "a": "They let students practise, answer questions and check their answers."
+              },
+              {
+                "q": "What is one disadvantage of the internet mentioned for schoolwork?",
+                "a": "Students may copy answers without understanding them if they do not check information."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-8-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: الاستنتاج من النص",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 25,
+  "canonicalFactsCount": 61
+}

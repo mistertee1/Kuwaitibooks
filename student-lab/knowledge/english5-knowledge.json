@@ -1,0 +1,923 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "english",
+  "subject_ar": "اللغة الإنجليزية",
+  "grade": 5,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً بسكربت extract-primary.py من مصدرنا فقط: workspace/kuwait-solved-books/memos/english-5-s1/data.json (4 فصول، 20 فكرة، 52 سؤالاً)؛ الحقائق من إجابات أسئلة كل فكرة بعد تنظيف، وإثراء كلمات مفتاحية فقط من bundle.json (terms) عند مطابقة عنوان الفكرة (0 محوراً). لا محتوى من خارج هذه الملفات.",
+  "rules": [
+    "الحقائق من إجابات مذكرتنا فقط، بأرقامها وصياغتها كما في المصدر بعد حذف HTML/SVG وبادئات الاختيار و«صح./خطأ.» وحذف التكرار؛ لا مصدر خارجي ولا اختلاق",
+    "حد أدنى 6 أحرف للحقيقة (مستوى ابتدائي مبسط قصير)؛ الفكرة بلا حقيقة صالحة تُحذف وتُعدّ في knownGaps والتقرير",
+    "variants.report فقرة مركبة من حقائق المحور نفسه، وvariants.simplified جملة قصيرة من أول حقيقة دون تغيير المعنى، وvariants.qa أزواج السؤال/الجواب الأصلية بعد تنظيف HTML فقط",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في مصدرنا فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وكل المراجع verified=false؛ لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة المذكرة النموذجية كما هي بعد تنظيف، لا نص كتاب حرفي؛ بعضها قصير أو جزء جملة لأنه إجابة سؤال امتحاني، ويحتاج مراجعة مختص قبل أي رفع عن draft",
+    "لا ادعاء اعتماد رسمي من الوزارة",
+    "قُصّت 4 إجابة طويلة جداً عند حد جملة (سقف 300 حرفاً للحقيقة)؛ النص الكامل في المصدر"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g5-common-english-s1-1",
+      "lesson": "1",
+      "grade": 5,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الأولى: كنوز من ماضينا — Treasures From Our Past",
+      "unit": "The flag of Kuwait, past simple, present perfect, Failaka Island and heritage",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english5-1-1",
+          "title": "Vocabulary: the flag and heritage",
+          "keywords": [
+            "flag",
+            "heritage",
+            "Colours of the flag and their meanings",
+            "Heritage and touristic places"
+          ],
+          "canonicalFacts": [
+            "symbol",
+            "pride — heritage"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "symbol. pride — heritage."
+            ],
+            "simplified": [
+              "symbol."
+            ],
+            "qa": [
+              "س: Choose the correct answer: The flag of Kuwait is a .......... of pride and peace. a) symbol b) temple c) ruin d) market — ج: a) symbol.",
+              "س: Choose the correct answer: Failaka Island is famous for its ancient .......... and Greek temple. a) malls b) ruins c) towers d) beaches — ج: b) ruins.",
+              "س: Fill in with a word from the list (heritage / pride / ancient / peace): We feel .......... when we see our flag, and we protect our .......... . — ج: pride — heritage."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كنوز من ماضينا — Treasures From Our Past»، فكرة 1 «Vocabulary: the flag and heritage»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-1-2",
+          "title": "Past Simple Tense",
+          "keywords": [
+            "Past",
+            "Simple",
+            "Tense",
+            "have / has + past participle"
+          ],
+          "canonicalFacts": [
+            "played",
+            "We didn't go to the mall yesterday",
+            "In 1961, Kuwait's flag was red and plain. Children learned in Al-Katateeb in a house"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "played. We didn't go to the mall yesterday. In 1961, Kuwait's flag was red and plain. Children learned in Al-Katateeb in a house."
+            ],
+            "simplified": [
+              "played."
+            ],
+            "qa": [
+              "س: Choose the correct answer: They .......... football three hours ago. a) play b) played c) plays d) playing — ج: b) played.",
+              "س: Make negative: We went to the mall yesterday. — ج: We didn't go to the mall yesterday.",
+              "س: Correct the verb: In 1961, Kuwait's flag (be) red and plain. Children (learn) in Al-Katateeb in a house. — ج: In 1961, Kuwait's flag was red and plain. Children learned in Al-Katateeb in a house."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كنوز من ماضينا — Treasures From Our Past»، فكرة 2 «Past Simple Tense»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-1-3",
+          "title": "Present Perfect Tense",
+          "keywords": [
+            "Present",
+            "Perfect",
+            "Tense",
+            "Peace",
+            "Colours",
+            "didn't"
+          ],
+          "canonicalFacts": [
+            "has finished",
+            "I have eaten machboos. He has written a story about Kuwait"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "has finished. I have eaten machboos. He has written a story about Kuwait."
+            ],
+            "simplified": [
+              "has finished."
+            ],
+            "qa": [
+              "س: Choose the correct answer: .......... you ever been to Failaka Island? a) Has b) Have c) Did d) Does — ج: b) Have.",
+              "س: Choose the correct answer: She .......... her homework. a) have finished b) has finished c) finish yesterday d) finishing — ج: b) has finished.",
+              "س: Complete with the correct form: I have (eat) machboos. He has (write) a story about Kuwait. — ج: I have eaten machboos. He has written a story about Kuwait."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كنوز من ماضينا — Treasures From Our Past»، فكرة 3 «Present Perfect Tense»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-1-4",
+          "title": "Reading: Treasures from our past",
+          "keywords": [
+            "Treasures",
+            "from",
+            "our",
+            "past",
+            "have / has + past participle"
+          ],
+          "canonicalFacts": [
+            "They learned in Al-Katateeb in a house. They learned to read the Quran",
+            "Old and New Schools"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "They learned in Al-Katateeb in a house. They learned to read the Quran. Old and New Schools."
+            ],
+            "simplified": [
+              "They learned in Al-Katateeb in a house."
+            ],
+            "qa": [
+              "س: Read and answer: In the past, children in Kuwait learned in Al-Katateeb in a house. They learned to read the Quran. Nowadays, children learn in modern schools and study many subjects, such as computer science. Where did children learn in the past? What did they learn? — ج: They learned in Al-Katateeb in a house. They learned to read the Quran.",
+              "س: Choose the best title for the passage above: a) Old and New Schools b) The Weather c) Shopping d) My Favourite Book — ج: a) Old and New Schools."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كنوز من ماضينا — Treasures From Our Past»، فكرة 4 «Reading: Treasures from our past»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-1-5",
+          "title": "Writing: My Country Fact File",
+          "keywords": [
+            "Country",
+            "Fact",
+            "File",
+            "Peace",
+            "Colours",
+            "didn't"
+          ],
+          "canonicalFacts": [
+            "Topic sentence: Kuwait is my beautiful country. Ideas: it is famous for its flag and heritage; Failaka Island has ancient ruins; people are kind and proud of their past",
+            "Kuwait is my beautiful country, and I am proud of it. In the past, people lived a simple life and children learned in Al-Katateeb. Our flag is a symbol of peace, pride and brave people. Failaka Island is a treasure of Kuwait because it has ancient ruins and a Greek temple"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Topic sentence: Kuwait is my beautiful country. Ideas: it is famous for its flag and heritage; Failaka Island has ancient ruins; people are kind and proud of their past. Kuwait is my beautiful country, and I am proud of it. In the past, people lived a simple life and children learned in Al-Katateeb. Our flag is a symbol of peace, pride and brave people. Failaka Island is a treasure of Kuwait because it has ancient ruins and a Greek temple."
+            ],
+            "simplified": [
+              "Topic sentence: Kuwait is my beautiful country."
+            ],
+            "qa": [
+              "س: Plan a paragraph about Kuwait: write a topic sentence and three supporting ideas. — ج: Topic sentence: Kuwait is my beautiful country. Ideas: it is famous for its flag and heritage; Failaka Island has ancient ruins; people are kind and proud of their past.",
+              "س: Write a paragraph of not less than 6 sentences about Kuwait and its treasures from the past. — ج: Kuwait is my beautiful country, and I am proud of it. In the past, people lived a simple life and children learned in Al-Katateeb. Our flag is a symbol of peace, pride and brave people. Failaka Island is a treasure of Kuwait because it has ancient ruins and a Greek temple. Visitors learn about our heritage and culture there. We should protect our treasures and tell others about them."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كنوز من ماضينا — Treasures From Our Past»، فكرة 5 «Writing: My Country Fact File»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g5-common-english-s1-2",
+      "lesson": "2",
+      "grade": 5,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثانية: من تراثنا إلى مستقبلنا — From Our Heritage To Our Future",
+      "unit": "Shopping, something / anything, and / but, places in Kuwait and making plans",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english5-2-1",
+          "title": "Vocabulary: shopping and places",
+          "keywords": [
+            "shopping",
+            "places",
+            "Modern and traditional places",
+            "Describing places and location"
+          ],
+          "canonicalFacts": [
+            "necklace",
+            "spices"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "necklace. spices."
+            ],
+            "simplified": [
+              "necklace."
+            ],
+            "qa": [
+              "س: Choose the correct answer: My grandmother bought a beautiful .......... and a thoub from the souq. a) necklace b) weather c) ruin d) forecast — ج: a) necklace.",
+              "س: Choose the correct answer: The souq is very .......... on Friday because many people go shopping. a) ancient b) busy c) rainy d) grateful — ج: b) busy.",
+              "س: Fill in with a word from the list (spices / shopping / traditional / modern): Sara liked the smell of the .......... in Souq Al-Mubarakiya. — ج: spices."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: من تراثنا إلى مستقبلنا — From Our Heritage To Our Future»، فكرة 1 «Vocabulary: shopping and places»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-2-2",
+          "title": "Something and Anything",
+          "keywords": [
+            "Something",
+            "Anything",
+            "Something in positive sentences",
+            "Anything in questions and negatives"
+          ],
+          "canonicalFacts": [
+            "anything",
+            "something — anything"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "anything. something — anything."
+            ],
+            "simplified": [
+              "anything."
+            ],
+            "qa": [
+              "س: Choose the correct answer: Do you want .......... from the bakery? a) something b) anything c) everything d) nothing — ج: b) anything.",
+              "س: Complete with something or anything: Yes, I want .......... to eat, please. Is there .......... in the box? — ج: something — anything.",
+              "س: Choose the correct answer: There isn't .......... in the fridge. a) something b) anything c) everything d) some — ج: b) anything."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: من تراثنا إلى مستقبلنا — From Our Heritage To Our Future»، فكرة 2 «Something and Anything»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-2-3",
+          "title": "Coordinating conjunctions: and / but",
+          "keywords": [
+            "Coordinating",
+            "conjunctions",
+            "but",
+            "Coordinating conjunctions"
+          ],
+          "canonicalFacts": [
+            "I like shopping in the souq, but it is very busy"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "I like shopping in the souq, but it is very busy."
+            ],
+            "simplified": [
+              "I like shopping in the souq, but it is very busy."
+            ],
+            "qa": [
+              "س: Join with and or but: I like shopping in the souq. It is very busy. — ج: I like shopping in the souq, but it is very busy.",
+              "س: Choose the correct answer: Kuwait has modern malls .......... traditional souqs. a) but b) and c) or d) so — ج: b) and.",
+              "س: Complete: Old Kuwait was simple, .......... modern Kuwait has tall towers and wide roads. — ج: but."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: من تراثنا إلى مستقبلنا — From Our Heritage To Our Future»، فكرة 3 «Coordinating conjunctions: and / but»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-2-4",
+          "title": "Reading: a visit to the souq",
+          "keywords": [
+            "visit",
+            "souq",
+            "Souq Al-Mubarakiya and spices"
+          ],
+          "canonicalFacts": [
+            "She went to Souq Al-Mubarakiya with her grandmother. She liked the smell of the spices",
+            "traditional"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "She went to Souq Al-Mubarakiya with her grandmother. She liked the smell of the spices. traditional."
+            ],
+            "simplified": [
+              "She went to Souq Al-Mubarakiya with her grandmother."
+            ],
+            "qa": [
+              "س: Read and answer: Sara went to Souq Al-Mubarakiya with her grandmother. She liked the smell of the spices and bought a necklace. The souq was busy, but Sara was happy because she learned about old Kuwait. Where did Sara go? What did she like? — ج: She went to Souq Al-Mubarakiya with her grandmother. She liked the smell of the spices.",
+              "س: Choose the correct answer: The opposite of 'modern' is: a) busy b) traditional c) ancient market d) new. — ج: b) traditional."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: من تراثنا إلى مستقبلنا — From Our Heritage To Our Future»، فكرة 4 «Reading: a visit to the souq»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-2-5",
+          "title": "Writing: a place in Kuwait",
+          "keywords": [
+            "place",
+            "Kuwait",
+            "Describe a place you visited"
+          ],
+          "canonicalFacts": [
+            "Place: Souq Al-Mubarakiya. Ideas: traditional market; smell of spices; old shops and thoubs; modern Kuwait around it; I feel proud of our heritage",
+            "My favourite place in Kuwait is Souq Al-Mubarakiya. It is a traditional market in the heart of the city. I go there with my family to buy spices, sweets and gifts. The souq is busy, but it is full of colours and nice smells. Old shops sell thoubs and necklaces, and modern buildings stand near it"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Place: Souq Al-Mubarakiya. Ideas: traditional market; smell of spices; old shops and thoubs; modern Kuwait around it; I feel proud of our heritage. My favourite place in Kuwait is Souq Al-Mubarakiya. It is a traditional market in the heart of the city. I go there with my family to buy spices, sweets and gifts. The souq is busy, but it is full of colours and nice smells. Old shops sell thoubs and necklaces, and modern buildings stand near it."
+            ],
+            "simplified": [
+              "Place: Souq Al-Mubarakiya."
+            ],
+            "qa": [
+              "س: Plan a paragraph about your favourite place in Kuwait. — ج: Place: Souq Al-Mubarakiya. Ideas: traditional market; smell of spices; old shops and thoubs; modern Kuwait around it; I feel proud of our heritage.",
+              "س: Write a paragraph of not less than 6 sentences about your favourite place in Kuwait. — ج: My favourite place in Kuwait is Souq Al-Mubarakiya. It is a traditional market in the heart of the city. I go there with my family to buy spices, sweets and gifts. The souq is busy, but it is full of colours and nice smells. Old shops sell thoubs and necklaces, and modern buildings stand near it. Visiting the souq teaches me about our heritage, and I feel proud of my country."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: من تراثنا إلى مستقبلنا — From Our Heritage To Our Future»، فكرة 5 «Writing: a place in Kuwait»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g5-common-english-s1-3",
+      "lesson": "3",
+      "grade": 5,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثالثة: استكشاف الطقس — Exploring The Weather",
+      "unit": "Weather and climate, so / or, might for possibility, have to for advice",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english5-3-1",
+          "title": "Vocabulary: weather and climate",
+          "keywords": [
+            "weather",
+            "climate",
+            "Weather forecast",
+            "Weather safety"
+          ],
+          "canonicalFacts": [
+            "forecast",
+            "cloudy — storm — safe"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "forecast. cloudy — storm — safe."
+            ],
+            "simplified": [
+              "forecast."
+            ],
+            "qa": [
+              "س: Choose the correct answer: It is .......... today, so take your umbrella. a) sunny b) rainy c) dry d) hot — ج: b) rainy.",
+              "س: Choose the correct answer: The weather .......... says it might be windy tomorrow. a) forecast b) necklace c) heritage d) temple — ج: a) forecast.",
+              "س: Fill in with a word from the list (cloudy / storm / climate / safe): The sky is .......... and a .......... is coming, so stay .......... at home. — ج: cloudy — storm — safe."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: استكشاف الطقس — Exploring The Weather»، فكرة 1 «Vocabulary: weather and climate»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-3-2",
+          "title": "Coordinating conjunctions: so / or",
+          "keywords": [
+            "Coordinating",
+            "conjunctions",
+            "so",
+            "or",
+            "Coordinating conjunctions"
+          ],
+          "canonicalFacts": [
+            "It was raining heavily, so we stayed at home"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "It was raining heavily, so we stayed at home."
+            ],
+            "simplified": [
+              "It was raining heavily, so we stayed at home."
+            ],
+            "qa": [
+              "س: Join with so or or: It was raining heavily. We stayed at home. — ج: It was raining heavily, so we stayed at home.",
+              "س: Choose the correct answer: Would you like tea .......... juice? a) so b) or c) but d) and — ج: b) or.",
+              "س: Complete: It is very hot today, .......... drink a lot of water. — ج: so."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: استكشاف الطقس — Exploring The Weather»، فكرة 2 «Coordinating conjunctions: so / or»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-3-3",
+          "title": "Might and Have To",
+          "keywords": [
+            "Might",
+            "Have",
+            "It might rain tomorrow",
+            "You have to wear a coat"
+          ],
+          "canonicalFacts": [
+            "have to",
+            "You have to stay at home and close the windows"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "have to. You have to stay at home and close the windows."
+            ],
+            "simplified": [
+              "have to."
+            ],
+            "qa": [
+              "س: Choose the correct answer: Look at the clouds! It .......... rain this afternoon. a) might b) have to c) did d) was — ج: a) might.",
+              "س: Choose the correct answer: It is cold and windy. You .......... wear a warm coat. a) might to b) have to c) has d) yesterday — ج: b) have to.",
+              "س: Give advice: There is a dust storm outside. (stay / home) — ج: You have to stay at home and close the windows."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: استكشاف الطقس — Exploring The Weather»، فكرة 3 «Might and Have To»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-3-4",
+          "title": "Reading: stay safe in bad weather",
+          "keywords": [
+            "stay",
+            "safe",
+            "bad",
+            "weather",
+            "Weather forecast",
+            "Weather safety"
+          ],
+          "canonicalFacts": [
+            "It is hot and sunny in summer. Children have to stay at home, listen to the forecast and keep safe",
+            "Stay Safe in Bad Weather"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "It is hot and sunny in summer. Children have to stay at home, listen to the forecast and keep safe. Stay Safe in Bad Weather."
+            ],
+            "simplified": [
+              "It is hot and sunny in summer."
+            ],
+            "qa": [
+              "س: Read and answer: Weather in Kuwait is hot and sunny in summer, but it might rain in winter. When there is a storm, children have to stay at home and listen to the weather forecast. Families close windows and keep safe. What is the weather like in summer? What do children have to do in a storm? — ج: It is hot and sunny in summer. Children have to stay at home, listen to the forecast and keep safe.",
+              "س: Choose the best title: a) Stay Safe in Bad Weather b) Shopping in the Souq c) Old Schools d) My Favourite Story — ج: a) Stay Safe in Bad Weather."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: استكشاف الطقس — Exploring The Weather»، فكرة 4 «Reading: stay safe in bad weather»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-3-5",
+          "title": "Writing: weather forecast report",
+          "keywords": [
+            "weather",
+            "forecast",
+            "report",
+            "Weather forecast",
+            "Weather safety"
+          ],
+          "canonicalFacts": [
+            "Tomorrow: sunny in the morning, cloudy in the afternoon; it might rain in the evening; advice: take an umbrella and wear light clothes",
+            "Good morning, everyone. Here is the weather forecast for tomorrow. In the morning, it will be sunny and warm in Kuwait. In the afternoon, the sky will be cloudy and the wind will be strong. It might rain in the evening, so take your umbrella with you. Children have to be careful on the road"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Tomorrow: sunny in the morning, cloudy in the afternoon; it might rain in the evening; advice: take an umbrella and wear light clothes. Good morning, everyone. Here is the weather forecast for tomorrow. In the morning, it will be sunny and warm in Kuwait. In the afternoon, the sky will be cloudy and the wind will be strong. It might rain in the evening, so take your umbrella with you. Children have to be careful on the road."
+            ],
+            "simplified": [
+              "Tomorrow: sunny in the morning, cloudy in the afternoon; it might rain in the evening; advice: take an umbrella and wear light clothes."
+            ],
+            "qa": [
+              "س: Plan a weather forecast report for tomorrow. — ج: Tomorrow: sunny in the morning, cloudy in the afternoon; it might rain in the evening; advice: take an umbrella and wear light clothes.",
+              "س: Write a weather forecast report of not less than 6 sentences. — ج: Good morning, everyone. Here is the weather forecast for tomorrow. In the morning, it will be sunny and warm in Kuwait. In the afternoon, the sky will be cloudy and the wind will be strong. It might rain in the evening, so take your umbrella with you. Children have to be careful on the road. Stay safe, stay smart, and have a nice day."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: استكشاف الطقس — Exploring The Weather»، فكرة 5 «Writing: weather forecast report»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g5-common-english-s1-4",
+      "lesson": "4",
+      "grade": 5,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الرابعة: اقرأ لتستكشف — Read To Explore",
+      "unit": "Books and reading, too / enough, would / wouldn't, likes, dislikes and gratitude",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english5-4-1",
+          "title": "Vocabulary: books and reading",
+          "keywords": [
+            "books",
+            "Describing books and things",
+            "Talking about books"
+          ],
+          "canonicalFacts": [
+            "library",
+            "grateful",
+            "author — story — kind"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "library. grateful. author — story — kind."
+            ],
+            "simplified": [
+              "library."
+            ],
+            "qa": [
+              "س: Choose the correct answer: I go to the .......... to borrow books and read stories. a) library b) souq c) island d) market — ج: a) library.",
+              "س: Choose the correct answer: Thank you for the book. I am very .......... . a) busy b) grateful c) rainy d) ancient — ج: b) grateful.",
+              "س: Fill in with a word from the list (story / author / kind / generous): The .......... wrote a beautiful .......... about a .......... boy who helped his friends. — ج: author — story — kind."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: اقرأ لتستكشف — Read To Explore»، فكرة 1 «Vocabulary: books and reading»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-4-2",
+          "title": "Too and Enough",
+          "keywords": [
+            "Too",
+            "Enough",
+            "Too heavy / not big enough"
+          ],
+          "canonicalFacts": [
+            "enough",
+            "too — enough"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "enough. too — enough."
+            ],
+            "simplified": [
+              "enough."
+            ],
+            "qa": [
+              "س: Choose the correct answer: This book is .......... heavy for my little brother. a) enough b) too c) very much d) would — ج: b) too.",
+              "س: Choose the correct answer: The bag is not big .......... for all my books. a) too b) enough c) would d) might — ج: b) enough.",
+              "س: Complete with too or enough: The story is .......... long to finish tonight, but it is interesting .......... to read tomorrow. — ج: too — enough."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: اقرأ لتستكشف — Read To Explore»، فكرة 2 «Too and Enough»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-4-3",
+          "title": "Would and Wouldn't",
+          "keywords": [
+            "Would",
+            "Wouldn't",
+            "I would like to read..."
+          ],
+          "canonicalFacts": [
+            "wouldn't",
+            "Thank you very much for the book. I am grateful, and I would love to read it tonight"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "wouldn't. Thank you very much for the book. I am grateful, and I would love to read it tonight."
+            ],
+            "simplified": [
+              "wouldn't."
+            ],
+            "qa": [
+              "س: Choose the correct answer: I .......... like to visit the library tomorrow. a) would b) might to c) have d) did — ج: a) would.",
+              "س: Choose the correct answer: She .......... like a scary story; she likes funny stories. a) would b) wouldn't c) has d) is — ج: b) wouldn't.",
+              "س: Express gratitude: Your friend gave you a book as a gift. What do you say? — ج: Thank you very much for the book. I am grateful, and I would love to read it tonight."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: اقرأ لتستكشف — Read To Explore»، فكرة 3 «Would and Wouldn't»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-4-4",
+          "title": "Reading: a kind reader",
+          "keywords": [
+            "kind",
+            "reader",
+            "Stories",
+            "Kindness",
+            "heavy",
+            "Describing"
+          ],
+          "canonicalFacts": [
+            "She gave it to her because the student felt sad and Noura is kind and generous. The student felt happy and grateful",
+            "reading and kindness make people happy"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "She gave it to her because the student felt sad and Noura is kind and generous. The student felt happy and grateful. reading and kindness make people happy."
+            ],
+            "simplified": [
+              "She gave it to her because the student felt sad and Noura is kind and generous."
+            ],
+            "qa": [
+              "س: Read and answer: Noura loves reading. Every week she borrows a book from the school library and reads it to her little brother. One day, she gave her favourite story book to a new student who felt sad. The student smiled and said, 'Thank you, you are very kind.' Why did Noura give her book to the new student? How did the student feel? — ج: She gave it to her because the student felt sad and Noura is kind and generous. The student felt happy and grateful.",
+              "س: Choose the correct answer: The main idea is: a) reading and kindness make people happy b) libraries are noisy c) books are too heavy d) stories are scary. — ج: a) reading and kindness make people happy."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: اقرأ لتستكشف — Read To Explore»، فكرة 4 «Reading: a kind reader»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english5-4-5",
+          "title": "Writing: book report",
+          "keywords": [
+            "book",
+            "report",
+            "Stories, libraries and book reports",
+            "My favourite book"
+          ],
+          "canonicalFacts": [
+            "Book: a story about a kind boy. Characters: the boy and his friends. Events: he helped an old man and shared his books. Lesson: kindness and gratitude make us happy",
+            "My favourite book is a story about a kind boy who loved reading. He borrowed books from the library every week and read them to his friends. One day, he helped an old man carry his bags and gave him a story book. The old man was grateful and smiled"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Book: a story about a kind boy. Characters: the boy and his friends. Events: he helped an old man and shared his books. Lesson: kindness and gratitude make us happy. My favourite book is a story about a kind boy who loved reading. He borrowed books from the library every week and read them to his friends. One day, he helped an old man carry his bags and gave him a story book. The old man was grateful and smiled."
+            ],
+            "simplified": [
+              "Book: a story about a kind boy."
+            ],
+            "qa": [
+              "س: Plan a book report about your favourite book. — ج: Book: a story about a kind boy. Characters: the boy and his friends. Events: he helped an old man and shared his books. Lesson: kindness and gratitude make us happy.",
+              "س: Write a book report of not less than 6 sentences about your favourite book. — ج: My favourite book is a story about a kind boy who loved reading. He borrowed books from the library every week and read them to his friends. One day, he helped an old man carry his bags and gave him a story book. The old man was grateful and smiled. I like this book because it is interesting and not too long. It teaches me kindness, generosity and the love of reading."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-5-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: اقرأ لتستكشف — Read To Explore»، فكرة 5 «Writing: book report»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 20,
+  "canonicalFactsCount": 40
+}

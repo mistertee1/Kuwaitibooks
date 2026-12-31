@@ -1,0 +1,799 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "english",
+  "subject_ar": "اللغة الإنجليزية",
+  "grade": 3,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً بسكربت extract-primary.py من مصدرنا فقط: workspace/kuwait-solved-books/memos/english-3-s1/data.json (4 فصول، 20 فكرة، 59 سؤالاً)؛ الحقائق من إجابات أسئلة كل فكرة بعد تنظيف، وإثراء كلمات مفتاحية فقط من bundle.json (terms) عند مطابقة عنوان الفكرة (0 محوراً). لا محتوى من خارج هذه الملفات.",
+  "rules": [
+    "الحقائق من إجابات مذكرتنا فقط، بأرقامها وصياغتها كما في المصدر بعد حذف HTML/SVG وبادئات الاختيار و«صح./خطأ.» وحذف التكرار؛ لا مصدر خارجي ولا اختلاق",
+    "حد أدنى 6 أحرف للحقيقة (مستوى ابتدائي مبسط قصير)؛ الفكرة بلا حقيقة صالحة تُحذف وتُعدّ في knownGaps والتقرير",
+    "variants.report فقرة مركبة من حقائق المحور نفسه، وvariants.simplified جملة قصيرة من أول حقيقة دون تغيير المعنى، وvariants.qa أزواج السؤال/الجواب الأصلية بعد تنظيف HTML فقط",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في مصدرنا فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وكل المراجع verified=false؛ لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة المذكرة النموذجية كما هي بعد تنظيف، لا نص كتاب حرفي؛ بعضها قصير أو جزء جملة لأنه إجابة سؤال امتحاني، ويحتاج مراجعة مختص قبل أي رفع عن draft",
+    "لا ادعاء اعتماد رسمي من الوزارة",
+    "حُذفت 3 فكرة لعدم وجود حقيقة صالحة (إجاباتها أقصر من 6 أحرف بعد التنظيف، كالأرقام والكلمات المفردة و«صحيحة.» المنفردة): Grammar: come and comes؛ Grammar: present simple for routines؛ Grammar: want and wants"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g3-common-english-s1-1",
+      "lesson": "1",
+      "grade": 3,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الأولى: كل شيء عن الكويت — All About Kuwait",
+      "unit": "Kuwait Towers, the Scientific Centre, museums, countries and traditions, will for future plans",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english3-1-1",
+          "title": "Vocabulary: places in Kuwait",
+          "keywords": [
+            "places",
+            "Kuwait",
+            "Kuwait Towers, Al-Shaheed Park, Souq Al-Mubarakiya",
+            "I come from Kuwait. He comes from Oman"
+          ],
+          "canonicalFacts": [
+            "aquarium",
+            "museums",
+            "tradition",
+            "Towers"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "aquarium. museums. tradition. Towers."
+            ],
+            "simplified": [
+              "aquarium."
+            ],
+            "qa": [
+              "س: Choose the correct answer: We can see sharks and sea animals at the ______. a) aquarium b) museum c) park — ج: a) aquarium.",
+              "س: Fill in the blank: There are six ______ in the Cultural Centre. (museums / towers / parks) — ج: museums.",
+              "س: Choose the correct answer: On Friday, we have a family ______ of eating together. a) guest b) tradition c) cousin — ج: b) tradition.",
+              "س: Write the word: a very tall building by the sea in Kuwait is Kuwait ______. — ج: Towers."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كل شيء عن الكويت — All About Kuwait»، فكرة 1 «Vocabulary: places in Kuwait»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-1-2",
+          "title": "Reading: the Scientific Centre",
+          "keywords": [
+            "Scientific",
+            "Centre",
+            "The Scientific Centre and the Cultural Centre"
+          ],
+          "canonicalFacts": [
+            "People can learn about the ocean",
+            "Sea animals",
+            "Yes, it is a fun place with science activities"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "People can learn about the ocean. Sea animals. Yes, it is a fun place with science activities."
+            ],
+            "simplified": [
+              "People can learn about the ocean."
+            ],
+            "qa": [
+              "س: Read: 'The Scientific Centre is a fun place in Kuwait. Visitors can watch sea animals in the aquarium and do science activities. People can learn about the ocean there.' What can people learn about at the Scientific Centre? — ج: People can learn about the ocean.",
+              "س: Read the passage again: What can visitors watch in the aquarium? — ج: Sea animals.",
+              "س: Read the passage again: Is the Scientific Centre a fun place? — ج: Yes, it is a fun place with science activities."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كل شيء عن الكويت — All About Kuwait»، فكرة 2 «Reading: the Scientific Centre»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-1-4",
+          "title": "Grammar: will for future plans",
+          "keywords": [
+            "will",
+            "future",
+            "plans",
+            "I will visit Kuwait Towers tomorrow"
+          ],
+          "canonicalFacts": [
+            "Next, I will visit Souq Al-Mubarakiya. Then, I will go to Al-Shaheed Park. Finally, I will visit Kuwait Towers"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Next, I will visit Souq Al-Mubarakiya. Then, I will go to Al-Shaheed Park. Finally, I will visit Kuwait Towers."
+            ],
+            "simplified": [
+              "Next, I will visit Souq Al-Mubarakiya."
+            ],
+            "qa": [
+              "س: Choose the correct answer: Tomorrow, we ______ visit Kuwait Towers. a) will b) visits c) visited — ج: a) will.",
+              "س: Put in order with next, then, finally: visit Souq Al-Mubarakiya / visit Kuwait Towers / go to Al-Shaheed Park. — ج: Next, I will visit Souq Al-Mubarakiya. Then, I will go to Al-Shaheed Park. Finally, I will visit Kuwait Towers."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كل شيء عن الكويت — All About Kuwait»، فكرة 4 «Grammar: will for future plans»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-1-5",
+          "title": "Writing: famous places in Kuwait",
+          "keywords": [
+            "famous",
+            "places",
+            "Kuwait",
+            "Kuwait Towers, Al-Shaheed Park, Souq Al-Mubarakiya",
+            "I come from Kuwait. He comes from Oman"
+          ],
+          "canonicalFacts": [
+            "I will visit Kuwait Towers with my family. I will see dinosaurs at the museum. I will learn about sea animals at the aquarium",
+            "My name is Hamad. I am eight years old. I come from Kuwait and my favourite food is machboos"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "I will visit Kuwait Towers with my family. I will see dinosaurs at the museum. I will learn about sea animals at the aquarium. My name is Hamad. I am eight years old. I come from Kuwait and my favourite food is machboos."
+            ],
+            "simplified": [
+              "I will visit Kuwait Towers with my family."
+            ],
+            "qa": [
+              "س: Write 3 sentences about places you will visit in Kuwait. Guide words: Kuwait Towers, museum, aquarium. — ج: I will visit Kuwait Towers with my family. I will see dinosaurs at the museum. I will learn about sea animals at the aquarium.",
+              "س: Write 3 sentences about yourself: name, age, country and favourite food. — ج: My name is Hamad. I am eight years old. I come from Kuwait and my favourite food is machboos."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: كل شيء عن الكويت — All About Kuwait»، فكرة 5 «Writing: famous places in Kuwait»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g3-common-english-s1-2",
+      "lesson": "2",
+      "grade": 3,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثانية: يومي — My Day",
+      "unit": "Daily routines and times, present simple, past simple diary, writing about my day",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english3-2-1",
+          "title": "Vocabulary: my day and time",
+          "keywords": [
+            "day",
+            "time",
+            "Always, usually, every day"
+          ],
+          "canonicalFacts": [
+            "sunrise",
+            "friendly",
+            "uniform"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "sunrise. friendly. uniform."
+            ],
+            "simplified": [
+              "sunrise."
+            ],
+            "qa": [
+              "س: Choose the correct answer: I wake up at half past ______. a) six b) breakfast c) school — ج: a) six.",
+              "س: Fill in the blank: The sun comes up at ______. (sunrise / night / lunch) — ج: sunrise.",
+              "س: Choose the correct answer: She is ______. She always smiles in class. a) friendly b) heavy c) fizzy — ج: a) friendly.",
+              "س: Write the word: I put on my school ______ every morning. — ج: uniform."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: يومي — My Day»، فكرة 1 «Vocabulary: my day and time»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-2-2",
+          "title": "Reading: Noura's day",
+          "keywords": [
+            "Noura's",
+            "day",
+            "Always, usually, every day"
+          ],
+          "canonicalFacts": [
+            "She goes to school by car with her Mum",
+            "At half past six",
+            "She does her homework and reads the Quran"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "She goes to school by car with her Mum. At half past six. She does her homework and reads the Quran."
+            ],
+            "simplified": [
+              "She goes to school by car with her Mum."
+            ],
+            "qa": [
+              "س: Read: 'Noura wakes up at half past six. She prays, brushes her teeth and eats breakfast. She goes to school by car with her Mum. In the evening she does her homework and reads the Quran.' How does Noura go to school? — ج: She goes to school by car with her Mum.",
+              "س: Read the passage again: What time does Noura wake up? — ج: At half past six.",
+              "س: Read the passage again: What does Noura do in the evening? — ج: She does her homework and reads the Quran."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: يومي — My Day»، فكرة 2 «Reading: Noura's day»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-2-4",
+          "title": "Grammar: past simple",
+          "keywords": [
+            "past",
+            "simple",
+            "At six o'clock, at half past six"
+          ],
+          "canonicalFacts": [
+            "washed"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "washed."
+            ],
+            "simplified": [
+              "washed."
+            ],
+            "qa": [
+              "س: Choose the correct answer: Yesterday, Fatma ______ to school. a) go b) goes c) went — ج: c) went.",
+              "س: Choose the correct answer: Last Thursday, Rashed ______ his grandmother. a) saw b) see c) sees — ج: a) saw.",
+              "س: Correct the verb: She (wash) her hands before lunch yesterday. — ج: washed."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: يومي — My Day»، فكرة 4 «Grammar: past simple»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-2-5",
+          "title": "Writing: my day",
+          "keywords": [
+            "day",
+            "Always, usually, every day"
+          ],
+          "canonicalFacts": [
+            "I wake up at six o'clock. I eat breakfast and go to school. I do my homework in the evening",
+            "Yesterday I went to the park with my family. I saw trees and children. I rode my bike happily"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "I wake up at six o'clock. I eat breakfast and go to school. I do my homework in the evening. Yesterday I went to the park with my family. I saw trees and children. I rode my bike happily."
+            ],
+            "simplified": [
+              "I wake up at six o'clock."
+            ],
+            "qa": [
+              "س: Write 3 sentences about your day. Guide words: wake up, breakfast, school, homework. — ج: I wake up at six o'clock. I eat breakfast and go to school. I do my homework in the evening.",
+              "س: Write 3 sentences about yesterday. Guide words: went, saw, rode. — ج: Yesterday I went to the park with my family. I saw trees and children. I rode my bike happily."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: يومي — My Day»، فكرة 5 «Writing: my day»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g3-common-english-s1-3",
+      "lesson": "3",
+      "grade": 3,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثالثة: أسلوب حياتي الصحي — My Healthy Lifestyle",
+      "unit": "Healthy and unhealthy food, imperatives for advice, there is / there are, writing about healthy habits",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english3-3-1",
+          "title": "Vocabulary: healthy food",
+          "keywords": [
+            "healthy",
+            "food",
+            "Don't eat fast food. Don't play in the street",
+            "Eat healthy food and play sports"
+          ],
+          "canonicalFacts": [
+            "healthy",
+            "stomach"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "healthy. stomach."
+            ],
+            "simplified": [
+              "healthy."
+            ],
+            "qa": [
+              "س: Choose the correct answer: Grilled chicken and salad are ______ food. a) healthy b) fizzy c) heavy — ج: a) healthy.",
+              "س: Fill in the blank: Drink ______ every day. It is good for your body. (water / fizzy drinks / sweets) — ج: water.",
+              "س: Choose the correct answer: My ______ hurts. I need medicine. a) stomach b) plate c) meal — ج: a) stomach.",
+              "س: Write the word: the food we eat at lunch or dinner is a ______. — ج: meal."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: أسلوب حياتي الصحي — My Healthy Lifestyle»، فكرة 1 «Vocabulary: healthy food»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-3-2",
+          "title": "Reading: Saleh's lifestyle",
+          "keywords": [
+            "Saleh's",
+            "lifestyle",
+            "Grilled",
+            "Water",
+            "Study",
+            "Don't"
+          ],
+          "canonicalFacts": [
+            "Fish and salad",
+            "He goes to the sports club",
+            "Because he eats healthy food, exercises in the fresh air and sleeps early"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Fish and salad. He goes to the sports club. Because he eats healthy food, exercises in the fresh air and sleeps early."
+            ],
+            "simplified": [
+              "Fish and salad."
+            ],
+            "qa": [
+              "س: Read: 'Saleh eats healthy food every day. He eats fish and salad for lunch and drinks water. He goes to the sports club every week and exercises in the fresh air. He sleeps early at night.' What does Saleh eat for lunch? — ج: Fish and salad.",
+              "س: Read the passage again: Where does Saleh go every week? — ج: He goes to the sports club.",
+              "س: Read the passage again: Why is Saleh healthy? — ج: Because he eats healthy food, exercises in the fresh air and sleeps early."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: أسلوب حياتي الصحي — My Healthy Lifestyle»، فكرة 2 «Reading: Saleh's lifestyle»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-3-3",
+          "title": "Grammar: imperatives",
+          "keywords": [
+            "imperatives",
+            "Grilled",
+            "Water",
+            "Study",
+            "Don't",
+            "There"
+          ],
+          "canonicalFacts": [
+            "Play football in the park. Don't play in the street"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Play football in the park. Don't play in the street."
+            ],
+            "simplified": [
+              "Play football in the park."
+            ],
+            "qa": [
+              "س: Choose the correct answer: ______ your teeth every morning. a) Brush b) Brushes c) Brushing — ج: a) Brush.",
+              "س: Choose the correct answer: ______ eat fast food every day. a) Don't b) Doesn't c) Isn't — ج: a) Don't.",
+              "س: Give advice: play / park / street. Write two sentences. — ج: Play football in the park. Don't play in the street."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: أسلوب حياتي الصحي — My Healthy Lifestyle»، فكرة 3 «Grammar: imperatives»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-3-4",
+          "title": "Grammar: there is and there are",
+          "keywords": [
+            "there",
+            "There is a plate on the table",
+            "There are apples in the basket"
+          ],
+          "canonicalFacts": [
+            "There is",
+            "There are",
+            "No, there aren't any fizzy drinks in our healthy meal"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "There is. There are. No, there aren't any fizzy drinks in our healthy meal."
+            ],
+            "simplified": [
+              "There is."
+            ],
+            "qa": [
+              "س: Choose the correct answer: ______ a plate on the table. a) There is b) There are c) They is — ج: a) There is.",
+              "س: Choose the correct answer: ______ apples in the basket. a) There is b) There are c) It are — ج: b) There are.",
+              "س: Answer: Are there any fizzy drinks in our healthy meal? — ج: No, there aren't any fizzy drinks in our healthy meal."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: أسلوب حياتي الصحي — My Healthy Lifestyle»، فكرة 4 «Grammar: there is and there are»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-3-5",
+          "title": "Writing: healthy habits",
+          "keywords": [
+            "healthy",
+            "habits",
+            "Eat healthy food and play sports"
+          ],
+          "canonicalFacts": [
+            "Our healthy meal has grilled meat, green salad and bread. We drink water and orange juice. It is yummy and healthy",
+            "I eat healthy food and play sports every day. I drink water and sleep early at night. Healthy habits make my body strong"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Our healthy meal has grilled meat, green salad and bread. We drink water and orange juice. It is yummy and healthy. I eat healthy food and play sports every day. I drink water and sleep early at night. Healthy habits make my body strong."
+            ],
+            "simplified": [
+              "Our healthy meal has grilled meat, green salad and bread."
+            ],
+            "qa": [
+              "س: Write 3 sentences about a healthy meal. Guide words: grilled meat, salad, bread, water. — ج: Our healthy meal has grilled meat, green salad and bread. We drink water and orange juice. It is yummy and healthy.",
+              "س: Write 3 sentences about your healthy lifestyle. — ج: I eat healthy food and play sports every day. I drink water and sleep early at night. Healthy habits make my body strong."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: أسلوب حياتي الصحي — My Healthy Lifestyle»، فكرة 5 «Writing: healthy habits»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g3-common-english-s1-4",
+      "lesson": "4",
+      "grade": 3,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الرابعة: وظيفتي في المستقبل — My Future Job",
+      "unit": "Jobs in my family, want to be, brave firemen, past simple, writing about my dream job",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english3-4-1",
+          "title": "Vocabulary: jobs",
+          "keywords": [
+            "jobs",
+            "Write sentences about jobs"
+          ],
+          "canonicalFacts": [
+            "doctor",
+            "helmet"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "doctor. helmet."
+            ],
+            "simplified": [
+              "doctor."
+            ],
+            "qa": [
+              "س: Choose the correct answer: A ______ helps sick people in the hospital. a) doctor b) baker c) chef — ج: a) doctor.",
+              "س: Fill in the blank: The ______ flies a plane. (pilot / nurse / policeman) — ج: pilot.",
+              "س: Choose the correct answer: Firemen wear a ______ to keep their heads safe. a) helmet b) uniform c) hose — ج: a) helmet.",
+              "س: Write the word: a man who makes bread is a ______. — ج: baker."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: وظيفتي في المستقبل — My Future Job»، فكرة 1 «Vocabulary: jobs»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-4-2",
+          "title": "Reading: a fire station trip",
+          "keywords": [
+            "fire",
+            "station",
+            "trip",
+            "A trip to the fire station"
+          ],
+          "canonicalFacts": [
+            "Helmets, heavy boots and special uniforms",
+            "Because they save people",
+            "A fire engine and a long hose"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Helmets, heavy boots and special uniforms. Because they save people. A fire engine and a long hose."
+            ],
+            "simplified": [
+              "Helmets, heavy boots and special uniforms."
+            ],
+            "qa": [
+              "س: Read: 'Hamad and his class visited the fire station. The firemen wore helmets, heavy boots and special uniforms. They showed the children a fire engine and a long hose. Firemen are brave because they save people.' What did the firemen wear? — ج: Helmets, heavy boots and special uniforms.",
+              "س: Read the passage again: Why are firemen brave? — ج: Because they save people.",
+              "س: Read the passage again: What did the children see at the fire station? — ج: A fire engine and a long hose."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: وظيفتي في المستقبل — My Future Job»، فكرة 2 «Reading: a fire station trip»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-4-4",
+          "title": "Grammar: past simple verbs",
+          "keywords": [
+            "past",
+            "simple",
+            "verbs",
+            "Teacher",
+            "designs",
+            "want"
+          ],
+          "canonicalFacts": [
+            "bought",
+            "called"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "bought. called."
+            ],
+            "simplified": [
+              "bought."
+            ],
+            "qa": [
+              "س: Correct the verb: The firemen (save) the children yesterday. — ج: saved.",
+              "س: Choose the correct answer: Mum ______ a new dress last week. a) buys b) bought c) buy — ج: b) bought.",
+              "س: Correct the verb: He (call) an ambulance quickly. — ج: called."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: وظيفتي في المستقبل — My Future Job»، فكرة 4 «Grammar: past simple verbs»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english3-4-5",
+          "title": "Writing: my dream job",
+          "keywords": [
+            "dream",
+            "job",
+            "My dream job project"
+          ],
+          "canonicalFacts": [
+            "When I grow up, I want to be a doctor. I will study hard at school. I want to help sick people feel better",
+            "My father is a teacher and my mother is a nurse. My uncle is an engineer. He designs beautiful houses"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "When I grow up, I want to be a doctor. I will study hard at school. I want to help sick people feel better. My father is a teacher and my mother is a nurse. My uncle is an engineer. He designs beautiful houses."
+            ],
+            "simplified": [
+              "When I grow up, I want to be a doctor."
+            ],
+            "qa": [
+              "س: Write 3 sentences about your dream job. Guide words: grow up, doctor, help people. — ج: When I grow up, I want to be a doctor. I will study hard at school. I want to help sick people feel better.",
+              "س: Write 3 sentences about jobs in your family. — ج: My father is a teacher and my mother is a nurse. My uncle is an engineer. He designs beautiful houses."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-3-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: وظيفتي في المستقبل — My Future Job»، فكرة 5 «Writing: my dream job»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 17,
+  "canonicalFactsCount": 39
+}

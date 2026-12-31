@@ -1,0 +1,1093 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "english",
+  "subject_ar": "اللغة الإنجليزية",
+  "grade": 2,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً بسكربت extract-primary.py من مصدرنا فقط: workspace/kuwait-solved-books/memos/english-2-s1/data.json (4 فصول، 24 فكرة، 48 سؤالاً)؛ الحقائق من إجابات أسئلة كل فكرة بعد تنظيف، وإثراء كلمات مفتاحية فقط من bundle.json (terms) عند مطابقة عنوان الفكرة (1 محوراً). لا محتوى من خارج هذه الملفات.",
+  "rules": [
+    "الحقائق من إجابات مذكرتنا فقط، بأرقامها وصياغتها كما في المصدر بعد حذف HTML/SVG وبادئات الاختيار و«صح./خطأ.» وحذف التكرار؛ لا مصدر خارجي ولا اختلاق",
+    "حد أدنى 6 أحرف للحقيقة (مستوى ابتدائي مبسط قصير)؛ الفكرة بلا حقيقة صالحة تُحذف وتُعدّ في knownGaps والتقرير",
+    "variants.report فقرة مركبة من حقائق المحور نفسه، وvariants.simplified جملة قصيرة من أول حقيقة دون تغيير المعنى، وvariants.qa أزواج السؤال/الجواب الأصلية بعد تنظيف HTML فقط",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في مصدرنا فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وكل المراجع verified=false؛ لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة المذكرة النموذجية كما هي بعد تنظيف، لا نص كتاب حرفي؛ بعضها قصير أو جزء جملة لأنه إجابة سؤال امتحاني، ويحتاج مراجعة مختص قبل أي رفع عن draft",
+    "لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g2-common-english-s1-1",
+      "lesson": "1",
+      "grade": 2,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الأولى: يومي المدرسي — My School Day",
+      "unit": "Daily routines and times, this / that / these / those, school rooms and subjects, sh and br / bl sounds",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english2-1-1",
+          "title": "My morning routine",
+          "keywords": [
+            "morning",
+            "routine",
+            "wash",
+            "o'clock",
+            "Monday",
+            "goes"
+          ],
+          "canonicalFacts": [
+            "wash — breakfast",
+            "First ✓, second ✗ (Noura goes to bed at night)"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "wash — breakfast. First ✓, second ✗ (Noura goes to bed at night)."
+            ],
+            "simplified": [
+              "wash — breakfast."
+            ],
+            "qa": [
+              "س: Fill in the blanks: I get up, ........ my face and eat ........ in the morning. (wash — breakfast — sleep) — ج: wash — breakfast.",
+              "س: Read and tick (✓) or cross (✗): Reem brushes her hair at seven o'clock in the morning. Noura goes to bed in the morning. — ج: First ✓, second ✗ (Noura goes to bed at night)."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: يومي المدرسي — My School Day»، فكرة 1 «My morning routine»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-1-2",
+          "title": "Days and routines",
+          "keywords": [
+            "Days",
+            "routines",
+            "wash",
+            "o'clock",
+            "Monday",
+            "goes"
+          ],
+          "canonicalFacts": [
+            "Sunday"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Sunday."
+            ],
+            "simplified": [
+              "Sunday."
+            ],
+            "qa": [
+              "س: Choose the correct answer: Noura ........ to school early. a) go b) goes c) going — ج: b) goes.",
+              "س: Fill in the blank: I read a book on ........ (Sunday — breakfast — teeth) — ج: Sunday."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: يومي المدرسي — My School Day»، فكرة 2 «Days and routines»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-1-3",
+          "title": "This, that, these, those",
+          "keywords": [
+            "This",
+            "that",
+            "these",
+            "those",
+            "this / that, these / those"
+          ],
+          "canonicalFacts": [
+            "These are shoes. Those are bags"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "These are shoes. Those are bags."
+            ],
+            "simplified": [
+              "These are shoes."
+            ],
+            "qa": [
+              "س: Choose the correct answer: ........ is my book. (near) a) This b) Those c) They — ج: a) This.",
+              "س: Complete: These are ........ . Those are ........ . (shoes — bags) — ج: These are shoes. Those are bags."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: يومي المدرسي — My School Day»، فكرة 3 «This, that, these, those»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-1-4",
+          "title": "School rooms and subjects",
+          "keywords": [
+            "School",
+            "rooms",
+            "subjects",
+            "wash",
+            "o'clock",
+            "Monday"
+          ],
+          "canonicalFacts": [
+            "library — art room",
+            "Maths and art. Maths is on Monday"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "library — art room. Maths and art. Maths is on Monday."
+            ],
+            "simplified": [
+              "library — art room."
+            ],
+            "qa": [
+              "س: Fill in the blanks: We read books in the ........ and paint in the ........ (library — art room — kitchen) — ج: library — art room.",
+              "س: Read and answer: Sara likes maths and art. Maths is on Monday. What is Sara's favourite subject? When is maths? — ج: Maths and art. Maths is on Monday."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: يومي المدرسي — My School Day»، فكرة 4 «School rooms and subjects»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-1-5",
+          "title": "Sounds: sh, br, bl",
+          "keywords": [
+            "Sounds",
+            "sh",
+            "br",
+            "bl",
+            "wash",
+            "o'clock"
+          ],
+          "canonicalFacts": [
+            "sh: fish, shoes. bl: blue, block. br: brush, brown",
+            "fish — shoes — blue — brush"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "sh: fish, shoes. bl: blue, block. br: brush, brown. fish — shoes — blue — brush."
+            ],
+            "simplified": [
+              "sh: fish, shoes."
+            ],
+            "qa": [
+              "س: Group the words: fish, blue, brush, shoes, block, brown. — ج: sh: fish, shoes. bl: blue, block. br: brush, brown.",
+              "س: Complete the missing letters: fi__ — __oes — bl__e — br__sh — ج: fish — shoes — blue — brush."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: يومي المدرسي — My School Day»، فكرة 5 «Sounds: sh, br, bl»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-1-6",
+          "title": "Writing about my day",
+          "keywords": [
+            "about",
+            "day",
+            "wash",
+            "o'clock",
+            "Monday",
+            "goes"
+          ],
+          "canonicalFacts": [
+            "I go to bed at seven o'clock",
+            "I get up at six o'clock. I eat breakfast and go to school"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "I go to bed at seven o'clock. I get up at six o'clock. I eat breakfast and go to school."
+            ],
+            "simplified": [
+              "I go to bed at seven o'clock."
+            ],
+            "qa": [
+              "س: Reorder the words: bed / I / seven / go / at / to / o'clock. — ج: I go to bed at seven o'clock.",
+              "س: Write two sentences about your morning. Use: get up — breakfast — school. — ج: I get up at six o'clock. I eat breakfast and go to school."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 1 «الوحدة الأولى: يومي المدرسي — My School Day»، فكرة 6 «Writing about my day»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g2-common-english-s1-2",
+      "lesson": "2",
+      "grade": 2,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثانية: بيتي — My Home",
+      "unit": "Rooms of the house, Can I ... please?, past simple went / visited / found, oy and ou sounds, numbers 40 and 50",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english2-2-1",
+          "title": "Rooms in my home",
+          "keywords": [
+            "Rooms",
+            "home",
+            "kitchen",
+            "dining",
+            "play",
+            "can't"
+          ],
+          "canonicalFacts": [
+            "kitchen — bedroom",
+            "First ✓. Second ✗ (the basket is in the bedroom)"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "kitchen — bedroom. First ✓. Second ✗ (the basket is in the bedroom)."
+            ],
+            "simplified": [
+              "kitchen — bedroom."
+            ],
+            "qa": [
+              "س: Fill in the blanks: We cook in the ........ and sleep in the ........ (kitchen — bedroom — garden) — ج: kitchen — bedroom.",
+              "س: Read and tick (✓) or cross (✗): The trousers are in the basket. The basket is in the garden. — ج: First ✓. Second ✗ (the basket is in the bedroom)."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: بيتي — My Home»، فكرة 1 «Rooms in my home»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-2-2",
+          "title": "Can I ... please?",
+          "keywords": [
+            "Can",
+            "please",
+            "Can I ... please?",
+            "Can I play outside, please?",
+            "Yes, you can. / No, you can't."
+          ],
+          "canonicalFacts": [
+            "Can I watch TV, please?"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Can I watch TV, please?."
+            ],
+            "simplified": [
+              "Can I watch TV, please?."
+            ],
+            "qa": [
+              "س: Choose the correct answer: ........ I play outside, please? a) Can b) Is c) Are — ج: a) Can.",
+              "س: What do you say to ask your mother to watch TV? — ج: Can I watch TV, please?"
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: بيتي — My Home»، فكرة 2 «Can I ... please?»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-2-3",
+          "title": "Past simple: last week",
+          "keywords": [
+            "Past",
+            "simple",
+            "last",
+            "week",
+            "Last week, I went to the park"
+          ],
+          "canonicalFacts": [
+            "He visited his friend's house. He found a toy"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "He visited his friend's house. He found a toy."
+            ],
+            "simplified": [
+              "He visited his friend's house."
+            ],
+            "qa": [
+              "س: Choose the correct answer: Last week, I ........ to the park. a) go b) went c) goes — ج: b) went.",
+              "س: Read and answer: Ali visited his friend's house. He found a toy in the garden. Where did Ali go? What did he find? — ج: He visited his friend's house. He found a toy."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: بيتي — My Home»، فكرة 3 «Past simple: last week»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-2-4",
+          "title": "Sounds: oy and ou",
+          "keywords": [
+            "Sounds",
+            "oy",
+            "ou",
+            "oy: boy, toy, enjoy — ou: house, cloud"
+          ],
+          "canonicalFacts": [
+            "oy: boy, toy, enjoy. ou: house, cloud, shout",
+            "boy — house — toy — cloud"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "oy: boy, toy, enjoy. ou: house, cloud, shout. boy — house — toy — cloud."
+            ],
+            "simplified": [
+              "oy: boy, toy, enjoy."
+            ],
+            "qa": [
+              "س: Group the words: boy, house, toy, cloud, enjoy, shout. — ج: oy: boy, toy, enjoy. ou: house, cloud, shout.",
+              "س: Complete the missing letters: b__ — h__se — t__ — cl__d — ج: boy — house — toy — cloud."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: بيتي — My Home»، فكرة 4 «Sounds: oy and ou»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-2-5",
+          "title": "Numbers and writing",
+          "keywords": [
+            "Numbers",
+            "kitchen",
+            "dining",
+            "play",
+            "can't",
+            "went"
+          ],
+          "canonicalFacts": [
+            "44, 46, 50",
+            "Where are my toys?"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "44, 46, 50. Where are my toys?."
+            ],
+            "simplified": [
+              "44, 46, 50."
+            ],
+            "qa": [
+              "س: Count in twos and write: 40, 42, ........, ........, 48, ........ — ج: 44, 46, 50.",
+              "س: Reorder the words: toys / are / my / Where / ? — ج: Where are my toys?"
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: بيتي — My Home»، فكرة 5 «Numbers and writing»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-2-6",
+          "title": "Writing about my home",
+          "keywords": [
+            "about",
+            "home",
+            "kitchen",
+            "dining",
+            "play",
+            "can't"
+          ],
+          "canonicalFacts": [
+            "My home has got a kitchen and two bedrooms. I play in the garden",
+            "Where is the bakery?"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "My home has got a kitchen and two bedrooms. I play in the garden. Where is the bakery?."
+            ],
+            "simplified": [
+              "My home has got a kitchen and two bedrooms."
+            ],
+            "qa": [
+              "س: Write two sentences about your home. Use: kitchen — bedroom — garden. — ج: My home has got a kitchen and two bedrooms. I play in the garden.",
+              "س: Punctuate the sentence: where is the bakery — ج: Where is the bakery?"
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 2 «الوحدة الثانية: بيتي — My Home»، فكرة 6 «Writing about my home»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g2-common-english-s1-3",
+      "lesson": "3",
+      "grade": 2,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الثالثة: كل شيء عن الحيوانات — All About Animals",
+      "unit": "Farm and zoo animals, likes + -ing, has got, ar / or / ir sounds, dangerous animals",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english2-3-1",
+          "title": "Farm animals",
+          "keywords": [
+            "Farm",
+            "animals",
+            "goat",
+            "Cows",
+            "rabbit",
+            "ducks"
+          ],
+          "canonicalFacts": [
+            "goats — honey",
+            "First ✓, second ✗ (sheep eat grass)"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "goats — honey. First ✓, second ✗ (sheep eat grass)."
+            ],
+            "simplified": [
+              "goats — honey."
+            ],
+            "qa": [
+              "س: Fill in the blanks: Cows and ........ give us milk. Bees make ........ (goats — honey — milk) — ج: goats — honey.",
+              "س: Read and tick (✓) or cross (✗): Rabbits eat carrots. Sheep eat fish. — ج: First ✓, second ✗ (sheep eat grass)."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: كل شيء عن الحيوانات — All About Animals»، فكرة 1 «Farm animals»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-3-2",
+          "title": "What animals like",
+          "keywords": [
+            "animals",
+            "like",
+            "The ducks like swimming"
+          ],
+          "canonicalFacts": [
+            "jumping",
+            "flying — swimming"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "jumping. flying — swimming."
+            ],
+            "simplified": [
+              "jumping."
+            ],
+            "qa": [
+              "س: Choose the correct answer: The rabbit likes ........ . a) jump b) jumping c) jumps — ج: b) jumping.",
+              "س: Complete: The parrot likes ........ . The ducks like ........ . (flying — swimming) — ج: flying — swimming."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: كل شيء عن الحيوانات — All About Animals»، فكرة 2 «What animals like»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-3-3",
+          "title": "Zoo animals and has got",
+          "keywords": [
+            "Zoo",
+            "animals",
+            "has",
+            "got",
+            "goat",
+            "Cows"
+          ],
+          "canonicalFacts": [
+            "neck — spots",
+            "No, it is big. It has got a long trunk and big ears"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "neck — spots. No, it is big. It has got a long trunk and big ears."
+            ],
+            "simplified": [
+              "neck — spots."
+            ],
+            "qa": [
+              "س: Fill in the blanks: The giraffe has got a long ........ and ........ on its body. (neck — spots — feathers) — ج: neck — spots.",
+              "س: Read and answer: The elephant is big and grey. It has got a long trunk and big ears. Is the elephant small? What has it got? — ج: No, it is big. It has got a long trunk and big ears."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: كل شيء عن الحيوانات — All About Animals»، فكرة 3 «Zoo animals and has got»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-3-4",
+          "title": "Dangerous and kind animals",
+          "keywords": [
+            "Dangerous",
+            "kind",
+            "animals",
+            "goat",
+            "Cows",
+            "rabbit"
+          ],
+          "canonicalFacts": [
+            "dangerous"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "dangerous."
+            ],
+            "simplified": [
+              "dangerous."
+            ],
+            "qa": [
+              "س: Choose the correct answer: The crocodile is a ........ animal. a) dangerous b) pink c) small — ج: a) dangerous.",
+              "س: Choose the correct answer: Elephants ........ got long trunks. a) has b) have c) is — ج: b) have."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: كل شيء عن الحيوانات — All About Animals»، فكرة 4 «Dangerous and kind animals»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-3-5",
+          "title": "Sounds: ar, or, ir",
+          "keywords": [
+            "Sounds",
+            "ar",
+            "or",
+            "ir",
+            "ar: car, park — or: fork, corn",
+            "ir: girl, bird, shirt"
+          ],
+          "canonicalFacts": [
+            "ar: car, park. or: fork, corn. ir: girl, bird",
+            "star — corn — bird — shirt"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "ar: car, park. or: fork, corn. ir: girl, bird. star — corn — bird — shirt."
+            ],
+            "simplified": [
+              "ar: car, park."
+            ],
+            "qa": [
+              "س: Group the words: car, fork, girl, park, corn, bird. — ج: ar: car, park. or: fork, corn. ir: girl, bird.",
+              "س: Complete the missing letters: st__ — c__n — b__d — sh__t — ج: star — corn — bird — shirt."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: كل شيء عن الحيوانات — All About Animals»، فكرة 5 «Sounds: ar, or, ir»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-3-6",
+          "title": "Writing about animals",
+          "keywords": [
+            "about",
+            "animals",
+            "goat",
+            "Cows",
+            "rabbit",
+            "ducks"
+          ],
+          "canonicalFacts": [
+            "Monkeys eat bananas",
+            "My favourite animal is the rabbit. It is small and white. It likes jumping and eating carrots"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Monkeys eat bananas. My favourite animal is the rabbit. It is small and white. It likes jumping and eating carrots."
+            ],
+            "simplified": [
+              "Monkeys eat bananas."
+            ],
+            "qa": [
+              "س: Reorder the words: bananas / Monkeys / eat / . — ج: Monkeys eat bananas.",
+              "س: Write two sentences about your favourite animal. Use: It is — It has got — It likes. — ج: My favourite animal is the rabbit. It is small and white. It likes jumping and eating carrots."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 3 «الوحدة الثالثة: كل شيء عن الحيوانات — All About Animals»، فكرة 6 «Writing about animals»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g2-common-english-s1-4",
+      "lesson": "4",
+      "grade": 2,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الوحدة الرابعة: أحب الرياضة — I Like Sports",
+      "unit": "Sports and days, can / can't, enjoy + -ing, ay and th sounds, numbers 60 to 100, a football match",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english2-4-1",
+          "title": "Sports I like",
+          "keywords": [
+            "Sports",
+            "like",
+            "football",
+            "favourite",
+            "play",
+            "They"
+          ],
+          "canonicalFacts": [
+            "football — swimming",
+            "First ✓, second ✗"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "football — swimming. First ✓, second ✗."
+            ],
+            "simplified": [
+              "football — swimming."
+            ],
+            "qa": [
+              "س: Fill in the blanks: I like ........ and ........ . (football — swimming — homework) — ج: football — swimming.",
+              "س: Read and tick (✓) or cross (✗): They enjoy skipping and reading. They enjoy painting. — ج: First ✓, second ✗."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: أحب الرياضة — I Like Sports»، فكرة 1 «Sports I like»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-4-2",
+          "title": "Can and can't",
+          "keywords": [
+            "Can",
+            "can't",
+            "I can play basketball on Monday"
+          ],
+          "canonicalFacts": [
+            "Can I play football, please?"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Can I play football, please?."
+            ],
+            "simplified": [
+              "Can I play football, please?."
+            ],
+            "qa": [
+              "س: Choose the correct answer: I ........ play football at the club. a) can b) is c) are — ج: a) can.",
+              "س: What do you say to ask to play football? — ج: Can I play football, please?"
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: أحب الرياضة — I Like Sports»، فكرة 2 «Can and can't»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-4-3",
+          "title": "Days and sports",
+          "keywords": [
+            "Days",
+            "sports",
+            "football",
+            "favourite",
+            "play",
+            "They"
+          ],
+          "canonicalFacts": [
+            "Sunday — Monday",
+            "He kicks the ball. His team wins a golden cup"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Sunday — Monday. He kicks the ball. His team wins a golden cup."
+            ],
+            "simplified": [
+              "Sunday — Monday."
+            ],
+            "qa": [
+              "س: Fill in the blanks: On ........ I can ice-skate. On ........ I can play basketball. (Sunday — Monday — breakfast) — ج: Sunday — Monday.",
+              "س: Read and answer: Fahad kicks the ball. His team wins a golden cup. Fahad is happy. What does Fahad kick? What does his team win? — ج: He kicks the ball. His team wins a golden cup."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: أحب الرياضة — I Like Sports»، فكرة 3 «Days and sports»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-4-4",
+          "title": "Enjoy and likes",
+          "keywords": [
+            "Enjoy",
+            "likes",
+            "They enjoy skipping and reading"
+          ],
+          "canonicalFacts": [
+            "painting"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "painting."
+            ],
+            "simplified": [
+              "painting."
+            ],
+            "qa": [
+              "س: Choose the correct answer: He likes ........ small shells. a) paint b) painting c) paints — ج: b) painting.",
+              "س: Complete: She ........ healthy food every day. (eat — eats — eating) — ج: eats."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: أحب الرياضة — I Like Sports»، فكرة 4 «Enjoy and likes»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-4-5",
+          "title": "Sounds: ay and th",
+          "keywords": [
+            "Sounds",
+            "ay",
+            "th",
+            "ay: play, day, pray — th: mother, brother"
+          ],
+          "canonicalFacts": [
+            "ay: play, day, pray, clay. th: mother, brother",
+            "play — day — mother — brother"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "ay: play, day, pray, clay. th: mother, brother. play — day — mother — brother."
+            ],
+            "simplified": [
+              "ay: play, day, pray, clay."
+            ],
+            "qa": [
+              "س: Group the words: play, mother, day, brother, pray, clay. — ج: ay: play, day, pray, clay. th: mother, brother.",
+              "س: Complete the missing letters: pl__ — d__ — mo__er — bro__er — ج: play — day — mother — brother."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: أحب الرياضة — I Like Sports»، فكرة 5 «Sounds: ay and th»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english2-4-6",
+          "title": "Numbers and writing",
+          "keywords": [
+            "Numbers",
+            "football",
+            "favourite",
+            "play",
+            "They",
+            "team"
+          ],
+          "canonicalFacts": [
+            "sixty — eighty — one hundred",
+            "I like football. I can play football with my friends at the club"
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "sixty — eighty — one hundred. I like football. I can play football with my friends at the club."
+            ],
+            "simplified": [
+              "sixty — eighty — one hundred."
+            ],
+            "qa": [
+              "س: Write the numbers: 60 = ........, 80 = ........, 100 = ........ (sixty — eighty — one hundred) — ج: sixty — eighty — one hundred.",
+              "س: Write two sentences about your favourite sport. Use: I like — I can — with my friends. — ج: I like football. I can play football with my friends at the club."
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-2-s1/data.json",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "من ملخصنا (data.json): الفصل 4 «الوحدة الرابعة: أحب الرياضة — I Like Sports»، فكرة 6 «Numbers and writing»؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة ولم تُخمن"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 24,
+  "canonicalFactsCount": 41
+}

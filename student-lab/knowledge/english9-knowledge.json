@@ -1,0 +1,1245 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-31",
+  "subject": "english",
+  "subject_ar": "اللغة الإنجليزية",
+  "grade": 9,
+  "track": "common",
+  "semester": 1,
+  "academicYear": "2026-2027",
+  "provenance": "مستخرج آلياً من ملخصنا: workspace/kuwait-solved-books/memos/english-9-s1/data.json (4 فصول، 25 فكرة، 64 سؤالاً بإجاباته)؛ كل فصل درس وكل فكرة محور وحقائقها من إجابات أسئلتها بعد التنظيف. لا مصدر خارجي.",
+  "rules": [
+    "الحقائق بصياغة إجابات ملخصنا كما هي دون تبسيط مخل؛ لا مصدر خارجي ولا اختلاق",
+    "أرقام صفحات الكتاب المطبوعة غير موجودة في المصدر فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "كل المحاور draft وverified=false: الاستخراج آلي من ملخصنا ولم تُجرَ مطابقة للكتاب صفحة بصفحة",
+    "لا ادعاء اعتماد رسمي من الوزارة"
+  ],
+  "knownGaps": [
+    "أرقام صفحات الكتاب المطبوعة غير مسجلة في data.json فتُركت bookPrintedPages فارغة ولم تُخمن",
+    "الحقائق من إجابات أسئلة ملخصنا كما هي؛ بعضها حلول أمثلة أو إجابات نموذجية لا قواعد عامة، وتحتاج مراجعة مختص قبل أي رفع عن draft",
+    "فقرات variants.report مركبة آلياً من حقائق المحور بترتيبها دون إضافة خارجية؛ تحتاج تنقيح أسلوب قبل العرض النهائي",
+    "bundle.quick لم يُستخدم: أجسامه في حزم عدة تجميع لإجابات الأفكار أو شظايا لا تطابق فكرتها؛ الإثراء من terms المطابقة فقط",
+    "2 إجابة حُذفت من الحقائق لقصرها عن 12 حرفاً أو خلوها من حروف (بقيت في variants.qa كما هي منظفة)"
+  ],
+  "lessons": [
+    {
+      "lessonId": "kw-g9-common-english-s1-1",
+      "lesson": "1",
+      "grade": 9,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الأولى: الكتابة — Paper One: Writing",
+      "unit": "مخطط وتقرير من فقرتين لا يقل عن ١٢ جملة",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english9-1-1",
+          "title": "مخطط التقرير وهيكله — Report Plan",
+          "keywords": [
+            "مخطط التقرير وهيكله",
+            "Report Plan"
+          ],
+          "canonicalFacts": [
+            "Paragraph 1: Online risks — fake messages, scams and sharing personal information. Paragraph 2: Safety tips — strong passwords, cautious clicking and telling an adult about strange messages.",
+            "Paragraph 1: Healthy food gives our bodies energy and protects us from illness. Paragraph 2: We can make smart choices by reading labels and eating homemade food."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Paragraph 1: Online risks — fake messages, scams and sharing personal information. Paragraph 2: Safety tips — strong passwords, cautious clicking and telling an adult about strange messages. Paragraph 1: Healthy food gives our bodies energy and protects us from illness. Paragraph 2: We can make smart choices by reading labels and eating homemade food."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Plan a report about staying safe online: write the plan for two paragraphs.",
+                "a": "Paragraph 1: Online risks — fake messages, scams and sharing personal information. Paragraph 2: Safety tips — strong passwords, cautious clicking and telling an adult about strange messages."
+              },
+              {
+                "q": "Write two topic sentences for a report about healthy eating.",
+                "a": "Paragraph 1: Healthy food gives our bodies energy and protects us from illness. Paragraph 2: We can make smart choices by reading labels and eating homemade food."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: مخطط التقرير وهيكله — Report Plan",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-1-2",
+          "title": "تقرير: رحلات ونجاح — Expeditions & Success",
+          "keywords": [
+            "تقرير",
+            "رحلات ونجاح",
+            "Expeditions & Success",
+            "رحلات ونجاح، أمان على الإنترنت، غذاء صحي، حياة بسيطة"
+          ],
+          "canonicalFacts": [
+            "Kuwaiti explorers have travelled to difficult places with courage and careful preparation. They carried food, water and safety tools, and they never gave up when conditions became tough. Their journeys inspire young people to dream big and work hard.",
+            "Carry enough water and food, check the weather and route, and take a first-aid kit and a charged phone."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Kuwaiti explorers have travelled to difficult places with courage and careful preparation. They carried food, water and safety tools, and they never gave up when conditions became tough. Their journeys inspire young people to dream big and work hard. Carry enough water and food, check the weather and route, and take a first-aid kit and a charged phone."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Write the first paragraph of a report about a Kuwaiti explorer's expedition.",
+                "a": "Kuwaiti explorers have travelled to difficult places with courage and careful preparation. They carried food, water and safety tools, and they never gave up when conditions became tough. Their journeys inspire young people to dream big and work hard."
+              },
+              {
+                "q": "Give three safety preparations for an expedition.",
+                "a": "Carry enough water and food, check the weather and route, and take a first-aid kit and a charged phone."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: تقرير: رحلات ونجاح — Expeditions & Success",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-1-3",
+          "title": "تقرير: الأمان على الإنترنت — Staying Safe Online",
+          "keywords": [
+            "تقرير",
+            "الأمان على الإنترنت",
+            "Staying Safe Online",
+            "رحلات ونجاح، أمان على الإنترنت، غذاء صحي، حياة بسيطة"
+          ],
+          "canonicalFacts": [
+            "The internet is useful, but it has risks. Fake messages and scams try to steal our information and money. Some websites ask for personal details, and strangers may pretend to be friends. That is why we must be cautious and think before we click.",
+            "Use a strong password, do not share personal information, and report or block unknown senders."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "The internet is useful, but it has risks. Fake messages and scams try to steal our information and money. Some websites ask for personal details, and strangers may pretend to be friends. That is why we must be cautious and think before we click. Use a strong password, do not share personal information, and report or block unknown senders."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Write a paragraph about the risks of using the internet carelessly.",
+                "a": "The internet is useful, but it has risks. Fake messages and scams try to steal our information and money. Some websites ask for personal details, and strangers may pretend to be friends. That is why we must be cautious and think before we click."
+              },
+              {
+                "q": "Give three tips to stay safe on social media.",
+                "a": "Use a strong password, do not share personal information, and report or block unknown senders."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: تقرير: الأمان على الإنترنت — Staying Safe Online",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-1-4",
+          "title": "تقرير: الغذاء الصحي — Healthy Eating",
+          "keywords": [
+            "تقرير",
+            "الغذاء الصحي",
+            "Healthy Eating"
+          ],
+          "canonicalFacts": [
+            "Eating well matters because food is the fuel of our bodies. Fresh fruit, vegetables and homemade meals give us energy and help us concentrate at school. On the other hand, too much fast food and sugar can make us tired and ill.",
+            "Homemade food is fresher and contains less salt and fat. Fast food is quick, but it is often harmful if we eat it every day."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Eating well matters because food is the fuel of our bodies. Fresh fruit, vegetables and homemade meals give us energy and help us concentrate at school. On the other hand, too much fast food and sugar can make us tired and ill. Homemade food is fresher and contains less salt and fat. Fast food is quick, but it is often harmful if we eat it every day."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Write a paragraph about why eating well matters.",
+                "a": "Eating well matters because food is the fuel of our bodies. Fresh fruit, vegetables and homemade meals give us energy and help us concentrate at school. On the other hand, too much fast food and sugar can make us tired and ill."
+              },
+              {
+                "q": "Compare homemade food with fast food in two sentences.",
+                "a": "Homemade food is fresher and contains less salt and fat. Fast food is quick, but it is often harmful if we eat it every day."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: تقرير: الغذاء الصحي — Healthy Eating",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-1-5",
+          "title": "تقرير: الحياة البسيطة — Living Simply",
+          "keywords": [
+            "تقرير",
+            "الحياة البسيطة",
+            "Living Simply"
+          ],
+          "canonicalFacts": [
+            "Living simply means buying what we need, not everything we want. We can save money by making a list before shopping and avoiding useless gadgets. A simple life is calmer, cheaper and better for the planet.",
+            "Donate old clothes, recycle packaging, and use reusable bags and bottles instead of disposable ones."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Living simply means buying what we need, not everything we want. We can save money by making a list before shopping and avoiding useless gadgets. A simple life is calmer, cheaper and better for the planet. Donate old clothes, recycle packaging, and use reusable bags and bottles instead of disposable ones."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Write a paragraph about living simply and saving money.",
+                "a": "Living simply means buying what we need, not everything we want. We can save money by making a list before shopping and avoiding useless gadgets. A simple life is calmer, cheaper and better for the planet."
+              },
+              {
+                "q": "Give three ways to waste less and save the planet.",
+                "a": "Donate old clothes, recycle packaging, and use reusable bags and bottles instead of disposable ones."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: تقرير: الحياة البسيطة — Living Simply",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-1-6",
+          "title": "روابط السبب والنتيجة والتسلسل — Linkers",
+          "keywords": [
+            "روابط السبب والنتيجة والتسلسل",
+            "Linkers"
+          ],
+          "canonicalFacts": [
+            "He trained every day, so he won the race. / Because he trained every day, he won the race.",
+            "First — Then / Next — Finally."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "He trained every day, so he won the race. / Because he trained every day, he won the race. First — Then / Next — Finally."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Join with a cause-and-effect linker: He trained every day. He won the race.",
+                "a": "He trained every day, so he won the race. / Because he trained every day, he won the race."
+              },
+              {
+                "q": "Complete with sequence words:.........., pack your bag..........., check the weather..........., start your journey safely.",
+                "a": "First — Then / Next — Finally."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 1: الورقة الأولى: الكتابة — Paper One: Writing، الفكرة: روابط السبب والنتيجة والتسلسل — Linkers",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g9-common-english-s1-2",
+      "lesson": "2",
+      "grade": 9,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الثانية: المفردات — Vocabulary",
+      "unit": "مفردات الوحدات الأربع: اختيار من متعدد وملء فراغات من قائمة",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english9-2-1",
+          "title": "مفردات النجاح والرحلات — Unit 1 Vocabulary",
+          "keywords": [
+            "مفردات النجاح والرحلات",
+            "Unit 1 Vocabulary"
+          ],
+          "canonicalFacts": [
+            "explorer — المستكشف.",
+            "mindset — العقلية/طريقة التفكير.",
+            "inspire — يلهم."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "explorer — المستكشف. mindset — العقلية/طريقة التفكير. inspire — يلهم."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: The.......... travelled to the North Pole with great courage. a) explorer b) ingredient c) gadget d) customer",
+                "a": "a) explorer — المستكشف."
+              },
+              {
+                "q": "Choose: Success needs a positive.......... and hard work every day. a) packaging b) mindset c) security d) flavour",
+                "a": "b) mindset — العقلية/طريقة التفكير."
+              },
+              {
+                "q": "Choose: Her story will.......... young people to follow their dreams. a) discard b) install c) inspire d) reject",
+                "a": "c) inspire — يلهم."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات النجاح والرحلات — Unit 1 Vocabulary",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-2-2",
+          "title": "مفردات الأمان الرقمي — Unit 2 Vocabulary",
+          "keywords": [
+            "مفردات الأمان الرقمي",
+            "Unit 2 Vocabulary"
+          ],
+          "canonicalFacts": [
+            "security — الأمن/الحماية.",
+            "cautious — حذر.",
+            "responsibly — بمسؤولية."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "security — الأمن/الحماية. cautious — حذر. responsibly — بمسؤولية."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: This website has a strong.......... system to keep users safe. a) expense b) security c) occasion d) packaging",
+                "a": "b) security — الأمن/الحماية."
+              },
+              {
+                "q": "Choose: Students should be.......... when opening messages from unknown senders. a) wasteful b) raw c) valuable d) cautious",
+                "a": "d) cautious — حذر."
+              },
+              {
+                "q": "Fill in from the list (frankly / embrace / donate / responsibly / install): Drivers must use the roads.......... by following traffic rules.",
+                "a": "responsibly — بمسؤولية."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الأمان الرقمي — Unit 2 Vocabulary",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-2-3",
+          "title": "مفردات الغذاء — Unit 3 Vocabulary",
+          "keywords": [
+            "مفردات الغذاء",
+            "Unit 3 Vocabulary"
+          ],
+          "canonicalFacts": [
+            "homemade — منزلي الصنع.",
+            "flavour — النكهة.",
+            "label — الملصق/بطاقة المعلومات."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "homemade — منزلي الصنع. flavour — النكهة. label — الملصق/بطاقة المعلومات."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: My grandmother prefers.......... food that she cooks herself at home. a) fake b) thoughtful c) homemade d) efficient",
+                "a": "c) homemade — منزلي الصنع."
+              },
+              {
+                "q": "Choose: This soup has a wonderful..........; it tastes of herbs and lemon. a) flavour b) software c) expense d) judgement",
+                "a": "a) flavour — النكهة."
+              },
+              {
+                "q": "Choose: Read the.......... on the packet to know how much sugar it contains. a) recipe b) label c) symbol d) occasion",
+                "a": "b) label — الملصق/بطاقة المعلومات."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الغذاء — Unit 3 Vocabulary",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-2-4",
+          "title": "مفردات الحياة البسيطة — Unit 4 Vocabulary",
+          "keywords": [
+            "مفردات الحياة البسيطة",
+            "Unit 4 Vocabulary"
+          ],
+          "canonicalFacts": [
+            "maintain — نحافظ على.",
+            "donate — يتبرع بـ.",
+            "disposable — للاستخدام مرة واحدة."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "maintain — نحافظ على. donate — يتبرع بـ. disposable — للاستخدام مرة واحدة."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: We should always.......... good relationships with our friends. a) maintain b) reject c) discard d) serve",
+                "a": "a) maintain — نحافظ على."
+              },
+              {
+                "q": "Fill in from the list (frankly / embrace / donate / responsibly / install): It is a good idea to.......... old clothes to families who are in need.",
+                "a": "donate — يتبرع بـ."
+              },
+              {
+                "q": "Choose: Plastic cups are..........; we throw them away after one use. a) organic b) disposable c) aromatic d) curious",
+                "a": "b) disposable — للاستخدام مرة واحدة."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: مفردات الحياة البسيطة — Unit 4 Vocabulary",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-2-5",
+          "title": "ملء الفراغات من قائمة — Filling from a List",
+          "keywords": [
+            "ملء الفراغات من قائمة",
+            "Filling from a List"
+          ],
+          "canonicalFacts": [
+            "embrace — يحتضنون/يعتزون بـ.",
+            "frankly — بصراحة.",
+            "preserve — نحافظ على."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "embrace — يحتضنون/يعتزون بـ. frankly — بصراحة. preserve — نحافظ على."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Fill in from the list (frankly / embrace / donate / responsibly / install): Many young Kuwaitis.......... their culture and are proud of their traditions.",
+                "a": "embrace — يحتضنون/يعتزون بـ."
+              },
+              {
+                "q": "Fill in: I.......... didn't understand what the man was saying, so I asked him to repeat. (from the list above)",
+                "a": "frankly — بصراحة."
+              },
+              {
+                "q": "Fill in from the list (scam / preserve / efficient / raw): We must.......... water and never waste it.",
+                "a": "preserve — نحافظ على."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: ملء الفراغات من قائمة — Filling from a List",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-2-6",
+          "title": "معاني الكلمات في سياقها — Words in Context",
+          "keywords": [
+            "معاني الكلمات في سياقها",
+            "Words in Context"
+          ],
+          "canonicalFacts": [
+            "scam — عملية احتيال.",
+            "source — مصدر.",
+            "curious — فضولي/محب للمعرفة."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "scam — عملية احتيال. source — مصدر. curious — فضولي/محب للمعرفة."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Complete: A.......... is a dishonest plan to cheat people and take their money.",
+                "a": "scam — عملية احتيال."
+              },
+              {
+                "q": "Complete: Dates and fish are a rich.......... of energy for the body.",
+                "a": "source — مصدر."
+              },
+              {
+                "q": "Complete: He is a.......... student who asks many questions about the world.",
+                "a": "curious — فضولي/محب للمعرفة."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 2: الورقة الثانية: المفردات — Vocabulary، الفكرة: معاني الكلمات في سياقها — Words in Context",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g9-common-english-s1-3",
+      "lesson": "3",
+      "grade": 9,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الثانية: القواعد — Grammar",
+      "unit": "قواعد الوحدات الأربع: اختيار وتحويل حسب المطلوب",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english9-3-1",
+          "title": "الماضي البسيط والمستمر — Past Simple & Continuous",
+          "keywords": [
+            "الماضي البسيط والمستمر",
+            "Past Simple & Continuous",
+            "Past Simple & Past Continuous",
+            "Present Perfect & Continuous"
+          ],
+          "canonicalFacts": [
+            "were walking — حدث مستمر في الماضي.",
+            "He fell asleep while he was reading.",
+            "climbed — حدث منتهٍ في الماضي."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "were walking — حدث مستمر في الماضي. He fell asleep while he was reading. climbed — حدث منتهٍ في الماضي."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: While we.......... in the desert, we saw a fox. a) walk b) were walking c) walks d) have walked",
+                "a": "b) were walking — حدث مستمر في الماضي."
+              },
+              {
+                "q": "Correct: He was falling asleep while he read. (Use past simple for the short action)",
+                "a": "He fell asleep while he was reading."
+              },
+              {
+                "q": "Choose: The explorer.......... the mountain in 2019. a) climbs b) climbed c) climb d) climbing",
+                "a": "b) climbed — حدث منتهٍ في الماضي."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: الماضي البسيط والمستمر — Past Simple & Continuous",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-3-2",
+          "title": "كلاهما ولا هذا ولا ذاك — Both…and / Neither…nor",
+          "keywords": [
+            "كلاهما ولا هذا ولا ذاك",
+            "Both…and",
+            "Neither…nor",
+            "Both…and / Neither…nor"
+          ],
+          "canonicalFacts": [
+            "Both my brother and my cousin play tennis.",
+            "Neither Ali nor Sami likes tea.",
+            "are — الفاعل جمع مع both…and."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Both my brother and my cousin play tennis. Neither Ali nor Sami likes tea. are — الفاعل جمع مع both…and."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Join using Both…and: My brother plays tennis. My cousin plays tennis.",
+                "a": "Both my brother and my cousin play tennis."
+              },
+              {
+                "q": "Join using Neither…nor: Ali does not like tea. Sami does not like tea.",
+                "a": "Neither Ali nor Sami likes tea."
+              },
+              {
+                "q": "Choose: Both the teacher and the students.......... in the library now. a) is b) are c) was d) be",
+                "a": "b) are — الفاعل جمع مع both…and."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: كلاهما ولا هذا ولا ذاك — Both…and / Neither…nor",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-3-3",
+          "title": "الشرط الأول والثاني — First & Second Conditional",
+          "keywords": [
+            "الشرط الأول والثاني",
+            "First & Second Conditional"
+          ],
+          "canonicalFacts": [
+            "stops — شرط أول: If + present simple, will + verb.",
+            "were — شرط ثانٍ لمواقف غير حقيقية.",
+            "If you study hard, you will pass."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "stops — شرط أول: If + present simple, will + verb. were — شرط ثانٍ لمواقف غير حقيقية. If you study hard, you will pass."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: If it.......... raining, we will go to the park later. a) stop b) stopped c) stops d) would stop",
+                "a": "c) stops — شرط أول: If + present simple, will + verb."
+              },
+              {
+                "q": "Complete: If I.......... (be) rich, I would help poor families.",
+                "a": "were — شرط ثانٍ لمواقف غير حقيقية."
+              },
+              {
+                "q": "Rewrite: Study hard and you will pass. (Begin with If)",
+                "a": "If you study hard, you will pass."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: الشرط الأول والثاني — First & Second Conditional",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-3-4",
+          "title": "الجمل الوصفية المحددة — Defining Relative Clauses",
+          "keywords": [
+            "الجمل الوصفية المحددة",
+            "Defining Relative Clauses"
+          ],
+          "canonicalFacts": [
+            "who — للعاقل.",
+            "I bought a phone which has a strong security system.",
+            "where — للمكان."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "who — للعاقل. I bought a phone which has a strong security system. where — للمكان."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: This is the same football player.......... scored three goals in the last match. a) who b) where c) which d) when",
+                "a": "a) who — للعاقل."
+              },
+              {
+                "q": "Join with which: I bought a phone. It has a strong security system.",
+                "a": "I bought a phone which has a strong security system."
+              },
+              {
+                "q": "Choose: This is the school.......... I studied when I was young. a) who b) which c) where d) whose",
+                "a": "c) where — للمكان."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: الجمل الوصفية المحددة — Defining Relative Clauses",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-3-5",
+          "title": "المبني للمجهول — Passive Voice",
+          "keywords": [
+            "المبني للمجهول",
+            "Passive Voice"
+          ],
+          "canonicalFacts": [
+            "The dish is served with rice (by the chef).",
+            "was built — مبني للمجهول في الماضي.",
+            "Water must be preserved."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "The dish is served with rice (by the chef). was built — مبني للمجهول في الماضي. Water must be preserved."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Change into passive: The chef serves the dish with rice.",
+                "a": "The dish is served with rice (by the chef)."
+              },
+              {
+                "q": "Choose: The new library.......... last year. a) built b) was built c) builds d) building",
+                "a": "b) was built — مبني للمجهول في الماضي."
+              },
+              {
+                "q": "Change into passive: We must preserve water.",
+                "a": "Water must be preserved."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المبني للمجهول — Passive Voice",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-3-6",
+          "title": "المقارنة والتفضيل — Comparatives & Superlatives",
+          "keywords": [
+            "المقارنة والتفضيل",
+            "Comparatives & Superlatives"
+          ],
+          "canonicalFacts": [
+            "better than — مقارنة بين شيئين.",
+            "This is the most delicious dish in the restaurant."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "better than — مقارنة بين شيئين. This is the most delicious dish in the restaurant."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: The trip we had this year was.......... the one we took last year. a) good b) the best c) better than d) best",
+                "a": "c) better than — مقارنة بين شيئين."
+              },
+              {
+                "q": "Correct: This is the most deliciousest dish in the restaurant.",
+                "a": "This is the most delicious dish in the restaurant."
+              },
+              {
+                "q": "Complete: Homemade food is.......... (healthy) than fast food.",
+                "a": "healthier."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المقارنة والتفضيل — Comparatives & Superlatives",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-3-7",
+          "title": "المضارع التام والمستمر — Present Perfect & Continuous",
+          "keywords": [
+            "المضارع التام والمستمر",
+            "Present Perfect & Continuous",
+            "Past Simple & Past Continuous"
+          ],
+          "canonicalFacts": [
+            "I haven't lived here since 2022. / I have not lived here since 2022.",
+            "has been doing — بدأ في الماضي وما زال مستمراً.",
+            "for — مع مدة زمنية."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "I haven't lived here since 2022. / I have not lived here since 2022. has been doing — بدأ في الماضي وما زال مستمراً. for — مع مدة زمنية."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Make negative: I have lived here since 2022.",
+                "a": "I haven't lived here since 2022. / I have not lived here since 2022."
+              },
+              {
+                "q": "Choose: She.......... her homework for two hours and she is still working. a) has been doing b) do c) did yesterday d) does",
+                "a": "a) has been doing — بدأ في الماضي وما زال مستمراً."
+              },
+              {
+                "q": "Complete with since/for: We have known him.......... five years.",
+                "a": "for — مع مدة زمنية."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المضارع التام والمستمر — Present Perfect & Continuous",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-3-8",
+          "title": "المحددات الكمية — Quantifiers",
+          "keywords": [
+            "المحددات الكمية",
+            "Quantifiers"
+          ],
+          "canonicalFacts": [
+            "any — في النفي مع المعدود الجمع.",
+            "much — مع غير المعدود.",
+            "a few — عدد قليل لكنه كافٍ وإيجابي."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "any — في النفي مع المعدود الجمع. much — مع غير المعدود. a few — عدد قليل لكنه كافٍ وإيجابي."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Choose: I must go to the supermarket; there aren't.......... oranges left in the fridge. a) much b) few c) little d) any",
+                "a": "d) any — في النفي مع المعدود الجمع."
+              },
+              {
+                "q": "Choose: How.......... water do you drink every day? a) many b) much c) few d) are",
+                "a": "b) much — مع غير المعدود."
+              },
+              {
+                "q": "Complete: There are.......... (few / a few) students in the club, so it is lively and fun.",
+                "a": "a few — عدد قليل لكنه كافٍ وإيجابي."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 3: الورقة الثانية: القواعد — Grammar، الفكرة: المحددات الكمية — Quantifiers",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    {
+      "lessonId": "kw-g9-common-english-s1-4",
+      "lesson": "4",
+      "grade": 9,
+      "track": "common",
+      "subject": "english",
+      "semester": 1,
+      "academicYear": "2026-2027",
+      "title": "الورقة الثانية: الاستيعاب المقروء — Reading Comprehension",
+      "unit": "نص خارجي: عنوان ومعنى كلمة وضمير وتفاصيل وهدف الكاتب وأسئلة مباشرة",
+      "bookPrintedPages": [],
+      "concepts": [
+        {
+          "id": "english9-4-1",
+          "title": "العنوان الأفضل للنص — Best Title",
+          "keywords": [
+            "العنوان الأفضل للنص",
+            "Best Title",
+            "العنوان الأفضل ومعنى الكلمة والضمير"
+          ],
+          "canonicalFacts": [
+            "Learning from Losing.",
+            "Read the whole passage, find its main idea, and choose the title that covers the whole text, not one detail."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "Learning from Losing. Read the whole passage, find its main idea, and choose the title that covers the whole text, not one detail."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "Read the following passage carefully, then answer the questions that follow. Sara loved drawing more than anything. Every evening, she practised in her small room, dreaming of winning the art prize at school. She imagined the applause, the certificate, and the proud smile on her mother's face. The big day arrived. The hall was full of excited students. Sara stood beside her painting, her heart beating fast. She whispered to herself, \"I can do this.\" The judges walked slowly from one painting to another. For a moment, Sara felt hopeful. But then they stopped for a long time at her friend Noura's painting. When the winner was announced, she was not first. She was third. At first, Sara felt disappointed and wanted to cry because she had worked so hard. Then she saw Noura smiling and holding the gold medal. Instead of feeling angry, Sara walked over and said, \"Congratulations, Noura. Your painting was wonderful.\" Noura thanked her and added, \"You were great too. Next time, you'll be first.\" Sara realised something important after losing the prize. Winning was nice, but it was not everything. What mattered was trying her best, enjoying the art, and supporting her friends. That evening, her mother smiled proudly because she knew her daughter had won something even greater: respect and courage. The best title for this passage would be: a) Practising in Her Room b) Noura's Gold Medal c) Learning from Losing d) The Art Hall",
+                "a": "c) Learning from Losing."
+              },
+              {
+                "q": "How do you choose the best title for a passage?",
+                "a": "Read the whole passage, find its main idea, and choose the title that covers the whole text, not one detail."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: العنوان الأفضل للنص — Best Title",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-4-2",
+          "title": "معنى الكلمة والضمير — Word Meaning & Reference",
+          "keywords": [
+            "معنى الكلمة والضمير",
+            "Word Meaning & Reference",
+            "العنوان الأفضل ومعنى الكلمة والضمير"
+          ],
+          "canonicalFacts": [
+            "upset — محبطة/منزعجة."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "upset — محبطة/منزعجة."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "In the passage above, the underlined word \"disappointed\" means: a) hungry b) upset c) thirsty d) lazy",
+                "a": "b) upset — محبطة/منزعجة."
+              },
+              {
+                "q": "In the passage above, the underlined word \"she\" in \"she was not first\" refers to: a) Sara b) Noura c) the mother d) the judge",
+                "a": "a) Sara."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: معنى الكلمة والضمير — Word Meaning & Reference",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-4-3",
+          "title": "تفاصيل صريحة وضمنية — Details & Inference",
+          "keywords": [
+            "تفاصيل صريحة وضمنية",
+            "Details & Inference",
+            "تفاصيل صريحة وضمنية وهدف الكاتب"
+          ],
+          "canonicalFacts": [
+            "her daughter had won respect and courage.",
+            "the judges chose Noura's painting."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "her daughter had won respect and courage. the judges chose Noura's painting."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "According to the passage, Sara's mother smiled proudly because: a) Sara loved drawing. b) the hall was full. c) her daughter had won respect and courage. d) Sara stood beside her painting.",
+                "a": "c) her daughter had won respect and courage."
+              },
+              {
+                "q": "Sara could not win first prize because: a) she practised every evening. b) the judges chose Noura's painting. c) she whispered to herself. d) her mother thanked her.",
+                "a": "b) the judges chose Noura's painting."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: تفاصيل صريحة وضمنية — Details & Inference",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-4-4",
+          "title": "هدف الكاتب — Writer's Purpose",
+          "keywords": [
+            "هدف الكاتب",
+            "Writer's Purpose",
+            "تفاصيل صريحة وضمنية وهدف الكاتب"
+          ],
+          "canonicalFacts": [
+            "show that trying your best matters more than winning.",
+            "Winning is not everything; trying her best, enjoying the art and supporting her friends matter more."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "show that trying your best matters more than winning. Winning is not everything; trying her best, enjoying the art and supporting her friends matter more."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "The purpose of the writer in writing this passage is to: a) describe the art hall. b) explain how to draw. c) tell us Noura won. d) show that trying your best matters more than winning.",
+                "a": "d) show that trying your best matters more than winning."
+              },
+              {
+                "q": "What lesson did Sara learn after losing?",
+                "a": "Winning is not everything; trying her best, enjoying the art and supporting her friends matter more."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: هدف الكاتب — Writer's Purpose",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "english9-4-5",
+          "title": "أسئلة مباشرة من النص — Direct Questions",
+          "keywords": [
+            "أسئلة مباشرة من النص",
+            "Direct Questions",
+            "أي إجابة معقولة من النص مقبولة",
+            "إجابة من النص بأسلوبك"
+          ],
+          "canonicalFacts": [
+            "She imagined the applause, the certificate, and the proud smile on her mother's face.",
+            "She felt disappointed because she had worked so hard but finished third, not first."
+          ],
+          "variants": {
+            "detailed": [],
+            "report": [
+              "She imagined the applause, the certificate, and the proud smile on her mother's face. She felt disappointed because she had worked so hard but finished third, not first."
+            ],
+            "simplified": [],
+            "qa": [
+              {
+                "q": "With reference to the passage, answer: What did Sara imagine while she was practising?",
+                "a": "She imagined the applause, the certificate, and the proud smile on her mother's face."
+              },
+              {
+                "q": "With reference to the passage, answer: Why did Sara want to cry after the announcement?",
+                "a": "She felt disappointed because she had worked so hard but finished third, not first."
+              }
+            ],
+            "examples": [],
+            "applications": [],
+            "projectIdeas": []
+          },
+          "visualIds": [],
+          "references": [
+            {
+              "sourceId": "workspace/kuwait-solved-books/memos/english-9-s1/data.json — الفصل 4: الورقة الثانية: الاستيعاب المقروء — Reading Comprehension، الفكرة: أسئلة مباشرة من النص — Direct Questions",
+              "printedPages": [],
+              "pdfPages": [],
+              "verified": false,
+              "note": "مستخرج آلياً من إجابات ملخصنا في data.json؛ صفحات الكتاب المطبوعة غير مسجلة في هذا المصدر فتُركت فارغة، وverified=false لأن المطابقة للكتاب صفحة بصفحة لم تُجرَ"
+            }
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  ],
+  "lessonsCount": 4,
+  "conceptsCount": 25,
+  "canonicalFactsCount": 62
+}
