@@ -1,3 +1,5 @@
+import { searchTopics } from "./lookup.mjs";
+import { matchesBook, folios, selectedAxes, rephrase } from "./central.mjs";
 import { compose, material } from "./compose.mjs";
 import { diagram } from "./diagram.mjs";
 let generated = null,
@@ -94,7 +96,38 @@ function subjects(prefer) {
   if (available.some((s) => s.id === prefer)) $("subject").value = prefer;
   lessons();
 }
+function resetSearch() {
+  $("matches").hidden = true;
+  $("matches").replaceChildren();
+  $("find-topic").value = "";
+}
+$("find-topic").oninput = () => {
+  const q = val("find-topic"),
+    list = $("matches");
+  list.hidden = !q;
+  list.replaceChildren();
+  if (!q) return;
+  const hits = searchTopics(sub, q);
+  if (!hits.length)
+    list.textContent =
+      q.length < 2
+        ? "اكتب حرفين على الأقل."
+        : "لم نجد تطابقًا في عناوين هذه المادة ومحاورها. جرّب كلمة أقصر أو اختر درسًا من القائمة.";
+  for (const { t, which } of hits) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = t[0] + (which === "" ? "" : " · " + t[2][which][0]);
+    b.onclick = () => {
+      $("lesson").value = t[0];
+      $("lesson").onchange();
+      $("axis").value = which;
+      update();
+    };
+    list.append(b);
+  }
+};
 function lessons() {
+  resetSearch();
   sub = dir.find((s) => s.id === val("subject") && s.grade === +val("grade"));
   en = sub.id === "english";
   choices($("lesson"), [
@@ -123,6 +156,7 @@ function currentLesson() {
   return sub.topics.find((x) => x[0] === val("lesson"));
 }
 function axes() {
+  $("goal").value = "overview";
   const entries = currentLesson()?.[2] || [];
   choices($("axis"), [
     ["كل محاور الدرس", ""],
@@ -143,6 +177,9 @@ $("axis").onchange = update;
 function intro() {
   const t = currentLesson(),
     src = material(sub, t, val("axis"));
+  const book = matchesBook(sub, t);
+  $("goal-label").hidden = !book || val("axis") !== "";
+  if ($("goal-label").hidden) $("goal").value = "overview";
   $("create").disabled = !!t && !src.length;
   $("variant").disabled = !t;
   $("coverage").textContent = t
@@ -159,12 +196,27 @@ function intro() {
     : examples(sub.id).includes(val("topic"))
       ? "مثال عام مستقل عن فهرس الدروس."
       : "وضع كتابة يدوي. اختر درسًا من القائمة لتوليد النص من المنهج.";
+  if (book) {
+    const used = selectedAxes(src, +val("pages"), val("goal"), val("kind"));
+    $("coverage").textContent =
+      "من كتاب الأحياء ١٢ · الفصل الأول · ص " +
+      folios(used).replace("–", " إلى ") +
+      " المطبوعة (PDF " +
+      folios(used, 4).replace("–", " إلى ") +
+      "). صياغة تعليمية قيد المراجعة." +
+      (+val("pages") > (val("axis") === "" ? 2 : 1)
+        ? " ستُستخدم " +
+          (val("axis") === "" ? "صفحتان" : "صفحة واحدة") +
+          " فقط لتجنب التكرار."
+        : "");
+  }
   if (t && src.length && focusLesson().some((x) => x[1]))
     $("coverage").textContent += " استُبعدت المحاور المعلّقة.";
 }
 function update() {
   if ($("topic").value !== activeTopic || sub !== activeSubject) {
     custom = null;
+    $("caption").value = "";
     $("upload").value = "";
     picture = null;
     serial++;
@@ -184,11 +236,20 @@ $("subject").onchange = () => {
   update();
 };
 $("lesson").onchange = () => {
+  resetSearch();
   $("topic").value = val("lesson");
   axes();
   update();
 };
-for (const id of ["topic", "notes", "sources", "kind", "pages", "variant"])
+for (const id of [
+  "topic",
+  "notes",
+  "sources",
+  "kind",
+  "pages",
+  "variant",
+  "goal",
+])
   $(id).oninput = update;
 const title = () =>
   en
@@ -205,6 +266,12 @@ let previous = "",
 function setDraft(data) {
   generated = data;
   const render = ([h, b]) => (h ? "# " + h + "\n" : "") + b;
+  if (data.pageGroups) {
+    $("edit").value = data.pageGroups
+      .map((group) => group.map(render).join("\n\n"))
+      .join("\n---\n");
+    return;
+  }
   const weight = ([h, b]) =>
     (h ? 1.4 : 0) +
     b.split("\n").reduce((n, v) => n + Math.ceil(v.length / (en ? 70 : 72)), 0);
@@ -253,6 +320,7 @@ function make() {
       kind: val("kind"),
       count: +val("pages"),
       variant: +val("variant"),
+      focus: val("goal"),
       notes: val("notes"),
       sources: val("sources"),
     });
@@ -520,7 +588,13 @@ $("clear").onclick = () => {
 function assemble() {
   const meta = [
     val("pupil"),
-    val("group") || (en ? "Grade " + sub.grade : "الصف " + nums(sub.grade)),
+    val("group")
+      ? !en && /^[0-9٠-٩۰-۹ ]+[/–-][0-9٠-٩۰-۹ ]+$/.test(val("group"))
+        ? "\u2066" + val("group") + "\u2069"
+        : val("group")
+      : en
+        ? "Grade " + sub.grade
+        : "الصف " + nums(sub.grade),
   ]
     .filter(Boolean)
     .join("   ·   ");
@@ -548,7 +622,13 @@ function assemble() {
           heading: t.startsWith("#"),
         })),
     );
-  if (picture) rows[0].splice(Math.min(2, rows[0].length), 0, { image: true });
+  if (picture)
+    rows[0].splice(
+      rows[0][0]?.heading ? Math.min(2, rows[0].length) : 1,
+      0,
+      { image: true },
+      ...(val("caption") ? [{ text: val("caption"), center: true }] : []),
+    );
   if ($("cover").checked) rows.unshift(head);
   else rows[0].unshift(...head);
 }
@@ -596,10 +676,14 @@ function draw(i, c = document.createElement("canvas"), print = false) {
   let y = cover ? 300 : 44;
   for (const row of rows[i]) {
     if (row.image) {
-      const w = generated && !custom ? 408 : 324;
+      const w = (generated && !custom ? 408 : 324) * Number(val("scale"));
       const h = (w * picture.height) / picture.width;
       ctx.drawImage(picture, 310 - w / 2, y, w, h);
       y += h + 11;
+      if (y > 821) {
+        failed = true;
+        break;
+      }
       continue;
     }
     ctx.direction = en || /^https?:/.test(row.text) ? "ltr" : "rtl";
@@ -720,6 +804,7 @@ function paint() {
       !dirty &&
       !val("notes") &&
       !val("sources") &&
+      !generated.pageGroups &&
       generated.optional.length > 1
     ) {
       setDraft(generated.shorter());
@@ -744,6 +829,7 @@ function paint() {
       202,
     );
   } else draw(pg, $("preview"));
+  $("rewrite").hidden = stale || !generated?.pageGroups;
   $("undo").disabled = !previous || stale;
   $("add").disabled = stale;
   $("prev").disabled = !pg;
@@ -779,6 +865,8 @@ $("edit").oninput = () => {
 };
 for (const k of ["pupil", "group", "layout", "accent", "cover"])
   $(k).oninput = paint;
+$("caption").oninput = paint;
+$("scale").oninput = paint;
 function save(blob, ext) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -799,6 +887,12 @@ $("word").onclick = () =>
         Uint8Array.from(atob(picture.toDataURL().split(",")[1]), (c) =>
           c.charCodeAt(0),
         ),
+      picture && {
+        width: Math.round(
+          (generated && !custom ? 3900000 : 3100000) * Number(val("scale")),
+        ),
+        ratio: picture.height / picture.width,
+      },
     ),
     "docx",
   );
@@ -839,6 +933,20 @@ $("add").onclick = () => {
   $("edit").setSelectionRange(at + 1, at + 1 + section.length);
   dirty = true;
   paint();
+};
+$("rewrite").onclick = () => {
+  const el = $("edit");
+  const change = rephrase(el.value, el.selectionStart, generated.axis);
+  if (!change)
+    return say(
+      "ضع المؤشر داخل فقرة شرح أصلية لها صياغة بديلة. تبقى تعديلاتك اليدوية محفوظة.",
+    );
+  previous = el.value;
+  el.value = change.value;
+  dirty = true;
+  paint();
+  el.focus();
+  el.setSelectionRange(change.start, change.end);
 };
 $("undo").onclick = () => {
   if (!previous) return;

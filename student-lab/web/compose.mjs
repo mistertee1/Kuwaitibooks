@@ -1,3 +1,4 @@
+import { matchesBook, bookMaterial, buildLesson } from "./central.mjs";
 // Public study notes only. No registry, student input or source paths in the reading set.
 import g1 from "./readings/1.json" with { type: "json" };
 import g2 from "./readings/2.json" with { type: "json" };
@@ -141,6 +142,7 @@ function source(s, t) {
   );
 }
 export function material(s, t, which = "") {
+  if (matchesBook(s, t)) return bookMaterial(which);
   const entry = t && bank.get(key(s, t));
   if (!entry) return [];
   return entry.blocks.flatMap((lines, i) =>
@@ -158,11 +160,23 @@ export function compose({
   count = 1,
   cap = Infinity,
   variant = 0,
+  focus = "overview",
   notes = "",
   sources = "",
 }) {
   const axes = material(s, t, which);
   if (!axes.length) return null;
+  if (matchesBook(s, t))
+    return buildLesson({
+      axes,
+      t,
+      count,
+      variant,
+      kind,
+      focus,
+      notes,
+      sources,
+    });
   const en = s.id === "english",
     full = which === "",
     selected = axes[0].name,

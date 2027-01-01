@@ -1,5 +1,7 @@
+import { anatomy } from "./anatomy.mjs";
 // Orthographic projection of the lesson hierarchy. No external image request.
-export function diagram({ topic, labels }, en) {
+export function diagram({ topic, labels, figure }, en) {
+  if (figure) return anatomy(figure);
   const c = document.createElement("canvas");
   c.width = 1440;
   c.height = 400;

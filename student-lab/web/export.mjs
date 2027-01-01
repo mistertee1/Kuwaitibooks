@@ -142,7 +142,7 @@ const xml = (t) =>
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
-export function word(pages, en, color, png) {
+export function word(pages, en, color, png, dimensions) {
   const base = "http://schemas.openxmlformats.org/",
     rel = base + "officeDocument/2006/relationships",
     wrap = (t) =>
@@ -170,10 +170,20 @@ export function word(pages, en, color, png) {
         '/image" Target="media/picture.png"/>',
     );
   }
+  const width = dimensions?.width || 3900000,
+    height = Math.round(width * (dimensions?.ratio || 380 / 960));
   const picture =
-    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline><wp:extent cx="3900000" cy="1543750"/><wp:docPr id="1" name="Illustration"/><a:graphic><a:graphicData uri="' +
+    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline><wp:extent cx="' +
+    width +
+    '" cy="' +
+    height +
+    '"/><wp:docPr id="1" name="Illustration"/><a:graphic><a:graphicData uri="' +
     base +
-    'drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="picture.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rPic"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="3900000" cy="1543750"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+    'drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="picture.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rPic"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' +
+    width +
+    '" cy="' +
+    height +
+    '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
   const body = pages
     .map((rows) =>
       rows

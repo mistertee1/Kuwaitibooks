@@ -113,6 +113,8 @@
   accent-color: var(--accent);
 }
 .lab button {
+  width: auto;
+  height: auto;
   min-height: 44px;
   min-width: 44px;
   justify-content: center;
@@ -225,4 +227,22 @@
 
 .lab [hidden] {
   display: none !important;
+}
+.lab #matches {
+  display: grid;
+  gap: 6px;
+}
+.lab #matches button {
+  overflow-wrap: anywhere;
+  text-align: start;
+  justify-content: start;
+  font-size: 0.9rem;
+}
+
+.lab #create {
+  width: 100%;
+}
+.lab .glyph {
+  display: inline-flex;
+  align-items: center;
 }
