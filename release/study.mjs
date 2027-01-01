@@ -209,7 +209,7 @@ async function respond(req,env){
       });
     if (Object.hasOwn(resources, p)) {
       const [type, data, packed] = resources[p];
-      const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+      const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(data) : Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
       return send(
         200,
         packed
@@ -241,7 +241,7 @@ async function respond(req,env){
       return send(200, html(p, {title:"مذكرات وملخصات المنهج الكويتي", description:"مذكرات وملخصات ونماذج اختبارات للمنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.", index, structured: index ? [website] : [], main:home(banners),script:banners?"/lessons.js":""}), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
     }
     if (p === "/student-lab") return go("/student-lab/");
-    if (p === "/student-lab/") return send(200,html(p,{title:"مختبر الطالب | إعداد التقارير والمشاريع",description:"أنشئ مسودة تقرير أو مشروع أو بحث، وعدّلها على جهازك ثم نزّلها بصيغة PDF أو Word.",index:false,main:lab(),script:"/student-lab/lab.js"}),"text/html; charset=utf-8",{"Cache-Control":"no-store"});
+    if (p === "/student-lab/") return send(200,html(p,{title:"مختبر الطالب | إعداد التقارير والمشاريع",description:"أنشئ مسودة تقرير أو مشروع أو بحث، وعدّلها على جهازك ثم نزّلها بصيغة PDF أو Word.",index:false,main:lab(),script:"/student-lab/lab.js?v=curriculum1"}),"text/html; charset=utf-8",{"Cache-Control":"no-store"});
     if (p === "/videos") return go("/videos/");
     if (p.startsWith("/videos/")) {
       const view = videoView(p);

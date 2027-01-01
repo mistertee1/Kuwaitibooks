@@ -1,3 +1,7 @@
+import { compose, material } from "./compose.mjs";
+import { diagram } from "./diagram.mjs";
+let generated = null,
+  density = 1;
 import { art, samples, headings, sourceMap } from "./samples.mjs";
 import { pdf, word } from "./export.mjs";
 const $ = (id) => document.getElementById(id),
@@ -94,8 +98,13 @@ function lessons() {
   sub = dir.find((s) => s.id === val("subject") && s.grade === +val("grade"));
   en = sub.id === "english";
   choices($("lesson"), [
-    ...examples(sub.id).map((x) => ["مثال عام · " + x, x]),
-    ...sub.topics.map(([t]) => [t, t]),
+    ...sub.topics.map(([t, , axes]) => [
+      (axes.every((x) => x[1]) ? "للاطلاع فقط · " : "") + t,
+      t,
+    ]),
+    ...examples(sub.id)
+      .filter((x) => !sub.topics.some((t) => t[0] === x))
+      .map((x) => ["مثال عام · " + x, x]),
     ["موضوع من اختياري", ""],
   ]);
   $("related").replaceChildren(
@@ -126,19 +135,32 @@ function axes() {
 }
 function focusLesson() {
   const entry = currentLesson();
-  if (!entry || val("topic") !== val("lesson")) return [];
+  if (!entry) return [];
   const e = entry[2];
   return val("axis") === "" ? e : [e[Number(val("axis"))]];
 }
 $("axis").onchange = update;
 function intro() {
-  const sample = examples(sub.id).includes(val("topic"));
-  $("coverage").textContent = sample
-    ? "مثال عام قابل للتعديل. راجع المعلومات والمراجع قبل التسليم."
-    : "قالب كتابة للدرس. أضف معلوماتك ومصادرك، فالمحتوى العلمي لهذا الدرس قيد المراجعة.";
-  if (focusLesson().some((x) => x[1]))
-    $("coverage").textContent +=
-      " بعض المحاور معلّقة أو إثرائية، ولا ندرجها تلقائيًا في المسودة.";
+  const t = currentLesson(),
+    src = material(sub, t, val("axis"));
+  $("create").disabled = !!t && !src.length;
+  $("variant").disabled = !t;
+  $("coverage").textContent = t
+    ? src.length
+      ? "الفصل الأول · " +
+        nums(src.length) +
+        " من المحاور المتاحة. " +
+        (sub.grade === 12 &&
+        ["biology", "physics", "chemistry"].includes(sub.id)
+          ? "من شروح كويتي بوكس ومراجعاتها."
+          : "من مذكرات كويتي بوكس ونماذجها، والمحتوى قيد المراجعة.") +
+        " راجع النص مع كتابك قبل التسليم."
+      : "هذا المحتوى معلّق. اختر درسًا أو محورًا متاحًا لتوليد المستند."
+    : examples(sub.id).includes(val("topic"))
+      ? "مثال عام مستقل عن فهرس الدروس."
+      : "وضع كتابة يدوي. اختر درسًا من القائمة لتوليد النص من المنهج.";
+  if (t && src.length && focusLesson().some((x) => x[1]))
+    $("coverage").textContent += " استُبعدت المحاور المعلّقة.";
 }
 function update() {
   if ($("topic").value !== activeTopic || sub !== activeSubject) {
@@ -148,6 +170,8 @@ function update() {
     serial++;
   }
   stale = true;
+  $("edit").disabled = true;
+  $("edit").hidden = true;
   intro();
   paint();
 }
@@ -164,7 +188,7 @@ $("lesson").onchange = () => {
   axes();
   update();
 };
-for (const id of ["topic", "notes", "sources", "kind", "pages"])
+for (const id of ["topic", "notes", "sources", "kind", "pages", "variant"])
   $(id).oninput = update;
 const title = () =>
   en
@@ -178,6 +202,41 @@ const title = () =>
 let previous = "",
   activeTopic,
   activeSubject;
+function setDraft(data) {
+  generated = data;
+  const render = ([h, b]) => (h ? "# " + h + "\n" : "") + b;
+  const weight = ([h, b]) =>
+    (h ? 1.4 : 0) +
+    b.split("\n").reduce((n, v) => n + Math.ceil(v.length / (en ? 70 : 72)), 0);
+  const blocks = data.blocks;
+  const total = blocks.reduce((n, b) => n + weight(b), 0);
+  // Keep the conclusion and bibliography together with at least one body paragraph.
+  const pages = Math.min(
+    data.count,
+    Math.max(1, Math.ceil(total / 14)),
+    Math.max(1, blocks.length - 2),
+  );
+  const groups = [[]];
+  let current = 0,
+    rest = total;
+  for (let j = 0; j < blocks.length; j++) {
+    const w = weight(blocks[j]);
+    let left = pages - groups.length;
+    if (
+      left > 0 &&
+      j > 0 &&
+      j < blocks.length - 2 &&
+      (current + w * 0.55 > rest / (left + 1) || blocks.length - j <= left + 2)
+    ) {
+      groups.push([]);
+      rest -= current;
+      current = 0;
+    }
+    groups.at(-1).push(render(blocks[j]));
+    current += w;
+  }
+  $("edit").value = groups.map((group) => group.join("\n\n")).join("\n---\n");
+}
 function make() {
   const t = val("topic");
   if (!t) {
@@ -185,6 +244,34 @@ function make() {
     return say("اكتب عنوان الموضوع.");
   }
   if (dirty && !confirm("استبدال تعديلاتك في المسودة الحالية؟")) return;
+  const entry = currentLesson();
+  if (entry) {
+    const data = compose({
+      s: sub,
+      t: entry,
+      which: val("axis"),
+      kind: val("kind"),
+      count: +val("pages"),
+      variant: +val("variant"),
+      notes: val("notes"),
+      sources: val("sources"),
+    });
+    if (!data) {
+      intro();
+      return;
+    }
+    activeTopic = t;
+    activeSubject = sub;
+    previous = "";
+    dirty = stale = false;
+    pg = 0;
+    setDraft(data);
+    intro();
+    refreshImage();
+    return;
+  }
+  generated = null;
+  density = 1;
   const sample = examples(sub.id).includes(t),
     ex = sample && !en ? samples[t] : null;
   const project = val("kind") === "project",
@@ -373,9 +460,9 @@ function frame(p) {
 }
 async function refreshImage() {
   const run = ++serial;
-  picture = custom;
+  picture = custom || (generated && diagram(generated, en));
   const spec = examples(sub.id).includes(val("topic")) && figure[val("topic")];
-  if (!custom && spec) {
+  if (!custom && !generated && spec) {
     const svg = art({ en }, spec);
     svg.setAttribute("width", "960");
     svg.setAttribute("height", "380");
@@ -509,23 +596,26 @@ function draw(i, c = document.createElement("canvas"), print = false) {
   let y = cover ? 300 : 44;
   for (const row of rows[i]) {
     if (row.image) {
-      ctx.drawImage(picture, 148, y, 324, 128);
-      y += 141;
+      const w = generated && !custom ? 408 : 324;
+      const h = (w * picture.height) / picture.width;
+      ctx.drawImage(picture, 310 - w / 2, y, w, h);
+      y += h + 11;
       continue;
     }
     ctx.direction = en || /^https?:/.test(row.text) ? "ltr" : "rtl";
-    const size = /^https?:/.test(row.text)
-        ? 12
-        : cover
-          ? 27
-          : row.center
-            ? row.heading
-              ? 21
-              : 15
-            : row.heading
-              ? 18
-              : 16,
-      line = size * 1.55;
+    const size =
+        (/^https?:/.test(row.text)
+          ? 12
+          : cover
+            ? 27
+            : row.center
+              ? row.heading
+                ? 21
+                : 15
+              : row.heading
+                ? 18
+                : 16) * (cover ? 1 : density),
+      line = size * (density < 0.93 ? 1.39 : 1.5);
     ctx.font =
       (row.heading ? "700 " : "400 ") + size + "px Plex, Arial, sans-serif";
     ctx.textAlign = row.center ? "center" : en ? "left" : "right";
@@ -553,7 +643,7 @@ function draw(i, c = document.createElement("canvas"), print = false) {
       } else str += w + " ";
     }
     put();
-    y += row.heading ? 4 : 11;
+    y += (row.heading ? 3 : 8) * density;
     if (y > 821) {
       failed = true;
       break;
@@ -580,7 +670,7 @@ function draw(i, c = document.createElement("canvas"), print = false) {
       el("image", { href: c.toDataURL("image/png"), width: 620, height: 877 }),
     );
     for (const l of lines) {
-      const size = Number(l.font.match(/([0-9]+)px/)[1]);
+      const size = Number(l.font.match(/([0-9.]+)px/)[1]);
       const anchor =
         l.align === "center"
           ? "middle"
@@ -605,18 +695,55 @@ function draw(i, c = document.createElement("canvas"), print = false) {
   return c;
 }
 function paint() {
+  $("edit").disabled = stale;
+  $("edit").hidden = stale;
   assemble();
   pg = Math.max(0, Math.min(pg, rows.length - 1));
   failed = false;
   const bad =
     rows.some((r) => !r.length) ||
     rows.length > 11 ||
-    rows.length !== +val("pages") + Number($("cover").checked);
+    rows.length > +val("pages") + Number($("cover").checked);
+  density = 1;
   if (!bad && !stale) {
     const scratch = document.createElement("canvas");
-    for (let i = 0; i < rows.length; i++) if (i !== pg) draw(i, scratch);
-  }
-  draw(pg, $("preview"));
+    for (const step of generated ? [1, 0.94, 0.9, 0.85, 0.8, 0.76] : [1]) {
+      density = step;
+      failed = false;
+      for (let i = 0; i < rows.length && !failed; i++)
+        draw(i, i === pg ? $("preview") : scratch);
+      if (!failed) break;
+    }
+    if (
+      failed &&
+      generated &&
+      !dirty &&
+      !val("notes") &&
+      !val("sources") &&
+      generated.optional.length > 1
+    ) {
+      setDraft(generated.shorter());
+      picture = custom || diagram(generated, en);
+      return paint();
+    }
+  } else if (stale) {
+    const c = $("preview");
+    c.width = 620;
+    c.height = 355;
+    const g = c.getContext("2d");
+    g.fillStyle = "#f2f8f5";
+    g.fillRect(0, 0, 620, 355);
+    g.textAlign = "center";
+    g.fillStyle = "#08665a";
+    g.font = "bold 22px Plex, Arial";
+    g.fillText(val("topic"), 310, 150, 545);
+    g.font = "18px Plex, Arial";
+    g.fillText(
+      $("create").disabled ? "المحور معلّق" : "اضغط على توليد المستند لعرض النص",
+      310,
+      202,
+    );
+  } else draw(pg, $("preview"));
   $("undo").disabled = !previous || stale;
   $("add").disabled = stale;
   $("prev").disabled = !pg;
@@ -626,12 +753,14 @@ function paint() {
     $(k).disabled = stale || bad || failed || !val("edit");
   say(
     stale
-      ? "اضغط «إنشاء المسودة» لتطبيق إعداداتك."
+      ? $("create").disabled
+        ? "اختر محورًا متاحًا."
+        : "اضغط «توليد المستند» لتطبيق إعداداتك."
       : bad
-        ? "طابق عدد الصفحات مع الفواصل --- في المسودة."
+        ? "تحقق من الفواصل الفارغة أو تجاوز العدد المحدد للصفحات."
         : failed
           ? "النص يتجاوز حدود الصفحة. اختصره أو وزّعه على صفحات أكثر قبل التنزيل."
-          : /\[[^\]]+\]/.test(val("edit"))
+          : !generated && /\[[^\]]+\]/.test(val("edit"))
             ? "المسودة فيها حقول بين قوسين. أكملها بنصك قبل التسليم."
             : "راجع النص والمراجع. يظهر ملف PDF كما في المعاينة، وقد يختلف تنسيق Word.",
   );
@@ -720,5 +849,11 @@ $("undo").onclick = () => {
 $("create").onclick = make;
 $("grade").value = "12";
 subjects("biology");
+$("lesson").value = "الجهاز العصبي المركزي";
+$("topic").value = val("lesson");
+axes();
 make();
-document.fonts.ready.then(paint);
+document.fonts.ready.then(() => {
+  if (generated && !custom) picture = diagram(generated, en);
+  paint();
+});
