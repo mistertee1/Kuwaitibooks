@@ -73,3 +73,47 @@ test("Grade 12 biology traces the right structures and keeps the selected axis i
   assert.match(content("0"), /الجافية/);
   assert.doesNotMatch(content("0"), /العصبونات الحركية/);
 });
+
+test("Grade 12 composition example is correct across document types, sizes and styles", () => {
+  const s = dir.find((x) => x.id === "maths" && x.grade === 12),
+    t = s.topics.find((x) => x[0] === "نظريات الاتصال"),
+    which = String(t[2].findIndex(([name]) => name === "اتصال تركيب الدوال"));
+  const body = material(s, t, which)[0].lines.join(" ");
+  assert.match(body, /g\(0\)=-3/);
+  assert.match(body, /f\(g\(0\)\)=√\(\(-3\)²\+7\)=√16=4/);
+  assert.match(body, /وليس ما تحت الجذر/);
+  for (const kind of ["report", "project", "research"])
+    for (const count of [1, 2, 5])
+      for (const variant of [0, 1, 2]) {
+        const text = compose({ s, t, which, kind, count, variant })
+          .blocks.flat()
+          .join(" ");
+        assert.match(text, /f\(g\(0\)\)=√\(\(-3\)²\+7\)=√16=4/);
+        assert.doesNotMatch(text, /جذر سالب ثلاثة غير معرّف/);
+      }
+});
+
+test("Grade 12 maths report text contains no production directions; mathematical notes survive", () => {
+  const s = dir.find((x) => x.id === "maths" && x.grade === 12);
+  let checked = 0;
+  for (const t of s.topics)
+    for (let i = 0; i < t[2].length; i++) {
+      if (t[2][i][1]) continue;
+      const which = String(i);
+      for (const variant of [0, 1, 2]) {
+        const text = compose({ s, t, which, count: 2, variant })
+          .blocks.flat()
+          .join(" ");
+        assert.doesNotMatch(
+          text,
+          /على الشاشة|السكريبت|المشهد|التعليق الصوتي/,
+          t[0] + " / " + t[2][i][0],
+        );
+      }
+      checked++;
+    }
+  assert.equal(checked, 113);
+  const t = s.topics.find((x) => x[0] === "النهايات");
+  const text = compose({ s, t, which: "2", count: 2 }).blocks.flat().join(" ");
+  assert.match(text, /lim\[2f\(x\)-g\(x\)\]=2·5-\(-3\)=13/);
+});
