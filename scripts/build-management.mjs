@@ -1,3 +1,4 @@
+import { art } from "../release/lesson-banner.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
@@ -16,7 +17,19 @@ export async function managementBuild() {
     format: "iife",
   });
   const files = {
-    "/": ["text/html; charset=utf-8", file("release/management.html")],
+    "/": [
+      "text/html; charset=utf-8",
+      Buffer.from(
+        readFileSync("release/management.html", "utf8").replace(
+          "<!--lesson-art-->",
+          art,
+        ),
+      ).toString("base64"),
+    ],
+    "/lesson-admin.js": [
+      "text/javascript; charset=utf-8",
+      file("release/lesson-admin.js"),
+    ],
     "/console.js": [
       "text/javascript; charset=utf-8",
       Buffer.from(ui.outputFiles[0].contents).toString("base64"),
@@ -24,7 +37,11 @@ export async function managementBuild() {
     "/console.css": [
       "text/css; charset=utf-8",
       Buffer.from(
-        ["src/styles/tokens.css", "release/management.css"]
+        [
+          "src/styles/tokens.css",
+          "release/management.css",
+          "release/lesson.css",
+        ]
           .map((p) => readFileSync(p, "utf8"))
           .join("\n"),
       ).toString("base64"),

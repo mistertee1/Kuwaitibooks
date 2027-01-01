@@ -1,3 +1,4 @@
+import labDirectory from "../student-lab/web/directory.json" with { type: "json" };
 import { readFileSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
@@ -24,9 +25,21 @@ export async function studyBuild() {
     platform: "browser",
     target: "es2022",
   };
+  const lab = await build({
+    ...options,
+    entryPoints: ["student-lab/web/client.mjs"],
+    define: { LAB_INDEX: JSON.stringify(labDirectory) },
+  });
+  add("/student-lab/lab.js", js, lab.outputFiles[0].contents, true);
+  add(
+    "/student-lab/lab.css",
+    "text/css; charset=utf-8",
+    load("student-lab/web/lab.css"),
+  );
   for (const [out, entry] of [
     ["filters", "study-filters"],
     ["read", "study-reader"],
+    ["lessons", "lesson-client"],
     ["continuous", "continuous-reader"],
     ["student", "student-extras"],
   ]) {
@@ -47,6 +60,7 @@ export async function studyBuild() {
     "text/css; charset=utf-8",
     load("release/continuous.css"),
   );
+  add("/lessons.css", "text/css; charset=utf-8", load("release/lesson.css"));
   for (const unit of ["pdf", "pdf.worker", "pdf.renderer"]) {
     const file = unit + ".min.mjs";
     add(
@@ -94,6 +108,8 @@ export async function studyBuild() {
     "copyright",
     "scroll-text",
     "video",
+    "eye",
+    "mouse-pointer-click",
     "list",
     "search",
     "arrow-up",

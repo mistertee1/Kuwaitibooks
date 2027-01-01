@@ -1,3 +1,4 @@
+import { lessons, saveLesson } from "./lesson-store.mjs";
 import { admin, authorize, analytics } from "../worker/admin.ts";
 import { enabled, summary } from "./activity.mjs";
 import { input } from "../worker/common.ts";
@@ -39,6 +40,15 @@ export default {
         return send(403);
       const identity = await authorize(req, env, "overview");
       if (identity.role !== "owner") return send(403);
+      const banner = "/api/v1/admin/lessons";
+      if (path === banner) {
+        if (!enabled(env)) return send(503);
+        if (req.method === "GET")
+          return json(await lessons(env.ACTIVITY_DB, true));
+        if (req.method === "POST")
+          return json(await saveLesson(env.ACTIVITY_DB, await input(req)));
+        return send(405);
+      }
       const settings = "/api/v1/admin/settings";
       if (req.method !== "GET" && !(path === settings && req.method === "POST"))
         return send(405);

@@ -312,3 +312,5 @@ main[data-kb-review="/study/"]:has(#study-results:not([hidden])):not(
   :is(.kb-ad-demo, .kb-ad-slot) {
   display: none;
 }
+
+@media(max-width:620px){header .top nav:has(a[href="/student-lab/"]){display:grid;grid-template-columns:repeat(3,1fr);gap:4px}header .top nav:has(a[href="/student-lab/"]) a{justify-content:center;min-height:44px}}

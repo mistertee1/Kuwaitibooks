@@ -142,3 +142,41 @@ th {
     overflow-wrap: normal;
   }
 }
+#lesson-editor[hidden],
+#lesson-editor [hidden] {
+  display: none;
+}
+#lesson-editor {
+  display: grid;
+  gap: 1rem;
+}
+#lesson-editor p,
+#lesson-editor .lessons {
+  margin: 0;
+}
+#lesson-editor :is(select, input) {
+  width: 100%;
+}
+.lesson-fields,
+.lesson-actions {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+#lesson-publish {
+  background: #f4c76b;
+  color: #142d35;
+  font-weight: 700;
+}
+#lesson-refresh,
+#lesson-hide {
+  background: var(--tint);
+  color: var(--accent);
+}
+#lesson-editor button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#lesson-message {
+  font-weight: 700;
+}

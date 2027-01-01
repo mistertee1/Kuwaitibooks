@@ -1,0 +1,724 @@
+import { art, samples, headings, sourceMap } from "./samples.mjs";
+import { pdf, word } from "./export.mjs";
+const $ = (id) => document.getElementById(id),
+  val = (id) => $(id).value.trim(),
+  say = (s) => ($("lab-status").textContent = s);
+const dir = LAB_INDEX;
+const nums = (n) => n.toLocaleString("ar-EG");
+const choices = (el, arr) =>
+  el.replaceChildren(...arr.map(([title, key]) => new Option(title, key)));
+const palette = [
+  "08665A",
+  "142D35",
+  "204673",
+  "1F5488",
+  "4E397B",
+  "593358",
+  "86344D",
+  "733526",
+  "6C501C",
+  "425620",
+  "176047",
+  "1B575E",
+  "34495E",
+  "334155",
+  "3A3471",
+  "612A79",
+  "7D2B3F",
+  "813E1C",
+  "5B4C39",
+  "313638",
+];
+choices(
+  $("accent"),
+  "زمردي بترولي كحلي أزرق بنفسجي برقوقي توتي طوبي نحاسي زيتوني أخضر فيروزي فولاذي أردوازي نيلي أرجواني عنابي بني قهوة فحمي"
+    .split(" ")
+    .map((t, i) => [t, "#" + palette[i]]),
+);
+choices(
+  $("grade"),
+  Array.from({ length: 12 }, (_, i) => ["الصف " + nums(i + 1), i + 1]),
+);
+let sub,
+  en,
+  pg = 0,
+  custom = null,
+  picture = null,
+  rows = [],
+  dirty = false,
+  stale = false,
+  failed = false,
+  serial = 0;
+const figure = {
+  "الجهاز العصبي": [
+    "تركيب الخلية العصبية",
+    "neuron",
+    ["الزوائد الشجرية", "جسم الخلية", "المحور والميلين"],
+  ],
+  "ترشيد المياه": [
+    "ترشيد المياه",
+    "water",
+    ["مصدر المياه", "استخدام كفء", "توفير المياه"],
+  ],
+  "الطاقة الشمسية": [
+    "تحويل ضوء الشمس إلى كهرباء",
+    "solar",
+    ["الشمس", "لوح شمسي", "كهرباء"],
+  ],
+  "Water Conservation": [
+    "Water conservation",
+    "water",
+    ["Source", "Efficient use", "Save water"],
+  ],
+};
+const examples = (id) =>
+  id === "english"
+    ? ["Water Conservation"]
+    : id === "biology"
+      ? ["الجهاز العصبي"]
+      : id === "physics"
+        ? ["الطاقة الشمسية"]
+        : id === "science"
+          ? ["ترشيد المياه", "الطاقة الشمسية"]
+          : [];
+function subjects(prefer) {
+  const available = dir.filter((s) => s.grade === +$("grade").value);
+  choices(
+    $("subject"),
+    available.map((s) => [s.name, s.id]),
+  );
+  if (available.some((s) => s.id === prefer)) $("subject").value = prefer;
+  lessons();
+}
+function lessons() {
+  sub = dir.find((s) => s.id === val("subject") && s.grade === +val("grade"));
+  en = sub.id === "english";
+  choices($("lesson"), [
+    ...examples(sub.id).map((x) => ["مثال عام · " + x, x]),
+    ...sub.topics.map(([t]) => [t, t]),
+    ["موضوع من اختياري", ""],
+  ]);
+  $("related").replaceChildren(
+    ...[...sub.links, ["فهرس الفيديو", "/videos/"]].map(([t, url]) => {
+      const a = document.createElement("a");
+      a.textContent = t;
+      a.href = url;
+      return a;
+    }),
+  );
+  $("edit").dir = en ? "ltr" : "rtl";
+  $("topic").value = val("lesson");
+  axes();
+}
+function currentLesson() {
+  return sub.topics.find((x) => x[0] === val("lesson"));
+}
+function axes() {
+  const entries = currentLesson()?.[2] || [];
+  choices($("axis"), [
+    ["كل محاور الدرس", ""],
+    ...entries.map(([title, held], i) => [
+      (held ? "للاطلاع فقط · " : "") + title,
+      String(i),
+    ]),
+  ]);
+  $("axis-label").hidden = !entries.length;
+}
+function focusLesson() {
+  const entry = currentLesson();
+  if (!entry || val("topic") !== val("lesson")) return [];
+  const e = entry[2];
+  return val("axis") === "" ? e : [e[Number(val("axis"))]];
+}
+$("axis").onchange = update;
+function intro() {
+  const sample = examples(sub.id).includes(val("topic"));
+  $("coverage").textContent = sample
+    ? "مثال عام قابل للتعديل. راجع المعلومات والمراجع قبل التسليم."
+    : "قالب كتابة للدرس. أضف معلوماتك ومصادرك، فالمحتوى العلمي لهذا الدرس قيد المراجعة.";
+  if (focusLesson().some((x) => x[1]))
+    $("coverage").textContent +=
+      " بعض المحاور معلّقة أو إثرائية، ولا ندرجها تلقائيًا في المسودة.";
+}
+function update() {
+  if ($("topic").value !== activeTopic || sub !== activeSubject) {
+    custom = null;
+    $("upload").value = "";
+    picture = null;
+    serial++;
+  }
+  stale = true;
+  intro();
+  paint();
+}
+$("grade").onchange = () => {
+  subjects(val("subject"));
+  update();
+};
+$("subject").onchange = () => {
+  lessons();
+  update();
+};
+$("lesson").onchange = () => {
+  $("topic").value = val("lesson");
+  axes();
+  update();
+};
+for (const id of ["topic", "notes", "sources", "kind", "pages"])
+  $(id).oninput = update;
+const title = () =>
+  en
+    ? "English " +
+      { report: "Report", research: "Research Paper", project: "Project" }[
+        val("kind")
+      ]
+    : { report: "تقرير", research: "بحث", project: "مشروع" }[val("kind")] +
+      " عن مادة " +
+      sub.name;
+let previous = "",
+  activeTopic,
+  activeSubject;
+function make() {
+  const t = val("topic");
+  if (!t) {
+    $("topic").focus();
+    return say("اكتب عنوان الموضوع.");
+  }
+  if (dirty && !confirm("استبدال تعديلاتك في المسودة الحالية؟")) return;
+  const sample = examples(sub.id).includes(t),
+    ex = sample && !en ? samples[t] : null;
+  const project = val("kind") === "project",
+    research = val("kind") === "research";
+  const h = ex ? headings[t] : [],
+    parts = [];
+  const add = (key, text) => parts.push("# " + key + "\n" + text);
+  if (ex) {
+    if (project) {
+      add("هدف المشروع", ex.goal);
+      add("الأدوات", ex.tools);
+      add("خطوات التنفيذ", ex.steps);
+      add("النتائج المتوقعة", ex.result);
+    } else {
+      if (research)
+        add("سؤال البحث", "كيف يمكن تفسير " + t + " من خلال مثال عملي؟");
+      [ex.intro, ex.body, ex.detail].forEach((s, i) => add(h[i], s));
+    }
+  } else if (sample && en) {
+    if (project) {
+      add(
+        "Project aim",
+        "Explore how a change in daily habits can reduce water waste.",
+      );
+      add(
+        "Procedure",
+        "Measure the water used in a safe daily activity with a measuring container. Repeat with one change and compare your measurements.",
+      );
+      add(
+        "Observations",
+        "Record the actual volumes here and explain any difference.",
+      );
+    } else {
+      add(
+        research ? "Research question" : "Introduction",
+        research
+          ? "How can a family reduce water waste at home?"
+          : "Water conservation means using water efficiently without giving up essential needs.",
+      );
+      add(
+        "Practical steps",
+        "Turn off the tap while brushing your teeth. Check for leaks and report them.",
+      );
+      add(
+        "Measuring progress",
+        "Record water use before and after a change. Compare activities over equal periods of time.",
+      );
+    }
+  } else {
+    const prompts = en
+      ? project
+        ? ["Project aim", "Materials and method", "Record your observations"]
+        : research
+          ? ["Research question", "Evidence", "Analysis"]
+          : ["Introduction", "Main points", "Example"]
+      : project
+        ? [
+            "هدف المشروع",
+            "الأدوات وخطوات التنفيذ",
+            "الملاحظات والنتائج الفعلية",
+          ]
+        : research
+          ? ["سؤال البحث", "الأدلة", "تحليل الأدلة"]
+          : ["مقدمة", "الأفكار الرئيسة", "مثال تطبيقي"];
+    const lines = val("notes").split(/\n+/).filter(Boolean);
+    const facts = sub.topics.find((x) => x[0] === t)?.[1] || [];
+    const focus = focusLesson()
+      .filter((x) => !x[1])
+      .map((x) => x[0]);
+    const selected = val("axis") !== "" && focus.length === 1 ? focus[0] : "";
+    const labels =
+      project || research || focus.length < 2
+        ? prompts
+        : focus.slice(
+            0,
+            Math.min(focus.length, Math.max(3, +val("pages") * 2)),
+          );
+    const guides = en
+      ? project
+        ? [
+            "Choose a goal for",
+            "Describe the procedure for",
+            "Record your actual observations about",
+          ]
+        : research
+          ? [
+              "State a question about",
+              "Identify evidence for",
+              "Explain the evidence for",
+            ]
+          : ["Introduce", "Explain", "Give an example of"]
+      : project
+        ? [
+            "حدّد هدفًا يتعلق بمحور",
+            "اكتب كيف ستنفذ النشاط حول",
+            "سجّل ملاحظاتك الفعلية عن",
+          ]
+        : research
+          ? ["اطرح سؤالًا عن", "أضف دليلًا موثوقًا عن", "حلّل الدليل المرتبط بمحور"]
+          : ["عرّف", "اشرح", "أضف مثالًا يوضح"];
+
+    labels.forEach((p, i) => {
+      const axis = selected || focus[i % focus.length] || t;
+      const prefix =
+        labels === prompts
+          ? guides[i]
+          : en
+            ? "Write a paragraph about"
+            : "اكتب فقرة عن";
+      add(
+        p,
+        lines[i] ||
+          facts[i] ||
+          (labels === prompts
+            ? "[" + prefix + " " + axis + "]"
+            : en
+              ? "[Explain this idea and give an example]"
+              : "[اشرح الفكرة وأضف مثالًا عليها]"),
+      );
+    });
+    if (lines.length > labels.length)
+      add(
+        en ? "Further notes" : "تفاصيل إضافية",
+        lines.slice(labels.length).join("\n"),
+      );
+  }
+  if (sample && val("notes")) add(en ? "My notes" : "ملاحظاتي", val("notes"));
+  const end = [
+    "# " +
+      (en ? "Conclusion" : "الخاتمة") +
+      "\n" +
+      (ex
+        ? ex.conclusion
+        : sample
+          ? "Small changes in daily habits can help conserve water."
+          : en
+            ? "[Summarize what you learned]"
+            : "[لخّص ما توصلت إليه]"),
+    "# " +
+      (en ? "References" : "المراجع") +
+      "\n" +
+      ([
+        sample
+          ? en
+            ? "EPA, WaterSense — Start Saving. https://www.epa.gov/watersense/start-saving"
+            : sourceMap[t]
+          : "",
+        val("sources"),
+      ]
+        .filter(Boolean)
+        .join("\n") ||
+        (en ? "[List the sources you used]" : "[أدرج المراجع التي استخدمتها]")),
+  ];
+  const count = +val("pages"),
+    groups = Array.from({ length: count }, () => []);
+  parts.forEach((p, i) =>
+    groups[Math.floor((i * count) / (parts.length + 1))].push(p),
+  );
+  groups.at(-1).push(...end);
+  activeTopic = t;
+  activeSubject = sub;
+  previous = "";
+  $("edit").value = groups
+    .map(
+      (a, i) =>
+        a.join("\n\n") ||
+        (en
+          ? "# Section " + (i + 1) + "\n[Add your own work here]"
+          : "# المحور " + nums(i + 1) + "\n[أضف أفكارك هنا]"),
+    )
+    .join("\n---\n");
+  pg = 0;
+  dirty = stale = false;
+  intro();
+  refreshImage();
+}
+function frame(p) {
+  const c = document.createElement("canvas");
+  c.width = 960;
+  c.height = 380;
+  const ratio = Math.min(c.width / p.width, c.height / p.height),
+    w = ratio * p.width,
+    h = ratio * p.height;
+  c.getContext("2d").drawImage(p, (960 - w) / 2, (380 - h) / 2, w, h);
+  return c;
+}
+async function refreshImage() {
+  const run = ++serial;
+  picture = custom;
+  const spec = examples(sub.id).includes(val("topic")) && figure[val("topic")];
+  if (!custom && spec) {
+    const svg = art({ en }, spec);
+    svg.setAttribute("width", "960");
+    svg.setAttribute("height", "380");
+    const img = new Image();
+    img.src =
+      "data:image/svg+xml;charset=utf-8," +
+      encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    try {
+      await img.decode();
+      if (run !== serial) return;
+      picture = frame(img);
+    } catch {
+      if (run !== serial) return;
+      picture = null;
+    }
+  }
+  paint();
+}
+$("upload").onchange = async () => {
+  const f = $("upload").files[0];
+  if (!f) return;
+  const run = ++serial;
+  try {
+    if (f.size > 5242880) throw Error();
+    const b = new Uint8Array(await f.slice(0, 12).arrayBuffer());
+    if (
+      !{
+        "image/png": b[0] === 137 && b[1] === 80 && b[2] === 78 && b[3] === 71,
+        "image/jpeg": b[0] === 255 && b[1] === 216 && b[2] === 255,
+        "image/webp": String.fromCharCode(...b.slice(8)) === "WEBP",
+      }[f.type]
+    )
+      throw Error();
+    const bm = await createImageBitmap(f);
+    if (bm.height * bm.width > 20000000) {
+      bm.close();
+      throw Error();
+    }
+    if (run !== serial) {
+      bm.close();
+      return;
+    }
+    custom = frame(bm);
+    bm.close();
+    refreshImage();
+  } catch {
+    say("لم تُقبل الصورة. اختر صورة PNG أو JPEG أو WebP سليمة حتى ٥ ميغابايت.");
+  }
+};
+$("clear").onclick = () => {
+  custom = null;
+  $("upload").value = "";
+  refreshImage();
+};
+function assemble() {
+  const meta = [
+    val("pupil"),
+    val("group") || (en ? "Grade " + sub.grade : "الصف " + nums(sub.grade)),
+  ]
+    .filter(Boolean)
+    .join("   ·   ");
+  const head = [
+    { text: title(), center: true, heading: true },
+    {
+      text:
+        val("topic") +
+        (val("axis") && focusLesson()[0] && !focusLesson()[0][1]
+          ? " · " + focusLesson()[0][0]
+          : ""),
+      center: true,
+      heading: true,
+    },
+    { text: meta, center: true },
+  ];
+  rows = $("edit")
+    .value.split(/^---\s*$/m)
+    .map((s) =>
+      s
+        .split("\n")
+        .filter((t) => t.trim())
+        .map((t) => ({
+          text: t.replace(/^#\s*/, ""),
+          heading: t.startsWith("#"),
+        })),
+    );
+  if (picture) rows[0].splice(Math.min(2, rows[0].length), 0, { image: true });
+  if ($("cover").checked) rows.unshift(head);
+  else rows[0].unshift(...head);
+}
+function draw(i, c = document.createElement("canvas"), print = false) {
+  const lines = [];
+  const write = (text, x, y) => {
+    if (!print) {
+      ctx.fillText(text, x, y);
+      return;
+    }
+    lines.push({
+      text,
+      x,
+      y,
+      align: ctx.textAlign,
+      color: ctx.fillStyle,
+      font: ctx.font,
+      direction: ctx.direction,
+    });
+  };
+
+  c.width = 1240;
+  c.height = 1754;
+  const ctx = c.getContext("2d");
+  ctx.scale(2, 2);
+  const a = val("accent"),
+    layout = $("layout").selectedIndex,
+    cover = $("cover").checked && i === 0;
+  ctx.fillStyle = "white";
+  ctx.fillRect(0, 0, 620, 877);
+  ctx.fillStyle = a;
+  ctx.fillRect(0, 0, 620, layout === 2 ? 5 : 13);
+  if (layout === 1) {
+    ctx.strokeStyle = a;
+    ctx.strokeRect(21, 26, 578, 825);
+  }
+  if (layout === 4) {
+    ctx.fillStyle = "#f6ca74";
+    ctx.beginPath();
+    ctx.arc(0, 0, 52, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.direction = en ? "ltr" : "rtl";
+  ctx.textBaseline = "top";
+  let y = cover ? 300 : 44;
+  for (const row of rows[i]) {
+    if (row.image) {
+      ctx.drawImage(picture, 148, y, 324, 128);
+      y += 141;
+      continue;
+    }
+    ctx.direction = en || /^https?:/.test(row.text) ? "ltr" : "rtl";
+    const size = /^https?:/.test(row.text)
+        ? 12
+        : cover
+          ? 27
+          : row.center
+            ? row.heading
+              ? 21
+              : 15
+            : row.heading
+              ? 18
+              : 16,
+      line = size * 1.55;
+    ctx.font =
+      (row.heading ? "700 " : "400 ") + size + "px Plex, Arial, sans-serif";
+    ctx.textAlign = row.center ? "center" : en ? "left" : "right";
+    const x = row.center ? 310 : en ? 53 : 567;
+    let str = "";
+    const put = () => {
+      if (!str) return;
+      if (row.heading && layout === 3) {
+        ctx.fillStyle = a + "11";
+        ctx.fillRect(43, y - 2, 534, line);
+      }
+      ctx.fillStyle = row.heading ? a : "#142d35";
+      write(str.trim(), x, y);
+      y += line;
+      str = "";
+    };
+    for (const w of row.text.split(/\s+/)) {
+      if (ctx.measureText(str + w).width > 512) put();
+      if (ctx.measureText(w).width > 512) {
+        for (const ch of w) {
+          if (ctx.measureText(str + ch).width > 512) put();
+          str += ch;
+        }
+        str += " ";
+      } else str += w + " ";
+    }
+    put();
+    y += row.heading ? 4 : 11;
+    if (y > 821) {
+      failed = true;
+      break;
+    }
+  }
+  ctx.textAlign = "center";
+  ctx.fillStyle = a;
+  ctx.font = "14px Plex, sans-serif";
+  ctx.fillRect(48, 828, 524, 1);
+  write(
+    en ? i + 1 + " / " + rows.length : nums(i + 1) + " من " + nums(rows.length),
+    310,
+    837,
+  );
+  if (print) {
+    const ns = "http://www.w3.org/2000/svg";
+    const el = (tag, attrs) => {
+      const e = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      return e;
+    };
+    const page = el("svg", { viewBox: "0 0 620 877" });
+    page.append(
+      el("image", { href: c.toDataURL("image/png"), width: 620, height: 877 }),
+    );
+    for (const l of lines) {
+      const size = Number(l.font.match(/([0-9]+)px/)[1]);
+      const anchor =
+        l.align === "center"
+          ? "middle"
+          : (l.align === "right") === (l.direction === "rtl")
+            ? "start"
+            : "end";
+      const t = el("text", {
+        x: l.x,
+        y: l.y + size,
+        fill: l.color,
+        direction: l.direction,
+        "font-family": "Plex, Arial, sans-serif",
+        "font-size": size,
+        "font-weight": /bold|700/.test(l.font) ? 700 : 400,
+        "text-anchor": anchor,
+      });
+      t.textContent = l.text;
+      page.append(t);
+    }
+    return page;
+  }
+  return c;
+}
+function paint() {
+  assemble();
+  pg = Math.max(0, Math.min(pg, rows.length - 1));
+  failed = false;
+  const bad =
+    rows.some((r) => !r.length) ||
+    rows.length > 11 ||
+    rows.length !== +val("pages") + Number($("cover").checked);
+  if (!bad && !stale) {
+    const scratch = document.createElement("canvas");
+    for (let i = 0; i < rows.length; i++) if (i !== pg) draw(i, scratch);
+  }
+  draw(pg, $("preview"));
+  $("undo").disabled = !previous || stale;
+  $("add").disabled = stale;
+  $("prev").disabled = !pg;
+  $("next").disabled = pg === rows.length - 1;
+  $("position").textContent = nums(pg + 1) + " من " + nums(rows.length);
+  for (const k of ["pdf", "word", "print", "copy"])
+    $(k).disabled = stale || bad || failed || !val("edit");
+  say(
+    stale
+      ? "اضغط «إنشاء المسودة» لتطبيق إعداداتك."
+      : bad
+        ? "طابق عدد الصفحات مع الفواصل --- في المسودة."
+        : failed
+          ? "النص يتجاوز حدود الصفحة. اختصره أو وزّعه على صفحات أكثر قبل التنزيل."
+          : /\[[^\]]+\]/.test(val("edit"))
+            ? "المسودة فيها حقول بين قوسين. أكملها بنصك قبل التسليم."
+            : "راجع النص والمراجع. يظهر ملف PDF كما في المعاينة، وقد يختلف تنسيق Word.",
+  );
+}
+$("prev").onclick = () => {
+  pg--;
+  paint();
+};
+$("next").onclick = () => {
+  pg++;
+  paint();
+};
+$("edit").oninput = () => {
+  dirty = true;
+  paint();
+};
+for (const k of ["pupil", "group", "layout", "accent", "cover"])
+  $(k).oninput = paint;
+function save(blob, ext) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "kuwaiti-books-" + val("kind") + "." + ext;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+$("pdf").onclick = () => save(pdf(rows.length, draw), "pdf");
+$("word").onclick = () =>
+  save(
+    word(
+      rows,
+      en,
+      val("accent"),
+      picture &&
+        Uint8Array.from(atob(picture.toDataURL().split(",")[1]), (c) =>
+          c.charCodeAt(0),
+        ),
+    ),
+    "docx",
+  );
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(
+      rows
+        .flat()
+        .filter((x) => !x.image)
+        .map((x) => x.text)
+        .join("\n"),
+    );
+    say("تم نسخ النص.");
+  } catch {
+    $("edit").focus();
+    $("edit").select();
+    say("انسخ النص المحدد من حقل التحرير.");
+  }
+};
+window.onbeforeprint = () => {
+  if (!$("print").disabled)
+    $("lab-print").replaceChildren(
+      ...rows.map((_, i) => draw(i, document.createElement("canvas"), true)),
+    );
+};
+window.onafterprint = () => $("lab-print").replaceChildren();
+$("print").onclick = () => window.print();
+$("add").onclick = () => {
+  previous = $("edit").value;
+  const section = en
+    ? "# New section\n[Write your paragraph]"
+    : "# قسم جديد\n[اكتب فقرتك]";
+  const pos = previous.lastIndexOf(en ? "# Conclusion" : "# الخاتمة");
+  const at = pos < 0 ? previous.length : pos;
+  $("edit").value =
+    previous.slice(0, at) + "\n" + section + "\n\n" + previous.slice(at);
+  $("edit").focus();
+  $("edit").setSelectionRange(at + 1, at + 1 + section.length);
+  dirty = true;
+  paint();
+};
+$("undo").onclick = () => {
+  if (!previous) return;
+  [$("edit").value, previous] = [previous, $("edit").value];
+  dirty = true;
+  paint();
+};
+$("create").onclick = make;
+$("grade").value = "12";
+subjects("biology");
+make();
+document.fonts.ready.then(paint);
