@@ -36,6 +36,7 @@ try {
   await p.evaluate(() => document.fonts.ready);
   const before = requests.length;
   let total = 0,
+    blocked = 0,
     axis = 0,
     failed = [];
   for (const item of dir) {
@@ -48,6 +49,7 @@ try {
       set("grade", grade);
       set("subject", id);
       let done = 0,
+        held = 0,
         axes = 0;
       const problems = [];
       for (const [name, , points] of topics) {
@@ -65,11 +67,27 @@ try {
           set("kind", kind, "input");
           set("pages", "1", "input");
           get("create").click();
+          if (points.every(([, flag]) => flag)) {
+            if (
+              !get("create").disabled ||
+              !get("pdf").disabled ||
+              !get("word").disabled ||
+              !get("coverage").textContent.includes("معلّق")
+            )
+              problems.push([name, kind, "suspended material enabled"]);
+            else held++;
+            continue;
+          }
           const text = get("edit").value;
           if (
             get("word").disabled ||
             get("pdf").disabled ||
             !text.trim() ||
+            !text.includes(name) ||
+            !text.includes(id === "english" ? "Kuwaiti Books" : "كويتي بوكس") ||
+            /\[(أضف |اكتب |اشرح |لخّص |أدرج |Explain |Write |Add |Summarize |List )/.test(
+              text,
+            ) ||
             get("edit").dir !== (id === "english" ? "ltr" : "rtl") ||
             !text.includes(id === "english" ? "References" : "المراجع")
           )
@@ -81,22 +99,26 @@ try {
           else done++;
         }
       }
-      return { done, axes, problems };
+      return { done, axes, problems, held };
     }, item);
     total += result.done;
+    blocked += result.held;
     axis += result.axes;
     failed.push(...result.problems.map((x) => [item.grade, item.id, ...x]));
   }
   console.log({
     total,
     axis,
+    blocked,
     failures: failed.length,
     examples: failed.slice(0, 6),
   });
   assert.deepEqual(errors, []);
   assert.equal(before, requests.length);
   assert.equal(axis, 3691);
-  assert.equal(total, 1698);
+  assert.equal(total + blocked, 1698);
+  assert.equal(total, 1686);
+  assert.equal(blocked, 12);
   assert.equal(failed.length, 0);
 } finally {
   await browser.close();

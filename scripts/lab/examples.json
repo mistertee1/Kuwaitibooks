@@ -1,0 +1,398 @@
+{
+  "english10-1-6": [
+    "Renewable energy protects the environment. A translation needs to convey both the source of the energy and its effect on nature.",
+    "In a sentence about renewable energy, the verb ‘protects’ describes a continuing benefit. The translation should preserve that meaning."
+  ],
+  "english10-2-1": [
+    "A nutritious meal gives the body useful nutrients. Lentil soup is one example of a nutritious dish.",
+    "A portion is the amount served to one person. A diner can swap a sugary drink for water without changing the rest of the meal."
+  ],
+  "english10-2-2": [
+    "An oil spill can harm a marine ecosystem. The word ecosystem includes living things and the environment they share.",
+    "Recycling provides an alternative to sending waste to a landfill. The phrase ‘an alternative to’ introduces another choice."
+  ],
+  "english10-2-3": [
+    "An artefact is an object made by people. A clay pot from Failaka Island can give us evidence of how people lived.",
+    "The creator made the object, while the historian uses the object as evidence about the past."
+  ],
+  "english10-2-4": [
+    "A loyal citizen serves the community honestly. People who comply with safety rules help safeguard others.",
+    "We comply with a rule and safeguard a person or a place. These verbs take different structures."
+  ],
+  "english10-2-5": [
+    "A reusable bag can replace many single-use bags. A decorative pattern can make the same bag more attractive.",
+    "Factories manufacture bags. The verb names the action, while the adjectives reusable and decorative describe the product."
+  ],
+  "english10-2-6": [
+    "The aroma of fresh bread filled the kitchen. Aroma refers to a noticeable smell, often a pleasant one.",
+    "An affordable meal fits a family’s budget. Buying only what the family needs also helps reduce waste."
+  ],
+  "english10-3-2": [
+    "The chef is cooking a healthy meal now. The present continuous uses a form of be followed by a verb ending in -ing.",
+    "In ‘a beautiful old Kuwaiti house’, the opinion comes before age and origin."
+  ],
+  "english10-3-8": [
+    "A glass is slipping from the edge of a table. ‘It is going to fall’ is a prediction based on visible evidence.",
+    "We ask how much water is left but how many dates are left. Dates can be counted individually."
+  ],
+  "english11-1-6": [
+    "The sentence ‘Festivals bring people together’ expresses a social effect. A good translation preserves the idea of unity.",
+    "In ‘Listening is the key to communication’, the word key expresses importance. A literal reference to a metal key would change the meaning."
+  ],
+  "english11-2-1": [
+    "A school can publish a winning essay on its website and notify the writer by email.",
+    "The first published essay can be a milestone in a student’s life. A milestone marks an important stage."
+  ],
+  "english11-2-2": [
+    "A smile is a form of non-verbal communication. It conveys a message without spoken words.",
+    "Literacy includes reading and writing. A learner who makes steady progress may receive a well-deserved award."
+  ],
+  "english11-2-8": [
+    "When prices go up, they increase. In ‘Gold prices have gone up’, the particle changes the meaning of go.",
+    "To wind up a mechanical clock is to turn its key. A thick curtain blocks out light."
+  ],
+  "english11-3-6": [
+    "We use the in ‘the sun’ because both speakers know which sun is meant. A kitchen also becomes ‘the kitchen’ once it has been identified.",
+    "The choice between a and an depends on sound. We say a university and an hour."
+  ],
+  "english11-5-1": [
+    "The title ‘Food and Culture’ covers a passage about traditional dishes and national identity. A title about one dish would be too narrow.",
+    "The surrounding words help explain vocabulary. If a passage describes the aroma of a dish, smell is a suitable synonym in that context."
+  ],
+  "english9-2-1": [
+    "An explorer travels to unfamiliar places. A journey to the North Pole requires courage and a patient mindset.",
+    "The explorer’s story can inspire others to try something difficult. A mindset is a way of thinking."
+  ],
+  "english9-2-2": [
+    "A strong security system helps protect website users. A cautious user checks who sent a message before opening a link.",
+    "Acting responsibly online includes keeping personal information private. Responsibly describes how someone acts."
+  ],
+  "english9-2-3": [
+    "Homemade food is prepared at home. A family recipe may give a dish a distinctive flavour.",
+    "A label on a food package lists ingredients. It can help a shopper understand what gives the food its flavour."
+  ],
+  "english9-2-4": [
+    "People maintain friendships by keeping in touch. Here maintain means to keep something in good condition.",
+    "We can donate useful items to others. A disposable item, in contrast, is meant to be used once."
+  ],
+  "english9-2-5": [
+    "Families can embrace new ideas while they preserve old traditions. The verbs express acceptance and protection.",
+    "In ‘She spoke frankly about the change’, frankly describes the honest way she spoke."
+  ],
+  "english9-2-6": [
+    "A scam is a dishonest plan to trick someone. Checking the source of a message can help people recognise a scam.",
+    "A curious reader asks where the information came from. A source is the person or place that supplied it."
+  ],
+  "english9-3-8": [
+    "There are not any oranges left, but a few apples remain. Both oranges and apples are countable.",
+    "We use much with an uncountable noun, as in ‘There is not much water left’. A few suggests that some items are still available."
+  ],
+  "english9-4-2": [
+    "A student who was disappointed after losing a match felt upset because the result fell short of her hopes.",
+    "The result of the match explains the feeling. Using that clue makes upset a closer match than hungry or tired."
+  ],
+  "watani2-3-5": [
+    "يُعد إكرام الضيف من العادات الجميلة في الكويت. نستقبله بالترحيب ونحسن الاستماع إليه ونقدم له ما يتيسر.",
+    "اللغة العربية من مكونات هويتنا. نستخدمها في التحية والتعبير عن الاحترام وتناقل قصص الأسرة بين الأجيال."
+  ],
+  "maths12-1-1-a01": [
+    "تصف النهاية القيمة التي تقترب منها الدالة عندما يقترب المتغير من عدد معيّن. ويمكن دراسة هذا الاقتراب حتى لو لم تكن الدالة معرّفة عند العدد نفسه.",
+    "الجوار فترة مفتوحة حول العدد. وعند استبعاد العدد منها نحصل على جوار ناقص يتيح دراسة القيم القريبة منه.",
+    "إذا اقتربت الدالة من القيمة نفسها عند الاقتراب من اليمين ومن اليسار كانت تلك القيمة نهاية الدالة."
+  ],
+  "english12-1-1-a01": [
+    "An introduction identifies the topic. Two body paragraphs develop different ideas, and a conclusion brings the argument together.",
+    "In an essay about water, the first paragraph can explain why people need it. The second can describe ways to save it."
+  ],
+  "english12-1-1-a02": [
+    "A topic sentence states the point of a paragraph. For example, water supports farming as well as human health.",
+    "Examples of irrigation and drinking water support that point. A final sentence can connect both examples to the need for conservation."
+  ],
+  "english12-1-1-a03": [
+    "The phrase ‘in addition’ introduces a related benefit. Recycling saves resources. In addition, it reduces the amount of rubbish sent to landfills.",
+    "The word ‘however’ signals a contrast. Recycling is useful. However, avoiding unnecessary packaging can prevent waste in the first place."
+  ],
+  "english12-1-2-a01": [
+    "A shortage of clean water affects both homes and farms. Families need it for drinking and cooking, and farmers depend on it to grow crops.",
+    "Repairing a leaking tap prevents a continuous loss of drinking water. On farms, drip irrigation delivers water close to plant roots.",
+    "A school can compare water meter readings before and after fixing leaks. Using the same number of school days makes the comparison more useful."
+  ],
+  "english12-1-2-a02": [
+    "When a wetland disappears, birds lose both nesting places and sources of food. A smaller population is more vulnerable to further changes.",
+    "Protecting a habitat gives a species space to feed and reproduce. It can also benefit other species that share the area."
+  ],
+  "english12-1-2-a03": [
+    "Clearing forests removes shelter for wildlife and exposes soil to erosion. Plastic waste can reach rivers and harm marine animals.",
+    "A reduction in single-use packaging can prevent waste from entering waterways. Restoring vegetation helps protect exposed soil."
+  ],
+  "english12-1-2-a04": [
+    "Recycling gives discarded materials a new use. For example, paper fibres can be recovered and made into new sheets.",
+    "Sorting clean paper from food waste protects the quality of the recovered material and makes recycling easier."
+  ],
+  "english12-1-2-a05": [
+    "A natural habitat provides food, shelter and space. Roads that divide a habitat may separate animals from the resources they need.",
+    "A protected corridor allows wildlife to move between patches of habitat and reach water or food."
+  ],
+  "english12-1-3-a01": [
+    "Traffic rules assign responsibilities to road users. At a crossing, a driver has to respect the signal so that pedestrians can cross safely.",
+    "Clear rules also give people a shared way to settle disagreements and protect their rights."
+  ],
+  "english12-1-3-a02": [
+    "Some people leave home to escape conflict, while others move for education or work. A new language can make daily tasks difficult.",
+    "A language class can help a newcomer understand school notices and speak to local services independently."
+  ],
+  "english12-1-3-a03": [
+    "Volunteers can help families learn how to use local services. A student can translate a simple school notice or help a younger child read.",
+    "Regular contact gives newcomers a chance to ask questions and build friendships."
+  ],
+  "english11-3-8": [
+    "Both children and adults can read this book. Both goes with and when the two groups are included.",
+    "Neither Jaber nor Bader watches scary movies. The pair neither and nor rules out both choices."
+  ],
+  "science1-1-1": [
+    "تختلف الوردة عن القلم؛ فالوردة جزء من نبات حي ينمو ويحتاج إلى الماء والهواء، أما القلم فلا ينمو.",
+    "يمكن أن نلاحظ ظهور أوراق جديدة على النبات مع مرور الوقت."
+  ],
+  "science1-1-2": [
+    "ينمو النبات الصغير ويكوّن أوراقًا جديدة، وقد تظهر عليه أزهار تتحول إلى ثمار تحمل بذورًا.",
+    "تنبت البذور عند توافر الماء والهواء ودرجة حرارة مناسبة، فيبدأ نمو نبات جديد."
+  ],
+  "science1-1-3": [
+    "يحتاج الإنسان والحيوان إلى الماء والهواء والغذاء. ويحصلان على الغذاء من كائنات حية أخرى، منها النباتات.",
+    "تأكل الأرانب أوراق النباتات، ويأكل الإنسان ثمارًا مثل التفاح."
+  ],
+  "science1-1-4": [
+    "يحتاج النبات الأخضر إلى الضوء والماء والهواء ليصنع غذاءه. وإذا قلّ الماء كثيرًا تذبل أوراقه.",
+    "يمكن ملاحظة اتجاه الساق نحو الضوء عندما يوضع النبات قرب نافذة."
+  ],
+  "science1-1-5": [
+    "يتكوّن النبات المزهر من جذور وساق وأوراق وأزهار. تنمو الجذور غالبًا تحت التربة، وتحمل الساق الأوراق والأزهار.",
+    "تحمل بعض النباتات ثمارًا بعد الإزهار، وتحوي الثمرة بذورًا."
+  ],
+  "science1-1-6": [
+    "تثبت الجذور النبات في التربة وتمتص الماء. وتنقل الساق الماء إلى الأوراق التي تستخدم ضوء الشمس في صنع الغذاء.",
+    "تساعد الزهرة في تكوين الثمار والبذور."
+  ],
+  "science1-1-7": [
+    "نأكل جذور الجزر وأوراق الخس وثمار التفاح. وبذلك تختلف أجزاء النبات التي تصل إلى طبق الطعام.",
+    "نأكل بذور البازلاء وأزهار القرنبيط."
+  ],
+  "science1-1-8": [
+    "يمكن أن نأكل أكثر من جزء من النبات الواحد، مثل جذور الفجل وأوراقه.",
+    "يساعدنا النظر إلى شكل الجزء ومكان نموه على معرفة اسمه."
+  ],
+  "physics11-1-6": [
+    "يسلك المقذوف مسارًا على شكل قطع مكافئ عند إهمال مقاومة الهواء وافتراض ثبات عجلة الجاذبية. ويتحدد المسار بسرعة الإطلاق وزاويته.",
+    "يتيح تحليل السرعة الابتدائية فصل الحركة الأفقية عن الحركة الرأسية ودراسة كل منهما مع الزمن."
+  ],
+  "physics11-1-7": [
+    "تبقى المركبة الأفقية للسرعة ثابتة عند إهمال مقاومة الهواء، بينما تتغير المركبة الرأسية بفعل الجاذبية.",
+    "عند أعلى نقطة تنعدم المركبة الرأسية لحظة واحدة وتستمر الحركة الأفقية."
+  ],
+  "physics11-1-8": [
+    "يتوقف أقصى ارتفاع على المركبة الرأسية لسرعة الإطلاق، أما المدى الأفقي فيساوي حاصل ضرب السرعة الأفقية الثابتة في زمن الرحلة.",
+    "إذا عاد المقذوف إلى مستوى إطلاقه في غياب مقاومة الهواء، فإن زمن الصعود يساوي زمن الهبوط."
+  ],
+  "physics11-1-10": [
+    "عند ثبات السرعة الابتدائية وزاوية الإطلاق وتساوي مستوى البداية والنهاية، لا يتغير المدى بتغير كتلة المقذوف عند إهمال مقاومة الهواء.",
+    "تكتسب الأجسام المختلفة عجلة الجاذبية نفسها إذا غابت مقاومة الهواء."
+  ],
+  "arabic1-1-2": [
+    "تبدأ كلمة أَسَد بهمزة مفتوحة، وكذلك أَرْنَب. أما أُذُن فتبدأ بهمزة مضمومة. يتغير صوت الحرف عندما تتغير حركته."
+  ],
+  "arabic1-1-5": [
+    "يشبه حرف الجيم حرف الحاء في الشكل، وتوجد نقطة أسفل الجيم. تبدأ كلمة جَمَل بالجيم، وتبدأ حِصان وحَليب بالحاء."
+  ],
+  "arabic1-2-1": [
+    "تبدأ كلمات خُبز وخروف وخيمة بالخاء، ونرى فوقها نقطة. أما كلمة دار فتبدأ بالدال، وهو حرف لا يتصل بما بعده."
+  ],
+  "arabic1-2-3": [
+    "تبدأ سمكة وسيارة وسلحفاة بالسين، وتبدأ زهرة وزرافة بالزاي. نسمع صوت الحرف الأول حين ننطق كل كلمة ببطء."
+  ],
+  "arabic1-2-4": [
+    "للشين ثلاث نقاط، ونراها في أول شمس وشجرة. أما الصاد في أول صقر فليس لها نقاط."
+  ],
+  "arabic1-2-6": [
+    "تبدأ ظَبْي بالظاء وعَنَب بالعين. ونسمع العين أيضًا في أول كلمة عَيْن، وإن اختلف باقي الكلمة."
+  ],
+  "arabic1-3-1": [
+    "تبدأ غزال وغيمة وغراب بالغين. ويظهر صوت الفاء في أول فراشة وفيل، ولكل من الغين والفاء نقطة فوقه."
+  ],
+  "arabic1-3-3": [
+    "تبدأ مدرسة وموز ومفتاح بالميم، وتبدأ لعبة وليمون باللام. وفي كلمة قلم نقرأ اللام ثم الميم في آخر الكلمة."
+  ],
+  "arabic1-3-5": [
+    "تظهر تحت الياء نقطتان في أول كلمة يد. ونسمع صوت الواو في أول كلمة وردة، ولا تتصل الواو بالحرف الذي يليها."
+  ],
+  "arabic1-4-3": [
+    "يمسك حمد قلمًا بيده. في جملة «مع حمد قلم» نعرف من يحمل القلم، ونستطيع تغيير الاسم فنقول «مع أمل قلم»."
+  ],
+  "arabic1-4-4": [
+    "تسكن أمل في بيت سعيد. وعندما تعرّف بنفسها تقول «أنا أمل»، فتستعمل كلمة «أنا» للحديث عن نفسها."
+  ],
+  "arabic1-4-6": [
+    "تدل كلمة قلم على شيء واحد، وتدل أقلام على أكثر من قلم. وبالطريقة نفسها تدل كلمة بيت على المفرد وكلمة بيوت على الجمع."
+  ],
+  "arabic1-4-7": [
+    "تجمع غرفة النوم أشياء مثل السرير والوسادة والخزانة. وتختلف كرة القدم عنها لأنها من أدوات اللعب."
+  ],
+  "arabic10-2-5": [
+    "يُشتق من الجذر «قصد» لفظ الاقتصاد، ومن «ثنى» لفظ الثناء. يحدد سياق الجملة التصريف المناسب، فنقول إن العمل الطيب يستحق الثناء."
+  ],
+  "arabic11-2-3": [
+    "تظهر براعة التصوير الفني في نص «قرآن الفجر» للرافعي. فالتصوير يقرّب المشهد إلى القارئ ويجعل أثره في النفس محسوسًا."
+  ],
+  "arabic2-2-5": [
+    "نقول «السيارة أسرع من الدراجة» عندما نقارن بينهما في السرعة. وتبين كلمة أسرع أن السيارة تزيد على الدراجة في هذه الصفة."
+  ],
+  "arabic2-4-4": [
+    "تعبر جملة «ما أروع الجهاز اللوحي!» عن الإعجاب به. بدأت الجملة بكلمة ما وانتهت بعلامة التعجب."
+  ],
+  "arabic7-2-2": [
+    "في عبارة «الابتسامة مفتاح للنفوس» تدل كلمة مفتاح على التقارب بين الناس. ويُعرف مرجع الضمير بالبحث في السياق عن الاسم الذي يعود عليه."
+  ],
+  "digital1-1-5": [
+    "أدخل مختبر الحاسوب بهدوء وأجلس في مكاني. يساعد النظام على تجنب الاصطدام بالأجهزة ويتيح للجميع سماع تعليمات المعلم."
+  ],
+  "digital1-2-1": [
+    "تساعدنا وحدات الإدخال على إرسال المعلومات إلى الحاسوب. أستخدم لوحة المفاتيح لكتابة اسمي والفأرة لاختيار صورة."
+  ],
+  "digital1-2-2": [
+    "تعرض وحدات الإخراج ما ينتجه الحاسوب. أرى الصورة على الشاشة، وأسمع الصوت من السماعات، وأحصل على نسخة ورقية من الطابعة."
+  ],
+  "digital5-3-4": [
+    "يحدد الإحداثي س موقع الكائن أفقيًا، ويحدد ص موقعه رأسيًا. عند زيادة س مع ثبات ص يتحرك الكائن إلى اليمين على منصة سكراتش."
+  ],
+  "english1-1-2": [
+    "An ant is on my arm. Ant and arm begin with the letter A. A cat is near my cap. Cat and cap begin with C."
+  ],
+  "english1-2-2": [
+    "A frog is next to a fan. Frog and fan begin with F. A mat is on the floor. Mat begins with M."
+  ],
+  "english1-2-3": [
+    "My bag is blue. Bag and blue begin with B. The oven is in the kitchen. Oven begins with O."
+  ],
+  "english1-3-4": [
+    "Her kite is green and my kite is yellow. Green begins with the letter G. Yellow begins with the letter Y."
+  ],
+  "english1-3-5": [
+    "Queen and quilt begin with Q. I count seven quilts. When I add one more quilt, I have eight."
+  ],
+  "english1-4-4": [
+    "The vet drives a van. Vet and van begin with V. The vet has a net. Net begins with N."
+  ],
+  "english1-4-5": [
+    "I see nine zebras at the zoo. One more zebra makes ten. Zebra and zoo both begin with Z."
+  ],
+  "english2-1-1": [
+    "I get up in the morning and wash my face. Then I eat breakfast and get ready for school."
+  ],
+  "english2-1-3": [
+    "This is my book here. That is your book over there. I use these for books near me and those for books farther away."
+  ],
+  "english2-2-1": [
+    "We make breakfast in the kitchen. I sleep in my bedroom. Each room in my home has a different purpose."
+  ],
+  "english2-4-1": [
+    "I play football with my friends. We kick the ball and run together. I also like swimming in the pool."
+  ],
+  "english7-4-2": [
+    "A spacious living room can hold many guests comfortably. The number of guests helps us understand that spacious means large. Drinking water in the desert helps us stay hydrated."
+  ],
+  "english7-4-3": [
+    "My grandfather tells stories about old Kuwait. He shares his wisdom with us. The pronoun he refers to my grandfather, so the second sentence continues his story."
+  ],
+  "islamic1-3-5": [
+    "عبد المطلب جد النبي محمد ﷺ لأبيه. وينتمي النبي ﷺ إلى قبيلة قريش، ولذلك يُنسب إليها فيقال القرشي."
+  ],
+  "islamic1-4-5": [
+    "الاستنجاء إزالة ما يخرج من السبيلين بعد قضاء الحاجة. ويستعمل الماء للتنظيف، وتُراعى الطهارة قبل الصلاة."
+  ],
+  "islamic1-5-1": [
+    "يدعو الإسلام إلى الإحسان إلى الوالدين. ومن صور الإحسان أن أتحدث معهما بأدب وأساعدهما وأشكرهما على رعايتهما."
+  ],
+  "islamic11-4-2": [
+    "تعرض القصة موقفًا وشخصيات ونتيجة يتعلم منها السامع. أما الإقناع العقلي فيقرّب المعنى بالحوار وبيان الأسباب حتى يدرك المتعلم وجه الصواب."
+  ],
+  "islamic11-4-3": [
+    "بدأ النبي ﷺ دعوته في محيطه القريب، ولما اشتد أذى قريش هاجر عدد من المسلمين إلى الحبشة طلبًا للأمان على دينهم."
+  ],
+  "islamic11-4-4": [
+    "من تواضع النبي ﷺ قربه من الناس وعدم تكبّره عليهم. وظهرت شجاعته في ثباته عند الشدائد، فاجتمع حسن التعامل مع قوة الموقف."
+  ],
+  "islamic11-4-10": [
+    "الشورى هي الاستماع إلى الرأي والاستفادة منه قبل القرار، وهي من وسائل تدبير شؤون الناس بحكمة. ويعرض الدرس مثال مشاورة الحباب بن المنذر في بدر."
+  ],
+  "islamic4-3-2": [
+    "رافق جبريل عليه السلام النبي ﷺ في رحلة الإسراء والمعراج. وركب النبي ﷺ البراق في الإسراء، وبلغ سدرة المنتهى في المعراج."
+  ],
+  "islamic5-1-3": [
+    "يُسمى يوم البعث يوم الجمع لاجتماع الناس للحساب، ومن أسمائه يوم التغابن. ويشير كل اسم إلى معنى من معاني ذلك اليوم."
+  ],
+  "islamic6-3-6": [
+    "من مرضعات النبي ﷺ ثويبة وحليمة السعدية. توفيت أمه وهو في السادسة من عمره، فكفله جدّه عبد المطلب، ثم عمّه أبو طالب."
+  ],
+  "islamic8-3-5": [
+    "وقعت بيعة العقبة الأولى في السنة الثانية عشرة من البعثة، وبايع فيها اثنا عشر رجلًا على الإسلام. وجاءت البيعة الثانية في السنة التالية وتضمنت النصرة والحماية."
+  ],
+  "islamic9-3-1": [
+    "وقعت غزوة بدر في السنة الثانية للهجرة، وسُمّي يومها يوم الفرقان. وتعرض سورة الأنفال أحداثًا وعبرًا من الغزوة."
+  ],
+  "kuwait10-2-2": [
+    "وصلت التأثيرات الهلنستية إلى جزيرة فيلكا بعد فتوحات الإسكندر المقدوني. وعُرفت الجزيرة باسم إيكاروس، وتشهد آثارها على التواصل بين الخليج والعالم القديم."
+  ],
+  "kuwait10-2-7": [
+    "شهد عهد الشيخ صباح السالم الصباح إنشاء المؤسسة العامة للتأمينات الاجتماعية. ويعرض الدرس أيضًا الدستور الكويتي الذي يضم ١٨٣ مادة."
+  ],
+  "maths2-1-8": [
+    "نقارن العددين ٩٩ و٩٥ من منزلة العشرات. في كل منهما تسع عشرات، فنقارن الآحاد. تسعة أكبر من خمسة، ولذلك ٩٩ أكبر من ٩٥."
+  ],
+  "maths2-2-2": [
+    "لجمع ٨ و٥ نقسّم ٥ إلى ٢ و٣. نضيف ٢ إلى ٨ لتكوين عشرة، ثم نضيف ٣ فنحصل على ١٣."
+  ],
+  "maths2-2-6": [
+    "عند جمع ٢٠ و٤٩ نجمع الآحاد أولًا فنحصل على ٩. ثم نجمع عشرتين وأربع عشرات فنحصل على ست عشرات. إذن المجموع ٦٩."
+  ],
+  "maths2-3-2": [
+    "لطرح ٧ من ١٦ نطرح ٦ أولًا حتى نصل إلى ١٠. بقي أن نطرح ١، فيكون الناتج ٩."
+  ],
+  "maths3-1-5": [
+    "في العددين ٨١٩٨ و٨١٨٩ تتساوى الآلاف والمئات. وفي منزلة العشرات نجد ٩ أكبر من ٨، ولذلك يكون ٨١٩٨ هو العدد الأكبر."
+  ],
+  "maths3-3-2": [
+    "نعدّ بالقفز خمسات فنحصل على ٥، ١٠، ١٥، ٢٠، ٢٥. وتمثل كل قفزة إضافة خمسة، فخمس قفزات تساوي ٥ × ٥ = ٢٥."
+  ],
+  "maths3-3-5": [
+    "لحساب تسع مجموعات في كل منها ستة عناصر نبدأ بعشر مجموعات، أي ٦٠ عنصرًا. نحذف مجموعة من ستة فيبقى ٥٤، وهو ناتج ٩ × ٦."
+  ],
+  "maths3-3-6": [
+    "يمكن حساب ٩ × ٩ بالبدء من ١٠ × ٩ ثم طرح تسعة. نحصل على ٩٠ − ٩ = ٨١."
+  ],
+  "maths3-4-1": [
+    "يمثل العدد ٥٠ خمس عشرات. وعند ضربه في ٦ نحصل على ثلاثين عشرة، أي ٣٠٠. وهكذا نستفيد من حقيقة الضرب ٦ × ٥ = ٣٠."
+  ],
+  "quran7-3-5": [
+    "تتناول خاتمة سورة نوح في الآيات ٢٥ إلى ٢٨ عاقبة المكذبين ودعاء نوح عليه السلام. ويختم دعاءه بطلب المغفرة لنفسه ولوالديه وللمؤمنين والمؤمنات."
+  ],
+  "science1-3-2": [
+    "تعيش الأسماك وأسماك القرش والحيتان في الماء. تتنفس الأسماك بالخياشيم، أما الحوت فيصعد إلى السطح ليتنفس الهواء برئتيه."
+  ],
+  "science1-3-6": [
+    "قد يؤذي رمي النفايات في البحر الحيوانات التي تعيش فيه. ومن أمثلة حماية الشاطئ أن نجمع النفايات ونضعها في الحاويات."
+  ],
+  "science1-5-4": [
+    "نستعمل أصيصين متشابهين وكمية متساوية من التربة والعدد نفسه من البذور. بذلك تكون المقارنة عادلة عندما نغيّر عاملًا واحدًا فقط."
+  ],
+  "science2-2-6": [
+    "تنتمي السلحفاة والسحلية والثعبان إلى الزواحف. يغطي أجسامها جلد جاف ذو حراشف، وتختلف في طريقة الحركة وشكل الجسم."
+  ],
+  "watani1-1-2": [
+    "تُستخدم البطاقة المدنية للتعريف بصاحبها. ومن الأماكن التي قد نحتاج إلى إبرازها فيها المستوصف عند تسجيل الزيارة."
+  ],
+  "watani1-2-5": [
+    "الدينار الكويتي عملة وطني، ويتكون من ألف فلس. أستعمل النقود لشراء ما أحتاج إليه وأتعلم أن أدّخر جزءًا من مصروفي."
+  ],
+  "watani2-1-3": [
+    "أتعلم في المدرسة وألعب مع أصدقائي. ومن صور محبتي لمدرستي أن أحافظ على نظافة صفي وأعيد الأدوات إلى مكانها بعد استخدامها."
+  ]
+}
