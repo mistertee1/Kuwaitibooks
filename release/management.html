@@ -7,6 +7,7 @@
     <title>إدارة المكتبة | كويتي بوكس</title>
     <link rel="stylesheet" href="/console.css" />
     <script src="/console.js" defer></script>
+    <script src="/lesson-admin.js" defer></script>
   </head>
   <body>
     <header>
@@ -100,6 +101,34 @@
             <tbody id="ranking"></tbody>
           </table>
         </div>
+      </section>
+      <section class="panel" id="lessons" aria-labelledby="lesson-heading">
+        <h2 id="lesson-heading">بانرات دروس يوتيوب</h2>
+        <p>احفظ عنوان الدرس كمسودة. بعد نشر الفيديو على يوتيوب، أضف الرابط وتحقّق منه ثم أظهر البانر في الرئيسية. لكل فيديو عدّاد مستقل.</p>
+        <form id="lesson-editor" hidden>
+          <label>الدرس<select id="lesson-picker"><option value="0">إضافة درس جديد</option></select></label>
+          <div class="lesson-fields">
+            <label>عنوان الدرس<input id="lesson-title" maxlength="90" required placeholder="حيل جدول الضرب"></label>
+            <label>المادة والصف (اختياري)<input id="lesson-label" maxlength="65" placeholder="رياضيات · الصف الرابع"></label>
+          </div>
+          <label>رابط الفيديو على يوتيوب<input id="lesson-link" type="url" dir="ltr" maxlength="640" placeholder="https://www.youtube.com/watch?v=…"></label>
+          <p>معاينة خاصة بالمالك · لا تُسجَّل في العدادات</p>
+          <div class="lessons">
+            <div class="lesson-card">
+              <span class="lesson-content"><span class="lesson-label" id="lesson-tag"></span><strong id="lesson-name" dir="auto"></strong><span class="lesson-cta">شاهد على يوتيوب ←</span></span>
+              <!--lesson-art-->
+            </div>
+          </div>
+          <p id="lesson-metrics"></p>
+          <div class="lesson-actions">
+            <button type="submit" id="lesson-save">حفظ مسودة</button>
+            <button type="button" id="lesson-publish">نشر البانر</button>
+            <button type="button" id="lesson-hide" hidden>إخفاء البانر</button>
+            <button type="button" id="lesson-refresh">تحديث القائمة</button>
+          </div>
+          <p>تُقاس مرات ظهور البانر على الموقع ونقرات فتح الفيديو، وليست عدد مشاهدات يوتيوب أو عدد أشخاص فريدين. بعد النشر لا يمكن تبديل الفيديو على البانر نفسه. أضف درسًا جديدًا لكل فيديو.</p>
+        </form>
+        <p id="lesson-message" role="status"></p>
       </section>
       <section id="qr-insights" class="panel" hidden>
         <h2>طلبات روابط QR الموسومة</h2>

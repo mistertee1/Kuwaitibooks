@@ -1,3 +1,6 @@
+import {lab} from "../student-lab/web/view.mjs";
+import { lessons, lessonEvent } from "./lesson-store.mjs";
+import { lessonBanners } from "./lesson-banner.mjs";
 import {subjectIcon,badge,glyph as svg} from "./catalog-icons.mjs";
 import { searchEvent } from "./search-events.mjs";
 import { pairLink } from "./reviewed-pairs.mjs";
@@ -77,12 +80,13 @@ const tiles = () =>
     )
     .join("")}</div>`;
 const home =
-  () => `<section class="landing-hero"><div class="coast"><img src="/art/kuwait-book-480.webp" srcset="/art/kuwait-book-480.webp 480w, /art/kuwait-book-880.webp 880w" sizes="(max-width:620px) 200px, 430px" width="880" height="579" alt="" fetchpriority="high"></div><div class="intro-copy"><p class="hero-tag">المعرفة أقرب إليك</p><h1>كل مذكراتك في مكان واحد</h1><p>تصفّح المنهج الكويتي واقرأ مذكراتك بسهولة.</p><form class="book-search" action="/study/" role="search">${svg("book-open")}<input type="search" name="q" maxlength="65" placeholder="شنو اللي تدور عليه؟" aria-label="ابحث عن مذكرة أو مادة"><button type="submit">بحث</button></form><div class="picks hero-actions">${iconLink("/study/", "المذكرات", "graduation-cap", "primary")}${iconLink("/grades", "الصفوف والمواد", "book-open")}</div></div></section>
+  (banners) => `<section class="landing-hero"><div class="coast"><img src="/art/kuwait-book-480.webp" srcset="/art/kuwait-book-480.webp 480w, /art/kuwait-book-880.webp 880w" sizes="(max-width:620px) 200px, 430px" width="880" height="579" alt="" fetchpriority="high"></div><div class="intro-copy"><p class="hero-tag">المعرفة أقرب إليك</p><h1>كل مذكراتك في مكان واحد</h1><p>تصفّح المنهج الكويتي واقرأ مذكراتك بسهولة.</p><form class="book-search" action="/study/" role="search">${svg("book-open")}<input type="search" name="q" maxlength="65" placeholder="شنو اللي تدور عليه؟" aria-label="ابحث عن مذكرة أو مادة"><button type="submit">بحث</button></form><div class="picks hero-actions">${iconLink("/study/", "المذكرات", "graduation-cap", "primary")}${iconLink("/grades", "الصفوف والمواد", "book-open")}</div></div></section>
 <section id="resume" class="external" hidden><div><h2>آخر قراءة على هذا الجهاز</h2><strong id="resume-title"></strong><p id="resume-page"></p></div><div class="picks"><a class="action primary" id="resume-link" href="/">${svg("book-open")}متابعة القراءة</a><button class="action" id="resume-hide">إخفاء</button></div></section><section id="grades" class="shelf" aria-labelledby="grades-heading"><div class="line"><h2 id="grades-heading">اختَر صفّك</h2><a href="/grades">جميع الصفوف ${svg("arrow-left")}</a></div><div class="stages">${[
     ["الابتدائي", "primary", [1, 2, 3, 4, 5]],
     ["المتوسط", "middle", [6, 7, 8, 9]],
     ["الثانوي", "secondary", [10, 11, 12]],
   ].map(([stage, key, nums]) => `<section class="stage"><a href="/grades#${key}"><img class="stage-art" src="/art/${key}.webp" width="80" height="80" alt=""><h3>${stage}</h3>${svg("chevron-left")}</a><div>${nums.map((n) => `<a href="/grades/${n}" aria-label="الصف ${n}">${n}</a>`).join("")}</div></section>`).join("")}</div></section>
+${banners}
 <section class="shelf" aria-labelledby="study-heading"><div class="line"><h2 id="study-heading">المذكرات وأقسام المذاكرة</h2><a href="/study/">كل الأقسام ${svg("arrow-left")}</a><a href="/grades">المذكرات حسب الصف والمادة</a></div>${tiles()}</section>
 <section class="external"><div><h2>تواصل معنا</h2><p>للاستفسارات أو طلب تصحيح مادة دراسية، تواصل مع فريق كويتي بوكس.</p></div><a class="action" href="/contact/">تواصل معنا</a></section>`;
 const directory =
@@ -167,6 +171,7 @@ import {feedback,reportControl,record,enabled as activityEnabled} from "./activi
 export default {
  async fetch(req,env={},ctx){
   const path=new URL(req.url).pathname;
+  if(path==="/api/v1/lesson-event")return lessonEvent(req,env).catch(()=>new Response(null,{status:503}));
   if(path==="/api/v1/search-visit")return searchEvent(req,env).catch(()=>new Response(null,{status:503,headers:{"Cache-Control":"no-store"}}));
   if(path==="/api/v1/reports")return feedback(req,env).catch(()=>new Response(null,{status:503}));
   const demo=isLayoutDemo(req,env,information);
@@ -230,12 +235,18 @@ async function respond(req,env){
     const render = (title, main, script = "", structured = []) =>
       send(200, html(p, { title, main, script, index: indexable, structured: indexable ? structured : [] }), "text/html; charset=utf-8", indexing);
     if (p === "/") {
+      const eligible = activityEnabled(env) && env.SEO_PUBLIC === "true" && !u.searchParams.has("preview");
+      const banners = eligible ? await lessons(env.ACTIVITY_DB).then(lessonBanners).catch(()=>"") : "";
       const index = env.ENVIRONMENT === "production" && env.SEO_PUBLIC === "true";
-      return send(200, html(p, {title:"مذكرات وملخصات المنهج الكويتي", description:"مذكرات وملخصات ونماذج اختبارات للمنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.", index, structured: index ? [website] : [], main:home()}), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
+      return send(200, html(p, {title:"مذكرات وملخصات المنهج الكويتي", description:"مذكرات وملخصات ونماذج اختبارات للمنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.", index, structured: index ? [website] : [], main:home(banners),script:banners?"/lessons.js":""}), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
     }
+    if (p === "/student-lab") return go("/student-lab/");
+    if (p === "/student-lab/") return send(200,html(p,{title:"مختبر الطالب | إعداد التقارير والمشاريع",description:"أنشئ مسودة تقرير أو مشروع أو بحث، وعدّلها على جهازك ثم نزّلها بصيغة PDF أو Word.",index:false,main:lab(),script:"/student-lab/lab.js"}),"text/html; charset=utf-8",{"Cache-Control":"no-store"});
     if (p === "/videos") return go("/videos/");
     if (p.startsWith("/videos/")) {
       const view = videoView(p);
+      if(view && activityEnabled(env) && env.SEO_PUBLIC==="true" && !u.searchParams.has("preview") && await env.ACTIVITY_DB.prepare("SELECT 1 FROM lesson_banners WHERE published=1 LIMIT 1").first().catch(()=>null))
+        view.main=view.main.replace("لا توجد فيديوهات منشورة حاليًا.",'<a href="/#featured-lessons">شاهد الدروس المنشورة في الرئيسية</a>');
       return view ? render(view.title, view.main) : send(404, html("/404/"));
     }
     if (p === "/grades/") return go("/#grades");

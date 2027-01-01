@@ -1,0 +1,228 @@
+.lab,
+.lab-box,
+.lab-grid > * {
+  min-width: 0;
+}
+.lab-heading,
+.lab-row,
+.lab h2,
+.lab-heading span,
+.lab button,
+.lab-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.lab-heading,
+.lab-row {
+  justify-content: space-between;
+}
+.lab-heading {
+  margin-bottom: 24px;
+}
+.lab h1 {
+  font-size: clamp(1.85rem, 4vw, 2.55rem);
+  line-height: 1.4;
+  margin: 10px 0;
+}
+.lab h2 {
+  font-size: 1.12rem;
+  margin: 0;
+}
+.lab p {
+  margin: 3px 0 8px;
+  line-height: 1.7;
+}
+.lab-heading span {
+  color: var(--accent);
+  font-weight: bold;
+}
+.lab-grid,
+.lab-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.lab-grid {
+  grid-template-columns: minmax(310px, 0.86fr) minmax(0, 1.25fr);
+  gap: 24px;
+  align-items: start;
+}
+.lab-box {
+  padding: clamp(14px, 2vw, 26px);
+  border-radius: 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 15px;
+  box-shadow: 0 6px 25px #142d3506;
+}
+.lab-box > * {
+  min-width: 0;
+}
+.lab label,
+.lab summary {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-width: 0;
+}
+.lab label.lab-check {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+.lab details {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.lab summary {
+  cursor: pointer;
+  display: list-item;
+  color: var(--accent);
+}
+.lab summary + *,
+.lab details > label {
+  margin-top: 10px;
+}
+.lab :is(input:not([type="checkbox"]), textarea, select) {
+  display: block;
+  font:
+    400 1rem/1.6 Plex,
+    Arial,
+    sans-serif;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--page);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  margin-top: 5px;
+  min-height: 46px;
+  text-overflow: ellipsis;
+}
+.lab textarea {
+  resize: vertical;
+}
+.lab input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+.lab button {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  font:
+    700 1rem Plex,
+    Arial,
+    sans-serif;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--accent);
+  padding: 9px 13px;
+  background: var(--page);
+  cursor: pointer;
+}
+.lab button.lab-solid {
+  background: #08665a;
+  color: white;
+  border-color: transparent;
+}
+.lab button:not(:disabled):hover {
+  background: #142d35;
+  color: white;
+}
+.lab button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.lab .lab-preview {
+  border-radius: 16px;
+  background: #dcece7;
+  padding: 16px;
+  display: grid;
+  place-items: center;
+}
+.lab canvas {
+  display: block;
+  width: 100%;
+  max-width: 390px;
+  box-shadow: 0 4px 20px #142d3522;
+  height: auto;
+}
+.lab #lab-status,
+.lab #coverage {
+  font-size: 0.9rem;
+  padding: 10px 12px;
+  background: var(--page);
+  border-inline-start: 3px solid #d6a548;
+  border-radius: 9px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.lab .lab-actions,
+.lab #related {
+  justify-content: flex-start;
+}
+.lab #related {
+  gap: 15px;
+  font-size: 0.91rem;
+}
+#lab-print {
+  display: none;
+}
+@media (max-width: 810px) {
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-preview {
+    padding: 9px;
+  }
+  .lab .lab-actions button {
+    flex: auto;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  body:has(.lab) {
+    margin: 0;
+    display: block;
+    background: white;
+  }
+  body:has(.lab) > :not(main),
+  body:has(.lab) main > :not(.lab),
+  .lab > :not(#lab-print) {
+    display: none !important;
+  }
+  body:has(.lab) main.wrap {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  #lab-print {
+    display: block;
+  }
+  #lab-print svg {
+    display: block;
+    box-shadow: none;
+    width: 210mm;
+    max-width: none;
+    height: 296.7mm;
+    break-after: page;
+  }
+  #lab-print svg:last-child {
+    break-after: auto;
+  }
+}
+
+.lab [hidden] {
+  display: none !important;
+}
