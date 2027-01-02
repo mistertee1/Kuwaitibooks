@@ -1,6 +1,8 @@
+import { showCover } from "./lesson-picture.mjs";
 const rail = document.querySelector(".lessons");
 if (rail) {
   const cards = [...rail.querySelectorAll(".lesson-card")];
+  showCover(cards[0], cards[0].dataset.video);
   const num = (n) => Number(n).toLocaleString("ar-EG");
   let index = 0,
     visible = false,
@@ -108,6 +110,7 @@ if (rail) {
       cards[index].hidden = true;
       index = (index + Number(btn.dataset.step) + cards.length) % cards.length;
       cards[index].hidden = false;
+      showCover(cards[index], cards[index].dataset.video);
       document.getElementById("lesson-position").textContent =
         num(index + 1) + " من " + num(cards.length);
       counts();

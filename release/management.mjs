@@ -1,3 +1,4 @@
+import {coverVideo, lessonCover} from "./lesson-cover.mjs";
 import { lessons, saveLesson } from "./lesson-store.mjs";
 import { admin, authorize, analytics, allowed } from "../worker/admin.ts";
 import { enabled, summary } from "./activity.mjs";
@@ -134,6 +135,13 @@ export default {
         env.ADMIN_ORIGIN !== u.origin
       )
         return send(403);
+      if (path.startsWith("/lesson-cover/")) {
+        await authorize(req, env, "settings");
+        const video = coverVideo(u);
+        if (!video || req.method !== "GET") return send(404);
+        const response = await lessonCover(video);
+        return send(response.status, response.body, "image/jpeg");
+      }
       const action = routeAction(path, req.method);
       if (!action) {
         // Unknown admin actions keep the previous narrow behaviour.

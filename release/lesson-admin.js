@@ -1,3 +1,5 @@
+import { youtubeId } from "./lesson-store.mjs";
+import { showCover } from "./lesson-picture.mjs";
 (() => {
   const $ = (id) => document.getElementById("lesson-" + id),
     form = $("editor"),
@@ -16,7 +18,9 @@
   function paint() {
     $("name").textContent = title.value.trim() || "عنوان الدرس";
     $("tag").textContent = tag.value.trim() || "درس فيديو";
-    publish.disabled = !link.value.trim() || !title.value.trim();
+    const video = youtubeId(link.value.trim());
+    showCover(form.querySelector(".lesson-card"), video);
+    publish.disabled = !video || !title.value.trim();
   }
   function select(id) {
     dirty = false;
