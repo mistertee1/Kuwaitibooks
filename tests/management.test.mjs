@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { managementBuild } from "../scripts/build-management.mjs";
@@ -30,7 +31,7 @@ test("isolated owner management behind Access without file bindings", async (t) 
     await token("owner", { aud: "staging" }),
     await token("owner", { exp: "-1h" }),
   ]) {
-    for (const p of ["/", "/console.js", api + "analytics"]) {
+    for (const p of ["/", "/console.js", "/favicon.png", api + "analytics"]) {
       const res = await call(p, assertion);
       assert.equal(res.status, 403);
       assert.match(res.headers.get("cache-control"), /no-store/);
@@ -47,7 +48,28 @@ test("isolated owner management behind Access without file bindings", async (t) 
   );
   const res = await call("/");
   assert.equal(res.status, 200);
-  assert.match(await res.text(), /إدارة المكتبة/);
+  const markup = await res.text();
+  assert.match(markup, /إدارة المكتبة/);
+  assert.match(markup, /<link rel="icon" href="\/favicon.png" sizes="192x192"/);
+  for (const name of [
+    "favicon.png",
+    "favicon-96x96.png",
+    "favicon.ico",
+    "apple-touch-icon.png",
+  ]) {
+    assert.ok(markup.includes('href="/' + name + '"'));
+    const asset = await call("/" + name);
+    assert.equal(asset.status, 200);
+    assert.equal(
+      asset.headers.get("content-type"),
+      name.endsWith(".ico") ? "image/x-icon" : "image/png",
+    );
+    assert.match(asset.headers.get("x-robots-tag"), /noindex/);
+    assert.deepEqual(
+      Buffer.from(await asset.arrayBuffer()),
+      readFileSync("public/" + name),
+    );
+  }
   assert.match(
     res.headers.get("Content-Security-Policy"),
     /frame-ancestors 'none'/,

@@ -4,6 +4,7 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-700.css'
 import '@fontsource-variable/manrope'
 import '../styles/tokens.css'
 import '../styles/site.css'
+import {siteIcons} from "../../release/site-icons.mjs"
 import Icon from '../components/Icon.astro'
 const {title,active='',description='ابحث في مكتبة كويتي بوكس حسب الصف والمادة والفصل الدراسي. اقرأ الكتاب أو نزّله بدون تسجيل.'}=Astro.props
 ---
@@ -13,7 +14,8 @@ const {title,active='',description='ابحث في مكتبة كويتي بوكس
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title} | كويتي بوكس</title>
 <meta name="description" content={description}/>
-<link rel="icon" href="/brand/micro.svg" type="image/svg+xml"/><link rel="manifest" href="/manifest.webmanifest"/>
+{siteIcons.map(icon => <link {...icon}/>)}
+<link rel="manifest" href="/manifest.webmanifest"/>
 <script is:inline src="/theme.js"></script>
 </head>
 <body>
