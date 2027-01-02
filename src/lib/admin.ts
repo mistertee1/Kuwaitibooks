@@ -73,17 +73,22 @@ async function stats() {
     p = periodParams();
   const out = el("events"),
     cards = el("stats");
+  for (const id of ["daily", "hourly", "hourly-note", "period-meta"])
+    maybe(id)?.replaceChildren();
+  maybe("csv")?.removeAttribute("href");
   out.replaceChildren();
   cards.replaceChildren();
   el("ranking").replaceChildren();
   el("rank-table").hidden = true;
   el("no-ranks").hidden = true;
   notice.textContent = "جارٍ تحديث الإحصاءات…";
-  const result = await api("analytics?" + p, undefined, statsAbort.signal).catch(
-    () => {
-      if (request === latestStats) failed();
-    },
-  );
+  const result = await api(
+    "analytics?" + p,
+    undefined,
+    statsAbort.signal,
+  ).catch(() => {
+    if (request === latestStats) failed();
+  });
   if (request !== latestStats || !result) return;
   const { rows, from, to, ranking } = result;
   el("no-ranks").hidden = !!ranking.length;
@@ -119,6 +124,10 @@ async function stats() {
       new Date().toLocaleTimeString("ar-KW");
   const csv = maybe("csv") as HTMLAnchorElement | null;
   if (csv) csv.href = "/api/v1/admin/analytics/export.csv?" + p;
+  if (meta && result.legacyNote && from <= result.methodologySince)
+    meta.textContent += " · " + result.legacyNote;
+  if (meta && result.daily?.some((d: any) => d.unavailable))
+    meta.textContent += " · بعض الأيام خارج نطاق القياس";
   renderDaily(result);
   renderHourly(result);
   for (const ev of [
@@ -131,10 +140,12 @@ async function stats() {
     text(
       card,
       "strong",
-      String(
-        rows.find((r: { event: string }) => r.event === ev)?.current ??
-          (result.unlinked ? "—" : 0),
-      ),
+      result.daily?.every((d: any) => d.unavailable)
+        ? "غير متاح"
+        : String(
+            rows.find((r: { event: string }) => r.event === ev)?.current ??
+              (result.unlinked ? "—" : 0),
+          ),
     );
   }
   // Search visits are site-wide. Do not display a site rate against a filtered denominator.
@@ -172,7 +183,7 @@ async function stats() {
     for (const val of [
       names[r.event] || r.event,
       r.current,
-      r.previous,
+      r.previous ?? "—",
       r.diff === null || r.diff === undefined
         ? "—"
         : (r.diff > 0 ? "+" : "") + r.diff + " (" + pct(r.percent) + ")",
@@ -210,9 +221,37 @@ function renderHourly(result: any) {
     note.textContent = "البيانات الساعية غير متاحة لهذه الفترة بعد.";
     return;
   }
-  note.textContent = hourly.sameHoursPreviousAvailable
-    ? "مقارنة أمس حتى الساعة نفسها متاحة في البيانات."
-    : "لا توجد بيانات ساعية لأمس بعد؛ لا مقارنة ساعات متكافئة.";
+  const total = (key: string, finishedOnly = false) =>
+    hourly.hours.reduce(
+      (n: number, h: any) =>
+        n +
+        (h.started &&
+        (!finishedOnly ||
+          result.to !== result.today ||
+          h.hour < Number(result.clock.slice(0, 2)))
+          ? h[key] || 0
+          : 0),
+      0,
+    );
+  note.textContent =
+    result.to +
+    " · مشاهدات مؤهلة " +
+    total("page_view_qualified") +
+    " · آلية " +
+    total("page_view_automated") +
+    " · غير مصنفة " +
+    total("page_view_unclassified");
+  if (
+    hourly.sameHoursPreviousAvailable &&
+    (result.to !== result.today || Number(result.clock.slice(0, 2)) > 0)
+  )
+    note.textContent +=
+      " · الساعات المكتملة " +
+      total("page_view_qualified", true) +
+      " مقابل " +
+      total("prev_page_view_qualified", true) +
+      " في اليوم السابق";
+  else note.textContent += " · لا تتوفر مقارنة لساعات مكتملة متكافئة";
   const values = hourly.hours.map((h: any) => h.page_view_qualified || 0);
   const max = Math.max(1, ...values);
   hourly.hours.forEach((h: any, i: number) => {
@@ -259,6 +298,9 @@ async function labStats() {
     new FormData(form).forEach((v, k) => {
       if (v) p.set(k, String(v));
     });
+  box.replaceChildren();
+  maybe("lab-tables")?.replaceChildren();
+  text(box, "p", "جارٍ تحديث إحصاءات المختبر…");
   const csv = maybe("lab-csv") as HTMLAnchorElement | null;
   if (csv) csv.href = "/api/v1/admin/lab/export.csv?" + p;
   const result = await api("lab/analytics?" + p).catch(() => null);
@@ -267,10 +309,19 @@ async function labStats() {
   const tables = maybe("lab-tables");
   if (tables) tables.replaceChildren();
   if (!result || result.available === false) {
-    text(box, "p", "قياس مختبر الطالب غير مفعّل بعد (الجداول غير مرحّلة).");
+    text(box, "p", "بيانات المختبر غير متاحة لهذه الفترة.");
     return;
   }
   const t = result.totals || {};
+  if (tables)
+    text(
+      tables,
+      "p",
+      result.period.from +
+        " — " +
+        result.period.to +
+        " · بتوقيت الكويت · إنشاء ملف لا يثبت حفظه على الجهاز",
+    );
   for (const format of ["pdf", "docx"]) {
     const card = text(box, "div", "ملفات جاهزة " + format.toUpperCase());
     const count = (result.byFormat || []).find(
@@ -290,7 +341,15 @@ async function labStats() {
     );
   for (const key of Object.keys(labNames)) {
     const card = text(box, "div", labNames[key]);
-    text(card, "strong", String(t[key] ?? 0));
+    const outsideFormat =
+      p.has("format") &&
+      ![
+        "export_ready",
+        "export_requested",
+        "export_delivered",
+        "export_failure",
+      ].includes(key);
+    text(card, "strong", outsideFormat ? "—" : String(t[key] ?? 0));
   }
   const rates = text(box, "div", "معدلات");
   text(rates, "strong", pct(result.rates?.generationSuccess));
@@ -314,6 +373,22 @@ async function labStats() {
         row.forEach((v) => text(tr, "td", v));
       }
     };
+    section("النشاط اليومي للمختبر", [
+      ["اليوم", "التقارير", "المشاريع", "البحوث", "الملفات الجاهزة"],
+      ...result.daily.map((d: any) => [
+        d.day,
+        ...[
+          "generated_report",
+          "generated_project",
+          "generated_research",
+          "export_ready",
+        ].map((k) =>
+          d.unavailable || (p.has("format") && k !== "export_ready")
+            ? "—"
+            : String(d[k] ?? 0),
+        ),
+      ]),
+    ]);
     section(
       "حسب الصف",
       (result.byGrade || [])
@@ -325,14 +400,21 @@ async function labStats() {
       (result.bySubject || [])
         .filter((r: any) => r.metric === "generation_success")
         .slice(0, 10)
-        .map((r: any) => [r.subject, String(r.total)]),
+        .map((r: any) => [
+          Array.from(
+            el("period").querySelectorAll<HTMLOptionElement>(
+              "[name=subject] option",
+            ),
+          ).find((o) => o.value === r.subject)?.textContent || r.subject,
+          String(r.total),
+        ]),
     );
     section(
       "أكثر الدروس طلبًا / نواقص",
       (result.topics || [])
         .filter((r: any) => r.metric === "generation_requested")
         .slice(0, 10)
-        .map((r: any) => [r.lesson_id, String(r.total)]),
+        .map((r: any) => [r.title || r.lesson_id, String(r.total)]),
     );
     section(
       "الجودة والفشل والتقييم",
@@ -354,7 +436,7 @@ async function labStats() {
     );
   }
 }
-async function knowledgeStats() {
+async function knowledgeStats(canReview = false) {
   const body = maybe("knowledge-body");
   if (!body) return;
   const r = await api("lab/knowledge").catch(() => null);
@@ -380,6 +462,64 @@ async function knowledgeStats() {
       " تركيبة",
   );
   text(body, "p", r.note);
+  if (canReview && r.reviewTableAvailable) {
+    const form = document.createElement("form");
+    form.className = "filters";
+    const pick = (title: string, options: string[][]) => {
+      const label = text(form, "label", title);
+      const field = document.createElement("select");
+      label.append(field);
+      for (const [v, name] of options) field.add(new Option(name, v));
+      return field;
+    };
+    const states: Record<string, string> = {
+      reviewing: "قيد المراجعة",
+      partial: "جزئي",
+      approved: "معتمد داخليًا",
+      missing: "ناقص",
+      suspended: "موقوف",
+    };
+    const source = pick(
+      "المصدر",
+      r.subjectRows.map((x: any) => [
+        "g" + x.grade + "-" + x.subject,
+        "الصف " + x.grade + " · " + x.name + " · " + states[x.state],
+      ]),
+    );
+    const state = pick("حالة المراجعة", Object.entries(states));
+    const label = text(form, "label", "الدليل أو سبب التغيير");
+    const evidence = document.createElement("input");
+    evidence.required = true;
+    evidence.maxLength = 300;
+    label.append(evidence);
+    source.onchange = () => {
+      state.value = r.subjectRows[source.selectedIndex].state;
+      evidence.value = "";
+    };
+    state.value = r.subjectRows[0].state;
+    const submit = document.createElement("button");
+    submit.textContent = "حفظ المراجعة";
+    form.append(submit);
+    const message = text(form, "p", "");
+    message.setAttribute("role", "status");
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!evidence.value.trim() || !confirm("حفظ حالة المصدر المحدد؟")) return;
+      submit.disabled = true;
+      try {
+        await api("lab/review", {
+          sourceId: source.value,
+          state: state.value,
+          evidence: evidence.value.trim(),
+        });
+        await knowledgeStats(true);
+      } catch {
+        message.textContent = "تعذّر الحفظ. راجع البيانات وأعد المحاولة.";
+        submit.disabled = false;
+      }
+    };
+    body.append(form);
+  }
   const table = text(body, "table", "");
   for (const g of r.priorityGrades || []) {
     const tr = text(table, "tr", "");
@@ -443,7 +583,11 @@ async function healthStats(canEdit: boolean) {
           : ""),
     );
     if (canEdit) {
-      const btn = text(row, "button", s.values[key] === "1" ? "تعطيل" : "تفعيل");
+      const btn = text(
+        row,
+        "button",
+        s.values[key] === "1" ? "تعطيل" : "تفعيل",
+      );
       btn.onclick = async () => {
         const reason = prompt("سبب التغيير");
         if (!reason) return;
@@ -545,6 +689,18 @@ function renderOverview(overview: any) {
     }
   }
 }
+let latestOverview = 0;
+async function refreshOverview() {
+  const serial = ++latestOverview;
+  const current = await api("overview").catch(() => null);
+  if (serial !== latestOverview) return;
+  if (current) renderOverview(current);
+  else {
+    maybe("today-cards")?.replaceChildren();
+    const meta = maybe("today-meta");
+    if (meta) meta.textContent = "تعذّر تحميل بيانات اليوم. أعد المحاولة.";
+  }
+}
 async function start() {
   const overview = await api("overview");
   const { role, actions }: { role: string; actions: string[] } = overview;
@@ -564,6 +720,14 @@ async function start() {
       subjects.disabled = true;
       subjects.options[0].text = "تعذّر تحميل المواد";
     }
+    const activePeriod =
+      el("period").querySelector<HTMLSelectElement>("[name=period]")!;
+    for (const field of el("period").querySelectorAll<HTMLInputElement>(
+      "input[type=date]",
+    ))
+      field.addEventListener("change", () => {
+        activePeriod.value = "custom";
+      });
     el("period").onsubmit = (e) => {
       e.preventDefault();
       stats().catch(failed);
@@ -572,7 +736,7 @@ async function start() {
     const refresh = maybe("refresh");
     if (refresh)
       refresh.onclick = () => {
-        api("overview").then(renderOverview).catch(failed);
+        void refreshOverview();
         stats().catch(failed);
         if (actions.includes("lab")) labStats().catch(() => {});
       };
@@ -581,7 +745,9 @@ async function start() {
     // server-side because the default period is recomputed per request.
     setInterval(() => {
       if (document.visibilityState === "visible") {
-        api("overview").then(renderOverview).catch(() => {});
+        api("overview")
+          .then(renderOverview)
+          .catch(() => {});
         stats().catch(() => {});
         if (actions.includes("lab")) labStats().catch(() => {});
         if (actions.includes("qr")) qrStats().catch(() => {});
@@ -605,7 +771,7 @@ async function start() {
   if (actions.includes("knowledge")) {
     const k = maybe("knowledge");
     if (k) k.hidden = false;
-    await knowledgeStats().catch(() => {});
+    await knowledgeStats(actions.includes("lab_review")).catch(() => {});
   }
   if (actions.includes("qr")) {
     el("qr-insights").hidden = false;

@@ -11,7 +11,7 @@ import {
   LAB_SETTING_KEYS,
   validSourceId,
 } from "./lab-events.mjs";
-import { knowledgeReport } from "./lab-knowledge.mjs";
+import { knowledgeInventory,knowledgeReport } from "./lab-knowledge.mjs";
 import { toCsv, kuwaitDay } from "./analytics-core.mjs";
 
 // The operator console is a different origin from both the student app and staging.
@@ -270,17 +270,15 @@ export default {
             ? await summary(env.ACTIVITY_DB, u.searchParams)
             : null;
         if (!data || data.available === false) return send(503);
-        const rows = isLab
-          ? Object.entries(data.totals).map(([metric, total]) => [
-              data.period.from, data.period.to, metric, total,
-            ])
-          : data.daily.flatMap((d) =>
+        const rows = data.daily.flatMap((d) =>
+              d.unavailable ? [[d.day,"unavailable",null]] :
+              Object.keys(d).length === 2 ? [[d.day,isLab?"generation_success":"page_view",0]] :
               Object.entries(d)
                 .filter(([k]) => !["day", "unavailable"].includes(k))
                 .map(([event, total]) => [d.day, event, total]),
             );
         const csv = toCsv(
-          isLab ? ["from", "to", "metric", "total"] : ["day", "event", "total"],
+          isLab ? ["day", "metric", "total"] : ["day", "event", "total"],
           rows,
         );
         return send(200, csv, "text/csv; charset=utf-8", {
@@ -293,7 +291,7 @@ export default {
         const adb = env.ACTIVITY_DB;
         if (path === "/api/v1/subjects")
           return json(
-            Object.entries(subjects).map(([subject, subject_name]) => ({
+            Object.entries({...Object.fromEntries(knowledgeInventory().subjectRows.map(s=>[s.subject,s.name])),...subjects}).map(([subject, subject_name]) => ({
               subject,
               subject_name,
             })),

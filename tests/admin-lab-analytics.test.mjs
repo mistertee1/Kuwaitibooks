@@ -402,3 +402,72 @@ test("CSV escaping and knowledge inventory are real, not estimated", () => {
   assert.equal(inv.priorityGrades[0].grade, 12);
   assert.equal(inv.colorCombinations, 100);
 });
+
+test("Explicit custom period and all-time include the correct Kuwait dates, including empty days", async () => {
+  const db = fakeDb(),
+    now = Date.parse("2027-01-05T13:30:00Z");
+  const query = new URLSearchParams(
+    "period=custom&from=2027-01-02&to=2027-01-04",
+  );
+  assert.equal(parsePeriod(query, now).days, 3);
+  for (const q of [
+    "period=today&to=2027-01-02",
+    "period=custom&from=2027-01-05&to=2027-01-04",
+    "period=custom&to=2027-01-06",
+  ])
+    assert.throws(() => parsePeriod(new URLSearchParams(q), now));
+  await recordLabEvent(
+    db,
+    validateLabEvent({ event: "lab_open", op: uuid(123) }),
+    Date.parse("2027-01-03T21:00:00Z"),
+  );
+  const all = await labSummary(db, new URLSearchParams("period=all"), now);
+  assert.equal(all.period.from, "2027-01-02");
+  assert.equal(all.daily.length, 4);
+  assert.equal(all.daily[2].lab_open, 1);
+  const prior = await labSummary(
+    db,
+    new URLSearchParams("period=custom&to=2027-01-01"),
+    now,
+  );
+  assert.equal(prior.available, false);
+  const range = await labSummary(db, query, now);
+  assert.equal(range.daily.length, 3);
+  assert.equal(range.totals.lab_open, 1);
+});
+test("Parallel generation receipts count each operation once and keep the draft local", async () => {
+  const db = fakeDb(),
+    now = Date.parse("2027-01-03T20:59:59Z");
+  await Promise.all(
+    Array.from({ length: 36 }, (_, i) =>
+      recordLabEvent(
+        db,
+        validateLabEvent({
+          event: "generation_success",
+          op: uuid(1000 + (i % 12)),
+          documentType: "project",
+          grade: 11,
+          subject: "french",
+          track: "literary",
+          sourceKind: "knowledge",
+        }),
+        now,
+      ),
+    ),
+  );
+  assert.equal(
+    (
+      await labSummary(
+        db,
+        new URLSearchParams("period=today&grade=11&documentType=project"),
+        now,
+      )
+    ).generated,
+    12,
+  );
+  assert.equal(
+    (await labSummary(db, new URLSearchParams("period=today"), now + 1000))
+      .generated,
+    0,
+  );
+});

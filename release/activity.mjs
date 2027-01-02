@@ -106,7 +106,7 @@ export async function summary(db, params, now = Date.now()) {
   for (const [k, re] of Object.entries({
     grade: /^(?:[1-9]|1[012])$/,
     track: /^(science|literary|common)$/,
-    subject: /^[a-z0-9-]{1,50}$/,
+    subject: /^[a-zA-Z0-9-]{1,50}$/,
     semester: /^[12]$/,
   })) {
     const v = params.get(k);
@@ -200,7 +200,7 @@ export async function summary(db, params, now = Date.now()) {
             }
           return cell;
         }),
-        sameHoursPreviousAvailable: covered.has(shiftDay(singleDay, -1)),
+        sameHoursPreviousAvailable: shiftDay(singleDay, -1) > METHODOLOGY_SINCE && covered.has(shiftDay(singleDay, -1)),
       };
     } catch {
       hourly = { available: false, reason: "hourly_not_migrated" };
@@ -227,12 +227,15 @@ export async function summary(db, params, now = Date.now()) {
     methodology: METHODOLOGY_VERSION,
     methodologySince: METHODOLOGY_SINCE,
     legacyNote:
-      "عدادات ما قبل " + METHODOLOGY_SINCE + " مختلطة / منهجية قديمة",
+      "القياس الساعي وفصل حركة الروبوتات بدآ خلال يوم " + METHODOLOGY_SINCE + "؛ الأرقام الأقدم مختلطة.",
     coverageStart,
     sourceStatus: "fresh",
     generatedAt: new Date(now).toISOString(),
     previousRange: prev,
-    rows: rows.map((r) => ({ ...r, ...delta(r.current, r.previous) })),
+    rows: rows.map((r) => {
+      const previous = prev && (!coverageStart || prev.from >= coverageStart) ? r.previous : null;
+      return {...r, previous, ...delta(r.current, previous)};
+    }),
     daily: [...dailyMap.values()],
     hourly,
     filters,

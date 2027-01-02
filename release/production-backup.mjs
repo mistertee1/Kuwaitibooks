@@ -28,7 +28,7 @@ async function archive(env, name, now) {
             t +
             '"' +
             (series ? " WHERE day BETWEEN ? AND ?" : "") +
-            " LIMIT 15001",
+            " LIMIT 30001",
         );
         return series ? stmt.bind(day(now - 2 * 86400000), day(now)) : stmt;
       }),
@@ -41,7 +41,7 @@ async function archive(env, name, now) {
       !structure.success ||
       found.join(" ") !== expected[name].split(" ").sort().join(" ") ||
       pages.length !== tables.length ||
-      pages.some((p) => !p.success || p.results.length > 15000)
+      pages.some((p) => !p.success || p.results.length > 30000)
     )
       throw Error("Unexpected schema or incomplete snapshot");
     const raw = new TextEncoder().encode(

@@ -47,7 +47,8 @@ export function parsePeriod(params, now = Date.now()) {
   for (const key of ["period", "from", "to"])
     if (params.getAll(key).length > 1) bad();
   let kind, from, to;
-  if (period && fromParam) bad();
+  if (period && period !== "custom" && (fromParam || toParam)) bad();
+  if (period === "custom" && !fromParam && !toParam) bad();
   if (!period && !fromParam && !toParam) {
     kind = "today";
     from = to = today;
@@ -71,7 +72,7 @@ export function parsePeriod(params, now = Date.now()) {
     from = fromParam || to;
   } else bad();
   if (from && !isDay(from)) bad();
-  if (!isDay(to)) bad();
+  if (!isDay(to) || to > today) bad();
   if (from && (from > to || Date.parse(to) - Date.parse(from) > 92 * DAY_MS))
     bad();
   const days = from ? enumerateDays(from, to).length : null;

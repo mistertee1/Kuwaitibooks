@@ -159,6 +159,21 @@ function source(s, t) {
     "»."
   );
 }
+// The source lines for year 12 mathematics were prepared for video lessons.
+// Keep the mathematical notes, but render them as student-facing report text.
+// Scope the worked-example correction to its original axis; other subjects and
+// review flags remain unchanged.
+function maths12ReportLines(lesson, axis, lines) {
+  if (lesson === "نظريات الاتصال" && axis === "اتصال تركيب الدوال") {
+    return [
+      "لتكن الدالة الخارجية f(x)=√(x²+7) والداخلية g(x)=x²-3. في التركيب f∘g نطبّق الداخلية أولاً، ثم الخارجية على ناتجها. عند x=0 يكون g(0)=-3، ومن ثم f(g(0))=√((-3)²+7)=√16=4. العدد سالب ثلاثة هو مدخل الدالة f، وليس ما تحت الجذر. تتصل الدالة المركبة عند النقطة إذا اتصلت الداخلية عندها واتصلت الخارجية عند قيمة الداخلية.",
+    ];
+  }
+  return lines.map((line) =>
+    line.replace(/\s*\(على الشاشة:\s*(.+)\)\.$/u, " خلاصة رياضية: $1."),
+  );
+}
+
 export function material(s, t, which = "") {
   if (s.units) return literaryAxes(s, t, which);
   if (matchesBook(s, t)) return bookMaterial(which);
@@ -178,7 +193,12 @@ export function material(s, t, which = "") {
       ? [
           {
             name: t[2][i][0],
-            lines: direct && a[1] === i ? [a[3], ...lines] : lines,
+            lines: [
+              ...(direct && a[1] === i ? [a[3]] : []),
+              ...(s.id === "maths" && s.grade === 12
+                ? maths12ReportLines(t[0], t[2][i][0], lines)
+                : lines),
+            ],
             i,
             page: direct && a[1] === i ? a[2] : null,
             origin: direct && a[1] === i ? a[5] : null,

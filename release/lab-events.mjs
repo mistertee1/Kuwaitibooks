@@ -21,8 +21,10 @@ import {
 
 import base from "../student-lab/web/directory.json" with { type: "json" };
 import { directory } from "../student-lab/web/literary.mjs";
-const labDirectory = new Map(directory(base).map((s) => [s.grade + ":" + s.id, s.topics.length]));
+const shipped = directory(base);
+const labDirectory = new Map(shipped.map((s) => [s.grade + ":" + s.id, s.topics.length]));
 
+const lessonTitles = new Map(shipped.flatMap(s => s.topics.map((t,i)=>["g"+s.grade+"-"+s.id+"-l"+i,"الصف "+s.grade+" · "+s.name+" · "+t[0]])));
 export const validSourceId = (id) => typeof id === "string" && [...labDirectory.keys()].some(k => "g" + k.replace(":", "-") === id);
 async function suspendedSources(db) {
   if (!db) return [];
@@ -297,17 +299,12 @@ export async function labEventEndpoint(req, env, now = Date.now()) {
   )
     return send(403);
   if (optedOut(req.headers)) return send(204); // honoured, nothing stored
-  if (trafficClass(req.headers) === "automated") return send(204);
+  if (trafficClass(req.headers) !== "qualified") return send(204);
   const db = env.ACTIVITY_DB;
   if (env.ENVIRONMENT !== "production" || env.ACTIVITY_ENABLED !== "true" || !db)
     return send(503);
   if (!env.REPORT_LIMIT) return send(503);
-  if (
-    !(await env.REPORT_LIMIT.limit({
-      key: "lab:" + (req.headers.get("CF-Connecting-IP") || "unknown"),
-    })).success
-  )
-    return send(429);
+
   if (
     req.headers.get("Content-Type")?.split(";")[0] !== "application/json" ||
     req.headers.has("Content-Encoding") ||
@@ -321,7 +318,13 @@ export async function labEventEndpoint(req, env, now = Date.now()) {
   } catch (e) {
     return send(e instanceof Response ? e.status : 400);
   }
-  const { values } = await labSettings(db);
+  // Rate-limit each allowlisted stage independently. A single generation
+  // and two exports can otherwise exhaust the shared ten-request budget.
+  if (!(await env.REPORT_LIMIT.limit({
+    key:"lab:"+data.event+":"+(req.headers.get("CF-Connecting-IP") || "unknown")
+  })).success) return send(429);
+  const { values,available } = await labSettings(db);
+  if(!available)return send(503);
   if (values.lab_enabled !== "1") return send(503);
   if (data.sourceKind === "knowledge" && (values.lab_knowledge !== "1" || (await suspendedSources(db)).includes("g" + data.grade + "-" + data.subject))) return send(503);
   if (data.documentType && values["lab_" + data.documentType] !== "1")
@@ -390,12 +393,12 @@ export async function reserveAiQuota(db, units, now = Date.now()) {
 }
 export async function settleAiQuota(db, day, units, usedUnits) {
   // Unknown outcomes stay reserved (conservative), never auto-refunded.
-  if (usedUnits === null || usedUnits === undefined) return;
+  if(!Number.isSafeInteger(units)||units<1||!Number.isSafeInteger(usedUnits)||usedUnits<0||usedUnits>units)return;
   await db
     .prepare(
-      "UPDATE lab_ai_budget SET reserved=max(0,reserved-?),used=used+?,reconciled=1 WHERE cycle_day=?",
+      "UPDATE lab_ai_budget SET reserved=reserved-?,used=used+?,reconciled=1 WHERE cycle_day=? AND reserved>=?",
     )
-    .bind(units, Math.min(usedUnits, units), day)
+    .bind(units,usedUnits,day,units)
     .run();
 }
 export async function aiHealth(db, now = Date.now()) {
@@ -514,12 +517,16 @@ export async function labSummary(db, params, now = Date.now()) {
     (t.generated_research || 0);
   const finished =
     (t.generation_success || 0) + (t.generation_failure || 0);
-  const days = period.from ? enumerateDays(period.from, period.to) : [];
-  const dailyMap = new Map(days.map((day) => [day, { day }]));
+  const start = (await db.prepare("SELECT MIN(day) AS first FROM lab_daily").first()).first;
+  const coverageStart = start && start < METHODOLOGY_SINCE ? start : METHODOLOGY_SINCE;
+  if (period.kind === "all") period.from = coverageStart;
+  const days = enumerateDays(period.from, period.to);
+  period.days = days.length;
+  const dailyMap = new Map(days.map((day) => [day, { day, unavailable: day < coverageStart }]));
   for (const r of daily)
     if (dailyMap.has(r.day)) dailyMap.get(r.day)[r.metric] = r.total;
   return {
-    available: true,
+    available: period.to >= coverageStart, coverageStart,
     estimate: true, // local generation/export events are client-reported
     period,
     timezone: TIMEZONE,
@@ -532,13 +539,17 @@ export async function labSummary(db, params, now = Date.now()) {
       generationSuccess: rate(t.generation_success || 0, finished),
       exportConversionCohort: rate(
         t.export_conversion_first || 0, t.generation_success || 0),
-      pdfExportSuccess: null, // per-format below
+      ...Object.fromEntries(["pdf","docx"].map(fmt=>{
+        const count = metric => byFormat.find(r=>r.format===fmt && r.metric===metric)?.total || 0;
+        const ready = count("export_ready");
+        return [fmt+"ExportSuccess", rate(ready,ready+count("export_failure"))];
+      })),
       imageReplacement: rate(
         t.image_replaced || 0, t.image_default_shown || 0),
       localShare: rate(t.generated_local || 0, t.generation_success || 0),
     },
     daily: [...dailyMap.values()],
-    byGrade, bySubject, topics, designs, quality, byFormat, globalDetails,
+    byGrade, bySubject, topics: topics.map(r=>({...r,title:lessonTitles.get(r.lesson_id)||"موضوع غير محدد"})), designs, quality, byFormat, globalDetails,
     filters,
   };
 }

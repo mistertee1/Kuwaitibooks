@@ -15,7 +15,7 @@ const dir = directory(LAB_INDEX);
 // Aggregate lab measurement only: allowlisted dimensions, no student name,
 // section, free-text topic, notes or images ever leave the device. GPC/DNT
 // are honoured here and again on the server. Failure never blocks the tool.
-let draftId = null;
+let draftId = null, sourceKind = "", initiatedDraft = false;
 let settings = {lab:true,report:true,project:true,research:true,knowledge:true,export:true,rating:true,suspended:[]};
 try { Object.assign(settings, JSON.parse($("lab").dataset.settings || "{}")); } catch {}
 const sourceAllowed = () => settings.knowledge && !settings.suspended.includes("g" + sub?.grade + "-" + sub?.id);
@@ -54,13 +54,14 @@ function labDims(extra = {}) {
       sub && lessonIndex >= 0
         ? "g" + sub.grade + "-" + sub.id + "-l" + lessonIndex
         : "unknown",
+    sourceKind,
     ...extra,
   };
 }
 function trackLab(event, extra = {}) {
   if (optedOut() || document.visibilityState !== "visible") return;
   try {
-    fetch("/api/v1/lab/events", {
+    return fetch("/api/v1/lab/events", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ event, ...labDims(extra) }),
@@ -428,8 +429,9 @@ function make(userInitiated = false) {
   if (dirty && !confirm("استبدال تعديلاتك في المسودة الحالية؟")) return;
   const op = userInitiated ? newOp() : undefined;
   if (userInitiated) {
-    trackLab("generation_requested", { op, sourceKind: "knowledge" });
-    if (generated) trackLab("regeneration", { op: newOp() });
+    sourceKind = currentLesson() ? "knowledge" : examples(sub.id).includes(t) ? "template" : "unsupported";
+    trackLab("generation_requested", { op, sourceKind });
+    if (initiatedDraft) trackLab("regeneration", { op: newOp() });
   }
   const entry = currentLesson();
   if (entry) {
@@ -455,12 +457,14 @@ function make(userInitiated = false) {
       return;
     }
     draftId = newOp();
+    sourceKind = "knowledge";
+    initiatedDraft = userInitiated;
     if (userInitiated)
       trackLab("generation_success", {
         op: newOp(),
         draft: draftId,
         sourceKind: "knowledge",
-        hasDefaultImage: true,
+        hasDefaultImage: !custom,
       });
     activeTopic = t;
     activeSubject = sub;
@@ -648,12 +652,13 @@ function make(userInitiated = false) {
   pg = 0;
   dirty = stale = false;
   draftId = newOp();
+  initiatedDraft = userInitiated && sample;
   if (userInitiated) {
     if (sample) trackLab("generation_success", {
       op,
       draft: draftId,
       sourceKind: "template",
-      hasDefaultImage: true,
+      hasDefaultImage: !custom,
     });
     else trackLab("generation_failure", {
       op,
@@ -1142,11 +1147,12 @@ for (const [id, rating] of [["rate-helpful", "helpful"], ["rate-unhelpful", "unh
   if (btn)
     btn.onclick = () => {
       if (!settings.lab || !settings.rating) return;
-      trackLab("rating", {
+      const sending = trackLab("rating", {
         op: newOp(), draft: draftId, rating,
         ratingReason: val("rate-reason") || "",
       });
-      say("شكرًا، وصل تقييمك.");
+      if (!sending) return say("لم يُرسل التقييم وفق إعدادات الخصوصية.");
+      sending.then(r=>say(r?.ok ? "شكرًا لتقييمك." : "تعذّر إرسال التقييم."));
     };
 }
 $("grade").value = "12";
@@ -1157,7 +1163,7 @@ axes();
 if (generationAllowed()) make();
 applySettings();
 if (document.visibilityState === "visible")
-  trackLab("lab_open", { op: newOp() });
+  trackLab("lab_open", { op: newOp(), grade:0, subject:"", track:"", documentType:"", sourceKind:"", lessonId:"unknown", pages:0, templateId:"" });
 document.fonts.ready.then(() => {
   if (generated && !custom) picture = diagram(generated, en);
   paint();

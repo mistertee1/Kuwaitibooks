@@ -98,5 +98,6 @@ export async function knowledgeReport(db) {
       row.reviewedAt = r.updated_at;
     }
   }
+  inventory.finallyApproved = inventory.subjectRows.filter(row => row.state === "approved").length;
   return { ...inventory, reviews, reviewTableAvailable: available };
 }

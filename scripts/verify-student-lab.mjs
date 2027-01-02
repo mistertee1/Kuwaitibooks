@@ -15,6 +15,11 @@ const browser = await chromium.launch({
 });
 try {
   const p = await browser.newPage();
+  // Opted-out generation must never contact analytics. Opted-in events are
+  // tested separately against a local collector.
+  await p.addInitScript(() =>
+    Object.defineProperty(navigator, "globalPrivacyControl", { value: true }),
+  );
   const errors = [],
     requests = [];
   p.on("pageerror", (e) => errors.push(e.message));
@@ -24,7 +29,7 @@ try {
       errors.push("unexpected third-party request");
       return r.abort();
     }
-    requests.push(url);
+    if (url !== root + "/api/v1/lab/settings") requests.push(url);
     const resp = await site.fetch(new Request(url));
     await r.fulfill({
       status: resp.status,

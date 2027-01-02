@@ -16,6 +16,7 @@ test("Student Lab is an isolated, same-origin editor with a reviewed public dire
   assert.doesNotMatch(home, /lab\.js|lab\.css/);
   const page = await get("/student-lab/");
   assert.equal(page.status, 200);
+  assert.match(await page.clone().text(), /lab\.js\?v=adminlab3/);
   assert.equal(page.headers.get("x-robots-tag"), "noindex");
   assert.match(
     page.headers.get("content-security-policy"),
