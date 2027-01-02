@@ -1,3 +1,4 @@
+import { iconLinks, siteIcons } from "../release/site-icons.mjs";
 import { art } from "../release/lesson-banner.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -22,13 +23,15 @@ export async function managementBuild() {
     format: "iife",
   });
   const files = {
+    ...Object.fromEntries(
+      siteIcons.map(({ href, type }) => [href, [type, file("public" + href)]]),
+    ),
     "/": [
       "text/html; charset=utf-8",
       Buffer.from(
-        readFileSync("release/management.html", "utf8").replace(
-          "<!--lesson-art-->",
-          art,
-        ),
+        readFileSync("release/management.html", "utf8")
+          .replace("<!--site-icons-->", iconLinks)
+          .replace("<!--lesson-art-->", art),
       ).toString("base64"),
     ],
     "/lesson-admin.js": [

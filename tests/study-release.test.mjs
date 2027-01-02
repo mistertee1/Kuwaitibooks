@@ -349,14 +349,23 @@ test("public pages share fetchable brand icons without opening other assets to i
     "/grades",
     "/grades/11",
     "/grades/6",
+    "/study/memo/12/common/arabic/solved/",
+    "/student-lab/",
+    "/favorites/",
     "/study/",
     "/privacy/",
   ]) {
     const page = await get(path, prod);
     assert.equal(page.status, 200, path);
     const html = await page.text();
+    const head = html.split("</head>")[0];
+    assert.equal(
+      head.match(/<link rel="icon" href="([^"]+)"/)?.[1],
+      "/favicon.png",
+      path,
+    );
     for (const [href] of icons)
-      assert.ok(html.includes('href="' + href + '"'), path + " " + href);
+      assert.ok(head.includes('href="' + href + '"'), path + " " + href);
   }
   for (const [path, mime, size] of icons) {
     const res = await get(path, prod);
