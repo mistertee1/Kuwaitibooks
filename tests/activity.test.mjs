@@ -70,6 +70,14 @@ test("Isolated activity, feedback and operator audit", async (t) => {
   });
   const hit = async (p, options = {}, bindings = env) => {
     const jobs = [];
+    options = {
+      ...options,
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+        ...options.headers,
+      },
+    };
     const r = await s.fetch(new Request(root + p, options), bindings, {
       waitUntil(job) {
         jobs.push(job);
@@ -116,9 +124,12 @@ test("Isolated activity, feedback and operator audit", async (t) => {
   assert.match(await (await hit(path)).text(), /data-feedback/);
   assert.equal((await report("https://wrong.invalid")).status, 403);
   assert.equal((await report()).status, 204);
-  assert.deepEqual(await api("reports"), [
-    { version: slug, page: 2, reason: data.reason },
-  ]);
+  const reportRows = await api("reports");
+  assert.equal(reportRows.length, 1);
+  assert.equal(reportRows[0].version, slug);
+  assert.equal(reportRows[0].page, 2);
+  assert.equal(reportRows[0].reason, data.reason);
+  assert.ok(reportRows[0].created);
   assert.equal((await api("audit"))[0].target, "reports");
   assert.equal(
     await db

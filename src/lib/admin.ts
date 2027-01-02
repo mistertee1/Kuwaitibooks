@@ -20,7 +20,7 @@ const names: Record<string, string> = {
   search_zero_results: "بحث بلا نتائج",
 };
 const notice = el("notice");
-async function api(path: string, body?: object) {
+async function api(path: string, body?: object, signal?: AbortSignal) {
   const r = await fetch(
     "/api/v1/admin/" + path,
     body
@@ -28,12 +28,18 @@ async function api(path: string, body?: object) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
+          signal,
         }
-      : {},
+      : { signal },
   );
   if (!r.ok) throw Error();
   return r.json();
 }
+const maybe = (id: string) => document.getElementById(id);
+const pct = (v: number | null | undefined) =>
+  v === null || v === undefined
+    ? "—"
+    : v.toLocaleString("ar-KW", { style: "percent", maximumFractionDigits: 1 });
 const failed = () => {
   notice.textContent =
     "تعذّر إتمام العملية. تحقق من الصلاحيات والبيانات وأعد المحاولة.";
@@ -45,13 +51,26 @@ function text(parent: HTMLElement, tag: string, value: string) {
   return node;
 }
 let latestStats = 0;
-async function stats() {
-  const request = ++latestStats;
+let statsAbort: AbortController | undefined;
+function periodParams() {
   const form = el<HTMLFormElement>("period"),
     p = new URLSearchParams();
   new FormData(form).forEach((v, k) => {
     if (v) p.set(k, String(v));
   });
+  if (!p.has("period")) p.set("period", "today");
+  if (p.get("period") !== "custom") {
+    p.delete("from");
+    p.delete("to");
+  }
+  return p;
+}
+async function stats() {
+  const request = ++latestStats;
+  statsAbort?.abort();
+  statsAbort = new AbortController();
+  const form = el<HTMLFormElement>("period"),
+    p = periodParams();
   const out = el("events"),
     cards = el("stats");
   out.replaceChildren();
@@ -60,7 +79,11 @@ async function stats() {
   el("rank-table").hidden = true;
   el("no-ranks").hidden = true;
   notice.textContent = "جارٍ تحديث الإحصاءات…";
-  const result = await api("analytics?" + p).catch(() => {
+  const result = await api(
+    "analytics?" + p,
+    undefined,
+    statsAbort.signal,
+  ).catch(() => {
     if (request === latestStats) failed();
   });
   if (request !== latestStats || !result) return;
@@ -81,6 +104,25 @@ async function stats() {
   }
   form.querySelector<HTMLInputElement>("[name=from]")!.value = from;
   form.querySelector<HTMLInputElement>("[name=to]")!.value = to;
+  const meta = maybe("period-meta");
+  if (meta)
+    meta.textContent =
+      "الفترة " +
+      from +
+      " — " +
+      to +
+      " · " +
+      (result.timezone || "Asia/Kuwait") +
+      (result.period === "today"
+        ? " · منذ بداية اليوم حتى " + (result.clock || "") + " بتوقيت الكويت"
+        : "") +
+      (result.includesToday ? " · تشمل اليوم الجاري" : "") +
+      " · آخر تحديث " +
+      new Date().toLocaleTimeString("ar-KW");
+  const csv = maybe("csv") as HTMLAnchorElement | null;
+  if (csv) csv.href = "/api/v1/admin/analytics/export.csv?" + p;
+  renderDaily(result);
+  renderHourly(result);
   for (const ev of [
     "book_open",
     "preview_started",
@@ -129,7 +171,14 @@ async function stats() {
   }
   for (const r of rows) {
     const tr = text(out, "tr", "");
-    for (const val of [names[r.event] || r.event, r.current, r.previous])
+    for (const val of [
+      names[r.event] || r.event,
+      r.current,
+      r.previous,
+      r.diff === null || r.diff === undefined
+        ? "—"
+        : (r.diff > 0 ? "+" : "") + r.diff + " (" + pct(r.percent) + ")",
+    ])
       text(tr, "td", String(val));
   }
   notice.textContent = result.unlinked
@@ -137,6 +186,268 @@ async function stats() {
     : rows.length
       ? "عدادات مجمعة حسب اليوم، بدون معرف للطالب."
       : "ما في بيانات مسجلة لهالفترة.";
+}
+function renderDaily(result: any) {
+  const body = maybe("daily");
+  if (!body) return;
+  body.replaceChildren();
+  for (const d of result.daily || []) {
+    const tr = text(body, "tr", "");
+    const cell = (v: any) =>
+      text(tr, "td", d.unavailable ? "غير متاح" : String(v ?? 0));
+    text(tr, "td", d.day);
+    cell(d.page_view);
+    cell(d.book_open);
+    cell(d.preview_started);
+    cell(d.download_response_success);
+  }
+}
+function renderHourly(result: any) {
+  const box = maybe("hourly"),
+    note = maybe("hourly-note");
+  if (!box || !note) return;
+  box.replaceChildren();
+  const hourly = result.hourly;
+  if (!hourly || hourly.available === false) {
+    note.textContent = "البيانات الساعية غير متاحة لهذه الفترة بعد.";
+    return;
+  }
+  note.textContent = hourly.sameHoursPreviousAvailable
+    ? "مقارنة أمس حتى الساعة نفسها متاحة في البيانات."
+    : "لا توجد بيانات ساعية لأمس بعد؛ لا مقارنة ساعات متكافئة.";
+  const values = hourly.hours.map(
+    (h: any) => (h.page_view_qualified || 0) + (h.book_open_qualified || 0),
+  );
+  const max = Math.max(1, ...values);
+  hourly.hours.forEach((h: any, i: number) => {
+    const bar = text(box, "div", "");
+    bar.className = "hour";
+    bar.title =
+      String(h.hour).padStart(2, "0") +
+      ":00 · " +
+      (h.started ? values[i] : "لم تبدأ");
+    const fill = text(bar, "span", "");
+    fill.style.height = h.started
+      ? Math.max(2, (values[i] / max) * 100) + "%"
+      : "0";
+    text(bar, "small", String(h.hour));
+  });
+}
+const labNames: Record<string, string> = {
+  lab_open: "فتح المختبر",
+  generation_requested: "طلبات التوليد",
+  generation_success: "توليد ناجح",
+  generated_report: "تقارير مولدة",
+  generated_project: "مشاريع مولدة",
+  generated_research: "بحوث مولدة",
+  regeneration: "إعادة التوليد",
+  generation_failure: "فشل التوليد",
+  generated_local: "من قاعدة المعرفة/المحلي",
+  generated_ai: "باستخدام الذكاء الاصطناعي",
+  export_requested: "طلبات التصدير",
+  export_ready: "ملفات جاهزة",
+  export_delivered: "تسليم للتنزيل",
+  export_failure: "فشل التصدير",
+  print_requested: "طلبات الطباعة",
+  image_replaced: "استبدال الصورة",
+  rating: "التقييمات",
+};
+let latestLab = 0;
+async function labStats() {
+  const box = maybe("lab-cards");
+  if (!box) return;
+  const request = ++latestLab;
+  const p = periodParams();
+  const form = maybe("lab-period") as HTMLFormElement | null;
+  if (form)
+    new FormData(form).forEach((v, k) => {
+      if (v) p.set(k, String(v));
+    });
+  const csv = maybe("lab-csv") as HTMLAnchorElement | null;
+  if (csv) csv.href = "/api/v1/admin/lab/export.csv?" + p;
+  const result = await api("lab/analytics?" + p).catch(() => null);
+  if (request !== latestLab) return;
+  box.replaceChildren();
+  const tables = maybe("lab-tables");
+  if (tables) tables.replaceChildren();
+  if (!result || result.available === false) {
+    text(box, "p", "قياس مختبر الطالب غير مفعّل بعد (الجداول غير مرحّلة).");
+    return;
+  }
+  const t = result.totals || {};
+  for (const key of Object.keys(labNames)) {
+    const card = text(box, "div", labNames[key]);
+    text(card, "strong", String(t[key] ?? 0));
+  }
+  const rates = text(box, "div", "معدلات");
+  text(rates, "strong", pct(result.rates?.generationSuccess));
+  text(
+    rates,
+    "small",
+    "نجاح التوليد · تحويل للتصدير (cohort) " +
+      pct(result.rates?.exportConversionCohort) +
+      " · استبدال الصورة " +
+      pct(result.rates?.imageReplacement) +
+      " · محلي " +
+      pct(result.rates?.localShare),
+  );
+  if (tables) {
+    const section = (title: string, rows: string[][]) => {
+      if (!rows.length) return;
+      text(tables, "h3", title);
+      const table = text(tables, "table", "");
+      for (const row of rows) {
+        const tr = text(table, "tr", "");
+        row.forEach((v) => text(tr, "td", v));
+      }
+    };
+    section(
+      "حسب الصف",
+      (result.byGrade || [])
+        .filter((r: any) => r.metric === "generation_success")
+        .map((r: any) => ["الصف " + r.grade, String(r.total)]),
+    );
+    section(
+      "أكثر المواد توليدًا",
+      (result.bySubject || [])
+        .filter((r: any) => r.metric === "generation_success")
+        .slice(0, 10)
+        .map((r: any) => [r.subject, String(r.total)]),
+    );
+    section(
+      "أكثر الدروس طلبًا / نواقص",
+      (result.topics || [])
+        .filter((r: any) => r.metric === "generation_requested")
+        .slice(0, 10)
+        .map((r: any) => [r.lesson_id, String(r.total)]),
+    );
+    section(
+      "الجودة والفشل والتقييم",
+      (result.quality || []).map((r: any) => [
+        r.category,
+        r.result,
+        String(r.total),
+      ]),
+    );
+    section(
+      "التصاميم والصفحات",
+      (result.designs || [])
+        .filter((r: any) => r.metric === "generation_success")
+        .map((r: any) => [
+          r.template_id || "—",
+          r.pages_bucket || "—",
+          String(r.total),
+        ]),
+    );
+  }
+}
+async function knowledgeStats() {
+  const body = maybe("knowledge-body");
+  if (!body) return;
+  const r = await api("lab/knowledge").catch(() => null);
+  body.replaceChildren();
+  if (!r) return text(body, "p", "غير متاح");
+  text(
+    body,
+    "p",
+    "مواد " +
+      r.subjects +
+      " · دروس " +
+      r.lessons +
+      " · محاور " +
+      r.axes +
+      " · محاور موقوفة " +
+      r.suspendedAxes +
+      " · معتمد نهائيًا " +
+      r.finallyApproved +
+      " · قوالب " +
+      r.templates.length +
+      " × ألوان = " +
+      r.colorCombinations +
+      " تركيبة",
+  );
+  text(body, "p", r.note);
+  const table = text(body, "table", "");
+  for (const g of r.priorityGrades || []) {
+    const tr = text(table, "tr", "");
+    [
+      "الصف " + g.grade,
+      "مواد " + g.subjects,
+      "دروس " + g.lessons,
+      "محاور " + g.axes,
+      "موقوف " + g.suspendedAxes,
+    ].forEach((v) => text(tr, "td", v));
+  }
+}
+async function healthStats(canEdit: boolean) {
+  const body = maybe("health-body");
+  if (!body) return;
+  const r = await api("lab/health").catch(() => null);
+  body.replaceChildren();
+  if (!r) return text(body, "p", "غير متاح");
+  const ai = r.ai;
+  text(
+    body,
+    "p",
+    "الذكاء الاصطناعي: " +
+      ai.status +
+      " · الحد اليومي " +
+      (ai.approvedLimit ?? "غير متاح") +
+      " · المستخدم " +
+      (ai.used ?? "غير متاح") +
+      " · المحجوز " +
+      (ai.reserved ?? "غير متاح") +
+      " · المتبقي " +
+      (ai.remaining ?? "غير متاح") +
+      " · التكلفة غير متاحة · زمن التوليد p50/p95 غير متاح" +
+      " · الفيديو غير مفعّل · البديل: المحتوى المحلي المراجع",
+  );
+  const settingsBox = maybe("lab-settings");
+  if (!settingsBox) return;
+  const s = await api("lab/settings").catch(() => null);
+  settingsBox.replaceChildren();
+  if (!s) return;
+  const labels: Record<string, string> = {
+    lab_enabled: "المختبر",
+    lab_report: "التقرير",
+    lab_project: "المشروع",
+    lab_research: "البحث",
+    lab_ai: "الذكاء الاصطناعي",
+    lab_knowledge: "استرجاع المعرفة",
+    lab_export: "التصدير",
+    lab_rating: "التقييم",
+    lab_experimental: "ميزات تجريبية",
+  };
+  for (const [key, label] of Object.entries(labels)) {
+    const row = text(
+      settingsBox,
+      "p",
+      label +
+        ": " +
+        (s.values[key] === "1" ? "مفعّل" : "معطّل") +
+        (s.meta?.[key]?.updatedAt
+          ? " · آخر تغيير " + s.meta[key].updatedAt
+          : ""),
+    );
+    if (canEdit) {
+      const btn = text(
+        row,
+        "button",
+        s.values[key] === "1" ? "تعطيل" : "تفعيل",
+      );
+      btn.onclick = async () => {
+        const reason = prompt("سبب التغيير");
+        if (!reason) return;
+        await api("lab/settings", {
+          key,
+          value: s.values[key] === "1" ? "0" : "1",
+          reason,
+        })
+          .then(() => healthStats(canEdit))
+          .catch(failed);
+      };
+    }
+  }
 }
 async function qrStats() {
   const form = el<HTMLFormElement>("qr-period");
@@ -191,8 +502,37 @@ async function qrStats() {
   }
 }
 async function start() {
-  const { role, actions }: { role: string; actions: string[] } =
-    await api("overview");
+  const overview = await api("overview");
+  const { role, actions }: { role: string; actions: string[] } = overview;
+  const todayCards = maybe("today-cards");
+  if (todayCards && overview.today) {
+    const rows = overview.today.activity?.rows || [];
+    const get = (e: string) =>
+      rows.find((r: any) => r.event === e)?.current ?? "غير متاح";
+    for (const [label, value] of [
+      ["مشاهدات صفحات اليوم", get("page_view")],
+      ["فتح كتاب أو مذكرة اليوم", get("book_open")],
+      ["استجابات تنزيل اليوم", get("download_response_success")],
+      ["مستندات مختبر اليوم", overview.today.lab?.generated ?? "غير متاح"],
+      ["الفيديو", "غير مفعّل"],
+      ["نشاط الآن", "غير متاح"],
+    ]) {
+      const card = text(todayCards, "div", label);
+      text(card, "strong", String(value));
+    }
+    const meta = maybe("today-meta");
+    if (meta && overview.today.activity)
+      meta.textContent =
+        "اليوم حتى " +
+        overview.today.activity.clock +
+        " بتوقيت الكويت (Asia/Kuwait) · لا يشمل أيامًا سابقة";
+    const alertsPanel = maybe("alerts-panel"),
+      alertsList = maybe("alerts");
+    if (alertsPanel && alertsList && overview.today.alerts?.length) {
+      alertsPanel.hidden = false;
+      for (const a of overview.today.alerts) text(alertsList, "li", a.message);
+    }
+  }
   el("role").textContent = roleNames[role];
   notice.textContent = "";
   if (actions.includes("analytics")) {
@@ -211,8 +551,39 @@ async function start() {
     el("period").onsubmit = (e) => {
       e.preventDefault();
       stats().catch(failed);
+      if (actions.includes("lab")) labStats().catch(() => {});
     };
+    const refresh = maybe("refresh");
+    if (refresh)
+      refresh.onclick = () => {
+        stats().catch(failed);
+        if (actions.includes("lab")) labStats().catch(() => {});
+      };
     await stats();
+    // Moderate auto-refresh, visible tab only; midnight rollover is handled
+    // server-side because the default period is recomputed per request.
+    setInterval(() => {
+      if (document.visibilityState === "visible") stats().catch(() => {});
+    }, 60000);
+  }
+  if (actions.includes("lab")) {
+    const lab = maybe("lab-insights");
+    if (lab) lab.hidden = false;
+    const form = maybe("lab-period") as HTMLFormElement | null;
+    if (form)
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        labStats().catch(failed);
+      };
+    await labStats().catch(() => {});
+    const health = maybe("lab-health");
+    if (health) health.hidden = false;
+    await healthStats(actions.includes("lab_settings")).catch(() => {});
+  }
+  if (actions.includes("knowledge")) {
+    const k = maybe("knowledge");
+    if (k) k.hidden = false;
+    await knowledgeStats().catch(() => {});
   }
   if (actions.includes("qr")) {
     el("qr-insights").hidden = false;

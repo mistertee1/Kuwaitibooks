@@ -1,14 +1,24 @@
 import { lessons, saveLesson } from "./lesson-store.mjs";
-import { admin, authorize, analytics } from "../worker/admin.ts";
+import { admin, authorize, analytics, allowed } from "../worker/admin.ts";
 import { enabled, summary } from "./activity.mjs";
 import { input } from "../worker/common.ts";
 import { subjects } from "./study-model.mjs";
 import { qrReport } from "./qr-analytics.mjs";
+import {
+  labSummary,
+  labSettings,
+  aiHealth,
+  LAB_SETTING_KEYS,
+} from "./lab-events.mjs";
+import { knowledgeReport } from "./lab-knowledge.mjs";
+import { toCsv, kuwaitDay } from "./analytics-core.mjs";
 
 // The operator console is a different origin from both the student app and staging.
 // Its API is intentionally narrower than the full review/publish workflow.
+// Roles follow the spec matrix: aggregates for owner/analyst, knowledge
+// review for owner/reviewer, switches and audit for the owner. Access/MFA
+// and server-side role checks are never bypassed.
 const assets = MANAGEMENT_FILES;
-const actions = ["analytics", "catalog", "reports", "audit", "settings", "qr"];
 const headers = {
   "Content-Security-Policy":
     "default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'",
@@ -19,14 +29,99 @@ const headers = {
   "Referrer-Policy": "no-referrer",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
-function send(status, body = null, type = "text/plain; charset=utf-8") {
+function send(status, body = null, type = "text/plain; charset=utf-8", extra = {}) {
   return new Response(body, {
     status,
-    headers: { ...headers, "Content-Type": type },
+    headers: { ...headers, "Content-Type": type, ...extra },
   });
 }
 const json = (data) =>
   send(200, JSON.stringify(data), "application/json; charset=utf-8");
+
+// Action required per route; console assets need any signed-in admin role.
+function routeAction(path, method) {
+  if (Object.hasOwn(assets, path)) return "overview";
+  const map = {
+    "/api/v1/admin/overview": "overview",
+    "/api/v1/subjects": "overview",
+    "/api/v1/admin/analytics": "analytics",
+    "/api/v1/admin/analytics/export.csv": "export",
+    "/api/v1/admin/lab/analytics": "lab",
+    "/api/v1/admin/lab/export.csv": "export",
+    "/api/v1/admin/lab/knowledge": "knowledge",
+    "/api/v1/admin/lab/health": "lab",
+    "/api/v1/admin/lab/settings": method === "POST" ? "lab_settings" : "lab",
+    "/api/v1/admin/lab/review": "lab_review",
+    "/api/v1/admin/alerts": "alerts",
+    "/api/v1/admin/lessons": "settings",
+    "/api/v1/admin/catalog": "catalog",
+    "/api/v1/admin/reports": "reports",
+    "/api/v1/admin/audit": "audit",
+    "/api/v1/admin/settings": "settings",
+    "/api/v1/admin/qr": "qr",
+  };
+  return map[path] || null;
+}
+const ALL_ACTIONS = [
+  "analytics", "lab", "knowledge", "alerts", "export", "catalog",
+  "reports", "audit", "settings", "qr", "lab_review", "lab_settings",
+];
+
+async function alerts(env, db) {
+  const out = [];
+  const health = await aiHealth(db).catch(() => null);
+  if (health && health.status === "unavailable")
+    out.push({
+      kind: "ai_unavailable", level: "info",
+      message: "الذكاء الاصطناعي غير مفعّل؛ التوليد المحلي من المعرفة هو البديل",
+    });
+  if (health && ["warning", "critical", "exhausted"].includes(health.status))
+    out.push({
+      kind: "ai_quota", level: health.status === "warning" ? "warning" : "critical",
+      message: "حصة الذكاء الاصطناعي اليومية عند " +
+        Math.round((health.usageRatio || 0) * 100) + "٪",
+    });
+  try {
+    const today = kuwaitDay();
+    const failures = await db
+      .prepare(
+        `SELECT category,SUM(total) total FROM lab_quality_daily
+         WHERE day=? AND result='failure' GROUP BY category`,
+      )
+      .bind(today)
+      .all();
+    for (const r of failures.results)
+      if (r.total > 0)
+        out.push({
+          kind: "lab_failure_" + r.category, level: "warning",
+          message: "فشل توليد اليوم (" + r.category + "): " + r.total,
+        });
+    const unknown = await db
+      .prepare(
+        `SELECT SUM(total) total FROM lab_topic_daily
+         WHERE day=? AND lesson_id='unknown' AND metric='generation_requested'`,
+      )
+      .bind(today)
+      .first();
+    if (unknown?.total > 0)
+      out.push({
+        kind: "knowledge_gap", level: "warning",
+        message: "طلبات موضوعات غير معروفة اليوم: " + unknown.total,
+      });
+  } catch {
+    out.push({
+      kind: "lab_tables_missing", level: "warning",
+      message: "جداول قياس المختبر غير مرحّلة بعد؛ أرقام المختبر غير متاحة",
+    });
+  }
+  if (!enabled(env))
+    out.push({
+      kind: "activity_unlinked", level: "warning",
+      message: "عداد نشاط موقع الطلاب غير مرتبط؛ المعروض من سجل الإدارة المحلي",
+    });
+  return out;
+}
+
 export default {
   async fetch(req, env) {
     try {
@@ -38,8 +133,14 @@ export default {
         env.ADMIN_ORIGIN !== u.origin
       )
         return send(403);
-      const identity = await authorize(req, env, "overview");
-      if (identity.role !== "owner") return send(403);
+      const action = routeAction(path, req.method);
+      if (!action) {
+        // Unknown admin actions keep the previous narrow behaviour.
+        await authorize(req, env, "overview");
+        return send(req.method === "GET" ? 404 : 405);
+      }
+      const identity = await authorize(req, env, action);
+      const db = enabled(env) ? env.ACTIVITY_DB : env.DB;
       const banner = "/api/v1/admin/lessons";
       if (path === banner) {
         if (!enabled(env)) return send(503);
@@ -50,7 +151,8 @@ export default {
         return send(405);
       }
       const settings = "/api/v1/admin/settings";
-      if (req.method !== "GET" && !(path === settings && req.method === "POST"))
+      const writable = [settings, "/api/v1/admin/lab/settings", "/api/v1/admin/lab/review"];
+      if (req.method !== "GET" && !(writable.includes(path) && req.method === "POST"))
         return send(405);
       if (Object.hasOwn(assets, path)) {
         const [mime, content] = assets[path];
@@ -60,10 +162,133 @@ export default {
           mime,
         );
       }
-      if (path === "/api/v1/admin/overview")
-        return json({ role: identity.role, actions });
+      if (path === "/api/v1/admin/overview") {
+        const todayParams = new URLSearchParams({ period: "today" });
+        const [activity, lab, alertList] = await Promise.all([
+          enabled(env)
+            ? summary(env.ACTIVITY_DB, todayParams).catch(() => null)
+            : null,
+          labSummary(db, todayParams).catch(() => null),
+          alerts(env, db).catch(() => []),
+        ]);
+        return json({
+          role: identity.role,
+          actions: ALL_ACTIONS.filter((a) => allowed(a, identity.role)),
+          today: {
+            activity: activity
+              ? { rows: activity.rows, clock: activity.clock, timezone: activity.timezone }
+              : null,
+            lab: lab?.available
+              ? { totals: lab.totals, generated: lab.generated, rates: lab.rates }
+              : { available: false },
+            alerts: alertList,
+            video: { available: false, status: "غير مفعّل" },
+            performance: { available: false, status: "غير متاح" },
+          },
+        });
+      }
+      if (path === "/api/v1/admin/alerts")
+        return json({ alerts: await alerts(env, db) });
+      if (path === "/api/v1/admin/lab/analytics")
+        return json(await labSummary(db, u.searchParams));
+      if (path === "/api/v1/admin/lab/health")
+        return json({
+          ai: await aiHealth(db),
+          settings: (await labSettings(db)).values,
+          video: { available: false, status: "غير مفعّل" },
+          cost: { available: false, status: "غير متاح" },
+        });
+      if (path === "/api/v1/admin/lab/knowledge")
+        return json(await knowledgeReport(db));
+      if (path === "/api/v1/admin/lab/settings") {
+        if (req.method === "GET") {
+          const s = await labSettings(db);
+          return json({ values: s.values, meta: s.meta, available: s.available });
+        }
+        const data = await input(req);
+        if (
+          typeof data.key !== "string" ||
+          !LAB_SETTING_KEYS.includes(data.key) ||
+          typeof data.value !== "string" ||
+          typeof data.reason !== "string" ||
+          !data.reason.trim() ||
+          data.reason.length > 200
+        )
+          return send(400);
+        const valid =
+          data.key === "lab_ai_daily_limit"
+            ? /^\d{1,7}$/.test(data.value)
+            : ["0", "1"].includes(data.value);
+        if (!valid) return send(400);
+        await db.batch([
+          db.prepare(
+            `INSERT INTO lab_settings(key,value,version,reason,updated_by,updated_at)
+             VALUES(?,?,1,?,?,CURRENT_TIMESTAMP)
+             ON CONFLICT(key) DO UPDATE SET value=excluded.value,
+               version=lab_settings.version+1, reason=excluded.reason,
+               updated_by=excluded.updated_by, updated_at=CURRENT_TIMESTAMP`,
+          ).bind(data.key, data.value, data.reason.trim(), identity.actor),
+          db.prepare(
+            "INSERT INTO control_log(action,target,result) VALUES('lab_settings',?,?)",
+          ).bind(data.key, data.value + " · " + data.reason.trim()),
+        ]).catch(() => { throw new Response(null, { status: 503 }); });
+        return json({ ok: true });
+      }
+      if (path === "/api/v1/admin/lab/review") {
+        const data = await input(req);
+        if (
+          typeof data.sourceId !== "string" ||
+          !/^g(?:[1-9]|1[012])-[a-z0-9-]{1,50}$/.test(data.sourceId) ||
+          !["approved", "partial", "reviewing", "missing", "suspended"].includes(data.state) ||
+          typeof data.evidence !== "string" ||
+          !data.evidence.trim() ||
+          data.evidence.length > 300
+        )
+          return send(400);
+        await db.batch([
+          db.prepare(
+            `INSERT INTO lab_knowledge_review(source_id,state,evidence,reviewer,version,updated_at)
+             VALUES(?,?,?,?,1,CURRENT_TIMESTAMP)
+             ON CONFLICT(source_id) DO UPDATE SET state=excluded.state,
+               evidence=excluded.evidence, reviewer=excluded.reviewer,
+               version=lab_knowledge_review.version+1, updated_at=CURRENT_TIMESTAMP`,
+          ).bind(data.sourceId, data.state, data.evidence.trim(), identity.actor),
+          db.prepare(
+            "INSERT INTO control_log(action,target,result) VALUES('lab_review',?,?)",
+          ).bind(data.sourceId, data.state),
+        ]).catch(() => { throw new Response(null, { status: 503 }); });
+        return json({ ok: true });
+      }
+      if (path === "/api/v1/admin/analytics/export.csv" ||
+          path === "/api/v1/admin/lab/export.csv") {
+        const isLab = path.includes("/lab/");
+        const data = isLab
+          ? await labSummary(db, u.searchParams)
+          : enabled(env)
+            ? await summary(env.ACTIVITY_DB, u.searchParams)
+            : null;
+        if (!data || data.available === false) return send(503);
+        const rows = isLab
+          ? Object.entries(data.totals).map(([metric, total]) => [
+              data.period.from, data.period.to, metric, total,
+            ])
+          : data.daily.flatMap((d) =>
+              Object.entries(d)
+                .filter(([k]) => !["day", "unavailable"].includes(k))
+                .map(([event, total]) => [d.day, event, total]),
+            );
+        const csv = toCsv(
+          isLab ? ["from", "to", "metric", "total"] : ["day", "event", "total"],
+          rows,
+        );
+        return send(200, csv, "text/csv; charset=utf-8", {
+          "Content-Disposition":
+            'attachment; filename="' +
+            (isLab ? "lab-analytics" : "analytics") + '.csv"',
+        });
+      }
       if (enabled(env)) {
-        const db = env.ACTIVITY_DB;
+        const adb = env.ACTIVITY_DB;
         if (path === "/api/v1/subjects")
           return json(
             Object.entries(subjects).map(([subject, subject_name]) => ({
@@ -72,20 +297,20 @@ export default {
             })),
           );
         if (path === "/api/v1/admin/analytics")
-          return json(await summary(db, u.searchParams));
+          return json(await summary(adb, u.searchParams));
         if (path === "/api/v1/admin/reports")
           return json(
             (
-              await db
+              await adb
                 .prepare(
-                  "SELECT asset AS version,page,reason FROM feedback ORDER BY rowid DESC LIMIT 100",
+                  "SELECT asset AS version,page,reason,created FROM feedback ORDER BY rowid DESC LIMIT 100",
                 )
                 .all()
             ).results,
           );
         if (path === "/api/v1/admin/audit") {
           const list = (
-            await db
+            await adb
               .prepare(
                 "SELECT * FROM control_log ORDER BY rowid DESC LIMIT 100",
               )
@@ -108,7 +333,7 @@ export default {
               {
                 key: "reports",
                 value: String(
-                  !!(await db
+                  !!(await adb
                     .prepare("SELECT enabled FROM control WHERE key='reports'")
                     .first("enabled")),
                 ),
@@ -116,11 +341,11 @@ export default {
             ]);
           const data = await input(req);
           if (typeof data.enabled !== "boolean") return send(400);
-          await db.batch([
-            db
+          await adb.batch([
+            adb
               .prepare("INSERT OR REPLACE INTO control VALUES('reports',?)")
               .bind(Number(data.enabled)),
-            db
+            adb
               .prepare(
                 "INSERT INTO control_log(action,target,result) VALUES('settings','reports',?)",
               )
@@ -149,7 +374,7 @@ export default {
         return json(
           (
             await env.DB.prepare(
-              "SELECT version,page,reason FROM reports ORDER BY id DESC LIMIT 100",
+              "SELECT version,page,reason,created FROM reports ORDER BY id DESC LIMIT 100",
             ).all()
           ).results,
         );

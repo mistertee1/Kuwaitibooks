@@ -26,7 +26,6 @@ test("isolated owner management behind Access without file bindings", async (t) 
   const api = "/api/v1/admin/";
   for (const assertion of [
     "",
-    await token("other"),
     await token("unknown"),
     await token("owner", { aud: "staging" }),
     await token("owner", { exp: "-1h" }),
@@ -57,14 +56,31 @@ test("isolated owner management behind Access without file bindings", async (t) 
   const { actions } = await (await call(api + "overview")).json();
   assert.deepEqual(actions, [
     "analytics",
+    "lab",
+    "knowledge",
+    "alerts",
+    "export",
     "catalog",
     "reports",
     "audit",
     "settings",
     "qr",
+    "lab_review",
+    "lab_settings",
   ]);
   assert.equal((await call(api + "qr", "")).status, 403);
-  assert.equal((await call(api + "qr", await token("other"))).status, 403);
+  // Analyst reads aggregates only: no settings, catalog, reports or audit.
+  const analyst = await token("other");
+  assert.equal((await call("/", analyst)).status, 200);
+  assert.equal((await call(api + "analytics", analyst)).status, 200);
+  assert.equal((await call(api + "lab/analytics", analyst)).status, 200);
+  assert.equal((await call(api + "qr", analyst)).status, 200);
+  for (const p of ["settings", "catalog", "reports", "audit", "lessons"])
+    assert.equal((await call(api + p, analyst)).status, 403, p);
+  assert.equal(
+    (await call(api + "lab/settings", analyst, { method: "POST" })).status,
+    403,
+  );
   assert.equal((await call(api + "qr?days=365")).status, 400);
   assert.deepEqual(await (await call(api + "qr")).json(), { available: false });
   for (const path of ["publish", "sync", "review", "approve", "withdraw"]) {
@@ -77,11 +93,14 @@ test("isolated owner management behind Access without file bindings", async (t) 
   await db.exec(
     "INSERT INTO metrics VALUES ('2026-12-28T21',0,'page_view',3),('2026-12-28T20',0,'page_view',2)",
   );
-  assert.deepEqual(
-    (await (await call(api + "analytics?from=2026-12-29&to=2026-12-29")).json())
-      .rows,
-    [{ event: "page_view", current: 3, previous: 2 }],
-  );
+  const dayRows = (
+    await (await call(api + "analytics?from=2026-12-29&to=2026-12-29")).json()
+  ).rows;
+  assert.equal(dayRows.length, 1);
+  assert.equal(dayRows[0].event, "page_view");
+  assert.equal(dayRows[0].current, 3);
+  assert.equal(dayRows[0].previous, 2);
+  assert.equal(dayRows[0].diff, 1);
   const change = (source) =>
     call(api + "settings", jwt, {
       method: "POST",

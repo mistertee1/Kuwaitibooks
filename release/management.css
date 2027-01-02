@@ -180,3 +180,52 @@ th {
 #lesson-message {
   font-weight: 700;
 }
+.cards {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  margin-block: 1rem;
+}
+.cards > div {
+  padding: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand-energy);
+  border-radius: 1rem;
+}
+.cards strong {
+  display: block;
+  font-size: 1.6rem;
+}
+.cards small {
+  color: var(--muted);
+}
+.hourly {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 2px;
+  align-items: end;
+  height: 8rem;
+  direction: ltr;
+}
+.hour {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  text-align: center;
+}
+.hour span {
+  display: block;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+  min-height: 0;
+}
+.hour small {
+  font-size: 0.6rem;
+  color: var(--muted);
+}
+@media (prefers-color-scheme: dark) {
+  button, input, select { background: var(--paper); }
+  button { background: var(--accent); }
+}

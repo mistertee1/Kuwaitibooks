@@ -12,6 +12,43 @@ const $ = (id) => document.getElementById(id),
   val = (id) => $(id).value.trim(),
   say = (s) => ($("lab-status").textContent = s);
 const dir = directory(LAB_INDEX);
+// Aggregate lab measurement only: allowlisted dimensions, no student name,
+// section, free-text topic, notes or images ever leave the device. GPC/DNT
+// are honoured here and again on the server. Failure never blocks the tool.
+let draftId = null;
+const optedOut = () =>
+  navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+function labDims(extra = {}) {
+  const lessonIndex = $("lesson").selectedIndex;
+  return {
+    grade: sub?.grade || +val("grade") || 0,
+    track: val("track") === "all" ? "" : val("track"),
+    subject: sub?.id || "",
+    semester: 1,
+    documentType: val("kind"),
+    pages: +val("pages"),
+    templateId: "layout-" + Math.max(0, $("layout").selectedIndex),
+    language: sub?.id === "english" ? "en" : sub?.id === "french" ? "fr" : "ar",
+    lessonId:
+      sub && lessonIndex >= 0
+        ? "g" + sub.grade + "-" + sub.id + "-l" + lessonIndex
+        : "unknown",
+    ...extra,
+  };
+}
+function trackLab(event, extra = {}) {
+  if (optedOut() || document.visibilityState !== "visible") return;
+  try {
+    fetch("/api/v1/lab/events", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event, ...labDims(extra) }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {}
+}
+const newOp = () =>
+  crypto.randomUUID ? crypto.randomUUID() : undefined;
 const nums = (n) => n.toLocaleString("ar-EG");
 const choices = (el, arr) =>
   el.replaceChildren(...arr.map(([title, key]) => new Option(title, key)));
@@ -360,13 +397,18 @@ function setDraft(data) {
   }
   $("edit").value = groups.map((group) => group.join("\n\n")).join("\n---\n");
 }
-function make() {
+function make(userInitiated = false) {
   const t = val("topic");
   if (!t) {
     $("topic").focus();
     return say("اكتب عنوان الموضوع.");
   }
   if (dirty && !confirm("استبدال تعديلاتك في المسودة الحالية؟")) return;
+  const op = userInitiated ? newOp() : undefined;
+  if (userInitiated) {
+    trackLab("generation_requested", { op, sourceKind: "knowledge" });
+    if (generated) trackLab("regeneration", { op: newOp() });
+  }
   const entry = currentLesson();
   if (entry) {
     const data = compose({
@@ -381,9 +423,23 @@ function make() {
       sources: val("sources"),
     });
     if (!data) {
+      if (userInitiated)
+        trackLab("generation_failure", {
+          op: newOp(),
+          failureKind: "missing_source",
+          sourceKind: "unsupported",
+        });
       intro();
       return;
     }
+    draftId = newOp();
+    if (userInitiated)
+      trackLab("generation_success", {
+        op: newOp(),
+        draft: draftId,
+        sourceKind: "knowledge",
+        hasDefaultImage: true,
+      });
     activeTopic = t;
     activeSubject = sub;
     previous = "";
@@ -569,6 +625,14 @@ function make() {
     .join("\n---\n");
   pg = 0;
   dirty = stale = false;
+  draftId = newOp();
+  if (userInitiated)
+    trackLab("generation_success", {
+      op: newOp(),
+      draft: draftId,
+      sourceKind: sample ? "template" : "unsupported",
+      hasDefaultImage: true,
+    });
   intro();
   refreshImage();
 }
@@ -631,6 +695,7 @@ $("upload").onchange = async () => {
     }
     custom = frame(bm);
     bm.close();
+    trackLab("image_replaced", { op: newOp(), draft: draftId });
     refreshImage();
   } catch {
     say("لم تُقبل الصورة. اختر صورة PNG أو JPEG أو WebP سليمة حتى ٥ ميغابايت.");
@@ -938,9 +1003,25 @@ function save(blob, ext) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
-$("pdf").onclick = () => save(pdf(rows.length, draw), "pdf");
+function exportFile(format, produce) {
+  const op = newOp();
+  trackLab("export_requested", { op, format, draft: draftId });
+  try {
+    const blob = produce();
+    if (!blob || !blob.size) throw Error();
+    trackLab("export_ready", { op: newOp(), format, draft: draftId });
+    save(blob, format === "pdf" ? "pdf" : "docx");
+    trackLab("export_delivered", { op: newOp(), format, draft: draftId });
+  } catch {
+    trackLab("export_failure", {
+      op: newOp(), format, draft: draftId, failureKind: "technical",
+    });
+    say("تعذّر إنشاء الملف. جرّب مرة أخرى.");
+  }
+}
+$("pdf").onclick = () => exportFile("pdf", () => pdf(rows.length, draw));
 $("word").onclick = () =>
-  save(
+  exportFile("docx", () =>
     word(
       rows,
       en,
@@ -956,7 +1037,6 @@ $("word").onclick = () =>
         ratio: picture.height / picture.width,
       },
     ),
-    "docx",
   );
 $("copy").onclick = async () => {
   try {
@@ -981,7 +1061,10 @@ window.onbeforeprint = () => {
     );
 };
 window.onafterprint = () => $("lab-print").replaceChildren();
-$("print").onclick = () => window.print();
+$("print").onclick = () => {
+  trackLab("print_requested", { op: newOp(), draft: draftId });
+  window.print();
+};
 $("add").onclick = () => {
   previous = $("edit").value;
   const section =
@@ -1021,13 +1104,26 @@ $("undo").onclick = () => {
   dirty = true;
   paint();
 };
-$("create").onclick = make;
+$("create").onclick = () => make(true);
+for (const [id, rating] of [["rate-helpful", "helpful"], ["rate-unhelpful", "unhelpful"]]) {
+  const btn = $(id);
+  if (btn)
+    btn.onclick = () => {
+      trackLab("rating", {
+        op: newOp(), draft: draftId, rating,
+        ratingReason: val("rate-reason") || "",
+      });
+      say("شكرًا، وصل تقييمك.");
+    };
+}
 $("grade").value = "12";
 subjects("biology");
 $("lesson").value = "الجهاز العصبي المركزي";
 $("topic").value = val("lesson");
 axes();
 make();
+if (document.visibilityState === "visible")
+  trackLab("lab_open", { op: newOp() });
 document.fonts.ready.then(() => {
   if (generated && !custom) picture = diagram(generated, en);
   paint();

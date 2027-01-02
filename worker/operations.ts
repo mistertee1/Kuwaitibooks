@@ -27,6 +27,17 @@ const tables = [
   "metrics",
   "content_holds",
   "trial_reports",
+  "activity_hourly",
+  "lab_daily",
+  "lab_topic_daily",
+  "lab_design_daily",
+  "lab_quality_daily",
+  "lab_settings",
+  "lab_knowledge_review",
+  "lab_ai_budget",
+  "lab_metric_coverage",
+  "control",
+  "control_log",
 ];
 const cap = 2500;
 const schemaSQL =
@@ -56,7 +67,10 @@ export async function saveDay(env: Operations, time: number) {
     .filter((r) => r.type === "table")
     .map((r) => r.name);
   if (
-    found.some((n) => n !== "intents" && !tables.includes(n)) ||
+    found.some(
+      (n) =>
+        !["intents", "lab_event_dedupe"].includes(n) && !tables.includes(n),
+    ) ||
     tables.some((n) => n !== "trial_reports" && !found.includes(n))
   )
     throw Error("unexpected schema");

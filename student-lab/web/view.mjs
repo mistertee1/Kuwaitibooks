@@ -27,6 +27,7 @@ export const lab = () => `<section class="lab" id="lab">
 <div class="lab-preview"><canvas id="preview" aria-label="صفحة المستند"></canvas></div>
 <div class="lab-row lab-actions"><button id="pdf" class="lab-solid">${glyph("download")} تنزيل PDF</button><button id="word">Word</button><button id="print">طباعة بنص قابل للتحديد</button><button id="copy">نسخ النص</button></div>
 <p role="status" id="lab-status"></p>
+<div class="lab-row"><span>هل كانت المسودة مفيدة؟</span><button id="rate-helpful" type="button">مفيدة</button><button id="rate-unhelpful" type="button">غير مفيدة</button><label>سبب اختياري<select id="rate-reason"><option value="">بدون سبب</option><option value="content">المحتوى</option><option value="design">التصميم</option><option value="image">الصورة</option><option value="references">المراجع</option><option value="export">التصدير</option></select></label></div>
 <label>تحرير النص الناتج<textarea id="edit" rows="7" maxlength="20000" dir="auto"></textarea></label><small>يتحدد طول المستند حسب المادة المتاحة. اكتب # قبل العنوان وضع --- في سطر مستقل لبدء صفحة. راجع النص والمصادر قبل التسليم.</small>
 <div class="lab-row"><button id="add">إضافة قسم</button><button id="rewrite" hidden>تغيير عرض الفقرة</button><button id="undo">تراجع / إعادة</button></div><div class="lab-row" id="related"></div></section></div>
 <div id="lab-print"></div></section>`;

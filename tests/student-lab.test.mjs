@@ -24,8 +24,14 @@ test("Student Lab is an isolated, same-origin editor with a reviewed public dire
   const js = await (await get("/student-lab/lab.js")).text();
   assert.doesNotMatch(
     js,
-    /canonicalFacts|knowledge-registry|workspace\/|\.pdf\b.{0,5}page|XMLHttpRequest|sendBeacon|localStorage|fetch\(/,
+    /canonicalFacts|knowledge-registry|workspace\/|\.pdf\b.{0,5}page|XMLHttpRequest|sendBeacon|localStorage/,
   );
+  // The only network call is the aggregate lab-events endpoint; the payload
+  // builder must never read pupil/section/notes/topic free text.
+  assert.equal((js.match(/fetch\(/g) || []).length, 1);
+  assert.match(js, /\/api\/v1\/lab\/events/);
+  const dims = js.slice(js.indexOf("lab_open") - 2000, js.indexOf("lab_open"));
+  assert.doesNotMatch(dims, /pupil|group|notes|sources/);
   assert.equal(dir.length, 110);
   assert.equal(new Set(dir.map((x) => x.grade)).size, 12);
   assert.equal(dir.flatMap((x) => x.topics).length, 566);

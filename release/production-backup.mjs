@@ -1,8 +1,8 @@
 // Internal scheduled module. No HTTP handler, secrets, source PDFs or student service binding.
 const expected = {
   CATALOG:
-    "years stages grades subjects curriculum sources books inventory versions reviews tasks admins audit sync_runs settings reports metrics intents content_holds",
-  ACTIVITY: "usage_daily feedback control control_log",
+    "years stages grades subjects curriculum sources books inventory versions reviews tasks admins audit sync_runs settings reports metrics intents content_holds activity_hourly lab_daily lab_topic_daily lab_design_daily lab_quality_daily lab_settings lab_knowledge_review lab_ai_budget lab_metric_coverage lab_event_dedupe control control_log",
+  ACTIVITY: "usage_daily feedback control control_log activity_hourly lab_daily lab_topic_daily lab_design_daily lab_quality_daily lab_settings lab_knowledge_review lab_ai_budget lab_metric_coverage lab_event_dedupe",
   QR: "qr_daily",
 };
 const schema =
@@ -18,7 +18,7 @@ async function archive(env, name, now) {
   let sum = existing?.checksums?.sha256;
   if (!existing) {
     const db = env[name];
-    const tables = expected[name].split(" ").filter((t) => t !== "intents");
+    const tables = expected[name].split(" ").filter((t) => !["intents", "lab_event_dedupe"].includes(t));
     const [structure, ...pages] = await db.batch([
       db.prepare(schema),
       ...tables.map((t) => {
