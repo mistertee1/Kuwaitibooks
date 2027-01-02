@@ -516,11 +516,10 @@ async function qrStats() {
     status.textContent = "تعذّر تحميل إحصاءات الباركود.";
   }
 }
-async function start() {
-  const overview = await api("overview");
-  const { role, actions }: { role: string; actions: string[] } = overview;
+function renderOverview(overview: any) {
   const todayCards = maybe("today-cards");
   if (todayCards && overview.today) {
+    todayCards.replaceChildren();
     const rows = overview.today.activity?.rows || [];
     const get = (e: string) =>
       rows.find((r: any) => r.event === e)?.current ??
@@ -544,11 +543,17 @@ async function start() {
         " بتوقيت الكويت (Asia/Kuwait) · لا يشمل أيامًا سابقة";
     const alertsPanel = maybe("alerts-panel"),
       alertsList = maybe("alerts");
-    if (alertsPanel && alertsList && overview.today.alerts?.length) {
-      alertsPanel.hidden = false;
-      for (const a of overview.today.alerts) text(alertsList, "li", a.message);
+    if (alertsPanel && alertsList) {
+      alertsList.replaceChildren();
+      alertsPanel.hidden = !overview.today.alerts?.length;
+      for (const a of overview.today.alerts || []) text(alertsList, "li", a.message);
     }
   }
+}
+async function start() {
+  const overview = await api("overview");
+  const { role, actions }: { role: string; actions: string[] } = overview;
+  renderOverview(overview);
   el("role").textContent = roleNames[role];
   notice.textContent = "";
   if (actions.includes("analytics")) {
@@ -572,6 +577,7 @@ async function start() {
     const refresh = maybe("refresh");
     if (refresh)
       refresh.onclick = () => {
+        api("overview").then(renderOverview).catch(failed);
         stats().catch(failed);
         if (actions.includes("lab")) labStats().catch(() => {});
       };
@@ -580,6 +586,7 @@ async function start() {
     // server-side because the default period is recomputed per request.
     setInterval(() => {
       if (document.visibilityState === "visible") {
+        api("overview").then(renderOverview).catch(() => {});
         stats().catch(() => {});
         if (actions.includes("lab")) labStats().catch(() => {});
         if (actions.includes("qr")) qrStats().catch(() => {});
