@@ -18,17 +18,17 @@ test("each directory link resolves to only its own grades, variants and download
   const front = await (await get("/")).text(),
     dir = await (await get("/study/")).text();
   assert.equal(catalogue.length, 9);
-  assert.equal(files.size, 1697);
+  assert.equal(files.size, 1706);
   assert.equal([...files.values()].filter((i) => i.grade === 12).length, 221);
   assert.equal([...files.values()].filter((i) => i.grade === 11).length, 253);
   for (const [grade, num] of Object.entries({
     1: 108,
     2: 108,
     3: 108,
-    4: 106,
-    5: 107,
+    4: 108,
+    5: 108,
     6: 131,
-    7: 123,
+    7: 129,
     8: 131,
     9: 129,
     10: 172,
@@ -39,7 +39,18 @@ test("each directory link resolves to only its own grades, variants and download
     );
   assert.equal(files.has("short-tests/4/common/math/solved"), true);
   assert.equal(files.has("short-tests/4/common/math/unsolved"), true);
-  assert.equal(files.has("model-exam/7/common/science/2-unsolved"), false);
+  for (const added of [
+    "question-bank/4/common/math/solved",
+    "model-exam/4/common/math/1-solved",
+    "short-tests/5/common/digital/unsolved",
+    "short-tests/7/common/digital/solved",
+    "model-exam/7/common/science/2-unsolved",
+    "terms/7/common/science/single",
+    "quick-revision/7/common/science/single",
+    "short-tests/7/common/science/solved",
+    "short-tests/7/common/science/unsolved",
+  ])
+    assert.ok(files.has(added), added);
   const seen = new Set();
   for (const { key, label, count } of catalogue) {
     const path = "/study/" + key + "/";

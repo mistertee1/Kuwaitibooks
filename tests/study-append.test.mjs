@@ -89,3 +89,19 @@ test("byte ranges across the original and copyright line agree with full downloa
   }
   assert.equal((await request("bytes=" + ref.length + "-")).status, 416);
 });
+
+test("v11 index pages preserve both QR annotations and original page references", () => {
+  const added = Object.entries(index).filter(([, row]) => row[6]);
+  assert.equal(added.length, 9);
+  for (const [slug, [len, next, , , , , [parent, root]]] of added) {
+    const tail = new TextDecoder().decode(supplement(slug, len));
+    assert.ok(tail.includes("/Annots[25 0 R 26 0 R]"));
+    assert.ok(tail.includes("/Contents[27 0 R " + next + " 0 R]"));
+    assert.ok(tail.includes("/Parent " + parent + " 0 R"));
+    assert.ok(tail.includes("/Root " + root + " 0 R"));
+    assert.ok(tail.includes("xref\n22 1\n"));
+    assert.ok(
+      tail.includes("4.166667 0 0 -4.166667 0 3508 cm 1 0 0 1 0 83 cm"),
+    );
+  }
+});

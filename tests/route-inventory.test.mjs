@@ -62,7 +62,7 @@ test("120 subject and QR destinations respect the pinned PDF inventory", async (
   assert.equal(
     new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]))
       .size,
-    3545,
+    3563,
   );
   for (const [p] of curriculum)
     assert.equal(sitemap.includes(root + p + "</loc>"), present.has(p));
