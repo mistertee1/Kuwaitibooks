@@ -19,7 +19,7 @@ let draftId = null;
 const optedOut = () =>
   navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
 function labDims(extra = {}) {
-  const lessonIndex = $("lesson").selectedIndex;
+  const lessonIndex = sub?.topics.findIndex((t) => t[0] === val("lesson")) ?? -1;
   return {
     grade: sub?.grade || +val("grade") || 0,
     track: val("track") === "all" ? "" : val("track"),
@@ -626,13 +626,19 @@ function make(userInitiated = false) {
   pg = 0;
   dirty = stale = false;
   draftId = newOp();
-  if (userInitiated)
-    trackLab("generation_success", {
-      op: newOp(),
+  if (userInitiated) {
+    if (sample) trackLab("generation_success", {
+      op,
       draft: draftId,
-      sourceKind: sample ? "template" : "unsupported",
+      sourceKind: "template",
       hasDefaultImage: true,
     });
+    else trackLab("generation_failure", {
+      op,
+      failureKind: "missing_source",
+      sourceKind: "unsupported",
+    });
+  }
   intro();
   refreshImage();
 }

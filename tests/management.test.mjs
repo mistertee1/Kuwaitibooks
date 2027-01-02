@@ -12,7 +12,7 @@ test("isolated owner management behind Access without file bindings", async (t) 
   t.after(() => mf.dispose());
   assert.equal(bucket, null);
   await db.exec(
-    "INSERT INTO admins(subject, role) VALUES ('owner','owner'),('other','analyst')",
+    "INSERT INTO admins(subject, role) VALUES ('owner','owner'),('other','analyst'),('support','support')",
   );
   const jwt = await token("owner");
   const call = (path, assertion = jwt, opts = {}) =>
@@ -81,6 +81,12 @@ test("isolated owner management behind Access without file bindings", async (t) 
     (await call(api + "lab/settings", analyst, { method: "POST" })).status,
     403,
   );
+  const support = await token("support");
+  const restricted = await (await call(api + "overview", support)).json();
+  assert.equal(restricted.today.activity, null);
+  assert.deepEqual(restricted.today.lab, { available: false });
+  assert.equal((await call(api + "lab/analytics", support)).status, 403);
+  assert.equal((await call(api + "qr?days=1")).status, 200);
   assert.equal((await call(api + "qr?days=365")).status, 400);
   assert.deepEqual(await (await call(api + "qr")).json(), { available: false });
   for (const path of ["publish", "sync", "review", "approve", "withdraw"]) {

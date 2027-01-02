@@ -19,6 +19,10 @@ import {
   TIMEZONE,
 } from "./analytics-core.mjs";
 
+import base from "../student-lab/web/directory.json" with { type: "json" };
+import { directory } from "../student-lab/web/literary.mjs";
+const labDirectory = new Map(directory(base).map((s) => [s.grade + ":" + s.id, s.topics.length]));
+
 export const LAB_EVENTS = [
   "lab_open",
   "generation_requested",
@@ -93,8 +97,6 @@ export async function labSettings(db) {
 const bad = (status = 400) => {
   throw new Response(null, { status });
 };
-const slug = (v, max = 60) =>
-  typeof v === "string" && new RegExp(`^[a-z0-9-]{0,${max}}$`).test(v);
 
 // Validate one client event into aggregate dimensions only.
 export function validateLabEvent(data) {
@@ -109,14 +111,14 @@ export function validateLabEvent(data) {
   const e = data.event;
   if (!LAB_EVENTS.includes(e)) bad();
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-  if (data.op !== undefined && !uuid.test(data.op)) bad();
-  if (data.draft !== undefined && !uuid.test(data.draft)) bad();
+  if (typeof data.op !== "string" || !uuid.test(data.op)) bad();
+  if (data.draft !== undefined && (typeof data.draft !== "string" || !uuid.test(data.draft))) bad();
   const grade = data.grade ?? 0;
   if (!Number.isInteger(grade) || grade < 0 || grade > 12) bad();
   const track = data.track ?? "";
   if (!["", "science", "literary", "common"].includes(track)) bad();
   const subject = data.subject ?? "";
-  if (!slug(subject, 50)) bad();
+  if (typeof subject !== "string" || (subject && !labDirectory.has(grade + ":" + subject))) bad();
   const semester = data.semester ?? 0;
   if (![0, 1, 2].includes(semester)) bad();
   const documentType = data.documentType ?? "";
@@ -125,13 +127,18 @@ export function validateLabEvent(data) {
   if (!FORMATS.includes(format)) bad();
   if (e.startsWith("export_") && !format) bad();
   const sourceKind = data.sourceKind ?? "";
-  if (!SOURCES.includes(sourceKind)) bad();
+  if (!SOURCES.includes(sourceKind) || sourceKind === "ai") bad();
   const failureKind = data.failureKind ?? "";
   if (!FAILURE_KINDS.includes(failureKind)) bad();
   const lessonId = data.lessonId ?? "unknown";
-  if (!slug(lessonId, 80) || !lessonId) bad();
+  if (lessonId !== "unknown") {
+    const count = labDirectory.get(grade + ":" + subject);
+    const prefix = "g" + grade + "-" + subject + "-l";
+    const n = typeof lessonId === "string" && lessonId.startsWith(prefix) ? lessonId.slice(prefix.length) : "";
+    if (!/^(?:0|[1-9]\d*)$/.test(n) || count === undefined || Number(n) >= count) bad();
+  }
   const templateId = data.templateId ?? "";
-  if (!slug(templateId, 40)) bad();
+  if (!["", "layout-0", "layout-1", "layout-2", "layout-3", "layout-4"].includes(templateId)) bad();
   const pages = data.pages ?? 0;
   if (![0, 1, 2, 3, 5, 10].includes(pages)) bad();
   const language = data.language ?? "";

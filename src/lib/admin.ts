@@ -215,9 +215,7 @@ function renderHourly(result: any) {
   note.textContent = hourly.sameHoursPreviousAvailable
     ? "مقارنة أمس حتى الساعة نفسها متاحة في البيانات."
     : "لا توجد بيانات ساعية لأمس بعد؛ لا مقارنة ساعات متكافئة.";
-  const values = hourly.hours.map(
-    (h: any) => (h.page_view_qualified || 0) + (h.book_open_qualified || 0),
-  );
+  const values = hourly.hours.map((h: any) => h.page_view_qualified || 0);
   const max = Math.max(1, ...values);
   hourly.hours.forEach((h: any, i: number) => {
     const bar = text(box, "div", "");
@@ -452,7 +450,7 @@ async function healthStats(canEdit: boolean) {
 async function qrStats() {
   const form = el<HTMLFormElement>("qr-period");
   const status = el("qr-status");
-  const days = String(new FormData(form).get("days") ?? "30");
+  const days = String(new FormData(form).get("days") ?? "1");
   const cards = el("qr-stats");
   const ranking = el("qr-ranking");
   cards.replaceChildren();
@@ -508,7 +506,8 @@ async function start() {
   if (todayCards && overview.today) {
     const rows = overview.today.activity?.rows || [];
     const get = (e: string) =>
-      rows.find((r: any) => r.event === e)?.current ?? "غير متاح";
+      rows.find((r: any) => r.event === e)?.current ??
+      (overview.today.activity ? 0 : "غير متاح");
     for (const [label, value] of [
       ["مشاهدات صفحات اليوم", get("page_view")],
       ["فتح كتاب أو مذكرة اليوم", get("book_open")],

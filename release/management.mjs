@@ -165,11 +165,12 @@ export default {
       if (path === "/api/v1/admin/overview") {
         const todayParams = new URLSearchParams({ period: "today" });
         const [activity, lab, alertList] = await Promise.all([
-          enabled(env)
+          allowed("analytics", identity.role) && enabled(env)
             ? summary(env.ACTIVITY_DB, todayParams).catch(() => null)
             : null,
-          labSummary(db, todayParams).catch(() => null),
-          alerts(env, db).catch(() => []),
+          allowed("lab", identity.role) && enabled(env)
+            ? labSummary(db, todayParams).catch(() => null) : null,
+          allowed("alerts", identity.role) ? alerts(env, db).catch(() => []) : [],
         ]);
         return json({
           role: identity.role,
@@ -379,11 +380,11 @@ export default {
           ).results,
         );
       if (path === "/api/v1/admin/qr") {
-        const days = u.searchParams.get("days") ?? "30";
+        const days = u.searchParams.get("days") ?? "1";
         if (
           [...u.searchParams.keys()].some((k) => k !== "days") ||
           u.searchParams.getAll("days").length > 1 ||
-          !["7", "30", "90"].includes(days)
+          !["1", "7", "30", "90"].includes(days)
         )
           return send(400);
         return json(await qrReport(env.QR_DB, Number(days)));

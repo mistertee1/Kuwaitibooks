@@ -24,7 +24,7 @@ async function asset(path, env) {
   return null;
 }
 export async function record(req, env, response, now = Date.now()) {
-  if (!enabled(env) || req.method !== "GET") return;
+  if (!enabled(env) || req.method !== "GET" || optedOut(req.headers)) return;
   const url = new URL(req.url),
     p = url.pathname;
   if (url.origin !== "https://kuwaitibooks.com" || p.startsWith("/qr")) return;
@@ -168,7 +168,7 @@ export async function summary(db, params, now = Date.now()) {
   // comparison when hourly coverage actually exists (never estimated).
   let hourly = null;
   const singleDay = from === period.to ? from : null;
-  if (singleDay) {
+  if (singleDay && Object.keys(filters).length === 0) {
     try {
       const { results: covRows } = await db
         .prepare(
@@ -206,6 +206,7 @@ export async function summary(db, params, now = Date.now()) {
       hourly = { available: false, reason: "hourly_not_migrated" };
     }
   }
+  if (Object.keys(filters).length) hourly = { available: false, reason: "global_hourly_not_filterable" };
   const days = enumerateDays(from, period.to);
   const dailyMap = new Map(
     days.map((day) => [

@@ -177,7 +177,7 @@ test("traffic classification, GPC/DNT and bot separation in record()", async () 
     hourly.map((r) => [r.traffic_class, r.total]),
     [
       ["automated", 1],
-      ["qualified", 2],
+      ["qualified", 1],
     ],
   );
 });
@@ -281,6 +281,16 @@ test("lab events: dedupe, types, export cohort, midnight split, privacy", async 
     { event: "lab_open", topic: "نص حر" },
     { event: "lab_open", grade: 13 },
     { event: "bogus" },
+    { event: "lab_open", op: uuid(20), grade: 12, subject: "not-a-subject" },
+    {
+      event: "lab_open",
+      op: uuid(21),
+      grade: 12,
+      subject: "biology",
+      lessonId: "g12-biology-l99999",
+    },
+    { event: "lab_open", op: uuid(22), templateId: "student-name" },
+    { event: "lab_open", op: uuid(23), sourceKind: "ai" },
   ])
     assert.throws(() => validateLabEvent(payload));
   const stored = JSON.stringify(
