@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { directory } from "../student-lab/web/literary.mjs";
 import dir from "../student-lab/web/directory.json" with { type: "json" };
 import { studyBuild } from "./build-study.mjs";
 const site = (
@@ -39,7 +40,7 @@ try {
     blocked = 0,
     axis = 0,
     failed = [];
-  for (const item of dir) {
+  for (const item of directory(dir)) {
     const result = await p.evaluate(async ({ grade, id, topics }) => {
       const get = (k) => document.getElementById(k);
       function set(k, v, evt = "change") {
@@ -84,12 +85,23 @@ try {
             get("pdf").disabled ||
             !text.trim() ||
             !text.includes(name) ||
-            !text.includes(id === "english" ? "Kuwaiti Books" : "كويتي بوكس") ||
+            !text.includes(
+              ["english", "french"].includes(id)
+                ? "Kuwaiti Books"
+                : "كويتي بوكس",
+            ) ||
             /\[(أضف |اكتب |اشرح |لخّص |أدرج |Explain |Write |Add |Summarize |List )/.test(
               text,
             ) ||
-            get("edit").dir !== (id === "english" ? "ltr" : "rtl") ||
-            !text.includes(id === "english" ? "References" : "المراجع")
+            get("edit").dir !==
+              (["english", "french"].includes(id) ? "ltr" : "rtl") ||
+            !text.includes(
+              id === "french"
+                ? "Références"
+                : id === "english"
+                  ? "References"
+                  : "المراجع",
+            )
           )
             problems.push([
               name,
@@ -115,9 +127,9 @@ try {
   });
   assert.deepEqual(errors, []);
   assert.equal(before, requests.length);
-  assert.equal(axis, 3691);
-  assert.equal(total + blocked, 1698);
-  assert.equal(total, 1686);
+  assert.equal(axis, 3739);
+  assert.equal(total + blocked, 1752);
+  assert.equal(total, 1740);
   assert.equal(blocked, 12);
   assert.equal(failed.length, 0);
 } finally {

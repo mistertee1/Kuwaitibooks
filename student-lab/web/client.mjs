@@ -1,6 +1,8 @@
 import { searchTopics } from "./lookup.mjs";
 import { matchesBook, folios, selectedAxes, rephrase } from "./central.mjs";
-import { compose, material } from "./compose.mjs";
+import { directory } from "./literary.mjs";
+import { track, inTrack, locators } from "./scope.mjs";
+import { compose, material, restyle } from "./compose.mjs";
 import { diagram } from "./diagram.mjs";
 let generated = null,
   density = 1;
@@ -9,7 +11,7 @@ import { pdf, word } from "./export.mjs";
 const $ = (id) => document.getElementById(id),
   val = (id) => $(id).value.trim(),
   say = (s) => ($("lab-status").textContent = s);
-const dir = LAB_INDEX;
+const dir = directory(LAB_INDEX);
 const nums = (n) => n.toLocaleString("ar-EG");
 const choices = (el, arr) =>
   el.replaceChildren(...arr.map(([title, key]) => new Option(title, key)));
@@ -88,10 +90,22 @@ const examples = (id) =>
           ? ["ترشيد المياه", "الطاقة الشمسية"]
           : [];
 function subjects(prefer) {
-  const available = dir.filter((s) => s.grade === +$("grade").value);
+  const grade = +val("grade");
+  $("track-label").hidden = grade < 11;
+  if (grade < 11) $("track").value = "all";
+  const available = dir.filter(
+    (s) => s.grade === grade && inTrack(s, val("track")),
+  );
+  $("scope").hidden = grade !== 12 || val("track") === "science";
+  $("scope").textContent =
+    "رياضيات ١٢ أدبي معلّقة. الإحصاء مادة مستقلة من المذكرة، ورياضيات العلمي منفصلة.";
   choices(
     $("subject"),
-    available.map((s) => [s.name, s.id]),
+    available.map((s) => [
+      s.name +
+        { literary: " · أدبي", science: " · علمي", common: "" }[track(s)],
+      s.id,
+    ]),
   );
   if (available.some((s) => s.id === prefer)) $("subject").value = prefer;
   lessons();
@@ -112,7 +126,7 @@ $("find-topic").oninput = () => {
     list.textContent =
       q.length < 2
         ? "اكتب حرفين على الأقل."
-        : "لم نجد تطابقًا في عناوين هذه المادة ومحاورها. جرّب كلمة أقصر أو اختر درسًا من القائمة.";
+        : "لم نجد تطابقًا في دروس هذه المادة وشروحها. جرّب كلمة أقصر أو اختر درسًا من القائمة.";
   for (const { t, which } of hits) {
     const b = document.createElement("button");
     b.type = "button";
@@ -129,17 +143,26 @@ $("find-topic").oninput = () => {
 function lessons() {
   resetSearch();
   sub = dir.find((s) => s.id === val("subject") && s.grade === +val("grade"));
-  en = sub.id === "english";
+  en = ["english", "french"].includes(sub.id);
+  const primary = sub.topics.find(
+    (t) => matchesBook(sub, t) || material(sub, t).some((x) => x.page),
+  );
+
   choices($("lesson"), [
     ...sub.topics.map(([t, , axes]) => [
-      (axes.every((x) => x[1]) ? "للاطلاع فقط · " : "") + t,
+      (axes.every((x) => x[1])
+        ? "للاطلاع فقط · "
+        : primary?.[0] === t
+          ? "مرجع بالصفحة · "
+          : "") + t,
       t,
     ]),
     ...examples(sub.id)
       .filter((x) => !sub.topics.some((t) => t[0] === x))
       .map((x) => ["مثال عام · " + x, x]),
-    ["موضوع من اختياري", ""],
+    ...(sub.id === "french" ? [] : [["موضوع من اختياري", ""]]),
   ]);
+  if (primary) $("lesson").value = primary[0];
   $("related").replaceChildren(
     ...[...sub.links, ["فهرس الفيديو", "/videos/"]].map(([t, url]) => {
       const a = document.createElement("a");
@@ -157,6 +180,7 @@ function currentLesson() {
 }
 function axes() {
   $("goal").value = "overview";
+  $("task").value = "overview";
   const entries = currentLesson()?.[2] || [];
   choices($("axis"), [
     ["كل محاور الدرس", ""],
@@ -178,6 +202,7 @@ function intro() {
   const t = currentLesson(),
     src = material(sub, t, val("axis"));
   const book = matchesBook(sub, t);
+  $("task-label").hidden = book || !t || !src.length;
   $("goal-label").hidden = !book || val("axis") !== "";
   if ($("goal-label").hidden) $("goal").value = "overview";
   $("create").disabled = !!t && !src.length;
@@ -210,6 +235,32 @@ function intro() {
           " فقط لتجنب التكرار."
         : "");
   }
+  const locations = locators(sub, t, src);
+  $("evidence").hidden = !locations.length;
+  $("locators").replaceChildren(
+    ...locations.map((x) => {
+      const p = document.createElement("p");
+      p.textContent = x.title + " · " + x.source + " · صفحة الملف " + x.page;
+      return p;
+    }),
+  );
+  if (sub.units && src.length)
+    $("coverage").textContent =
+      "الأدبي · الفصل الأول · " +
+      (sub.origin === "memo"
+        ? "من مذكرة كويتي بوكس."
+        : "بناء على الكتاب وتمارينه المحلولة.") +
+      " وحدة منتقاة، قيد المراجعة.";
+  else if (t && t[0] === sub.activity?.title)
+    $("coverage").textContent =
+      "نشاط من الكتاب · صفحة الملف " +
+      sub.activity.page +
+      " · صياغة تعليمية قيد المراجعة.";
+  else if (!book && locations.some((x) => x.direct)) {
+    const x = locations.find((x) => x.direct);
+    $("coverage").textContent +=
+      " " + x.source + " · صفحة الملف " + x.page + ".";
+  }
   if (t && src.length && focusLesson().some((x) => x[1]))
     $("coverage").textContent += " استُبعدت المحاور المعلّقة.";
 }
@@ -227,7 +278,7 @@ function update() {
   intro();
   paint();
 }
-$("grade").onchange = () => {
+$("track").onchange = $("grade").onchange = () => {
   subjects(val("subject"));
   update();
 };
@@ -249,17 +300,22 @@ for (const id of [
   "pages",
   "variant",
   "goal",
+  "task",
 ])
   $(id).oninput = update;
 const title = () =>
-  en
-    ? "English " +
-      { report: "Report", research: "Research Paper", project: "Project" }[
+  sub.id === "french"
+    ? { report: "Rapport", research: "Recherche", project: "Projet" }[
         val("kind")
-      ]
-    : { report: "تقرير", research: "بحث", project: "مشروع" }[val("kind")] +
-      " عن مادة " +
-      sub.name;
+      ] + " de français"
+    : en
+      ? "English " +
+        { report: "Report", research: "Research Paper", project: "Project" }[
+          val("kind")
+        ]
+      : { report: "تقرير", research: "بحث", project: "مشروع" }[val("kind")] +
+        " عن مادة " +
+        sub.name;
 let previous = "",
   activeTopic,
   activeSubject;
@@ -320,7 +376,7 @@ function make() {
       kind: val("kind"),
       count: +val("pages"),
       variant: +val("variant"),
-      focus: val("goal"),
+      focus: matchesBook(sub, entry) ? val("goal") : val("task"),
       notes: val("notes"),
       sources: val("sources"),
     });
@@ -593,7 +649,7 @@ function assemble() {
         ? "\u2066" + val("group") + "\u2069"
         : val("group")
       : en
-        ? "Grade " + sub.grade
+        ? (sub.id === "french" ? "Classe " : "Grade ") + sub.grade
         : "الصف " + nums(sub.grade),
   ]
     .filter(Boolean)
@@ -829,7 +885,10 @@ function paint() {
       202,
     );
   } else draw(pg, $("preview"));
-  $("rewrite").hidden = stale || !generated?.pageGroups;
+  $("rewrite").hidden = stale || !generated;
+  $("rewrite").textContent = matchesBook(sub, currentLesson())
+    ? "صياغة أخرى للفقرة"
+    : "تغيير عرض الفقرة";
   $("undo").disabled = !previous || stale;
   $("add").disabled = stale;
   $("prev").disabled = !pg;
@@ -848,7 +907,10 @@ function paint() {
           ? "النص يتجاوز حدود الصفحة. اختصره أو وزّعه على صفحات أكثر قبل التنزيل."
           : !generated && /\[[^\]]+\]/.test(val("edit"))
             ? "المسودة فيها حقول بين قوسين. أكملها بنصك قبل التسليم."
-            : "راجع النص والمراجع. يظهر ملف PDF كما في المعاينة، وقد يختلف تنسيق Word.",
+            : generated &&
+                +val("pages") > rows.length - Number($("cover").checked)
+              ? "اكتمل المحتوى في عدد صفحات أقل من الحد المختار. يمكنك إضافة ملاحظاتك دون تكرار النص."
+              : "راجع النص والمراجع. يظهر ملف PDF كما في المعاينة، وقد يختلف تنسيق Word.",
   );
 }
 $("prev").onclick = () => {
@@ -922,9 +984,12 @@ window.onafterprint = () => $("lab-print").replaceChildren();
 $("print").onclick = () => window.print();
 $("add").onclick = () => {
   previous = $("edit").value;
-  const section = en
-    ? "# New section\n[Write your paragraph]"
-    : "# قسم جديد\n[اكتب فقرتك]";
+  const section =
+    sub.id === "french"
+      ? "# Section supplémentaire\n[Votre texte]"
+      : en
+        ? "# New section\n[Write your paragraph]"
+        : "# قسم جديد\n[اكتب فقرتك]";
   const pos = previous.lastIndexOf(en ? "# Conclusion" : "# الخاتمة");
   const at = pos < 0 ? previous.length : pos;
   $("edit").value =
@@ -936,7 +1001,9 @@ $("add").onclick = () => {
 };
 $("rewrite").onclick = () => {
   const el = $("edit");
-  const change = rephrase(el.value, el.selectionStart, generated.axis);
+  const change = matchesBook(sub, currentLesson())
+    ? rephrase(el.value, el.selectionStart, generated.axis)
+    : restyle(el.value, el.selectionStart, generated, sub);
   if (!change)
     return say(
       "ضع المؤشر داخل فقرة شرح أصلية لها صياغة بديلة. تبقى تعديلاتك اليدوية محفوظة.",
