@@ -581,11 +581,13 @@
       "memo_solved",
       "memo_unsolved",
       "mind-maps_single",
+      "model-exam_1-solved",
       "model-exam_1-unsolved",
       "model-exam_2-solved",
       "model-exam_2-unsolved",
       "past-exams_solved",
       "past-exams_unsolved",
+      "question-bank_solved",
       "question-bank_unsolved",
       "quick-revision_single",
       "short-tests_solved",
@@ -689,6 +691,7 @@
       "question-bank_unsolved",
       "quick-revision_single",
       "short-tests_solved",
+      "short-tests_unsolved",
       "terms_single"
     ]
   },
@@ -1047,6 +1050,7 @@
       "question-bank_solved",
       "question-bank_unsolved",
       "quick-revision_single",
+      "short-tests_solved",
       "short-tests_unsolved",
       "terms_single"
     ]
@@ -1190,10 +1194,15 @@
       "model-exam_1-solved",
       "model-exam_1-unsolved",
       "model-exam_2-solved",
+      "model-exam_2-unsolved",
       "past-exams_solved",
       "past-exams_unsolved",
       "question-bank_solved",
-      "question-bank_unsolved"
+      "question-bank_unsolved",
+      "quick-revision_single",
+      "short-tests_solved",
+      "short-tests_unsolved",
+      "terms_single"
     ]
   },
   {

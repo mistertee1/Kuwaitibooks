@@ -82,7 +82,7 @@ test("public inventory has distinct titles, descriptions, canonical URLs and lin
   const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)]
     .map((x) => new URL(x[1]).pathname)
     .filter((p) => !p.startsWith("/pdf/"));
-  assert.equal(paths.length, 1848);
+  assert.equal(paths.length, 1857);
   const titles = new Set(),
     descriptions = new Set();
   for (const path of paths) {
