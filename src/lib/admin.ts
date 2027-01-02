@@ -79,13 +79,11 @@ async function stats() {
   el("rank-table").hidden = true;
   el("no-ranks").hidden = true;
   notice.textContent = "جارٍ تحديث الإحصاءات…";
-  const result = await api(
-    "analytics?" + p,
-    undefined,
-    statsAbort.signal,
-  ).catch(() => {
-    if (request === latestStats) failed();
-  });
+  const result = await api("analytics?" + p, undefined, statsAbort.signal).catch(
+    () => {
+      if (request === latestStats) failed();
+    },
+  );
   if (request !== latestStats || !result) return;
   const { rows, from, to, ranking } = result;
   el("no-ranks").hidden = !!ranking.length;
@@ -445,11 +443,7 @@ async function healthStats(canEdit: boolean) {
           : ""),
     );
     if (canEdit) {
-      const btn = text(
-        row,
-        "button",
-        s.values[key] === "1" ? "تعطيل" : "تفعيل",
-      );
+      const btn = text(row, "button", s.values[key] === "1" ? "تعطيل" : "تفعيل");
       btn.onclick = async () => {
         const reason = prompt("سبب التغيير");
         if (!reason) return;
@@ -546,7 +540,8 @@ function renderOverview(overview: any) {
     if (alertsPanel && alertsList) {
       alertsList.replaceChildren();
       alertsPanel.hidden = !overview.today.alerts?.length;
-      for (const a of overview.today.alerts || []) text(alertsList, "li", a.message);
+      for (const a of overview.today.alerts || [])
+        text(alertsList, "li", a.message);
     }
   }
 }
