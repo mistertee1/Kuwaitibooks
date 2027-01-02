@@ -273,6 +273,11 @@ test("lab events: dedupe, types, export cohort, midnight split, privacy", async 
     afterMidnight,
   );
   assert.equal(jan2.totals.export_ready, 2); // two files, one draft
+  assert.equal(
+    jan2.byFormat.find((r) => r.format === "pdf" && r.metric === "export_ready")
+      .total,
+    1,
+  );
   assert.equal(jan2.totals.generation_success, undefined);
   // Student data is rejected by construction.
   for (const payload of [

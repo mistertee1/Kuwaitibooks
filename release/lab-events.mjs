@@ -449,7 +449,7 @@ export async function labSummary(db, params, now = Date.now()) {
     grade: /^(?:[1-9]|1[012])$/,
     semester: /^[12]$/,
     track: /^(science|literary|common)$/,
-    subject: /^[a-z0-9-]{1,50}$/,
+    subject: /^[a-zA-Z0-9-]{1,50}$/,
     documentType: /^(report|project|research)$/,
     format: /^(pdf|docx)$/,
     sourceKind: /^(knowledge|cache|ai|template|unsupported)$/,
@@ -472,7 +472,8 @@ export async function labSummary(db, params, now = Date.now()) {
     values.push(k === "grade" || k === "semester" ? Number(v) : v);
   }
   const where = clauses.join(" AND ");
-  let totals, daily, byGrade, bySubject, topics, designs, quality;
+  let totals, daily, byGrade, bySubject, topics, designs, quality, byFormat;
+  const globalDetails = Object.keys(filters).length === 0;
   try {
     totals = (await db.prepare(
       `SELECT metric,SUM(total) total FROM lab_daily WHERE ${where} GROUP BY metric`,
@@ -486,19 +487,20 @@ export async function labSummary(db, params, now = Date.now()) {
     bySubject = (await db.prepare(
       `SELECT subject,metric,SUM(total) total FROM lab_daily WHERE ${where} AND subject<>'' GROUP BY subject,metric ORDER BY total DESC LIMIT 60`,
     ).bind(...values).all()).results;
-    topics = (await db.prepare(
+    byFormat = (await db.prepare(`SELECT format,metric,SUM(total) total FROM lab_daily WHERE ${where} AND format IN ('pdf','docx') GROUP BY format,metric`).bind(...values).all()).results;
+    topics = globalDetails ? (await db.prepare(
       `SELECT lesson_id,metric,SUM(total) total FROM lab_topic_daily
        WHERE day BETWEEN ? AND ? GROUP BY lesson_id,metric ORDER BY total DESC LIMIT 40`,
-    ).bind(values[0], values[1]).all()).results;
-    designs = (await db.prepare(
+    ).bind(values[0], values[1]).all()).results : [];
+    designs = globalDetails ? (await db.prepare(
       `SELECT template_id,image_action,pages_bucket,metric,SUM(total) total
        FROM lab_design_daily WHERE day BETWEEN ? AND ?
        GROUP BY template_id,image_action,pages_bucket,metric`,
-    ).bind(values[0], values[1]).all()).results;
-    quality = (await db.prepare(
+    ).bind(values[0], values[1]).all()).results : [];
+    quality = globalDetails ? (await db.prepare(
       `SELECT category,result,SUM(total) total FROM lab_quality_daily
        WHERE day BETWEEN ? AND ? GROUP BY category,result`,
-    ).bind(values[0], values[1]).all()).results;
+    ).bind(values[0], values[1]).all()).results : [];
   } catch {
     return {
       available: false, reason: "lab_tables_not_migrated",
@@ -536,7 +538,7 @@ export async function labSummary(db, params, now = Date.now()) {
       localShare: rate(t.generated_local || 0, t.generation_success || 0),
     },
     daily: [...dailyMap.values()],
-    byGrade, bySubject, topics, designs, quality,
+    byGrade, bySubject, topics, designs, quality, byFormat, globalDetails,
     filters,
   };
 }

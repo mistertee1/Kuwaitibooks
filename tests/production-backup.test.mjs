@@ -38,6 +38,10 @@ test("Private daily snapshots, read-back verification and Kuwait QR retention", 
       .filter((x) => x.trim()))
       await d.prepare(s).run();
   }
+  for (const sql of readFileSync("deploy/lesson-banners.sql", "utf8")
+    .split(";")
+    .filter((x) => x.trim()))
+    await env.ACTIVITY.prepare(sql).run();
   const ms = Date.parse("2026-12-28T21:30:00Z");
   assert.equal(worker.fetch, undefined);
   await assert.rejects(backup({ ...env, ENVIRONMENT: "staging" }, ms));
@@ -76,5 +80,7 @@ test("Private daily snapshots, read-back verification and Kuwait QR retention", 
     await env.QR.prepare("SELECT SUM(hits) n FROM qr_daily").first("n"),
     8,
   );
-  assert.equal((await get("ACTIVITY")).tables.usage_daily.length, 0);
+  const activity = await get("ACTIVITY");
+  assert.equal(activity.tables.usage_daily.length, 0);
+  assert.ok(Array.isArray(activity.tables.lesson_banners));
 });

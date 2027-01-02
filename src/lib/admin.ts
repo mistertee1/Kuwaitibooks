@@ -273,6 +273,19 @@ async function labStats() {
     return;
   }
   const t = result.totals || {};
+  for (const format of ["pdf", "docx"]) {
+    const card = text(box, "div", "ملفات جاهزة " + format.toUpperCase());
+    const count = (result.byFormat || []).find(
+      (r: any) => r.format === format && r.metric === "export_ready",
+    )?.total;
+    text(
+      card,
+      "strong",
+      p.has("format") && p.get("format") !== format ? "—" : String(count ?? 0),
+    );
+  }
+  if (!result.globalDetails)
+    text(box, "p", "تفاصيل الدروس والتصاميم والتقييمات العامة لا تدعم هذه الفلاتر.");
   for (const key of Object.keys(labNames)) {
     const card = text(box, "div", labNames[key]);
     text(card, "strong", String(t[key] ?? 0));
@@ -562,7 +575,11 @@ async function start() {
     // Moderate auto-refresh, visible tab only; midnight rollover is handled
     // server-side because the default period is recomputed per request.
     setInterval(() => {
-      if (document.visibilityState === "visible") stats().catch(() => {});
+      if (document.visibilityState === "visible") {
+        stats().catch(() => {});
+        if (actions.includes("lab")) labStats().catch(() => {});
+        if (actions.includes("qr")) qrStats().catch(() => {});
+      }
     }, 60000);
   }
   if (actions.includes("lab")) {
