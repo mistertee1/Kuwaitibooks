@@ -33,6 +33,8 @@ export async function qrResponse(req, env, curriculum) {
   const mode = req.headers.get("Sec-Fetch-Mode");
   if (
     req.method === "GET" &&
+    req.headers.get("Sec-GPC") !== "1" &&
+    req.headers.get("DNT") !== "1" &&
     !/bot\b|crawler|spider|preview/i.test(
       req.headers.get("User-Agent") || "",
     ) &&
@@ -62,7 +64,7 @@ export async function qrResponse(req, env, curriculum) {
 }
 
 export async function qrReport(db, days) {
-  if (![7, 30, 90].includes(days)) throw new RangeError("Invalid period");
+  if (![1, 7, 30, 90].includes(days)) throw new RangeError("Invalid period");
   if (!db) return { available: false };
   const to = kuwaitDay();
   const from = kuwaitDay(Date.now() - (days - 1) * 86400000);

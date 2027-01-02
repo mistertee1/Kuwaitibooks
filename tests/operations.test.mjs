@@ -35,11 +35,18 @@ test("each role gets its permitted actions only and disabled accounts lose acces
       "reports",
       "settings",
       "audit",
+      "lab",
+      "knowledge",
+      "alerts",
+      "export",
+      "qr",
+      "lab_review",
+      "lab_settings",
     ],
-    analyst: ["analytics"],
-    catalog: ["catalog", "sync"],
-    support: ["reports"],
-    reviewer: ["catalog", "review", "approve"],
+    analyst: ["analytics", "lab", "knowledge", "alerts", "export", "qr"],
+    catalog: ["catalog", "sync", "knowledge"],
+    support: ["reports", "alerts"],
+    reviewer: ["catalog", "review", "approve", "knowledge", "lab_review"],
     publisher: ["catalog", "publish", "withdraw"],
   };
   for (const [role, actions] of Object.entries(perms)) {
@@ -125,7 +132,7 @@ test("daily analytics compare adjacent Kuwait days and filter versions and ranks
     await stats(day + "&grade=12&subject=physics&track=science&semester=1")
   ).json();
   assert.deepEqual(data.rows, [
-    { event: "book_open", current: 12, previous: 5 },
+    { event: "book_open", current: 12, previous: 5, diff: 7, percent: 1.4 },
   ]);
   assert.equal(data.ranking[0].opens, 12);
   for (const filter of [

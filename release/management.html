@@ -25,8 +25,23 @@
       </div>
       <p id="notice" role="status">جارٍ التحقق من الصلاحيات…</p>
       <section id="insights" hidden>
+        <h2>نظرة اليوم</h2>
+        <p id="today-meta">بتوقيت الكويت (Asia/Kuwait)</p>
+        <div id="today-cards" class="cards"></div>
+        <div class="panel" id="alerts-panel" hidden>
+          <h2>التنبيهات</h2>
+          <ul id="alerts"></ul>
+        </div>
         <h2>نشاط المكتبة</h2>
         <form class="filters" id="period">
+          <label>الفترة<select name="period">
+            <option value="today" selected>اليوم (الكويت)</option>
+            <option value="yesterday">أمس كاملًا</option>
+            <option value="7d">آخر 7 أيام (تشمل اليوم)</option>
+            <option value="30d">آخر 30 يومًا (تشمل اليوم)</option>
+            <option value="custom">تاريخ محدد / من–إلى</option>
+            <option value="all">الإجمالي منذ بدء القياس</option>
+          </select></label>
           <label>من<input type="date" name="from" /></label
           ><label>إلى<input type="date" name="to" /></label>
           <label
@@ -66,7 +81,10 @@
             </select></label
           >
           <button class="primary">عرض النتائج</button>
+          <button type="button" id="refresh">تحديث الآن</button>
+          <a id="csv" href="/api/v1/admin/analytics/export.csv?period=today" download>تصدير CSV</a>
         </form>
+        <p id="period-meta" role="status"></p>
         <div id="stats"></div>
         <div class="panel">
           <h2>المقارنة بالفترة السابقة</h2>
@@ -76,10 +94,22 @@
               <tr>
                 <th>الحدث</th>
                 <th>الفترة الحالية</th>
-                <th>الفترة السابقة</th>
+                <th>الفترة السابقة</th><th>الفرق</th>
               </tr>
             </thead>
             <tbody id="events"></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h2>النشاط بالساعة لليوم المحدد (الكويت)</h2>
+          <p id="hourly-note"></p>
+          <div id="hourly" class="hourly" role="img" aria-label="رسم النشاط بالساعة"></div>
+        </div>
+        <div class="panel">
+          <h2>النشاط اليومي</h2>
+          <table>
+            <thead><tr><th>اليوم</th><th>مشاهدات الصفحات</th><th>فتح كتاب أو مذكرة</th><th>بدء المعاينة</th><th>استجابات التنزيل</th></tr></thead>
+            <tbody id="daily"></tbody>
           </table>
         </div>
         <div class="panel">
@@ -101,6 +131,29 @@
             <tbody id="ranking"></tbody>
           </table>
         </div>
+      </section>
+      <section id="lab-insights" class="panel" hidden>
+        <h2>مختبر الطالب</h2>
+        <p id="lab-meta">أرقام مجمعة تقديرية من أحداث محلية، بلا اسم طالب أو شعبة أو نص موضوع.</p>
+        <form class="filters" id="lab-period">
+          <label>نوع المستند<select name="documentType"><option value="">الكل</option><option value="report">تقرير</option><option value="project">مشروع</option><option value="research">بحث</option></select></label>
+          <label>صيغة التصدير<select name="format"><option value="">الكل</option><option value="pdf">PDF</option><option value="docx">DOCX</option></select></label>
+          <label>مصدر التوليد<select name="sourceKind"><option value="">الكل</option><option value="knowledge">قاعدة المعرفة</option><option value="cache">ذاكرة مؤقتة</option><option value="ai">ذكاء اصطناعي</option><option value="template">قالب</option><option value="unsupported">غير مدعوم</option></select></label>
+          <button class="primary">عرض المختبر</button>
+          <a id="lab-csv" href="/api/v1/admin/lab/export.csv?period=today" download>تصدير CSV</a>
+        </form>
+        <div id="lab-cards" class="cards"></div>
+        <div id="lab-tables"></div>
+      </section>
+      <section id="knowledge" class="panel" hidden>
+        <h2>جودة المحتوى وقاعدة المعرفة</h2>
+        <div id="knowledge-body"></div>
+      </section>
+      <section id="lab-health" class="panel" hidden>
+        <h2>الأداء والتكلفة وحصة الذكاء الاصطناعي</h2>
+        <div id="health-body"></div>
+        <h3>مفاتيح الميزات</h3>
+        <div id="lab-settings"></div>
       </section>
       <section class="panel" id="lessons" aria-labelledby="lesson-heading">
         <h2 id="lesson-heading">بانرات دروس يوتيوب</h2>
@@ -134,7 +187,7 @@
         <h2>طلبات روابط QR الموسومة</h2>
         <form id="qr-period" class="filters">
           <label>الفترة
-            <select name="days"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يومًا</option><option value="90">آخر 90 يومًا</option></select>
+            <select name="days"><option value="1" selected>اليوم (الكويت)</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يومًا</option><option value="90">آخر 90 يومًا</option></select>
           </label>
           <button class="primary">عرض النتائج</button>
         </form>

@@ -15,7 +15,8 @@ export function verifyBackup(raw, sha256) {
   assert.ok(
     data.format === 1 &&
       data.environment === "staging" &&
-      !Object.hasOwn(data.tables, "intents"),
+      !Object.hasOwn(data.tables, "intents") &&
+      !Object.hasOwn(data.tables, "lab_event_dedupe"),
   );
   const reference = new DatabaseSync(":memory:"),
     copy = new DatabaseSync(":memory:");
@@ -41,7 +42,9 @@ export function verifyBackup(raw, sha256) {
     const known = definitions
       .filter((d) => d.type === "table")
       .map((d) => d.name);
-    const included = known.filter((k) => k !== "intents");
+    const included = known.filter(
+      (k) => !["intents", "lab_event_dedupe"].includes(k),
+    );
     assert.ok(
       included.every((k) => Object.hasOwn(data.tables, k)) &&
         Object.keys(data.tables).length === included.length,

@@ -168,12 +168,22 @@ const secure = {
     "default-src 'none'; style-src 'self'; script-src 'self'; worker-src 'self'; img-src 'self' data:; font-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
 };
 import {feedback,reportControl,record,enabled as activityEnabled} from "./activity.mjs";
+import {labEventEndpoint,publicLabSettings,reserveAiQuota} from "./lab-events.mjs";
 export default {
  async fetch(req,env={},ctx){
   const path=new URL(req.url).pathname;
   if(path==="/api/v1/lesson-event")return lessonEvent(req,env).catch(()=>new Response(null,{status:503}));
   if(path==="/api/v1/search-visit")return searchEvent(req,env).catch(()=>new Response(null,{status:503,headers:{"Cache-Control":"no-store"}}));
   if(path==="/api/v1/reports")return feedback(req,env).catch(()=>new Response(null,{status:503}));
+  if(path==="/api/v1/lab/events")return labEventEndpoint(req,env).catch(()=>new Response(null,{status:503,headers:{"Cache-Control":"no-store"}}));
+  if(path==="/api/v1/lab/settings"&&req.method==="GET")return Response.json(await publicLabSettings(env),{headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
+  if(path==="/api/v1/lab/ai"){
+   // No AI provider is connected and no paid call may be made. The quota
+   // guard is fail-closed and the local-knowledge fallback is offered.
+   if(req.method!=="POST")return new Response(null,{status:405});
+   const gate=env.LAB_AI_PROVIDER&&env.ACTIVITY_DB?await reserveAiQuota(env.ACTIVITY_DB,1).catch(()=>({ok:false,reason:"ai_unavailable"})):{ok:false,reason:"ai_unavailable"};
+   return Response.json({ok:false,reason:gate.reason||"ai_unavailable",fallback:"local_knowledge"},{status:503,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
+  }
   const demo=isLayoutDemo(req,env,information);
   const source=demo && (path==="/grades"||path.startsWith("/grades/")||path==="/favorites/")
     ?new Request(new URL(path,req.url),req):req;
@@ -241,7 +251,11 @@ async function respond(req,env){
       return send(200, html(p, {title:"مذكرات وملخصات المنهج الكويتي", description:"مذكرات وملخصات ونماذج اختبارات للمنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.", index, structured: index ? [website] : [], main:home(banners),script:banners?"/lessons.js":""}), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
     }
     if (p === "/student-lab") return go("/student-lab/");
-    if (p === "/student-lab/") return send(200,html(p,{title:"مختبر الطالب | إعداد التقارير والمشاريع",description:"أنشئ مسودة تقرير أو مشروع أو بحث، وعدّلها على جهازك ثم نزّلها بصيغة PDF أو Word.",index:false,main:lab(),script:"/student-lab/lab.js?v=curriculum2"}),"text/html; charset=utf-8",{"Cache-Control":"no-store"});
+    if (p === "/student-lab/") {
+      const settings=await publicLabSettings(env);
+      if(!settings.lab)return send(503,html(p,{title:"مختبر الطالب",index:false,main:"<p>مختبر الطالب متوقف مؤقتًا.</p>"}),"text/html; charset=utf-8",{"Cache-Control":"no-store","X-Robots-Tag":"noindex"});
+      return send(200,html(p,{title:"مختبر الطالب | إعداد التقارير والمشاريع",description:"أنشئ مسودة تقرير أو مشروع أو بحث، وعدّلها على جهازك ثم نزّلها بصيغة PDF أو Word.",index:false,main:lab().replace('id="lab"', "id=\"lab\" data-settings='"+JSON.stringify(settings)+"'"),script:"/student-lab/lab.js?v=adminlab3"}),"text/html; charset=utf-8",{"Cache-Control":"no-store"});
+    }
     if (p === "/videos") return go("/videos/");
     if (p.startsWith("/videos/")) {
       const view = videoView(p);

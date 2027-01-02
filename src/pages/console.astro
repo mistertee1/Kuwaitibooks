@@ -6,6 +6,7 @@ import Layout from '../layouts/Layout.astro'
 <p id="notice" role="status">جارٍ التحقق من الصلاحيات…</p>
 <section id="insights" hidden><h2>نشاط المكتبة</h2>
 <form class="filters" id="period">
+<label>الفترة<select name="period"><option value="today" selected>اليوم (الكويت)</option><option value="yesterday">أمس كاملًا</option><option value="7d">آخر 7 أيام</option><option value="30d">آخر 30 يومًا</option><option value="custom">تاريخ محدد</option><option value="all">الإجمالي منذ بدء القياس</option></select></label>
 <label>من<input type="date" name="from"/></label><label>إلى<input type="date" name="to"/></label>
 <label>الصف<select name="grade"><option value="">الكل</option>{Array.from({length:12},(_,i)=><option>{i+1}</option>)}</select></label>
 <label>الفصل<select name="semester"><option value="">الكل</option><option value="1">الأول</option><option value="2">الثاني</option></select></label>
@@ -14,7 +15,7 @@ import Layout from '../layouts/Layout.astro'
 <button class="primary">تطبيق</button></form>
 <div id="stats"></div>
 <div class="panel"><h2>المقارنة بالفترة السابقة</h2><p>بتوقيت الكويت. نجاح الاستجابة ما يثبت اكتمال حفظ الملف.</p>
-<table><thead><tr><th>الحدث</th><th>الفترة الحالية</th><th>الفترة السابقة</th></tr></thead><tbody id="events"></tbody></table></div>
+<table><thead><tr><th>الحدث</th><th>الفترة الحالية</th><th>الفترة السابقة</th><th>الفرق</th></tr></thead><tbody id="events"></tbody></table></div>
 <div class="panel"><h2>الكتب الأكثر فتحًا</h2><p id="no-ranks" hidden>لا توجد أحداث مرتبطة بكتب في الفترة المحددة.</p>
 <table id="rank-table"><thead><tr><th>الكتاب</th><th>الصف</th><th>الإصدار</th><th>الفتح</th><th>القراءة</th><th>استجابات التنزيل</th></tr></thead><tbody id="ranking"></tbody></table></div>
 <h2>مصادر البيانات</h2>

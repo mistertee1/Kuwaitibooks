@@ -32,6 +32,7 @@ jobs:
       - run: npm run build
       - run: npx --no-install wrangler d1 migrations apply DB --local
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: node scripts/verify-student-lab-maths.mjs
       - run: npm run e2e
         env:
           CAPTURE: "1"

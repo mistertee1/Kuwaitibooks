@@ -13,6 +13,15 @@ const policy: Record<string, string[]> = {
   reports: ["support", "owner"],
   settings: ["owner"],
   audit: ["owner"],
+  // Aggregate lab/activity views: owner + analyst (read-only).
+  lab: ["owner", "analyst"],
+  knowledge: ["owner", "analyst", "reviewer", "catalog"],
+  alerts: ["owner", "analyst", "support"],
+  export: ["owner", "analyst"],
+  qr: ["owner", "analyst"],
+  // Knowledge review decisions and lab switches stay narrowly held.
+  lab_review: ["owner", "reviewer"],
+  lab_settings: ["owner"],
 };
 export function allowed(action: string, role: string) {
   return Object.hasOwn(policy, action) && policy[action].includes(role);
@@ -54,11 +63,20 @@ export async function authorize(req: Request, env: Env, action: string) {
 export async function analytics(env: Env, p: URLSearchParams) {
   const { clauses, values } = filters(p, "c.");
   const day = 86400000;
-  const to =
-    p.get("to") || new Date(Date.now() + 10800000).toISOString().slice(0, 10);
+  const today = new Date(Date.now() + 10800000).toISOString().slice(0, 10);
+  const period = p.get("period");
+  if (period && !["today", "yesterday", "7d", "30d", "custom"].includes(period))
+    fail();
+  if (period && period !== "custom" && (p.get("from") || p.get("to"))) fail();
+  const shift = (d: string, n: number) =>
+    new Date(Date.parse(d) + n * day).toISOString().slice(0, 10);
+  const to = period === "yesterday" ? shift(today, -1) : p.get("to") || today;
   const from =
-    p.get("from") ||
-    new Date(Date.parse(to) - 6 * day || 0).toISOString().slice(0, 10);
+    period === "7d"
+      ? shift(today, -6)
+      : period === "30d"
+        ? shift(today, -29)
+        : p.get("from") || to;
   for (const d of [from, to])
     if (
       !/^\d{4}-\d\d-\d\d$/.test(d) ||
@@ -89,7 +107,20 @@ export async function analytics(env: Env, p: URLSearchParams) {
   )
     .bind(hour(a), hour(b), ...values)
     .all();
-  return json({ from, to, rows: results, ranking: ranking.results });
+  return json({
+    from,
+    to,
+    period: period || (p.get("from") || p.get("to") ? "custom" : "today"),
+    today,
+    timezone: "Asia/Kuwait",
+    methodology: "v2",
+    rows: results.map((r: any) => ({
+      ...r,
+      diff: r.current - r.previous,
+      percent: r.previous === 0 ? null : (r.current - r.previous) / r.previous,
+    })),
+    ranking: ranking.results,
+  });
 }
 export async function admin(
   req: Request,
