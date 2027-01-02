@@ -285,7 +285,11 @@ async function labStats() {
     );
   }
   if (!result.globalDetails)
-    text(box, "p", "تفاصيل الدروس والتصاميم والتقييمات العامة لا تدعم هذه الفلاتر.");
+    text(
+      box,
+      "p",
+      "تفاصيل الدروس والتصاميم والتقييمات العامة لا تدعم هذه الفلاتر.",
+    );
   for (const key of Object.keys(labNames)) {
     const card = text(box, "div", labNames[key]);
     text(card, "strong", String(t[key] ?? 0));
