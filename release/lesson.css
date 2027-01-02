@@ -328,3 +328,47 @@
     gap: 5px;
   }
 }
+
+.lesson-thumbnail {
+  display: none;
+}
+.lesson-art.has-cover .lesson-screen {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: 80%;
+  aspect-ratio: 16 / 9;
+  border-radius: 5% / 9%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  z-index: 1;
+}
+.lesson-art.has-cover .lesson-thumbnail {
+  display: block;
+  position: absolute;
+  inset: 2%;
+  width: 96%;
+  height: 96%;
+  max-width: none;
+  object-fit: contain;
+  background: #142d35;
+  border-radius: 4% / 7%;
+}
+.lesson-art.has-cover .lesson-screen:before,
+.lesson-art.has-cover .lesson-play,
+.lesson-art.has-cover .lesson-line {
+  display: none;
+}
+.lesson-art.has-cover .lesson-spark {
+  top: 0;
+  left: 2%;
+}
+@media (max-width: 670px) {
+  .lesson-art {
+    width: min(340px, 94%);
+    margin-block: 12px 14px;
+  }
+  .lesson-art.has-cover .lesson-screen {
+    width: 86%;
+    transform: translate(-50%, -50%) rotate(-2deg);
+  }
+}

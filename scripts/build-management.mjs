@@ -16,6 +16,11 @@ export async function managementBuild() {
     entryPoints: ["src/lib/admin.ts"],
     format: "iife",
   });
+  const lessonAdmin = await build({
+    ...options,
+    entryPoints: ["release/lesson-admin.js"],
+    format: "iife",
+  });
   const files = {
     "/": [
       "text/html; charset=utf-8",
@@ -28,7 +33,7 @@ export async function managementBuild() {
     ],
     "/lesson-admin.js": [
       "text/javascript; charset=utf-8",
-      file("release/lesson-admin.js"),
+      Buffer.from(lessonAdmin.outputFiles[0].contents).toString("base64"),
     ],
     "/console.js": [
       "text/javascript; charset=utf-8",

@@ -1,3 +1,4 @@
+import {coverVideo, lessonCover} from "./lesson-cover.mjs";
 import {lab} from "../student-lab/web/view.mjs";
 import { lessons, lessonEvent } from "./lesson-store.mjs";
 import { lessonBanners } from "./lesson-banner.mjs";
@@ -172,6 +173,17 @@ import {labEventEndpoint,publicLabSettings,reserveAiQuota} from "./lab-events.mj
 export default {
  async fetch(req,env={},ctx){
   const path=new URL(req.url).pathname;
+  if (path.startsWith("/lesson-cover/")) {
+    const u = new URL(req.url);
+    const video = coverVideo(u);
+    if (req.method !== "GET" || !video || u.origin !== "https://kuwaitibooks.com" ||
+        !activityEnabled(env) || env.SEO_PUBLIC !== "true")
+      return new Response(null, { status: 404 });
+    const visible = await env.ACTIVITY_DB.prepare(
+      "SELECT 1 FROM lesson_banners WHERE published=1 AND video=? LIMIT 1",
+    ).bind(video).first().catch(() => null);
+    return visible ? lessonCover(video) : new Response(null, { status: 404 });
+  }
   if(path==="/api/v1/lesson-event")return lessonEvent(req,env).catch(()=>new Response(null,{status:503}));
   if(path==="/api/v1/search-visit")return searchEvent(req,env).catch(()=>new Response(null,{status:503,headers:{"Cache-Control":"no-store"}}));
   if(path==="/api/v1/reports")return feedback(req,env).catch(()=>new Response(null,{status:503}));

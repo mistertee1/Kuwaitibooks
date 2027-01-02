@@ -66,6 +66,14 @@ test("Only the owner can prepare, publish or hide banners. Impressions and click
   };
   for (const auth of ["", await token("other")]) {
     assert.equal((await manage(null, auth)).status, 403);
+    assert.equal(
+      (
+        await mf.dispatchFetch(origin + "/lesson-cover/" + video + ".jpg", {
+          headers: { "Cf-Access-Jwt-Assertion": auth },
+        })
+      ).status,
+      403,
+    );
     assert.equal((await manage(draft, auth)).status, 403);
   }
   assert.equal((await manage(draft, access, student)).status, 403);
@@ -109,11 +117,16 @@ test("Only the owner can prepare, publish or hide banners. Impressions and click
     );
   assert.doesNotMatch(await home(), /lesson-card|الخلية|lessons.js/);
   assert.equal((await event("v:" + video)).status, 404);
+  const cover = () =>
+    worker.fetch(new Request(student + "/lesson-cover/" + video + ".jpg"), env);
+  assert.equal((await cover()).status, 404);
   const live = { ...first, link, published: true };
   assert.equal((await manage(live)).status, 200);
   assert.equal((await manage(live)).status, 409);
   assert.equal((await manage({ ...draft, link })).status, 409);
   const page = await home();
+  assert.match(page, /lessons\.js\?v=cover1/);
+  assert.match(page, /lessons\.css\?v=cover1/);
   assert.match(page, /علم &lt;الخلية&gt;/);
   assert.match(page, /youtube.com\/watch\?v=Abc_1234-56/);
   assert.doesNotMatch(page, /discardme|adsbygoogle/);
@@ -183,4 +196,43 @@ test("Only the owner can prepare, publish or hide banners. Impressions and click
   );
   assert.equal((await list())[1].impressions, 1);
   assert.equal((await list())[1].clicks, 1);
+});
+
+test("Only canonical video ids resolve to covers, with a widescreen fallback", async () => {
+  const { coverVideo, lessonCover } =
+    await import("../release/lesson-cover.mjs");
+  const path = "/lesson-cover/" + video + ".jpg";
+  const origin = "https://kuwaitibooks.com";
+  assert.equal(coverVideo(new URL(origin + path)), video);
+  for (const v of [path + "?url=x", path + ".html", "/lesson-cover/bad.jpg"])
+    assert.equal(coverVideo(new URL(origin + v)), null);
+  const seen = [];
+  const img = await lessonCover(video, async (url, opts) => {
+    seen.push(url);
+    assert.equal(opts.redirect, "error");
+    assert.equal(opts.headers, undefined);
+    if (seen.length === 1) return new Response(null, { status: 404 });
+    return new Response(new Uint8Array([255, 216, 255, 217]), {
+      headers: { "Content-Type": "image/jpeg" },
+    });
+  });
+  assert.equal(img.status, 200);
+  assert.deepEqual(
+    seen,
+    ["maxresdefault", "mqdefault"].map(
+      (k) => "https://i.ytimg.com/vi/" + video + "/" + k + ".jpg",
+    ),
+  );
+  assert.equal(
+    (await lessonCover(video, async () => new Response("bad"))).status,
+    404,
+  );
+  assert.equal(
+    (
+      await lessonCover(video, async () => {
+        throw Error("offline");
+      })
+    ).status,
+    404,
+  );
 });
