@@ -9,6 +9,7 @@ import {
   labSettings,
   aiHealth,
   LAB_SETTING_KEYS,
+  validSourceId,
 } from "./lab-events.mjs";
 import { knowledgeReport } from "./lab-knowledge.mjs";
 import { toCsv, kuwaitDay } from "./analytics-core.mjs";
@@ -239,7 +240,7 @@ export default {
         const data = await input(req);
         if (
           typeof data.sourceId !== "string" ||
-          !/^g(?:[1-9]|1[012])-[a-z0-9-]{1,50}$/.test(data.sourceId) ||
+          !validSourceId(data.sourceId) ||
           !["approved", "partial", "reviewing", "missing", "suspended"].includes(data.state) ||
           typeof data.evidence !== "string" ||
           !data.evidence.trim() ||

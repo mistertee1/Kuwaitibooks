@@ -26,9 +26,9 @@ test("Student Lab is an isolated, same-origin editor with a reviewed public dire
     js,
     /canonicalFacts|knowledge-registry|workspace\/|\.pdf\b.{0,5}page|XMLHttpRequest|sendBeacon|localStorage/,
   );
-  // The only network call is the aggregate lab-events endpoint; the payload
-  // builder must never read pupil/section/notes/topic free text.
-  assert.equal((js.match(/fetch\(/g) || []).length, 1);
+  // Only settings and aggregate lab events use the network; no student data.
+  assert.equal((js.match(/fetch\(/g) || []).length, 2);
+  assert.match(js, /\/api\/v1\/lab\/settings/);
   assert.match(js, /\/api\/v1\/lab\/events/);
   const dims = js.slice(js.indexOf("lab_open") - 2000, js.indexOf("lab_open"));
   assert.doesNotMatch(dims, /pupil|group|notes|sources/);

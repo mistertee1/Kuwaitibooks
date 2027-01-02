@@ -251,7 +251,11 @@ async function respond(req,env){
       return send(200, html(p, {title:"مذكرات وملخصات المنهج الكويتي", description:"مذكرات وملخصات ونماذج اختبارات للمنهج الكويتي حسب الصف والمادة، قراءة وتنزيل PDF.", index, structured: index ? [website] : [], main:home(banners),script:banners?"/lessons.js":""}), "text/html; charset=utf-8", {"X-Robots-Tag":index?"index, follow":"noindex"});
     }
     if (p === "/student-lab") return go("/student-lab/");
-    if (p === "/student-lab/") return send(200,html(p,{title:"مختبر الطالب | إعداد التقارير والمشاريع",description:"أنشئ مسودة تقرير أو مشروع أو بحث، وعدّلها على جهازك ثم نزّلها بصيغة PDF أو Word.",index:false,main:lab(),script:"/student-lab/lab.js?v=curriculum2"}),"text/html; charset=utf-8",{"Cache-Control":"no-store"});
+    if (p === "/student-lab/") {
+      const settings=await publicLabSettings(env);
+      if(!settings.lab)return send(503,html(p,{title:"مختبر الطالب",index:false,main:"<p>مختبر الطالب متوقف مؤقتًا.</p>"}),"text/html; charset=utf-8",{"Cache-Control":"no-store","X-Robots-Tag":"noindex"});
+      return send(200,html(p,{title:"مختبر الطالب | إعداد التقارير والمشاريع",description:"أنشئ مسودة تقرير أو مشروع أو بحث، وعدّلها على جهازك ثم نزّلها بصيغة PDF أو Word.",index:false,main:lab().replace('id="lab"', "id=\"lab\" data-settings='"+JSON.stringify(settings)+"'"),script:"/student-lab/lab.js?v=adminlab3"}),"text/html; charset=utf-8",{"Cache-Control":"no-store"});
+    }
     if (p === "/videos") return go("/videos/");
     if (p.startsWith("/videos/")) {
       const view = videoView(p);

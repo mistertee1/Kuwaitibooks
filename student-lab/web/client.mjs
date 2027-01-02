@@ -16,13 +16,34 @@ const dir = directory(LAB_INDEX);
 // section, free-text topic, notes or images ever leave the device. GPC/DNT
 // are honoured here and again on the server. Failure never blocks the tool.
 let draftId = null;
+let settings = {lab:true,report:true,project:true,research:true,knowledge:true,export:true,rating:true,suspended:[]};
+try { Object.assign(settings, JSON.parse($("lab").dataset.settings || "{}")); } catch {}
+const sourceAllowed = () => settings.knowledge && !settings.suspended.includes("g" + sub?.grade + "-" + sub?.id);
+const generationAllowed = () => settings.lab && settings[val("kind")] && (!currentLesson() || sourceAllowed());
+function applySettings() {
+  for (const option of $("kind").options) option.disabled = !settings[option.value];
+  for (const id of ["rate-helpful","rate-unhelpful","rate-reason"]) if ($(id)) $(id).disabled = !settings.lab || !settings.rating;
+  intro();
+  paint();
+}
+async function refreshSettings() {
+  try {
+    const response = await fetch("/api/v1/lab/settings", { cache: "no-store" });
+    if (!response.ok) return;
+    const next = await response.json();
+    if (JSON.stringify(settings) !== JSON.stringify(next)) {
+      settings = next;
+      applySettings();
+    }
+  } catch {} // Local drafts remain available when offline; last known switches apply.
+}
 const optedOut = () =>
   navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
 function labDims(extra = {}) {
   const lessonIndex = sub?.topics.findIndex((t) => t[0] === val("lesson")) ?? -1;
   return {
     grade: sub?.grade || +val("grade") || 0,
-    track: val("track") === "all" ? "" : val("track"),
+    track: sub ? track(sub) : "",
     subject: sub?.id || "",
     semester: 1,
     documentType: val("kind"),
@@ -242,7 +263,7 @@ function intro() {
   $("task-label").hidden = book || !t || !src.length;
   $("goal-label").hidden = !book || val("axis") !== "";
   if ($("goal-label").hidden) $("goal").value = "overview";
-  $("create").disabled = !!t && !src.length;
+  $("create").disabled = !generationAllowed() || (!!t && !src.length);
   $("variant").disabled = !t;
   $("coverage").textContent = t
     ? src.length
@@ -398,6 +419,7 @@ function setDraft(data) {
   $("edit").value = groups.map((group) => group.join("\n\n")).join("\n---\n");
 }
 function make(userInitiated = false) {
+  if (!generationAllowed()) return say("التوليد لهذا المحتوى متوقف من الإدارة.");
   const t = val("topic");
   if (!t) {
     $("topic").focus();
@@ -966,7 +988,7 @@ function paint() {
   $("next").disabled = pg === rows.length - 1;
   $("position").textContent = nums(pg + 1) + " من " + nums(rows.length);
   for (const k of ["pdf", "word", "print", "copy"])
-    $(k).disabled = stale || bad || failed || !val("edit");
+    $(k).disabled = !settings.lab || !settings.export || !generationAllowed() || stale || bad || failed || !val("edit");
   say(
     stale
       ? $("create").disabled
@@ -1010,6 +1032,7 @@ function save(blob, ext) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 function exportFile(format, produce) {
+  if (!settings.lab || !settings.export || !generationAllowed()) return say("التصدير غير متاح حاليًا.");
   const op = newOp();
   trackLab("export_requested", { op, format, draft: draftId });
   try {
@@ -1068,6 +1091,7 @@ window.onbeforeprint = () => {
 };
 window.onafterprint = () => $("lab-print").replaceChildren();
 $("print").onclick = () => {
+  if (!settings.lab || !settings.export || !generationAllowed()) return;
   trackLab("print_requested", { op: newOp(), draft: draftId });
   window.print();
 };
@@ -1111,10 +1135,13 @@ $("undo").onclick = () => {
   paint();
 };
 $("create").onclick = () => make(true);
+window.addEventListener("focus", refreshSettings);
+setInterval(() => { if (document.visibilityState === "visible") refreshSettings(); }, 60000);
 for (const [id, rating] of [["rate-helpful", "helpful"], ["rate-unhelpful", "unhelpful"]]) {
   const btn = $(id);
   if (btn)
     btn.onclick = () => {
+      if (!settings.lab || !settings.rating) return;
       trackLab("rating", {
         op: newOp(), draft: draftId, rating,
         ratingReason: val("rate-reason") || "",
@@ -1127,7 +1154,8 @@ subjects("biology");
 $("lesson").value = "الجهاز العصبي المركزي";
 $("topic").value = val("lesson");
 axes();
-make();
+if (generationAllowed()) make();
+applySettings();
 if (document.visibilityState === "visible")
   trackLab("lab_open", { op: newOp() });
 document.fonts.ready.then(() => {

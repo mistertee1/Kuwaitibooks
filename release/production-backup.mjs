@@ -2,7 +2,7 @@
 const expected = {
   CATALOG:
     "years stages grades subjects curriculum sources books inventory versions reviews tasks admins audit sync_runs settings reports metrics intents content_holds activity_hourly lab_daily lab_topic_daily lab_design_daily lab_quality_daily lab_settings lab_knowledge_review lab_ai_budget lab_metric_coverage lab_event_dedupe control control_log",
-  ACTIVITY: "usage_daily feedback control control_log activity_hourly lab_daily lab_topic_daily lab_design_daily lab_quality_daily lab_settings lab_knowledge_review lab_ai_budget lab_metric_coverage lab_event_dedupe",
+  ACTIVITY: "usage_daily feedback control control_log lesson_banners activity_hourly lab_daily lab_topic_daily lab_design_daily lab_quality_daily lab_settings lab_knowledge_review lab_ai_budget lab_metric_coverage lab_event_dedupe",
   QR: "qr_daily",
 };
 const schema =
@@ -22,7 +22,7 @@ async function archive(env, name, now) {
     const [structure, ...pages] = await db.batch([
       db.prepare(schema),
       ...tables.map((t) => {
-        const series = ["qr_daily", "usage_daily"].includes(t);
+        const series = ["qr_daily", "usage_daily", "activity_hourly", "lab_daily", "lab_topic_daily", "lab_design_daily", "lab_quality_daily"].includes(t);
         const stmt = db.prepare(
           'SELECT * FROM "' +
             t +

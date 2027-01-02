@@ -23,6 +23,13 @@ import base from "../student-lab/web/directory.json" with { type: "json" };
 import { directory } from "../student-lab/web/literary.mjs";
 const labDirectory = new Map(directory(base).map((s) => [s.grade + ":" + s.id, s.topics.length]));
 
+export const validSourceId = (id) => typeof id === "string" && [...labDirectory.keys()].some(k => "g" + k.replace(":", "-") === id);
+async function suspendedSources(db) {
+  if (!db) return [];
+  const {results} = await db.prepare("SELECT source_id FROM lab_knowledge_review WHERE state IN ('suspended','missing')").all();
+  return results.map(r => r.source_id).filter(validSourceId);
+}
+
 export const LAB_EVENTS = [
   "lab_open",
   "generation_requested",
@@ -316,9 +323,10 @@ export async function labEventEndpoint(req, env, now = Date.now()) {
   }
   const { values } = await labSettings(db);
   if (values.lab_enabled !== "1") return send(503);
+  if (data.sourceKind === "knowledge" && (values.lab_knowledge !== "1" || (await suspendedSources(db)).includes("g" + data.grade + "-" + data.subject))) return send(503);
   if (data.documentType && values["lab_" + data.documentType] !== "1")
     return send(503);
-  if (data.event.startsWith("export_") && values.lab_export !== "1")
+  if ((data.event.startsWith("export_") || data.event === "print_requested") && values.lab_export !== "1")
     return send(503);
   if (data.event === "rating" && values.lab_rating !== "1") return send(503);
   try {
@@ -336,13 +344,15 @@ export async function publicLabSettings(env) {
       ? db
       : null,
   );
+  const suspended = await suspendedSources(env.ENVIRONMENT === "production" && env.ACTIVITY_ENABLED === "true" ? db : null).catch(() => null);
   return {
+    suspended: suspended || [],
     lab: values.lab_enabled === "1",
     report: values.lab_report === "1",
     project: values.lab_project === "1",
     research: values.lab_research === "1",
     ai: false, // no AI provider is connected; never promise availability
-    knowledge: values.lab_knowledge === "1",
+    knowledge: values.lab_knowledge === "1" && suspended !== null,
     export: values.lab_export === "1",
     rating: values.lab_rating === "1",
   };
@@ -353,7 +363,7 @@ export async function reserveAiQuota(db, units, now = Date.now()) {
   const day = kuwaitDay(now);
   const { values } = await labSettings(db);
   const limit = Number(values.lab_ai_daily_limit);
-  if (values.lab_ai !== "1" || !Number.isInteger(limit) || limit <= 0)
+  if (!Number.isSafeInteger(units) || units <= 0 || values.lab_ai !== "1" || !Number.isInteger(limit) || limit <= 0)
     return { ok: false, reason: "ai_unavailable", day };
   await db
     .prepare(
